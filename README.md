@@ -211,6 +211,19 @@ curl.exe -s -X POST -H "X-Session: s1a2b3c4d..." "http://127.0.0.1:4780/leave"
 - **Speak** - `whisper` (range 2), `talk` (range 6, `say`), `shout` (range 12, `shout`/`yell`); faint hearing reaches 1.7x range; wind carries sound downwind (up to +60% / -45%) and rain, storms and snow muffle it.
 - **Co-op:** `build` (two *different* agents each add one material - one log, one stone block - to the same frame), `lift` (two different agents brace the same boulder within 5 ticks; it moves one cell), `give` (adjacent agents), `speak`.
 
+### The physical view, for agents that learn from the senses alone
+
+An agent can join with `profile: "physical"` instead of the default word view: it then observes quantities only.
+Positions come in its own frame (ahead, right), things as colour, height and whether they block the view or the
+way, sounds as direction, level, pitch, length and grain, touch as hardness, roughness, softness, sharpness,
+wetness and temperature, taste as sweet, earthy and fresh, and its skin and body as numbers. No element, agent,
+event or feeling is named, and the world does not judge its comfort: what is good or bad is for the agent's own
+mind to make of it. A test (`physical: an observation names nothing`) scans a full observation for every element
+name, agent name and label. See `src/Physical.luau` and the generated `API.md`.
+
+For exactly repeatable runs, start the server `--paused` and let the driver step the world one tick at a time with
+`POST /admin/tick` (lockstep): the same seed and the same acts then give the same world.
+
 ### Senses and comfort
 
 - **Sight**: radius roughly 1 at night up to 10-12 in full daylight, reduced by weather, blocked by opaque structures (trees, boulders) via line of sight; a lit house raises local light so its interior stays visible at night. Each cell reports terrain, structure, growth/fruit, items, snow and other agents.
@@ -297,6 +310,7 @@ src/
   Agents.luau           agent state, hands, tool wear, comfort, passive tick, wander/roam fields
   Physics.luau          moisture, snow, regrowth, growth, decay, water edges, wind drift
   Senses.luau           sight, hearing, touch, taste, comfort, discomfort, perceive
+  Physical.luau         the physical view: quantities only, in the body's own frame (profile "physical")
   Actions.luau          19 actions (walk, run, stay, turn, ...), aliases, availability hints, multiplayer rules, NPC roaming autopilot
   World.luau            grid, tick loop, commands, snapshot/restore, hash, statistics
   Worldgen.luau         deterministic worldgen: meadow, island, village, arena
@@ -311,7 +325,7 @@ src/
   WebDom.luau           inline JS: header chips, sidebar, inspector, events, legend rendering
   WebUi.luau            inline JS: operator auth, polling loop, admin controls, init
 tests/
-  run.luau              core + protocol + web tests (49 tests)
+  run.luau              core + protocol + web + physical-view tests (54 tests)
   http_smoke.luau       live Lune HTTP smoke test (includes /live and /live/data)
   smoke.luau            tiny sanity script for the core modules
 out/                    generated demo artifacts (safe to delete and regenerate)
@@ -322,7 +336,7 @@ out/                    generated demo artifacts (safe to delete and regenerate)
 ## Testing
 
 ```powershell
-luau tests\run.luau                  # 49 passed, 0 failed (core rules + movement modes + NPC roaming + in-process HTTP protocol + live web map)
+luau tests\run.luau                  # 54 passed, 0 failed (core rules + movement modes + NPC roaming + in-process HTTP protocol + live web map + physical view)
 lune run tests\http_smoke.luau       # real socket, auto-tick, join/act, /live, live data, admin, save/load, shutdown
 lune run demo.luau --quiet           # scripted story, check exit code 0 and out/ files
 ```

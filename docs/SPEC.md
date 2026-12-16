@@ -584,3 +584,34 @@ It writes `out/demo.txt` (full transcript), `out/demo.svg` (colored map), `out/d
 - `tests/run.luau` - 49 tests, pure Luau: registry consistency, JSON round-trip and rejection, generation of all scenarios, movement blocking and trampling, the walk/run/stay movement actions (energy costs, aliases, short runs stopping at obstacles, stay turning in place), running wearing grass faster and sounding louder, generated NPCs roaming on their own (positions change, reserves stay positive, occupancy follows), deterministic roaming, external agents staying put, the roaming autopilot's drink/sleep/timer rules, take/drop/hand limit, axe/chisel/knife transformations, planting and growth, eating, drinking, co-op build (success, refusal for a single agent, repeat helper), co-op lift, giving, sight blocking and night shrinkage, lit house sight, wind-dependent hearing, whisper ranges, shelter vs exposure comfort, touch, snapshot round-trip, same-seed determinism, color customization and persistence, observation contents, action availability, weather change over a long run, 9 in-process protocol tests (join/observe/input, join validation and cap, operator auth including `/live/data`, admin tick/pause/config/events, theme/setcolor, render/svg/docs, live map routes/auth/content negotiation, snapshot/save/load/reset, forced weather), 2 live-map tests (self-contained page with every DOM hook, compact read-only payload), config parser, starting clock tick. Run with `luau tests/run.luau` (or `lune run tests/run.luau`).
 - `tests/http_smoke.luau` — live Lune test on port 47821 (or the first argument): health, api.md, `/live` HTML and self-containment, browser `/` negotiation, `/live/data` authentication and payload, auto-tick, join/observe/input with alias (Move -> walk, plus stay and run), unauthenticated rejection, operator state, pause, manual tick, save, load, session survival, theme/setcolor, render (plain and 256 color), SVG, events, resume, leave, shutdown. Removes `clawfield-smoke-save.json` at the end.
 - `tests/smoke.luau` — tiny core sanity script.
+
+## 16. The physical view (`src/Physical.luau`)
+
+An agent joined with `profile = "physical"` (stored on the agent, kept in snapshots) is served
+`Physical.observation` instead of the word observation, and `POST /input` answers it with `{ ok, tick, observation }`
+only.
+
+- **Frame.** Every position is given in the body's frame. With facing vector `(fx, fy)` normalised, a cell offset
+  `(dx, dy)` becomes `f = dx*fx + dy*fy` (ahead) and `r = -dx*fy + dy*fx` (right).
+- **Colours.** Fixed physical colours per element (`Physical.QUALITIES`), independent of the display theme, multiplied
+  by `env:lightAt` at the cell. Bodies all share one colour (`Physical.BODY`).
+- **Sight.** The same radius, light threshold and line of sight as `Senses.sight`. Per cell: `ground`, `light`, and
+  as present `thing { c, h, view, way, spots }`, `loose[] { c, h }`, `body { c, h, turned }`, `snow`. A structure's
+  height scales with `growth` (at least 0.2), except trees, houses and rocks.
+- **Hearing.** Events of the last 2 ticks, including the agent's own (heard from `f = r = 0`). Range is as in
+  `Senses.hearing`, with wind and the weather mask. `level = loud * clamp(1 - dist/(1.7*range))`. Each sound kind
+  has a fixed `pitch` and `length` (`Physical.SOUNDS`). Speech: `pitch` and `grain` from the FNV-1a hash of its
+  text, `length` from its length. No speaker id is given. Ambient: `rain`, `wind { level, f, r }` (where it comes
+  from), `hum` (sunny daytime).
+- **Touch.** Here and the four sides, plus the hands: `hard`, `rough`, `soft`, `sharp`, `wet` (ground: at least the
+  cell's moisture), `temp` (air plus the element's offset, snow −8×cover); hands also carry `mass`.
+- **Taste.** The last meal's `sweet`, `earthy`, `fresh`, `intensity` and `ago`.
+- **Skin.** `air`, `felt`, `wet`, plus `rain`, `snow`, `sun` and `wind` on the skin (0 when sheltered; sun times
+  light times (1 − shade)), and `light`.
+- **Body.** `energy`, `hydration`, `health`, `hurt`, `held`, `alive`, `last { ok, ago }`.
+- **Health of a physical body** (`Agents.passive`): −0.05 per tick when hydration is 0; −0.05 when felt temperature
+  is below 1 and wetness above 0.5; −0.02 when energy is 0; +0.02 when hydration > 50, energy > 50 and warmth > 0.4.
+  The world's comfort is still computed but is neither shown nor used for its health.
+- **No words.** The test `physical: an observation names nothing` scans a full observation (trees, rocks, a house,
+  loose items, speech, rain and wind present) for every element id and name, every agent name, and labels such as
+  comfort, message, status and weather.
