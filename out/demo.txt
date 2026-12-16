@@ -1,0 +1,112 @@
+
+== World generation ==========================================================
+Clawfield 7 | Clawfield | day 1 07:12 spring | sunshine 70% | wind east 0.30 | 20.2C | light 0.97 | tick 180
+Glade centre (50,50). Ada stands at (50,50), Bram at (51,50).
+   The meadow around the glade: 503 water cells, 331 trees, 128 boulders.
+
+== Senses in the morning =====================================================
+   Ada sees 200 cells in all directions (radius 8.0), light 0.97, sunshine.
+   Ada's view (x east, y south, @ = Ada, others = Bram):
+   |       ,,,,,      
+   |     ,,,,,,,,,    
+   |    ,,,,,,,,,,,   
+   |    ,,,,,,,,,HH   
+   |     ,,,,,,,,,    
+   |  ,,  ,,,,,,,  ,, 
+   | ,,,,,T,,,,,#,,,,,
+   | ,,,,,,,,,,,,,,,,,
+   | ,,,,,,/,@@|,,,,,,
+   | ,,,,,*,,,,,,,,,,,
+   | ,,,,,,,-,,,,~~,,,
+   |  ,,,T,,,,,,,~~~, 
+   |  ,  ,,,,#,,,,,,, 
+   |    ,,,,, ,,,,,,  
+   |    ,,,,, ,,,,,   
+   |     ,,,, ,,,,    
+   |       ,   ,      
+   Ada's comfort: 70.0 (comfortable), 1 named factors. Taste: nothing recent; your mouth is dry.
+   Ada touches the ground: grass, soft, 20.2C.
+
+== Ada chops a tree with the axe =============================================
+[t0180] Ada  take   [axe]          -> you take the axe
+[t0180] Ada  use    north [axe]    -> you sink the axe into the trunk (1/2)
+[t0180] Ada  use    north [axe]    -> the tree falls with a crack; a log lies beside the stump
+[t0180] Ada  take   west [log]     -> you take the log
+   The tree is now a stump and Ada carries: axe, log.
+
+== Bram carves a boulder with the chisel =====================================
+[t0180] Bram take   [chisel]       -> you take the chisel
+[t0180] Bram use    north [chisel] -> chips of stone fly (1/3)
+[t0180] Bram use    north [chisel] -> chips of stone fly (2/3)
+[t0180] Bram use    north [chisel] -> the boulder becomes a sculpture; a stone block falls away
+[t0180] Bram take   west [stone]   -> you take the stone block
+   The boulder is now a sculpture and Bram carries: chisel, stone.
+
+== Two agents build a house ==================================================
+   Ada waits at (49,47) with the log.
+   Bram waits at (51,47) with the stone block.
+[t0180] Ada  build  east           -> you add the log to the frame (1 helper); still needs a stone block; another agent must help
+   The frame is only a scaffold: it needs stone and a second pair of hands.
+[t0180] Bram build  west           -> the last beam slots into place: the house is finished!
+
+== Two agents heave a boulder ================================================
+[t0180] Ada  lift   south          -> you brace the boulder; a second agent must lift with you within a few ticks
+   One pair of hands is not enough: the boulder waits for a partner.
+[t0180] Bram lift   southwest      -> together you heave the boulder one cell southwest
+   The boulder now rests at (50,55); both agents spent 5 energy each.
+
+== Speech, hearing and the wind ==============================================
+[t0180] Ada  speak  "The house is finished! Come and see." (shout) -> you shout: "The house is finished! Come and see."
+[t0180] Bram speak  "Thank you, Ada." (whisper) -> you whisper: "Thank you, Ada."
+   Heard by Bram  <- Ada  from the west, 1 cell away, clear: "The house is finished! Come and see."
+   Heard by Ada   <- Bram from the east, 1 cell away, clear: "Thank you, Ada."
+   Wind blows east at 0.30, so sound carries downwind (weather: sunshine).
+
+== The flower and the knife ==================================================
+[t0180] Ada  drop   [axe]          -> you drop the axe here
+[t0180] Ada  take   [knife]        -> you take the knife
+[t0180] Ada  use    west [knife]   -> you harvest the flower; the seed is in your hand
+   Harvested from the flower, Ada now carries: knife, seed
+[t0180] Ada  plant  north [seed]   -> you press the seed into the soil; a sprout will follow
+   A sprout now grows at (48,50); it will become a tree.
+
+== Apples, taste and another seed ============================================
+[t0180] Ada  drop   [knife]        -> you drop the knife here
+[t0180] Ada  use    southwest      -> you shake the tree and catch an apple
+   Bare hands shake the tree; Ada now carries: apple
+[t0180] Ada  eat    [apple]        -> you eat the apple; it is sweet and filling. A seed is left.
+   Taste: sweet, sweet and filling (apple). Comfort is now 76.0.
+[t0180] Ada  plant  north [seed]   -> you press the seed into the soil; a sprout will follow
+   The apple's seed is planted at (47,51): sprout.
+[t0220] ---- 40 ticks pass in the afternoon ----
+   Sprout 1 at (48,50) growth 0.69; sprout 2 at (47,51) growth 0.69.
+
+== Rain at night: shelter, light, comfort and discomfort =====================
+[t0520] Clawfield | day 1 20:48 spring | rain 90% | wind west 0.70 | 2.7C | light 0.05 | tick 520
+   A cold rain starts blowing in from the east; night has fallen.
+[t0520] Bram rest                  -> you rest inside, warm and dry
+[t0532] ---- 12 ticks in the rain ----
+   Ada (outside): sight radius 1.0, comfort 35 target, wetness 0.09.
+   Ada's discomfort: freezing cold -22, fear of the dark -10
+   Bram (inside the cottage): sight radius 3.0, comfort 59 target, sheltered.
+[t0532] Ada  rest                  -> you rest inside, warm and dry
+[t0532] Bram sleep                 -> you sleep soundly indoors
+   Ada takes the cottage next door: sight radius 3.0, comfort 56. Both are warm and dry now.
+
+== Morning ===================================================================
+[t0780] Clawfield | day 2 07:12 spring | sunshine 80% | wind east 0.30 | 20.5C | light 0.98 | tick 780
+   Day 2. The sun is out; the rain has passed.
+   Sprouts now: (48,50) grass with sapling; (47,51) grass with sapling.
+[t0780] Ada  speak  "Good morning, Bram! The sun is back." (talk) -> you say: "Good morning, Bram! The sun is back."
+   Heard by Bram  <- Ada  from the west, 1 cell away, clear: "Good morning, Bram! The sun is back."
+[t0780] Bram drink  south          -> you drink cool fresh water to the south
+   Bram's hydration: 78.5 -> 100.0; taste: fresh (cool and clean).
+
+== Final state ===============================================================
+clawfield-demo | meadow | 100x100 | seed 7 | tick 780
+day 2 07:12 spring | sunshine | 20.5C | wind east 0.30
+agents 2 (2 alive)
+structures: rock 127, flower 219, apple tree 330, house 3, stump 1, sapling 2, sculpture 1
+  Ada at (54,45) comfortable | energy 63 hydration 79 comfort 72 health 100 | hands: empty
+  Bram at (54,51) comfortable | energy 57 hydration 100 comfort 74 health 100 | hands: chisel
+Hash: fb5899d8

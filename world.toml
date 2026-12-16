@@ -1,0 +1,34 @@
+# Clawfield configuration
+#
+# `lune run main.luau serve` reads ./world.toml automatically when it exists.
+# Use `--config FILE` for another file or `--no-config` to ignore it.
+# Every command line flag overrides the matching value here.
+
+[server]
+host = "127.0.0.1"
+port = 4780
+tick_ms = 500              # milliseconds per world tick (one tick = one game minute)
+max_agents = 16            # connection cap; generated NPC agents count towards it
+quiet = false              # true hides the startup banner
+save_path = "out/save.json" # default path for POST /admin/save
+# operator_token = "op_..." # omit for a fresh random token on every start
+#                           # (also the ?token= in the live map URL printed on start)
+# resume_path = "out/save.json" # boot from a snapshot instead of generating a world
+# paused = false           # true starts paused (POST /admin/resume to start time)
+
+[world]
+seed = 1
+scenario = "meadow"        # meadow | island | village | arena
+agents = 3                 # generated NPC agents (0 for an empty world; names cycle after 8)
+palette = "meadow"         # meadow | dusk | paper | contrast | mono
+paused = false
+tick = 180                 # starting clock tick (0..599, one game day = 600 ticks)
+
+[theme.colors]
+# Per-element colour overrides, applied on top of the palette and restored from
+# snapshots. Values are "#rrggbb" (or { fg = "#rrggbb", bg = "#rrggbb" }).
+# Any element id from src/Elements.luau works:
+#   grass water dirt rock tree flower apple seed axe chisel knife house
+#   log stone stump sprout sapling sculpture scaffold
+# water = "#59c7f0"
+# tree = { fg = "#2f8f4e", bg = "#1d3a1c" }

@@ -1,0 +1,323 @@
+--!nonstrict
+-- Clawfield :: world generation.
+--
+-- Deterministic value noise builds a meadow with a lake, woods and boulders.
+-- Other scenarios are a village, an island and a bare arena for experiments.
+-- Everything is driven by the world RNG, so the same seed gives the same map.
+
+local Util = require("./Util")
+local Elements = require("./Elements")
+
+local Worldgen = {}
+Worldgen.scenarios = {}
+
+--------------------------------------------------------------------------------
+-- Noise
+--------------------------------------------------------------------------------
+
+local function makePerm(rng)
+	local perm = {}
+	for i = 1, 256 do perm[i] = i end
+	rng:shuffle(perm)
+	for i = 1, 256 do perm[i + 256] = perm[i] end
+	return perm
+end
+
+local function lattice(perm, x, y)
+	local xi = ((x % 256) + 256) % 256
+	local yi = ((y % 256) + 256) % 256
+	local a = perm[xi + 1]
+	local b = perm[((a + yi) % 256) + 1]
+	return b / 255
+end
+
+local function noise(perm, x, y, scale)
+	local fx, fy = x / scale, y / scale
+	local x0, y0 = math.floor(fx), math.floor(fy)
+	local tx, ty = fx - x0, fy - y0
+	local sx, sy = Util.smooth(tx), Util.smooth(ty)
+	local v00 = lattice(perm, x0, y0)
+	local v10 = lattice(perm, x0 + 1, y0)
+	local v01 = lattice(perm, x0, y0 + 1)
+	local v11 = lattice(perm, x0 + 1, y0 + 1)
+	return Util.lerp(Util.lerp(v00, v10, sx), Util.lerp(v01, v11, sx), sy)
+end
+
+local function fbm(perm, x, y, scale)
+	return 0.6 * noise(perm, x, y, scale)
+		+ 0.3 * noise(perm, x + 37, y + 91, scale * 0.5)
+		+ 0.1 * noise(perm, x + 11, y + 53, scale * 0.25)
+end
+
+--------------------------------------------------------------------------------
+-- Helpers
+--------------------------------------------------------------------------------
+
+local function center(world)
+	return math.floor(world.width / 2), math.floor(world.height / 2)
+end
+
+function Worldgen.clearArea(world, cx, cy, radius)
+	for y = cy - radius, cy + radius do
+		for x = cx - radius, cx + radius do
+			local cell = world:cell(x, y)
+			if cell then
+				cell.terrain = "grass"
+				cell.structure = nil
+				cell.items = {}
+				cell.moisture = 0.5
+				cell.snow = 0
+				cell.growth = 0
+				cell.variant = nil
+				cell.fruit = 0
+				cell.work = 0
+				cell.polish = 0
+				cell.trample = 0
+				cell.age = 0
+				cell.blueprint = nil
+			end
+		end
+	end
+end
+
+function Worldgen.placeHouse(world, x, y)
+	local cell = world:cell(x, y)
+	if not cell then return false end
+	cell.terrain = "grass"
+	cell.structure = "house"
+	cell.growth = 1
+	cell.moisture = 0.4
+	return true
+end
+
+function Worldgen.placeTree(world, x, y, fruit)
+	local cell = world:cell(x, y)
+	if not cell or cell.terrain ~= "grass" or cell.structure then return false end
+	cell.structure = "tree"
+	cell.growth = 1
+	cell.fruit = fruit or 2
+	return true
+end
+
+function Worldgen.placeFlower(world, x, y)
+	local cell = world:cell(x, y)
+	if not cell or cell.terrain ~= "grass" or cell.structure then return false end
+	cell.structure = "flower"
+	cell.growth = 1
+	return true
+end
+
+function Worldgen.placeItem(world, x, y, item)
+	local cell = world:cell(x, y)
+	if not cell or cell.structure then return false end
+	if not Elements.get(cell.terrain).walkable then return false end
+	if #cell.items >= 4 then return false end
+	cell.items[#cell.items + 1] = item
+	return true
+end
+
+-- Put the starting tools and a little food around the spawn clearing.
+function Worldgen.scatterItems(world, cx, cy, radius)
+	local layout = {
+		{ 2, 0, "axe" },
+		{ -2, 0, "chisel" },
+		{ 0, 2, "knife" },
+		{ 3, 2, "seed" },
+		{ -3, 2, "seed" },
+		{ 3, -2, "seed" },
+		{ 2, 3, "apple" },
+		{ -2, 3, "apple" },
+	}
+	for _, entry in ipairs(layout) do
+		local x, y = cx + entry[1], cy + entry[2]
+		if world:inside(x, y) then
+			Worldgen.placeItem(world, x, y, entry[3])
+		end
+	end
+end
+
+--------------------------------------------------------------------------------
+-- Scenarios
+--------------------------------------------------------------------------------
+
+function Worldgen.scenarios.meadow(world)
+	local perm = makePerm(world.rng)
+	local cx, cy = center(world)
+
+	for y = 1, world.height do
+		for x = 1, world.width do
+			local cell = world:cell(x, y)
+			local n = fbm(perm, x, y, 22) + 0.15 * noise(perm, x * 3 + 17, y * 3 + 31, 9)
+			if n < 0.42 then
+				cell.terrain = "water"
+				cell.moisture = 1
+			elseif n < 0.45 then
+				cell.terrain = "dirt"
+				cell.moisture = 0.7
+			end
+		end
+	end
+
+	for y = 1, world.height do
+		for x = 1, world.width do
+			local cell = world:cell(x, y)
+			if cell.terrain == "grass" and not cell.structure then
+				local forest = fbm(perm, x + 100, y + 200, 16)
+				local rocky = noise(perm, x + 50, y + 80, 11)
+				if forest > 0.62 and world.rng:chance(0.22) then
+					cell.structure = "tree"
+					cell.growth = 1
+					cell.fruit = world.rng:int(1, 3)
+				elseif rocky > 0.74 and world.rng:chance(0.10) then
+					cell.structure = "rock"
+				elseif world.rng:chance(0.025) then
+					cell.structure = "flower"
+					cell.growth = 1
+				end
+			end
+		end
+	end
+
+	Worldgen.clearArea(world, cx, cy, 6)
+	Worldgen.placeHouse(world, cx + 4, cy - 4)
+	Worldgen.scatterItems(world, cx, cy, 5)
+end
+
+function Worldgen.scenarios.island(world)
+	local cx, cy = center(world)
+	local radius = math.min(world.width, world.height) * 0.46
+	for y = 1, world.height do
+		for x = 1, world.width do
+			local cell = world:cell(x, y)
+			local d = Util.dist(x, y, cx, cy) / radius
+			if d > 1 then
+				cell.terrain = "water"
+				cell.moisture = 1
+			elseif d > 0.94 then
+				cell.terrain = "dirt"
+				cell.moisture = 0.8
+			end
+		end
+	end
+	for y = 1, world.height do
+		for x = 1, world.width do
+			local cell = world:cell(x, y)
+			if cell.terrain == "grass" then
+				local d = Util.dist(x, y, cx, cy) / radius
+				if d > 0.25 and world.rng:chance(0.10) then
+					cell.structure = "tree"
+					cell.growth = 1
+					cell.fruit = world.rng:int(0, 2)
+				elseif world.rng:chance(0.03) then
+					cell.structure = "flower"
+					cell.growth = 1
+				elseif world.rng:chance(0.01) then
+					cell.structure = "rock"
+				end
+			end
+		end
+	end
+	Worldgen.clearArea(world, cx, cy, 5)
+	Worldgen.placeHouse(world, cx - 4, cy + 3)
+	Worldgen.scatterItems(world, cx, cy, 4)
+end
+
+function Worldgen.scenarios.village(world)
+	local cx, cy = center(world)
+	for _, cell in ipairs(world.cells) do
+		cell.terrain = "grass"
+	end
+	for y = 1, world.height do
+		for x = 1, world.width do
+			local cell = world:cell(x, y)
+			if math.abs(x - cx) <= 1 or math.abs(y - cy) <= 1 then
+				cell.terrain = "dirt"
+				cell.moisture = 0.45
+			end
+		end
+	end
+	Worldgen.placeHouse(world, cx - 8, cy - 8)
+	Worldgen.placeHouse(world, cx + 8, cy - 8)
+	Worldgen.placeHouse(world, cx - 8, cy + 8)
+	for row = 0, 3 do
+		for col = 0, 3 do
+			Worldgen.placeTree(world, cx + 6 + col * 3, cy + 6 + row * 3, 2)
+		end
+	end
+	for y = cy - 10, cy + 10 do
+		for x = cx - 10, cx + 10 do
+			if world.rng:chance(0.05) then
+				Worldgen.placeFlower(world, x, y)
+			end
+		end
+	end
+	Worldgen.clearArea(world, cx, cy, 2)
+	Worldgen.scatterItems(world, cx, cy, 3)
+end
+
+function Worldgen.scenarios.arena(world)
+	local cx, cy = center(world)
+	for _, cell in ipairs(world.cells) do
+		cell.terrain = "grass"
+		cell.structure = nil
+		cell.items = {}
+	end
+	for y = 1, world.height do
+		for x = 1, world.width do
+			local d = Util.dist(x, y, cx, cy)
+			local cell = world:cell(x, y)
+			if d > 19 and d < 20.5 then
+				cell.structure = "rock"
+			elseif d <= 19 and world.rng:chance(0.008) then
+				cell.structure = "tree"
+				cell.growth = 1
+				cell.fruit = 2
+			elseif d <= 19 and world.rng:chance(0.02) then
+				cell.structure = "flower"
+				cell.growth = 1
+			end
+		end
+	end
+	Worldgen.clearArea(world, cx, cy, 4)
+	Worldgen.scatterItems(world, cx, cy, 4)
+end
+
+--------------------------------------------------------------------------------
+-- Agents and entry point
+--------------------------------------------------------------------------------
+
+Worldgen.NAMES = { "Ada", "Bram", "Cleo", "Dane", "Eli", "Fay", "Gus", "Hana" }
+
+function Worldgen.spawnAgents(world, count)
+	count = count or 3
+	local cx, cy = center(world)
+	local spawned = {}
+	for i = 1, count do
+		local x, y = world:findSpawn(cx, cy, 6)
+		local agent = world:spawnAgent({
+			name = Worldgen.NAMES[((i - 1) % #Worldgen.NAMES) + 1],
+			x = x,
+			y = y,
+			facing = Util.DIR_ORDER[((i - 1) % 8) + 1],
+			-- Generated NPCs roam on their own; agents joining from outside
+			-- over HTTP are driven by their own commands.
+			wander = true,
+			roamIn = world.rng:int(2, 12),
+		})
+		spawned[#spawned + 1] = agent
+	end
+	return spawned
+end
+
+function Worldgen.generate(world, scenario, agentCount)
+	scenario = scenario or world.scenario or "meadow"
+	local fn = Worldgen.scenarios[scenario] or Worldgen.scenarios.meadow
+	fn(world)
+	world.scenario = scenario
+	if agentCount ~= false then
+		Worldgen.spawnAgents(world, agentCount or 3)
+	end
+	return world
+end
+
+return Worldgen
