@@ -15,6 +15,7 @@ local Environment = require("./Environment")
 local World = require("./World")
 local Worldgen = require("./Worldgen")
 local Api = require("./Api")
+local Physical = require("./Physical")
 local Render = require("./Render")
 local Agents = require("./Agents")
 local Web = require("./Web")
@@ -257,12 +258,17 @@ function Server:input(request)
 	end
 	if type(data) ~= "table" then data = { value = data } end
 	if not agent.alive then return fail(409, "you are no longer able to act") end
+	if agent.profile == "physical" and type(data.dir) == "string" then
+		-- a body knows no compass: it acts ahead, to its right, behind, ... of the way it faces
+		data.dir = Physical.compass(agent, data.dir) or data.dir
+	end
 
 	local result = self.world:command(agent.id, actionType, data)
 	agent.lastOk = result.ok and true or false
 	agent.lastOkTick = self.world.tick
 	if agent.profile == "physical" then
 		-- a body feels whether its act worked, nothing more: no message, no names
+		if body.quiet then return json(200, { ok = agent.lastOk, tick = self.world.tick }) end
 		return json(200, { ok = agent.lastOk, tick = self.world.tick, observation = Api.observation(self.world, agent) })
 	end
 	local payload = {
@@ -346,7 +352,8 @@ function Server:adminTick(request)
 		steps = n,
 		paused = self.paused,
 		time = self.world.env:describe(),
-		hash = self.world:hash(),
+		-- the state hash encodes the whole world: a driver stepping once per moment can leave it out ({"hash": false})
+		hash = body.hash ~= false and self.world:hash() or nil,
 	})
 end
 

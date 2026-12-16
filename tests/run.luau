@@ -1452,6 +1452,25 @@ test("server: a physical join gets quantities, and acts answer only ok", functio
 	local restored = World.restore(snap)
 	eq(restored.agents[joined.agent_id].profile, "physical", "the profile survives a snapshot")
 end)
+test("server: a physical body acts in its own frame, quietly if it asks", function()
+	local server = makeServer()
+	local _, joined = call(server, "POST", "/join", { body = { name = "Elemer", profile = "physical" } })
+	local auth = { ["X-Session"] = joined.session }
+	local agent = server.world.agents[joined.agent_id]
+	agent.facing = "east"
+	eq(Physical.compass(agent, "ahead"), "east")
+	eq(Physical.compass(agent, "right"), "south")
+	eq(Physical.compass(agent, "behind-left"), "northwest")
+	eq(Physical.compass(agent, "north"), nil, "a compass word is not a relative one")
+	local x, y = agent.x, agent.y
+	local _, acted = call(server, "POST", "/input", { headers = auth, body = { type = "turn", data = { dir = "right" }, quiet = true } })
+	eq(agent.facing, "south", "turning right from east faces south")
+	falsy(acted.observation, "a quiet act answers without the observation")
+	eq(type(acted.ok), "boolean")
+	eq(agent.x, x); eq(agent.y, y)
+	local _, ticked = call(server, "POST", "/admin/tick", { headers = { ["X-Operator"] = "op-secret" }, body = { n = 1, hash = false } })
+	truthy(ticked.ok and ticked.hash == nil, "a tick can leave the hash out")
+end)
 --------------------------------------------------------------------------------
 
 print(string.format("\n%d passed, %d failed", passed, #failures))

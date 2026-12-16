@@ -77,6 +77,16 @@ function Physical.frame(agent)
 	end
 end
 
+-- Directions in the body's own frame, clockwise from the way it faces, and the compass direction each one is now.
+Physical.RELATIVE = { "ahead", "ahead-right", "right", "behind-right", "behind", "behind-left", "left", "ahead-left" }
+
+function Physical.compass(agent, rel)
+	local turn = table.find(Physical.RELATIVE, string.lower(rel))
+	if not turn then return nil end
+	local at = table.find(Util.DIR_ORDER, agent.facing or "south") or 5
+	return Util.DIR_ORDER[(at - 1 + turn - 1) % 8 + 1]
+end
+
 --------------------------------------------------------------------------------
 -- Sight
 --------------------------------------------------------------------------------
