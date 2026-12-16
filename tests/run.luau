@@ -1471,6 +1471,24 @@ test("server: a physical body acts in its own frame, quietly if it asks", functi
 	local _, ticked = call(server, "POST", "/admin/tick", { headers = { ["X-Operator"] = "op-secret" }, body = { n = 1, hash = false } })
 	truthy(ticked.ok and ticked.hash == nil, "a tick can leave the hash out")
 end)
+test("physical: a body suffers but does not die", function()
+	local world = blankWorld(6)
+	local body = world:spawnAgent({ name = "P", x = 5, y = 5, profile = "physical" })
+	local words = world:spawnAgent({ name = "W", x = 15, y = 15 })
+	for _, a in ipairs({ body, words }) do
+		a.hydration = 0
+		a.health = 2
+	end
+	for _ = 1, 200 do
+		body.hydration = 0
+		words.hydration = 0
+		world:step(1)
+	end
+	eq(body.alive, true, "the physical body lives on")
+	eq(body.health, Agents.PHYSICAL_FLOOR, "at the floor of its health")
+	Agents.damage(world, body, 50, "test")
+	eq(body.health, Agents.PHYSICAL_FLOOR, "a wound does not kill it either")
+end)
 --------------------------------------------------------------------------------
 
 print(string.format("\n%d passed, %d failed", passed, #failures))

@@ -308,7 +308,7 @@ function Agents.passive(world, agent)
 	elseif agent.comfort > 85 and agent.hydration > 50 and agent.energy > 50 then
 		agent.health += 0.02
 	end
-	agent.health = Util.clamp(agent.health, 0, 100)
+	agent.health = Util.clamp(agent.health, agent.profile == "physical" and Agents.PHYSICAL_FLOOR or 0, 100)
 
 	agent.hurt = math.max(0, (agent.hurt or 0) - 0.01)
 	agent.status = Agents.statusFor(agent.comfort, agent.health)
@@ -326,8 +326,12 @@ function Agents.passive(world, agent)
 	end
 end
 
+-- A physical body suffers but does not die: its health falls no lower than this. Thirst, hunger, cold and wounds
+-- still hurt and keep pressing, and one life goes on (ELEMER's lives are one continuous life, as on Mesa Island).
+Agents.PHYSICAL_FLOOR = 1
+
 function Agents.damage(world, agent, amount, cause)
-	agent.health = Util.clamp(agent.health - amount, 0, 100)
+	agent.health = Util.clamp(agent.health - amount, agent.profile == "physical" and Agents.PHYSICAL_FLOOR or 0, 100)
 	agent.hurt = (agent.hurt or 0) + 1
 	world:emit({
 		kind = "damage",
