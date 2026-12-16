@@ -9,6 +9,7 @@ local Elements = require("./Elements")
 local Agents = require("./Agents")
 local Actions = require("./Actions")
 local Senses = require("./Senses")
+local Physical = require("./Physical")
 
 local Api = {}
 
@@ -29,6 +30,9 @@ end
 
 function Api.observation(world, agent, opts)
 	opts = opts or {}
+	if agent.profile == "physical" then
+		return Physical.observation(world, agent)
+	end
 	local perception = Senses.perceive(world, agent, opts)
 	local env = world.env
 	local hands = {}
@@ -246,6 +250,30 @@ you can do right now, including which direction and which item (`walk` and
 * Make a house: chop a tree with an axe for a log, carve a boulder with a chisel
   for a stone block, then `build` the same empty cell from two sides.
 * Survive weather: rain and snow soak you; stand in a house to dry off and warm up.
+
+## The physical view (`profile: "physical"`)
+
+Join with `{"name": "...", "profile": "physical"}` (or `?profile=physical`) to observe the world as a body
+would: through quantities only. Nothing in this view names an element, an agent, an event or a feeling, and the
+world does not judge comfort for it. It is meant for agents that must learn what things are from how they look,
+sound, feel and taste, and from what follows.
+
+* Positions are in the body's own frame: `f` cells ahead (negative: behind), `r` cells to the right (negative: left).
+* `sight.cells[]`: `ground` colour as seen (fixed physical colours times the light there), `light`, and when
+  present `thing` (colour `c`, height `h`, `view` = blocks the view, `way` = blocks the way, `spots` = small
+  coloured things on it), `loose[]` (colour, height), `body` (another body: colour, height, `turned` = its facing
+  in your frame), `snow`.
+* `hearing.sounds[]`: `f`, `r` (unit direction), `level`, `pitch`, `length`, `grain`. Your own sounds come from
+  `f = r = 0`. Speech sounds like its words, with no speaker named. Also `rain`, `wind` (`level`, from `f`, `r`),
+  `hum`.
+* `touch`: `cells[]` (here and the four sides: `ground` and `thing` with `hard`, `rough`, `soft`, `sharp`, `wet`,
+  `temp`; `loose` count and sharpness; `snow`), `hands[]` (the same qualities and `mass`).
+* `taste` (last thing swallowed): `sweet`, `earthy`, `fresh`, `intensity`, `ago` ticks.
+* `skin`: `air` and `felt` temperature, `wet`, `rain`, `snow`, `sun`, `wind` on the skin, ambient `light`.
+* `body`: `energy`, `hydration`, `health`, `hurt`, `held`, `alive`, `last` (`ok`, `ago`: whether the last act worked).
+* `POST /input` answers a physical agent with `ok`, `tick` and the new observation only.
+* A physical body's health follows physical conditions only: it suffers when thirst runs dry, when freezing while
+  wet, or with no energy left, and mends when watered, fed and warm.
 
 ## Operator endpoints
 

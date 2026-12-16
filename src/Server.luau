@@ -211,6 +211,13 @@ function Server:join(request)
 	end
 	local facing = body.facing or request.query.facing
 	if facing then opts.facing = Util.dir(facing) end
+	local profile = body.profile or request.query.profile
+	if profile ~= nil then
+		if profile ~= "physical" and profile ~= "words" then
+			return fail(400, "profile is \"words\" (default) or \"physical\"")
+		end
+		opts.profile = profile
+	end
 	local agent = self.world:spawnAgent(opts)
 	local token = self:issueSession(agent.id)
 	self.world.dirty = true
@@ -252,6 +259,12 @@ function Server:input(request)
 	if not agent.alive then return fail(409, "you are no longer able to act") end
 
 	local result = self.world:command(agent.id, actionType, data)
+	agent.lastOk = result.ok and true or false
+	agent.lastOkTick = self.world.tick
+	if agent.profile == "physical" then
+		-- a body feels whether its act worked, nothing more: no message, no names
+		return json(200, { ok = agent.lastOk, tick = self.world.tick, observation = Api.observation(self.world, agent) })
+	end
 	local payload = {
 		ok = result.ok and true or false,
 		message = result.message or (result.ok and "done" or "that did not work"),

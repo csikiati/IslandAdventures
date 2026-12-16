@@ -171,6 +171,7 @@ function World:spawnAgent(opts)
 		colorIndex = opts.colorIndex or (count + 1),
 		wander = opts.wander,
 		roamIn = opts.roamIn,
+		profile = opts.profile,
 	})
 	agent.joinedAt = self.tick
 	self.agents[id] = agent

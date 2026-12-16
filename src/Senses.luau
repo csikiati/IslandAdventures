@@ -58,6 +58,8 @@ local function lineOfSight(world, agent, x, y)
 	return clear
 end
 
+Senses.lineOfSight = lineOfSight
+
 function Senses.sightRadius(world, agent, opts)
 	local env = world.env
 	local weatherFactor = Env.WEATHER_SIGHT[env.weather] or 1

@@ -45,6 +45,9 @@ function Agents.new(id, opts)
 		-- join from outside are driven by their own commands and stay put).
 		wander = opts.wander == true,
 		roamIn = opts.roamIn or 0,
+		-- How this agent observes: "words" (names, labels, comfort: for LLM agents) or "physical" (quantities
+		-- only; see src/Physical.luau). A physical body's health follows physical conditions only.
+		profile = opts.profile == "physical" and "physical" or "words",
 	}
 	return self
 end
@@ -284,7 +287,19 @@ function Agents.passive(world, agent)
 	local felt = env:feltTemperature(agent.wetness, sheltered)
 	agent.warmth = Util.clamp((felt + 10) / 30, 0, 1)
 
-	if agent.comfort < 12 then
+	if agent.profile == "physical" then
+		-- A physical body's health follows physical conditions only, not the world's judgement of comfort:
+		-- thirst run dry, freezing while wet, no energy left; it mends when watered, fed and warm.
+		if agent.hydration <= 0 then
+			agent.health -= 0.05
+		elseif felt < 1 and agent.wetness > 0.5 then
+			agent.health -= 0.05
+		elseif agent.energy <= 0 then
+			agent.health -= 0.02
+		elseif agent.hydration > 50 and agent.energy > 50 and agent.warmth > 0.4 then
+			agent.health += 0.02
+		end
+	elseif agent.comfort < 12 then
 		agent.health -= 0.05
 	elseif felt < 1 and agent.wetness > 0.5 then
 		agent.health -= 0.05
@@ -363,6 +378,9 @@ function Agents.toTable(agent)
 		spawnY = agent.spawnY,
 		wander = agent.wander == true,
 		roamIn = agent.roamIn or 0,
+		profile = agent.profile or "words",
+		lastOk = agent.lastOk,
+		lastOkTick = agent.lastOkTick,
 	}
 end
 
@@ -389,6 +407,9 @@ function Agents.fromTable(tbl)
 	agent.spawnY = tbl.spawnY or agent.y
 	agent.wander = tbl.wander == true
 	agent.roamIn = tbl.roamIn or 0
+	agent.profile = tbl.profile == "physical" and "physical" or "words"
+	agent.lastOk = tbl.lastOk
+	agent.lastOkTick = tbl.lastOkTick
 	return agent
 end
 

@@ -1325,6 +1325,133 @@ test("starting clock tick drives the environment and the hash", function()
 	eq(restored:hash(), world:hash())
 end)
 
+
+--------------------------------------------------------------------------------
+-- The physical view (profile "physical"): quantities only, no words
+--------------------------------------------------------------------------------
+
+local Physical = require("../src/Physical")
+
+local function lowerJson(value)
+	return string.lower(Json.encode(value))
+end
+
+test("physical: an observation names nothing (elements, agents, events, feelings)", function()
+	local world = World.new({ seed = 3, width = 100, height = 100, scenario = "meadow" })
+	Worldgen.generate(world, "meadow", 3)
+	local body = world:spawnAgent({ name = "Zephyr", x = 50, y = 50, profile = "physical" })
+	-- make sure there is plenty around it, of every kind: a tree with apples, a rock, a house, loose items
+	cell(world, 51, 49).structure, cell(world, 51, 49).fruit = "tree", 2
+	cell(world, 49, 51).structure = "rock"
+	cell(world, 52, 52).structure = "house"
+	cell(world, 50, 51).items = { "seed", "axe", "log" }
+	local npcs = 0
+	for _, a in pairs(world.agents) do if a.id ~= body.id then npcs += 1 end end
+	eq(npcs, 3, "three generated agents roam the meadow")
+	eq(body.profile, "physical")
+	-- give it a world full of things to sense: hands, a meal, speech and noise from others, weather
+	world.env.rain, world.env.windStrength = 0.6, 0.7
+	world:step(3)
+	body.hands = { "apple", "knife" }
+	world:command(body.id, "eat", { item = "apple" })
+	for _, id in ipairs(world.agentOrder) do
+		if id ~= body.id then world:command(id, "speak", { text = "bramble", volume = "shout" }) end
+	end
+	local obs = Api.observation(world, body)
+	truthy(obs.sight and obs.hearing and obs.touch and obs.skin and obs.body, "every sense is there")
+	falsy(obs.you or obs.comfort or obs.discomfort or obs.actions or obs.events or obs.time, "no words view")
+	local things, loose, bodies = 0, 0, 0
+	for _, c in ipairs(obs.sight.cells) do
+		if c.thing then things += 1 end
+		if c.loose then loose += 1 end
+		if c.body then bodies += 1 end
+	end
+	truthy(things >= 3 and loose >= 1, "the view is full of things (" .. things .. " things, " .. loose .. " loose)")
+	truthy(#obs.hearing.sounds > 0, "and of sounds")
+	local text = lowerJson(obs)
+	local banned = { "comfort", "hint", "message", "text", "status", "name", "bramble", "zephyr", "apple tree",
+		"timber", "steel", "bark", "silky", "sunshine", "night", "season", "weather" }
+	for _, id in ipairs(Elements.list) do
+		banned[#banned + 1] = id
+		banned[#banned + 1] = string.lower(Elements.get(id).name)
+	end
+	for _, other in pairs(world.agents) do banned[#banned + 1] = string.lower(other.name) end
+	for _, word in ipairs(banned) do
+		falsy(string.find(text, word, 1, true), "the physical view leaks the word '" .. word .. "'")
+	end
+end)
+
+test("physical: positions are in the body's own frame", function()
+	local world = blankWorld(2)
+	local body = world:spawnAgent({ name = "B", x = 10, y = 10, facing = "north", profile = "physical" })
+	cell(world, 10, 9).structure = "rock"          -- straight ahead (north)
+	cell(world, 11, 10).items = { "seed" }          -- to the right (east)
+	local sight = Physical.sight(world, body)
+	local ahead, right
+	for _, c in ipairs(sight.cells) do
+		if c.thing and c.f == 1 and c.r == 0 then ahead = c end
+		if c.loose and c.f == 0 and c.r == 1 then right = c end
+	end
+	truthy(ahead, "the rock is seen one cell ahead")
+	eq(ahead.thing.way, true, "a rock blocks the way")
+	truthy(right, "the seed is seen one cell to the right")
+	body.facing = "east"                            -- turn: now the rock is to the left
+	local turned
+	for _, c in ipairs(Physical.sight(world, body).cells) do
+		if c.thing and c.f == 0 and c.r == -1 then turned = c end
+	end
+	truthy(turned, "after turning east the rock is on the left")
+end)
+
+test("physical: health follows physical conditions only", function()
+	local world = blankWorld(4)
+	local body = world:spawnAgent({ name = "P", x = 5, y = 5, profile = "physical" })
+	local words = world:spawnAgent({ name = "W", x = 15, y = 15 })
+	for _, a in ipairs({ body, words }) do
+		a.comfort, a.hydration, a.energy, a.health = 5, 80, 80, 50
+	end
+	Agents.passive(world, body)
+	Agents.passive(world, words)
+	truthy(body.health >= 50, "a low world-comfort does not hurt a physical body")
+	truthy(words.health < 50, "it still hurts a words body, as before")
+	body.hydration, body.health = 0, 50
+	Agents.passive(world, body)
+	truthy(body.health < 50, "thirst run dry hurts a physical body")
+end)
+
+test("physical: own voice is heard; others are heard from their side", function()
+	local world = blankWorld(5)
+	local body = world:spawnAgent({ name = "H", x = 10, y = 10, facing = "north", profile = "physical" })
+	local other = world:spawnAgent({ name = "O", x = 13, y = 10 })
+	world:command(body.id, "speak", { text = "ka", volume = "talk" })
+	world:command(other.id, "speak", { text = "lo", volume = "talk" })
+	local h = Physical.hearing(world, body)
+	local own, theirs
+	for _, s in ipairs(h.sounds) do
+		if s.f == 0 and s.r == 0 then own = s elseif s.r > 0.9 then theirs = s end
+	end
+	truthy(own and own.level > 0, "it hears itself")
+	truthy(theirs and theirs.level > 0 and theirs.level < own.level, "the other is heard to the right, more faintly")
+	truthy(own.pitch ~= theirs.pitch or own.grain ~= theirs.grain, "different words sound different")
+end)
+
+test("server: a physical join gets quantities, and acts answer only ok", function()
+	local server = makeServer()
+	local bad = call(server, "POST", "/join?name=X&profile=poetic")
+	eq(bad.status, 400, "an unknown profile is refused")
+	local res, joined = call(server, "POST", "/join", { body = { name = "Elemer", profile = "physical" } })
+	eq(res.status, 200)
+	local auth = { ["X-Session"] = joined.session }
+	local _, seen = call(server, "GET", "/observe", { headers = auth })
+	truthy(seen.sight and seen.body and not seen.you, "the physical view is served")
+	local _, acted = call(server, "POST", "/input", { headers = auth, body = { type = "walk", data = { dir = "north" } } })
+	eq(type(acted.ok), "boolean")
+	falsy(acted.message or acted.action or acted.data, "no message, no action name, no data")
+	truthy(acted.observation and acted.observation.body.last, "the body feels whether its act worked")
+	local snap = server.world:snapshot()
+	local restored = World.restore(snap)
+	eq(restored.agents[joined.agent_id].profile, "physical", "the profile survives a snapshot")
+end)
 --------------------------------------------------------------------------------
 
 print(string.format("\n%d passed, %d failed", passed, #failures))
