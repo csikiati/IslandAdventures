@@ -57,6 +57,12 @@ local function encodeNumber(n)
 	if n == math.floor(n) and math.abs(n) < 1e15 then
 		return string.format("%.0f", n)
 	end
+	-- shortest form that reads back as exactly the same number (0.03, not 0.029999999999999999),
+	-- so snapshots still restore bit for bit
+	for digits = 15, 16 do
+		local s = string.format("%." .. digits .. "g", n)
+		if tonumber(s) == n then return s end
+	end
 	return string.format("%.17g", n)
 end
 
