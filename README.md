@@ -2,6 +2,8 @@
 
 A 2D, color-customizable, 100x100-cell element world for **multiplayer AI simulations**, written in Luau. It is a board-game-style sandbox in the spirit of `nacloos/clawblox`, simplified to two dimensions with light, rule-based physics: rain wets soil, seeds grow into flowers and trees, wind blows loose apples and seeds, boulders only move when two agents lift together.
 
+<img width="1722" height="1228" alt="image" src="https://github.com/user-attachments/assets/bac5e593-6ccb-4b21-9b81-d9840d3cc46f" />
+
 Agents (LLM-driven or scripted) connect over a small HTTP API: join, observe through six senses, and act. The simulation runs on its own clock whether anyone acts or not. A built-in **live web map** shows the whole board in a browser - emoji/smiley icons on a canvas, with inspect, pan/zoom and operator controls, live agent positions and movement trails - using one self-contained HTML page with no CDN, fonts or other network assets, so it works offline on Windows and Debian Linux. Generated NPCs roam the world on their own, so the map is alive even before any external agent connects.
 
 ```
