@@ -309,10 +309,111 @@ function Worldgen.spawnAgents(world, count)
 	return spawned
 end
 
+-- (17 Dec 2026) Join every patch of ground to the largest one: a ford (bare soil) across water, a gap in a wood or
+-- among rocks, along the cheapest way. ELEMER's bodies got stuck for good on small islands the meadow's noise made.
+-- Returns how many cells were opened.
+function Worldgen.connect(world)
+	local W, H = world.width, world.height
+	local function key(x, y) return (y - 1) * W + x end
+	local DIRS = { { 0, -1 }, { 1, 0 }, { 0, 1 }, { -1, 0 } }
+	-- patches of ground (4-connected)
+	local patch, sizes = {}, {}
+	for y = 1, H do
+		for x = 1, W do
+			if world:isGround(x, y) and not patch[key(x, y)] then
+				local id = #sizes + 1
+				sizes[id] = 0
+				local queue, head = { { x, y } }, 1
+				patch[key(x, y)] = id
+				while head <= #queue do
+					local c = queue[head]
+					head += 1
+					sizes[id] += 1
+					for _, d in ipairs(DIRS) do
+						local nx, ny = c[1] + d[1], c[2] + d[2]
+						if nx >= 1 and ny >= 1 and nx <= W and ny <= H and not patch[key(nx, ny)] and world:isGround(nx, ny) then
+							patch[key(nx, ny)] = id
+							queue[#queue + 1] = { nx, ny }
+						end
+					end
+				end
+			end
+		end
+	end
+	if #sizes <= 1 then return 0 end
+	local main = 1
+	for id, n in ipairs(sizes) do if n > sizes[main] then main = id end end
+	-- 0-1 search outward from the main patch: crossing ground costs 0, opening a cell costs 1
+	local dist, from = {}, {}
+	local deque, lo, hi = {}, 1, 0
+	for y = 1, H do
+		for x = 1, W do
+			if patch[key(x, y)] == main then
+				dist[key(x, y)] = 0
+				hi += 1
+				deque[hi] = { x, y }
+			end
+		end
+	end
+	local front = {}
+	while lo <= hi or #front > 0 do
+		if lo > hi then
+			for _, c in ipairs(front) do hi += 1; deque[hi] = c end
+			front = {}
+		end
+		local c = deque[lo]
+		lo += 1
+		local dc = dist[key(c[1], c[2])]
+		for _, d in ipairs(DIRS) do
+			local nx, ny = c[1] + d[1], c[2] + d[2]
+			if nx >= 1 and ny >= 1 and nx <= W and ny <= H then
+				local k = key(nx, ny)
+				local step = world:isGround(nx, ny) and 0 or 1
+				if dist[k] == nil or dc + step < dist[k] then
+					dist[k] = dc + step
+					from[k] = key(c[1], c[2])
+					if step == 0 then hi += 1; deque[hi] = { nx, ny } else front[#front + 1] = { nx, ny } end
+				end
+			end
+		end
+	end
+	-- from each other patch, open the cheapest way back
+	local opened = 0
+	local best = {}
+	for y = 1, H do
+		for x = 1, W do
+			local id = patch[key(x, y)]
+			if id and id ~= main and (best[id] == nil or dist[key(x, y)] < dist[best[id]]) then best[id] = key(x, y) end
+		end
+	end
+	for _, k in pairs(best) do
+		while k and dist[k] and dist[k] > 0 do
+			local x, y = (k - 1) % W + 1, (k - 1) // W + 1
+			local cell = world:cell(x, y)
+			if not world:isGround(x, y) then
+				if not Elements.get(cell.terrain).walkable then
+					cell.terrain = "dirt"
+					cell.moisture = 0.9
+				end
+				if cell.structure and not Elements.get(cell.structure).walkable then
+					cell.structure = nil
+					cell.fruit = nil
+					cell.growth = nil
+				end
+				cell.items = {}
+				opened += 1
+			end
+			k = from[k]
+		end
+	end
+	return opened
+end
+
 function Worldgen.generate(world, scenario, agentCount)
 	scenario = scenario or world.scenario or "meadow"
 	local fn = Worldgen.scenarios[scenario] or Worldgen.scenarios.meadow
 	fn(world)
+	Worldgen.connect(world)
 	world.scenario = scenario
 	if agentCount ~= false then
 		Worldgen.spawnAgents(world, agentCount or 3)

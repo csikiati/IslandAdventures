@@ -1511,6 +1511,51 @@ test("physics: fallen apples rot and loose seeds are lost", function()
 	eq(table.find(cell.items, "seed"), nil, "the seed is gone")
 	truthy(table.find(cell.items, "axe"), "an axe does not rot")
 end)
+test("map: the meadow is one piece of ground, and stays one", function()
+	local function patches(w)
+		local seen, n = {}, 0
+		for y = 1, w.height do for x = 1, w.width do
+			local k = (y - 1) * w.width + x
+			if w:isGround(x, y) and not seen[k] then
+				n += 1
+				local q, h = { { x, y } }, 1
+				seen[k] = true
+				while h <= #q do
+					local c = q[h]; h += 1
+					for _, d in ipairs({ { 0, 1 }, { 1, 0 }, { 0, -1 }, { -1, 0 } }) do
+						local nx, ny = c[1] + d[1], c[2] + d[2]
+						local kk = (ny - 1) * w.width + nx
+						if w:inside(nx, ny) and not seen[kk] and w:isGround(nx, ny) then seen[kk] = true; q[#q + 1] = { nx, ny } end
+					end
+				end
+			end
+		end end
+		return n
+	end
+	for seed = 1, 3 do
+		local w = World.new({ seed = seed })
+		Worldgen.generate(w, "meadow", false)
+		eq(patches(w), 1, "seed " .. seed .. ": no island cut off")
+	end
+	local w = World.new({ seed = 3 })
+	Worldgen.generate(w, "meadow", false)
+	w:step(3000)
+	eq(patches(w), 1, "spreading water cut nothing off")
+end)
+
+test("map: a cell that joins two pieces is not closed; things never spill into water", function()
+	local world = blankWorld(9)
+	for y = 1, world.height do world:cell(5, y).terrain = "water" end
+	world:cell(5, 5).terrain = "grass"                -- the one way across
+	eq(world:keepsGroundWhole(5, 5), false, "closing the ford would cut the ground in two")
+	eq(world:keepsGroundWhole(2, 2), true)
+	local cell = world:cell(4, 3)
+	cell.items = { "apple", "apple", "apple", "apple" }
+	for _ = 1, 6 do world:dropItem(4, 3, "seed") end
+	for y = 1, world.height do
+		if y ~= 5 then eq(#world:cell(5, y).items, 0, "nothing lands in the water at row " .. y) end
+	end
+end)
 --------------------------------------------------------------------------------
 
 print(string.format("\n%d passed, %d failed", passed, #failures))

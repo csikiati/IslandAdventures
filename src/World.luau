@@ -104,6 +104,53 @@ function World:agentAt(x, y)
 	return self.agents[id]
 end
 
+-- Ground a body can stand on (agents aside).
+function World:isGround(x, y)
+	local cell = self:cell(x, y)
+	if not cell then return false end
+	local terrain = Elements.get(cell.terrain)
+	if not terrain or not terrain.walkable then return false end
+	if cell.structure and not Elements.get(cell.structure).walkable then return false end
+	return true
+end
+
+-- (17 Dec 2026) Would the ground stay in one piece if (x, y) stopped being ground? Spreading water and growing trees
+-- ask before they close a cell, so no patch of land is ever cut off: ELEMER's bodies got stuck for good on small
+-- islands. Only the cell's own ground neighbours need to stay connected to each other.
+function World:keepsGroundWhole(x, y)
+	local starts = {}
+	for _, dir in ipairs({ "north", "east", "south", "west" }) do
+		local dx, dy = Util.delta(dir)
+		if self:isGround(x + dx, y + dy) then starts[#starts + 1] = { x + dx, y + dy } end
+	end
+	if #starts <= 1 then return true end
+	local W = self.width
+	local function key(cx, cy) return (cy - 1) * W + cx end
+	local want = {}
+	for i = 2, #starts do want[key(starts[i][1], starts[i][2])] = true end
+	local left = #starts - 1
+	local seen = { [key(x, y)] = true, [key(starts[1][1], starts[1][2])] = true }
+	local queue, head = { starts[1] }, 1
+	while head <= #queue do
+		local c = queue[head]
+		head += 1
+		for _, dir in ipairs({ "north", "east", "south", "west" }) do
+			local dx, dy = Util.delta(dir)
+			local nx, ny = c[1] + dx, c[2] + dy
+			local k = key(nx, ny)
+			if not seen[k] and nx >= 1 and ny >= 1 and nx <= W and ny <= self.height and self:isGround(nx, ny) then
+				seen[k] = true
+				if want[k] then
+					left -= 1
+					if left == 0 then return true end
+				end
+				queue[#queue + 1] = { nx, ny }
+			end
+		end
+	end
+	return false
+end
+
 function World:isFree(x, y)
 	local cell = self:cell(x, y)
 	if not cell then return false end
@@ -238,7 +285,8 @@ function World:dropItem(x, y, item)
 	for _, dir in ipairs(Util.DIR_ORDER) do
 		local dx, dy = Util.delta(dir)
 		local other = self:cell(x + dx, y + dy)
-		if other and #other.items < 4 then
+		-- (17 Dec 2026) a thing that does not fit spills onto ground, never into water or onto a rock
+		if other and #other.items < 4 and (self:isGround(x + dx, y + dy) or other.structure == "tree") then
 			other.items[#other.items + 1] = item
 			return true, x + dx, y + dy
 		end

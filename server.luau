@@ -63,6 +63,9 @@ function Host.new(config)
 		local ok, restored = pcall(World.restore, snap)
 		if not ok then error("could not restore snapshot: " .. tostring(restored)) end
 		world = restored
+		-- (17 Dec 2026) a world saved before the ground was kept whole may hold cut-off patches: join them now
+		local opened = Worldgen.connect(world)
+		if opened > 0 then print(string.format("[clawfield] opened %d cells to join cut-off ground", opened)) end
 		if config.palette then world.theme:setPalette(config.palette) end
 		if config.colors then world.theme:apply(config.colors) end
 	else

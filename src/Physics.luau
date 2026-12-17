@@ -17,8 +17,20 @@ local Physics = {}
 -- A fallen apple rots in about two world days (1200 ticks), a loose seed is gone in about four.
 Physics.ROT_APPLE = 1 / 1200
 Physics.LOSE_SEED = 1 / 2400
+-- Flood water (land the lake spread over) goes back in dry weather in about this many sunny ticks.
+Physics.FLOOD_RECEDES = 1 / 1500
 
 local WIND_ITEM_CHANCE = 0.05
+
+-- Water gives land back only from the shore: a cell dries if ground (reachable land) is beside it, so no patch of
+-- land appears alone in the water.
+function Physics.touchesGround(world, x, y)
+	for _, dir in ipairs({ "north", "east", "south", "west" }) do
+		local dx, dy = Util.delta(dir)
+		if world:isGround(x + dx, y + dy) then return true end
+	end
+	return false
+end
 
 function Physics.step(world)
 	local env = world.env
@@ -91,6 +103,9 @@ function Physics.step(world)
 						})
 					elseif structure == "sapling" then
 						local variant = cell.variant or "flower"
+						if not Elements.get(variant).walkable and not world:keepsGroundWhole(x, y) then
+							variant = "flower"     -- a tree here would cut the ground in two: it stays small
+						end
 						cell.structure = variant
 						cell.growth = 1
 						if variant == "tree" then
@@ -150,7 +165,9 @@ function Physics.step(world)
 		-- Fallen fruit rots and loose seeds are lost (to birds, to the wind) --
 		-- (17 Dec 2026) Without this the meadow filled with ~14000 apples and ~11000 seeds in 20000 ticks.
 		local items = cell.items
-		if #items > 0 then
+		if #items > 0 and cell.terrain == "water" then
+			table.clear(items)          -- whatever lies in water is carried off (from worlds saved before 17 Dec)
+		elseif #items > 0 then
 			for i = #items, 1, -1 do
 				local it = items[i]
 				if (it == "apple" and rng:chance(Physics.ROT_APPLE)) or (it == "seed" and rng:chance(Physics.LOSE_SEED)) then
@@ -167,20 +184,29 @@ function Physics.step(world)
 				local nx, ny = x + dx, y + dy
 				local target = world:cell(nx, ny)
 				if target and target.terrain == "grass" and target.moisture > 0.75
-					and not target.structure and #target.items == 0 and not world:agentAt(nx, ny) then
+					and not target.structure and #target.items == 0 and not world:agentAt(nx, ny)
+					and world:keepsGroundWhole(nx, ny) then
 					target.terrain = "water"
 					target.moisture = 1
 					target.snow = 0
+					target.flooded = true
 				end
 			end
-			if sun > 0.5 and rng:chance(0.00025) then
+			-- (17 Dec 2026) flood water goes back in dry weather: before, lakes only grew (the meadow lost about 600
+			-- cells of ground every 30000 ticks, and over a long life drowned into strips and islands)
+			if cell.flooded and sun > 0.3 and rng:chance(Physics.FLOOD_RECEDES)
+				and not world:agentAt(x, y) and Physics.touchesGround(world, x, y) then
+				cell.terrain = "grass"
+				cell.moisture = 0.8
+				cell.flooded = nil
+			elseif sun > 0.5 and rng:chance(0.00025) then
 				local wetNeighbours = 0
 				for _, dir in ipairs({ "north", "east", "south", "west" }) do
 					local dx, dy = Util.delta(dir)
 					local n = world:cell(x + dx, y + dy)
 					if n and n.terrain == "water" then wetNeighbours += 1 end
 				end
-				if wetNeighbours <= 1 then
+				if wetNeighbours <= 1 and Physics.touchesGround(world, x, y) then
 					cell.terrain = "grass"
 					cell.moisture = 0.8
 				end
