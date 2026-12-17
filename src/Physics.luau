@@ -14,6 +14,10 @@ local Elements = require("./Elements")
 
 local Physics = {}
 
+-- A fallen apple rots in about two world days (1200 ticks), a loose seed is gone in about four.
+Physics.ROT_APPLE = 1 / 1200
+Physics.LOSE_SEED = 1 / 2400
+
 local WIND_ITEM_CHANCE = 0.05
 
 function Physics.step(world)
@@ -139,6 +143,18 @@ function Physics.step(world)
 			if structure == "flower" and (cell.growth or 0) >= 1 and #cell.items < 4 then
 				if rng:chance(0.0015 + 0.004 * wind) then
 					cell.items[#cell.items + 1] = "seed"
+				end
+			end
+		end
+
+		-- Fallen fruit rots and loose seeds are lost (to birds, to the wind) --
+		-- (17 Dec 2026) Without this the meadow filled with ~14000 apples and ~11000 seeds in 20000 ticks.
+		local items = cell.items
+		if #items > 0 then
+			for i = #items, 1, -1 do
+				local it = items[i]
+				if (it == "apple" and rng:chance(Physics.ROT_APPLE)) or (it == "seed" and rng:chance(Physics.LOSE_SEED)) then
+					table.remove(items, i)
 				end
 			end
 		end

@@ -1502,6 +1502,15 @@ test("physical: a body pays a tenth of the effort", function()
 	body.energy = 0.15
 	truthy(world:command(body.id, "walk", { dir = "east" }).ok, "a tired physical body can still take a step")
 end)
+test("physics: fallen apples rot and loose seeds are lost", function()
+	local world = blankWorld(8)
+	local cell = world:cell(4, 4)
+	cell.items = { "apple", "apple", "seed", "axe" }
+	world:step(12000)
+	eq(table.find(cell.items, "apple"), nil, "the apples have rotted")
+	eq(table.find(cell.items, "seed"), nil, "the seed is gone")
+	truthy(table.find(cell.items, "axe"), "an axe does not rot")
+end)
 --------------------------------------------------------------------------------
 
 print(string.format("\n%d passed, %d failed", passed, #failures))
