@@ -273,7 +273,7 @@ sound, feel and taste, and from what follows.
 * `body`: `energy`, `hydration`, `health`, `hurt`, `held`, `alive`, `last` (`ok`, `ago`: whether the last act worked).
 * `POST /input` answers a physical agent with `ok`, `tick` and the new observation only.
 * A physical body's health follows physical conditions only: it suffers when thirst runs dry, when freezing while
-  wet, or with no energy left, and mends when watered, fed and warm. It never falls below 1: a physical body suffers but does not die.
+  wet, or with no energy left, and mends when watered, fed and warm. It never falls below 1: a physical body suffers but does not die. It pays a tenth of the energy for each act (a step 0.1, a run 0.2): it acts every few ticks, not once every few minutes.
 
 ## Operator endpoints
 

@@ -1489,6 +1489,19 @@ test("physical: a body suffers but does not die", function()
 	Agents.damage(world, body, 50, "test")
 	eq(body.health, Agents.PHYSICAL_FLOOR, "a wound does not kill it either")
 end)
+test("physical: a body pays a tenth of the effort", function()
+	local world = blankWorld(7)
+	local body = world:spawnAgent({ name = "P", x = 5, y = 5, profile = "physical" })
+	local words = world:spawnAgent({ name = "W", x = 15, y = 15 })
+	for _, a in ipairs({ body, words }) do
+		a.energy = 50
+		truthy(world:command(a.id, "walk", { dir = "east" }).ok)
+	end
+	eq(words.energy, 49, "a step costs a body of words 1")
+	eq(body.energy, 50 - Actions.PHYSICAL_EFFORT, "and a physical body a tenth of that")
+	body.energy = 0.15
+	truthy(world:command(body.id, "walk", { dir = "east" }).ok, "a tired physical body can still take a step")
+end)
 --------------------------------------------------------------------------------
 
 print(string.format("\n%d passed, %d failed", passed, #failures))

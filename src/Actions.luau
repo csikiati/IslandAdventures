@@ -72,7 +72,12 @@ local function cellAt(world, agent, data)
 	return world:cell(agent.x, agent.y), "here", nil
 end
 
+-- A physical body (ELEMER's) acts every few ticks, not once every few minutes as a body of words does: it pays a
+-- tenth of the effort for each act. Food, drink and rest give back what they give everyone.
+Actions.PHYSICAL_EFFORT = 0.1
+
 local function spend(world, agent, cost)
+	if agent.profile == "physical" then cost *= Actions.PHYSICAL_EFFORT end
 	if cost <= 0 then return true end
 	if agent.energy < cost then return false end
 	agent.energy = math.max(0, agent.energy - cost)
