@@ -18,6 +18,8 @@ function handsHTML(agent) {
   });
   return '<span class="hands">' + parts.join('') + '</span>';
 }
+const FACING_SHORT = { north: '↑ N', northeast: '↗ NE', east: '→ E', southeast: '↘ SE', south: '↓ S', southwest: '↙ SW', west: '← W', northwest: '↖ NW' };
+function facingShort(dir) { return (FACING_SHORT[dir] || FACING_SHORT.south).padEnd(4, ' '); }
 function agentCardHTML(a) {
   const accent = agentColorHex(a);
   const dead = a.alive === false;
@@ -28,7 +30,9 @@ function agentCardHTML(a) {
     '<span class="agent-avatar" style="--accent:' + accent + '">' + esc(moodFor(a)) + '</span>' +
     '<span class="agent-body">' +
       '<span class="agent-title"><strong>' + esc(a.name) + '</strong><span class="tag ' + cls + '">' + esc(label) + '</span></span>' +
-      '<span class="agent-sub"><b class="agent-pos">x ' + Math.round(a.x) + ' · y ' + Math.round(a.y) + '</b> · ' + esc(a.facing || 'south') + ' · ' + esc(num(a.actions, 0)) + ' actions</span>' +
+      // fixed-width parts (a monospaced line): coordinates padded to 3 digits, facing to the longest word
+      '<span class="agent-sub"><b class="agent-pos">x ' + String(Math.round(a.x)).padStart(3, ' ') + ' · y ' + String(Math.round(a.y)).padStart(3, ' ') + '</b> · ' +
+        '<span class="fx w-face" title="facing ' + esc(a.facing || 'south') + '">' + esc(facingShort(a.facing)) + '</span>· <span class="fx w-acts">' + esc(num(a.actions, 0)) + ' acts</span></span>' +
       '<span class="statrow">' + statHTML('⚡', 'energy', a.energy, '#f6c453') + statHTML('💧', 'hydration', a.hydration, '#64b5f6') + statHTML('🙂', 'comfort', a.comfort, '#7bd88f') + statHTML('❤️', 'health', a.health, '#ff7b7b') + '</span>' +
       handsHTML(a) +
     '</span></button>';

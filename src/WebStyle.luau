@@ -36,7 +36,10 @@ h1{font-size:22px;line-height:1.1;margin:0;letter-spacing:.2px;display:flex;alig
 .live-pill[data-mode="connecting"] .dot{animation:none}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(123,216,143,.55)}70%{box-shadow:0 0 0 7px rgba(123,216,143,0)}100%{box-shadow:0 0 0 0 rgba(123,216,143,0)}}
 .chips{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
-.chip{font-size:12px;line-height:1;padding:7px 10px;border-radius:999px;background:rgba(17,26,40,.82);border:1px solid var(--panel-line);color:#dbe5ef;white-space:nowrap}
+.chip{font-size:12px;line-height:1;padding:7px 10px;border-radius:999px;background:rgba(17,26,40,.82);border:1px solid var(--panel-line);color:#dbe5ef;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:center;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis}
+/* every chip keeps its place: fixed widths, so changing numbers and words do not shift the others */
+.chips .chip{flex:none}
+#chipTick{width:10.8em}#chipTime{width:16.6em}#chipWeather{width:11.6em}#chipTemp{width:8.4em}#chipWind{width:12em}#chipLight{width:12.4em}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 376px;gap:16px;padding:4px 22px 22px;max-width:1760px;margin:0 auto;align-items:start;height:calc(100vh - 82px);min-height:560px}
 .board-col{min-width:0;height:100%}
 .map-card{height:100%;display:flex;flex-direction:column;background:linear-gradient(180deg,#101927,#0b111b);border:1px solid var(--panel-line);border-radius:var(--radius);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
@@ -115,7 +118,9 @@ h1{font-size:22px;line-height:1.1;margin:0;letter-spacing:.2px;display:flex;alig
 .tag.good{background:rgba(123,216,143,.14);color:#9be7aa}
 .tag.warn{background:rgba(255,209,102,.14);color:#ffd97a}
 .tag.bad{background:rgba(255,107,107,.15);color:#ff9c9c}
-.agent-sub{font-size:11.5px;color:var(--muted);font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agent-sub{font-size:11.5px;color:var(--muted);font-family:var(--mono);white-space:pre;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.agent-sub .fx{display:inline-block}
+.agent-sub .w-face{width:5ch}.agent-sub .w-acts{width:11ch}
 .agent-pos{color:#ffd97a;font-weight:700}
 .statrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:1px}
 .stat{display:flex;flex-direction:column;gap:2px;font-size:10.5px;color:#cfdbe8;min-width:0}
