@@ -654,9 +654,19 @@ register("eat", {
 	description = "Eat an edible item from your hand (apple, seed); with empty hands, an apple within reach (lying here or beside you, or hanging on a tree beside you).",
 	params = { item = "apple" },
 	run = function(world, agent, data)
-		local item = arg(data, "item", "what", "value") or agent.hands[1]
+		local wantedItem = arg(data, "item", "what", "value")
+		local item = wantedItem
 		if not item then
-			-- (18 Dec 2026) empty hands: bite into an apple within reach, as one act
+			-- the first edible thing held (a stick in hand is not food)
+			for _, held in ipairs(agent.hands) do
+				if Elements.get(held).edible then item = held break end
+			end
+		end
+		if not item and not wantedItem and #agent.hands > 0 and not Elements.get(agent.hands[1]).edible then
+			item = nil                  -- nothing edible held: bite into what is within reach, below
+		end
+		if not item then
+			-- (18 Dec 2026) nothing edible in hand: bite into an apple within reach, as one act
 			local found = nil
 			for _, d in ipairs({ { 0, 0 }, { 0, -1 }, { 1, 0 }, { 0, 1 }, { -1, 0 } }) do
 				local c = world:cell(agent.x + d[1], agent.y + d[2])

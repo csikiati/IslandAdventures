@@ -1589,7 +1589,9 @@ test("living: springs, hollows, puddles, cover, eating within reach (18 Dec 2026
 	body.energy = 50
 	truthy(world:command(body.id, "eat", {}).ok, "an apple hanging beside the body, eaten in one act")
 	eq(world:cell(5, 4).fruit, 1)
-	world:cell(5, 4).fruit = 0
+	Agents.handAdd(body, "stick")
+	truthy(world:command(body.id, "eat", {}).ok, "a stick in hand does not stop it biting the apple beside it")
+	eq(world:cell(5, 4).fruit, 0)
 	falsy(world:command(body.id, "eat", {}).ok, "nothing within reach")
 end)
 test("fire: fed by sticks beside it, warms, lights, crackles, hurts; brands carry it (18 Dec 2026)", function()
