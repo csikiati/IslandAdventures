@@ -149,6 +149,26 @@ function Agents.cover(world, agent)
 	return trees >= 2 and 0.5 or 0
 end
 
+-- (18 Dec 2026) Degrees of warmth the body makes or finds for itself: moving (up to +4, fading over some ticks),
+-- company (+2.5 for each body beside it, at most two), resting or sleeping in a shelter (+4, for 30 ticks after).
+function Agents.bodyHeat(world, agent)
+	local heat = 4 * (agent.exertion or 0)
+	local beside = 0
+	for dy = -1, 1 do
+		for dx = -1, 1 do
+			if (dx ~= 0 or dy ~= 0) then
+				local other = world:agentAt(agent.x + dx, agent.y + dy)
+				if other and other.alive and other.id ~= agent.id then beside += 1 end
+			end
+		end
+	end
+	heat += 2.5 * math.min(beside, 2)
+	if agent.settled and world.tick - agent.settled <= 30 and Agents.sheltered(world, agent) then
+		heat += 4
+	end
+	return heat
+end
+
 function Agents.shade(world, agent)
 	local best = 0
 	for dy = -1, 1 do
@@ -303,7 +323,8 @@ function Agents.passive(world, agent)
 	local target = Agents.comfortTarget(world, agent)
 	agent.comfort = Util.clamp(agent.comfort + (target - agent.comfort) * 0.08, 0, 100)
 
-	local felt = env:feltTemperature(agent.wetness, sheltered, cover) + heat
+	agent.exertion = (agent.exertion or 0) * 0.95
+	local felt = env:feltTemperature(agent.wetness, sheltered, cover) + heat + Agents.bodyHeat(world, agent)
 	agent.warmth = Util.clamp((felt + 10) / 30, 0, 1)
 
 	if agent.profile == "physical" then

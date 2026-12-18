@@ -1635,6 +1635,20 @@ test("fire: fed by sticks beside it, warms, lights, crackles, hurts; brands carr
 	w2:step(10)
 	eq(table.find(b2.hands, "brand"), nil, "the brand burned out")
 end)
+test("warmth a body makes: moving, company, a hollow to rest in (18 Dec 2026)", function()
+	local world = blankWorld(13)
+	local a = world:spawnAgent({ name = "A", x = 5, y = 5, profile = "physical" })
+	eq(Agents.bodyHeat(world, a), 0)
+	truthy(world:command(a.id, "run", { dir = "east" }).ok)
+	truthy(Agents.bodyHeat(world, a) >= 2, "running warms")
+	world:step(80)
+	truthy(Agents.bodyHeat(world, a) < 0.2, "and it fades")
+	local b = world:spawnAgent({ name = "B", x = a.x + 1, y = a.y, profile = "physical" })
+	truthy(math.abs(Agents.bodyHeat(world, a) - 2.5) < 0.2, "a body beside it warms it")
+	world:cell(b.x, b.y).structure = "hollow"
+	truthy(world:command(b.id, "rest", {}).ok)
+	truthy(Agents.bodyHeat(world, b) >= 6.4, "resting in a hollow, beside another body")
+end)
 --------------------------------------------------------------------------------
 
 print(string.format("\n%d passed, %d failed", passed, #failures))

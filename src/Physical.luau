@@ -289,7 +289,8 @@ function Physical.skin(world, agent)
 	local shade = Agents.shade(world, agent)
 	return {
 		air = r1(env.temperature),
-		felt = r1(env:feltTemperature(agent.wetness, sheltered, cover) + Fire.heatAt(world, agent.x, agent.y)),
+		felt = r1(env:feltTemperature(agent.wetness, sheltered, cover) + Fire.heatAt(world, agent.x, agent.y)
+			+ Agents.bodyHeat(world, agent)),
 		wet = r2(agent.wetness),
 		rain = r2(env.rain * (1 - cover)),
 		snow = r2(env.snow * (1 - cover)),

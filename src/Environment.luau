@@ -28,10 +28,11 @@ local WEATHER = {
 local SEASON_TEMP = { spring = 7, summer = 13, autumn = 3, winter = -7 }
 
 local SEASON_WEATHER = {
-	spring = { { "sunshine", 3 }, { "cloudy", 2 }, { "rain", 4 }, { "storm", 1 }, { "snow", 1 } },
-	summer = { { "sunshine", 6 }, { "cloudy", 2 }, { "rain", 2 }, { "storm", 1 } },
-	autumn = { { "sunshine", 3 }, { "cloudy", 3 }, { "rain", 3 }, { "storm", 1 }, { "snow", 1 } },
-	winter = { { "sunshine", 2 }, { "cloudy", 3 }, { "rain", 1 }, { "storm", 1 }, { "snow", 4 } },
+	-- (18 Dec 2026) a kinder sky: rain or snow about a quarter of the time, not nearly half
+	spring = { { "sunshine", 4 }, { "cloudy", 3 }, { "rain", 2 }, { "storm", 0.7 }, { "snow", 0.3 } },
+	summer = { { "sunshine", 7 }, { "cloudy", 2 }, { "rain", 1 }, { "storm", 0.8 } },
+	autumn = { { "sunshine", 4 }, { "cloudy", 3.5 }, { "rain", 2 }, { "storm", 0.7 }, { "snow", 0.3 } },
+	winter = { { "sunshine", 3 }, { "cloudy", 4 }, { "rain", 1 }, { "storm", 0.5 }, { "snow", 2 } },
 }
 
 local WEATHER_SIGHT = { sunshine = 1.0, cloudy = 0.95, rain = 0.82, storm = 0.68, snow = 0.72 }
@@ -93,7 +94,7 @@ function Env:refresh()
 	if phase == "day" then
 		dayTemp = 5
 	elseif phase == "night" then
-		dayTemp = -7
+		dayTemp = -4                  -- (18 Dec 2026) milder nights (was -7)
 	else
 		dayTemp = 0
 	end

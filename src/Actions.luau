@@ -1396,6 +1396,16 @@ function Actions.run(world, agent, actionType, data)
 	result.action = name
 	result.cost = d.cost
 	agent.actions = (agent.actions or 0) + 1
+	if result.ok then
+		-- (18 Dec 2026) the body's own warmth: moving warms it for a while; resting or sleeping settles it
+		if name == "walk" then
+			agent.exertion = math.min(1, (agent.exertion or 0) + 0.25)
+		elseif name == "run" then
+			agent.exertion = math.min(1, (agent.exertion or 0) + 0.5)
+		elseif name == "rest" or name == "sleep" then
+			agent.settled = world.tick
+		end
+	end
 	return result
 end
 
