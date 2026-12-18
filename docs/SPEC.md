@@ -1,14 +1,18 @@
 # Clawfield Specification
 
-Version `clawfield/1`. This document describes the simulation model, rules, formulas, protocol, configuration and snapshot format implemented in `src/`. The agent-facing summary is generated into `API.md` (`lune run main.luau api`) from the same registries, so tables here and there describe the same 19 elements and 19 actions.
+Version `clawfield/1`. This document describes the simulation model, rules, formulas, protocol, configuration and snapshot format implemented in `src/`. The agent-facing summary is generated into `API.md` (`lune run main.luau api`) from the same registries, so tables here and there describe the same 22 elements and 19 actions.
+
+Sections marked *(Dec 2026)* describe changes made for the ELEMER study (a world livable by a body that does not
+plan): the ground kept whole, rot, springs and hollows, puddles, cover, a milder sky, the body's own warmth, fire,
+eating within reach, and physical bodies.
 
 ## 1. Model overview
 
 - **Board**: rectangular grid, default `100 x 100` = 10,000 cells. Coordinates are 1-based: `x` grows east (1..100), `y` grows south (1..100). Cell index is `(y - 1) * width + x`.
-- **Layers per cell**: one `terrain`, zero or one `structure`, and a list of loose `items` (max 4; `World:dropItem` overflows to the first cardinal neighbour with room). One element id may live on several layers (a `flower` is both a structure and an item).
+- **Layers per cell**: one `terrain`, zero or one `structure`, and a list of loose `items` (max 4; `World:dropItem` overflows to the first neighbour with room that is ground or a tree cell, never water or a rock). One element id may live on several layers (a `flower` is both a structure and an item).
 - **Agents**: up to any number (population cap applies to `/join`: default 16, NPCs included). Each stands on one cell, blocks it, and has two hand slots.
 - **Time**: discrete ticks. One tick is one game minute; a day is 600 ticks. The world advances on a real-time ticker (`server.tick_ms`, default 500 ms) independently of requests, or manually via `POST /admin/tick`.
-- **Tick order** (`World:step`): `tick += 1` -> `Environment:step` (weather/wind update, emits `weather` event on change) -> `Physics.step` (all cells in row-major order) -> for each alive agent in join order: `Agents.passive`, then `Actions.roam` if the agent is a roaming NPC (§5.3) -> event log pruned to the last 120 ticks. Events older than the log capacity (400) are dropped from the front.
+- **Tick order** (`World:step`): `tick += 1` -> `Environment:step` (weather/wind update, emits `weather` event on change) -> `Physics.step` (all cells in row-major order) -> `Fire.step` (§4.1) -> for each alive agent in join order: `Agents.passive`, then `Actions.roam` if the agent is a roaming NPC (§5.3) -> event log pruned to the last 120 ticks. Events older than the log capacity (400) are dropped from the front.
 - **Commands**: an action runs immediately at the current tick through `World:command` -> `Actions.run`, never advances time, and may itself emit events (noise, speech, breakage).
 - **Purity**: `src/` is pure Luau (no Roblox or Lune APIs). `server.luau` (Lune host) and `main.luau` (CLI) are thin shells.
 
@@ -29,12 +33,15 @@ Version `clawfield/1`. This document describes the simulation model, rules, form
 | `trample` | `0` | grass wear before it turns to dirt (threshold 1) |
 | `age` | `0` | ticks a stump has existed |
 | `blueprint` | `nil` | `{ progress, helpers = {[agentId]=true}, wood, stone, tick }` for a scaffold |
+| `fire` | `nil` | ticks of fuel left when the cell is burning (max 600) *(Dec 2026)* |
+| `spring` | `nil` | `true` on a spring: a water cell that never dries *(Dec 2026)* |
+| `flooded` | `nil` | `true` on water that spread over land; it recedes in dry weather *(Dec 2026)* |
 
 Snapshot serialization omits fields equal to their defaults (except `structure`/`items` when present).
 
 ### 1.2 Agent fields
 
-`id` (e.g. `a1`, `a2`, ...), `name`, `colorIndex` (cycles the 10 agent colors), `x`, `y`, `facing` (compass direction, default `south`), `energy` (0..100, starts 100), `hydration` (0..100, starts 100), `comfort` (0..100, starts 70), `health` (0..100, starts 100), `wetness` (0..1), `warmth` (0..1), `hurt` (decays 0.01/tick), `hands` (up to `handLimit = 2`), `toolWear` (`{ [itemId] = usesLeft }`), `lastMeal`, `lastSpeech`, `alive`, `joinedAt`, `actions`, `lastSenseTick`, `spawnX`, `spawnY`, `wander` (boolean, default `false`; `true` on generated NPCs that roam by themselves, §5.3), `roamIn` (integer, ticks until the next autonomous action; default 0).
+`id` (e.g. `a1`, `a2`, ...), `name`, `colorIndex` (cycles the 10 agent colors), `x`, `y`, `facing` (compass direction, default `south`), `energy` (0..100, starts 100), `hydration` (0..100, starts 100), `comfort` (0..100, starts 70), `health` (0..100, starts 100), `wetness` (0..1), `warmth` (0..1), `hurt` (decays 0.01/tick), `hands` (up to `handLimit = 2`), `toolWear` (`{ [itemId] = usesLeft }`), `lastMeal`, `lastSpeech`, `alive`, `joinedAt`, `actions`, `lastSenseTick`, `spawnX`, `spawnY`, `wander` (boolean, default `false`; `true` on generated NPCs that roam by themselves, §5.3), `roamIn` (integer, ticks until the next autonomous action; default 0), `profile` (`"words"` default or `"physical"`, §16), `lastOk`, `lastOkTick`. Not kept in snapshots *(Dec 2026)*: `exertion` (0..1, warmth from moving), `settled` (tick of the last rest or sleep), `brandLeft` (ticks a held brand still burns).
 
 Spawn: if the requested cell (`x, y` from `/join` body) is missing or not free, `World:findSpawn` searches expanding Chebyshev rings (radius 8 around the requested cell, else map centre) for the first free cell. A duplicate name is suffixed `-N`.
 
@@ -42,7 +49,7 @@ A cell is **free** when its terrain is walkable, it has no non-walkable structur
 
 ## 2. Elements
 
-`src/Elements.luau` defines 19 elements: the 11 required starting elements plus 8 derived ones.
+`src/Elements.luau` defines 22 elements: the 11 required starting elements and the hollow, plus 10 derived ones.
 
 ### 2.1 Starting elements
 
@@ -59,6 +66,7 @@ A cell is **free** when its terrain is walkable, it has no non-walkable structur
 | `chisel` | chisel | `|` | item | - | - | tool, power 2, 15 uses, sharp/stone | steel, cold, sharp | - |
 | `knife` | knife | `-` | item | - | - | tool, power 1, 12 uses, sharp/cut | steel, cold, sharp | - |
 | `house` | house | `H` | structure | yes | no | hardness 2, tool `axe`, 4 hits, shelter 1, light 0.65, beauty 3; building/shelter/warm | timber, warm | - |
+| `hollow` | hollow | `^` | structure | yes | no | hardness 5, shelter 1; shelter/natural. A hollow under an overhang of rock, half grown over *(Dec 2026)* | rough, cool | - |
 
 ### 2.2 Derived elements
 
@@ -72,8 +80,10 @@ A cell is **free** when its terrain is walkable, it has no non-walkable structur
 | `sapling` | sapling | `Y` | structure | yes | plant/growing; growthTime 240; becomes flower or tree |
 | `sculpture` | sculpture | `&` | structure | no | not opaque, hardness 3, tool `chisel`, beauty 3, polishMax 3; stone/art/beauty |
 | `scaffold` | scaffold | `%` | structure | yes | building/blueprint; unfinished house frame |
+| `stick` | stick | `_` | item | - | light, wood/fuel; falls from trees, feeds fires, rots in ~8000 ticks *(Dec 2026)* |
+| `brand` | brand | `!` | item | - | light, light 0.6, fire/warm; a burning stick taken from a fire, burns out in hand in 90 ticks *(Dec 2026)* |
 
-Sensory data for derived elements: dirt earthy 0.4 / soft cool; log bark cool; stone rough cold; stump bark cool; sprout silky cool soft; sapling bark cool; sculpture smooth cold; scaffold timber neutral. Water's `touch` is wet/cold; its temperature offset is listed in section 6.3.
+Sensory data for derived elements: dirt earthy 0.4 / soft cool; log bark cool; stone rough cold; stump bark cool; sprout silky cool soft; sapling bark cool; sculpture smooth cold; scaffold timber neutral; stick bark cool; brand bark hot. Water's `touch` is wet/cold; its temperature offset is listed in section 6.3.
 
 ## 3. Time and environment
 
@@ -92,7 +102,7 @@ Sensory data for derived elements: dirt earthy 0.4 / soft cool; log bark cool; s
 `smooth(u) = u*u*(3 - 2u)` clamped to 0..1.
 
 - `day = floor(tick / 600) + 1`
-- `seasonIndex = floor((day - 1) / 5) % 4 + 1`; seasons `spring`, `summer`, `autumn`, `winter` (5 days each). Season base temperatures: +2, +8, -2, -12.
+- `seasonIndex = floor((day - 1) / 5) % 4 + 1`; seasons `spring`, `summer`, `autumn`, `winter` (5 days each). Season base temperatures *(Dec 2026, each 5 degrees milder)*: +7, +13, +3, -7.
 
 ### 3.2 Weather
 
@@ -106,23 +116,23 @@ Sensory data for derived elements: dirt earthy 0.4 / soft cool; log bark cool; s
 
 - Initial weather is `sunshine`, intensity 0.7, duration `weatherLeft = rng:int(140, 260)`, wind `east` strength 0.3, tick 180 (or `world.tick`), day 1, spring.
 - Every tick `weatherLeft -= 1`; at 0, `changeWeather()` picks from the season's weighted table, sets `weatherIntensity = 0.4 + 0.6 * rng:float()` and `weatherLeft = rng:int(120, 320)`. A storm raises wind strength to at least 0.7. A change of kind emits a `weather` event (loud 0.2).
-- Seasonal weights (`kind: weight`): spring sunshine 3, cloudy 2, rain 4, storm 1, snow 1; summer sunshine 6, cloudy 2, rain 2, storm 1; autumn sunshine 3, cloudy 3, rain 3, storm 1, snow 1; winter sunshine 2, cloudy 3, rain 1, storm 1, snow 4.
+- Seasonal weights (`kind: weight`, *Dec 2026*: rain or snow about a quarter of the time): spring sunshine 4, cloudy 3, rain 2, storm 0.7, snow 0.3; summer sunshine 7, cloudy 2, rain 1, storm 0.8; autumn sunshine 4, cloudy 3.5, rain 2, storm 0.7, snow 0.3; winter sunshine 3, cloudy 4, rain 1, storm 0.5, snow 2.
 - Every tick divisible by 7, `changeWind()`: 55% chance to rotate `windDir` by one step (+/-1 in N, NE, E, SE, S, SW, W, NW order); `windStrength += (rng:float() - 0.5) * 0.18`, clamped 0.05..1; storms force at least 0.7. Wind direction is where the wind blows *towards* (`windVector` returns the compass delta).
 
 Derived each refresh (`Env:refresh`):
 
 ```
 temperature = SEASON_TEMP[season] + 12 + phaseOffset + weather.temp * intensity - 3 * windStrength
-              phaseOffset: day +5, night -7, dawn/dusk 0
+              phaseOffset: day +5, night -4 (was -7 before Dec 2026), dawn/dusk 0
 light       = clamp(daylightCurve * weather.light * (0.9 + 0.1 * intensity), 0, 1)
 sun         = weather.sun * intensity
 rain        = intensity  if weather is rain or storm, else 0
 snow        = intensity  if weather is snow, else 0
 ```
 
-Light at a cell (`Env:lightAt`): let `shade` and `emission` be the structure's `shade` and `light` (0 if none). `light = env.light * (1 - shade)`; if `emission > 0`, `light = max(light, emission * (0.75 + 0.25 * env.light))`; if `cell.snow > 0.15`, `light += 0.06 * cell.snow * env.light`; clamp 0..1. Only the apple tree shades (0.85) and only the house emits light (0.65).
+Light at a cell (`Env:lightAt`): let `shade` and `emission` be the structure's `shade` and `light` (0 if none). `light = env.light * (1 - shade)`; if `emission > 0`, `light = max(light, emission * (0.75 + 0.25 * env.light))`; if `cell.snow > 0.15`, `light += 0.06 * cell.snow * env.light`; clamp 0..1. Only the apple tree shades (0.85) and only the house emits light (0.65). Firelight *(Dec 2026)*: `light = max(light, Fire.lightAt)` where the nearest fire within Chebyshev 4 gives `0.9 * strength * (1 - d/5)`.
 
-Felt temperature (`Env:feltTemperature(wetness, sheltered)`): `t = temperature`; if `wetness > 0.25`, `t -= 4 * wetness`; if sheltered `t += 3`, else `t -= 2 * windStrength`.
+Felt temperature (`Env:feltTemperature(wetness, sheltered, cover)`): `t = temperature`; if `wetness > 0.25`, `t -= 4 * wetness`; if sheltered `t += 3`, else `t -= 2 * windStrength * (1 - cover)`. An agent's felt temperature *(Dec 2026)* adds `Fire.heatAt` (the nearest fire: +10 x strength within Chebyshev 1, +5 x strength at 2) and `Agents.bodyHeat` (§5.1).
 
 `Env:describe()` returns `{ tick, time, day, season, phase, weather = { kind, intensity }, wind = { dir, strength }, light, temperature, rain, snow, sunshine }` with rounding (2 decimals, temperature 1 decimal).
 
@@ -141,16 +151,44 @@ No rigid bodies, impulses or collision solving. One pass over all cells in row-m
    growth += rate * factor
    ```
    At `growth >= 1`: `sprout -> sapling` (growth reset 0); `sapling -> variant` (default `flower`; `tree` saplings get at least 1 apple); a mature `flower` stays a flower with `growth = 1`.
-5. **Trees**: if `fruit < 3` and `rng:chance(0.004)`, `fruit += 1`. If `fruit > 0`, fewer than 4 items on the cell, and `rng:chance(0.0015)`: `fruit -= 1`, drop an `apple`, emit `drop`.
+5. **Trees**: if `fruit < 3` and `rng:chance(0.004)`, `fruit += 1`. If `fruit > 0`, fewer than 4 items on the cell, and `rng:chance(0.0015)`: `fruit -= 1`, drop an `apple`, emit `drop`. *(Dec 2026)* With probability `0.0004 * (0.5 + windStrength)` a `stick` falls onto open ground beside the tree. A sapling that would grow into a tree where `World:keepsGroundWhole` says no stays a flower.
 6. **Stumps**: `age += 1`; at `age > 600` the stump is removed and a `decay` event is emitted.
 7. **Scaffolds**: if `world.tick - blueprint.tick > 150`, the scaffold and blueprint are removed and `decay` is emitted. `blueprint.tick` is refreshed whenever someone adds a material.
 8. **Seed shed**: a mature flower with room for items sheds a `seed` into its own cell with probability `0.0015 + 0.004 * windStrength` per tick.
 9. **Water edges** (water cells only):
-   - Spread: with probability 0.0006, pick a random cardinal direction; if the neighbour is `grass` with `moisture > 0.75`, no structure, no items and no agent, it becomes `water` with moisture 1 and snow 0.
-   - Dry: if `sun > 0.5` and probability 0.00025 and at most one of the four cardinal neighbours is water, the cell becomes `grass` with moisture 0.8.
+   - Spread: with probability 0.0006, pick a random cardinal direction; if the neighbour is `grass` with `moisture > 0.75`, no structure, no items and no agent, and *(Dec 2026)* `World:keepsGroundWhole` (closing it would not cut the ground in two: its ground neighbours stay connected, checked by a breadth-first search), it becomes `water` with moisture 1, snow 0 and `flooded = true`.
+   - A spring never dries. *(Dec 2026)* Flood water recedes: a `flooded` cell with `sun > 0.3`, no agent and ground beside it becomes grass (moisture 0.8) with probability `1/1500`.
+   - Dry: if `sun > 0.5` and probability 0.00025 and at most one of the four cardinal neighbours is water, and *(Dec 2026)* ground is beside it, the cell becomes `grass` with moisture 0.8.
+   - Before December 2026 lakes only grew: the meadow lost about 600 cells of ground every 30,000 ticks.
 10. **Wind drift**: if the cell has items, `windStrength > 0.55`, and `rng:chance((windStrength - 0.5) * 0.05)`: the first item is moved one cell along the wind vector, provided it is `weight == "light"` (apple, seed, flower) and the target has walkable terrain, no structure, fewer than 4 items and no agent.
 
+11. **Rot** *(Dec 2026)*: items lying in water are carried off. Elsewhere each loose `apple` rots with probability `1/1200` per tick (about two world days), each `seed` is lost with `1/2400`, each `stick` rots with `1/8000`.
+
 RNG draws happen in this exact order, so a seed plus the same commands always produces the same world.
+
+### 4.1 Fire (`src/Fire.luau`) *(Dec 2026)*
+
+Burning cells are kept as a set (`world.fires`, rebuilt from `cell.fire` after a restore). Per tick, for each:
+
+```
+fire = fire - 1 - rain - snow
+if fire < 60: take a stick lying in the cell, else on a cardinal neighbour: fire += 180
+if fire > 240 and rng:chance(0.01): a random cardinal neighbour with a stick, not burning and able to burn,
+                                    gives up the stick and starts burning (180)
+if fire <= 0: the fire goes out (event `decay`, "a fire goes out"); else fire = min(600, fire)
+strength = clamp(fire / 60, 0, 1)
+```
+
+- **Where**: a fire burns only on open ground (`Fire.canBurn`: ground, no structure, not water). It never spreads to
+  grass or trees.
+- **Lightning**: in a storm with probability `0.04 * weatherIntensity` per tick, and on a summer day in sunshine with
+  `0.005 * weatherIntensity` (dry lightning): up to 200 random cells are tried for one with a stick on open ground;
+  it starts burning (180) and a `weather` event "lightning strikes; something catches fire" (loud 1, range 40) is
+  emitted. Over 60,000 test ticks about 1.3 fires burned at a time on average (up to 14 when a strike spreads through
+  heaps of sticks).
+- **Brands**: a held `brand` burns `1 + 3 * rain` per tick from `brandLeft = 90`, and is gone at 0.
+- **Effects**: `Fire.heatAt` (felt temperature, §3), `Fire.lightAt` (§3), drying (§5.1), standing in a fire (§5.1),
+  `Fire.crackles` (hearing, §6.2 and §16: level `0.35 * strength * (1 - dist/8)` within 7 cells).
 
 ## 5. Agents: passive simulation and comfort
 
@@ -159,10 +197,14 @@ RNG draws happen in this exact order, so a seed plus the same commands always pr
 ### 5.1 Per-tick update
 
 ```
-sheltered = the agent's own cell has a structure with shelter > 0 (house)
-wetGain   = rain * 0.012 * (sheltered and 0 or 1) + snow * 0.006 * (sheltered and 0 or 1)
-dryRate   = 0.003 + (sheltered and 0.02 or 0) + sun * 0.006
+sheltered = the agent's own cell has a structure with shelter > 0 (house, hollow)
+cover     = 1 if sheltered, 0.5 among two or more trees in the 3x3 around it, else 0      (Dec 2026)
+heat      = Fire.heatAt(agent cell)                                                     (Dec 2026)
+wetGain   = (rain * 0.012 + snow * 0.006) * (1 - cover)
+dryRate   = 0.003 + 0.02 * cover + sun * 0.006 + (0.007 when neither raining nor snowing) + 0.004 * heat
 wetness   = clamp(wetness + wetGain - dryRate, 0, 1)
+exertion  = exertion * 0.95
+felt      = env:feltTemperature(wetness, sheltered, cover) + heat + Agents.bodyHeat
 energy    = clamp(energy - 0.02, 0, 100)
 hydration = clamp(hydration - 0.035, 0, 100)
 target    = clamp(sum(comfort factors), 0, 100)
@@ -182,6 +224,17 @@ Health change per tick (first matching rule):
 | else `felt < 1` and `wetness > 0.5` | -0.05 |
 | else `energy <= 0` | -0.02 |
 | else `comfort > 85` and `hydration > 50` and `energy > 50` | +0.02 |
+
+A **physical body** (`profile = "physical"`, §16) follows physical conditions only *(Dec 2026)*: −0.05 when
+hydration is 0; else −0.05 when felt < 1 and wetness > 0.5; else −0.02 when energy is 0; else +0.06 when
+hydration > 30, energy > 30 and warmth > 0.3. Its health never falls below `Agents.PHYSICAL_FLOOR = 1`
+(also through `Agents.damage`): it suffers but does not die.
+
+Standing in a fire *(Dec 2026)*: `health -= 0.3 * strength`, `hurt += 0.2` (at most 3).
+
+`Agents.bodyHeat` *(Dec 2026)*, degrees of warmth the body makes or finds: `4 * exertion` (a successful `walk`
+adds 0.25 to `exertion`, a `run` 0.5, capped at 1), `+2.5` for each other living agent in the 3x3 around it (two at
+most), `+4` within 30 ticks of a successful `rest` or `sleep` while sheltered.
 
 Status: `health <= 25` -> `failing`; else `comfort >= 85` -> `rested`; `>= 65` -> `comfortable`; `>= 45` -> `uneasy`; `>= 25` -> `distressed`; otherwise `miserable`.
 
@@ -235,7 +288,7 @@ NPCs created by `Worldgen.spawnAgents` have `wander = true`; agents that join ov
 - **Line of sight**: Bresenham line from the agent's cell to the target cell; the endpoints are ignored; any intermediate cell whose structure is opaque (`rock`, `tree`) blocks the view.
 - **Cell visibility**: `dist <= radius + 0.35`, line of sight clear, and (`lightAt(target) >= 0.09` or `dist <= 1.5`). Invisible cells are spaces in the ASCII row and absent from `cells`. The agent's own cell is always `@`.
 - **Glyph precedence**: terrain glyph -> structure glyph -> last item on the ground -> `@` for an agent. Item-only cells keep the terrain's background color.
-- **Per-cell entry**: `x`, `y`, `d` (Euclidean distance, 1 decimal), `terrain`, `light`, optional `structure`, `growth` (for unfinished non-tree structures; flower growth is 1 when mature), `apples` (trees), `items` (array), `snow` (when > 0.05), `agents` (names on that cell).
+- **Per-cell entry**: `x`, `y`, `d` (Euclidean distance, 1 decimal), `terrain`, `light`, optional `structure`, `growth` (for unfinished non-tree structures; flower growth is 1 when mature), `apples` (trees), `items` (array), `snow` (when > 0.05), `fire` (strength 0..1 when burning, *Dec 2026*), `agents` (names on that cell).
 - **Return**: `{ radius, light = env.light, bounds = {x1,y1,x2,y2}, ascii, cells, agents }` where `agents` lists *other* visible agents as `{ id, name, x, y, dir, d }`.
 
 ### 6.2 Hearing
@@ -256,14 +309,14 @@ clear      if dist <= range, otherwise faint
 - A faint sound has its `text` replaced by `"indistinct speech"` (text hidden). Entries: `{ tick, kind, from, dir, dist, clarity, text?, voice? }`. `dir` is the compass direction from listener to source.
 - `voice` for `speak`: `shout` when event volume >= 0.8, `whisper` when <= 0.4, else `talk`.
 - Speech ranges: `whisper` loud 0.35 range 2; `talk` loud 0.55 range 6; `shout` loud 0.9 range 12. With no wind and clear weather a whisper is clear within 2 cells and faint out to 3.4; a shout is clear within 12 and faint out to 20.4.
-- Ambient sounds are appended when applicable: `weather` rain patter (`rain > 0.15`), `weather` snow muffling (`snow > 0.15`), `weather` wind rustling (`windStrength > 0.45`, with `dir = windDir`), `nature` insects humming (sunshine during day).
+- Ambient sounds are appended when applicable: `weather` rain patter (`rain > 0.15`), `weather` snow muffling (`snow > 0.15`), `weather` wind rustling (`windStrength > 0.45`, with `dir = windDir`), `nature` insects humming (sunshine during day), and *(Dec 2026)* `fire` "a fire crackles" for each fire within 7 cells (`dir`, `dist`; clear within 3, faint beyond).
 - Return: `{ sounds = { ... } }`.
 
 ### 6.3 Touch
 
 Inspects five cells in order: `here`, `north`, `east`, `south`, `west`. Each entry: `where, x, y, terrain, texture, soft` (terrain), optional `structure, structureTexture, sharp`, optional `items = { { item, texture, sharp } }`, `snow` (when > 0.1), and `temperature = round(env.temperature + offset, 1)`.
 
-Offsets: terrain water -5, grass/dirt 0; structure house +5, rock -2, tree -1, sculpture -2; snow `-8 * cell.snow` when `snow > 0.1`.
+Offsets: terrain water -5, grass/dirt 0; structure house +5, hollow +2, rock -2, tree -1, sculpture -2; snow `-8 * cell.snow` when `snow > 0.1`; a burning cell `+40 * strength` and `fire = true` *(Dec 2026)*.
 
 `hands` lists each held item: `{ item, texture, temperature, sharp, soft }`.
 
@@ -280,6 +333,8 @@ Returns `agent.lastMeal` (`{ item, flavor, intensity, tick, effect? }`) or `{ no
 Requests use `POST /input` with `{"type": name, "data": { ... }}`. Names and aliases are case-insensitive. `data` accepts aliases in parentheses below.
 
 **Direction parameters**: `dir` (`direction`, `value`, `to`) accepts `north`(`n`,`up`), `northeast`(`ne`), `east`(`e`,`right`), `southeast`(`se`), `south`(`s`,`down`), `southwest`(`sw`), `west`(`w`,`left`), `northwest`(`nw`). Target cell for cell-addressed actions is `x, y` if both given, else the adjacent cell in `dir`, else the agent's own cell, unless stated otherwise.
+
+**Physical effort** *(Dec 2026)*: an agent with `profile = "physical"` pays `Actions.PHYSICAL_EFFORT = 0.1` of every energy cost (a step 0.1, a run 0.2): it acts every few ticks, not once every few minutes.
 
 **Energy**: an action that spends energy fails with a "too tired" message when `energy < cost` and does not mutate the world. `stay`, `turn`, `look`, `listen`, `feel`, `take`, `drop`, `rest`, `sleep`, `give` do not check or deduct energy. `walk` costs 1; `run` costs 2 whether it covers one or two cells (checked before moving). The catalog `cost` values shown in `API.md` are: `take` 0.5 and `give` 1 nominal, but no deduction happens; `use` is listed as 2.5, while bare-hand use actually costs 0.5.
 
@@ -298,12 +353,12 @@ Requests use `POST /input` with `{"type": name, "data": { ... }}`. Names and ali
 | `look` (`see`, `observe`, `lookaround`) | 0 | optional `dir` (also turns) | Returns `data.sight` from `Senses.sight`. |
 | `listen` (`hear`) | 0 | - | Returns `data.hearing`. |
 | `feel` (`touch`) | 0 | - | Returns `data.touch`. |
-| `take` (`pickup`, `grab`, `pick`) | 0 | `dir`/`x,y`, optional `item` (`what`) | Order: (1) if `item` given, move a matching ground item to hand; (2) else take the first ground item; (3) else if the cell is a tree with apples, take one apple (decrements `fruit`); (4) else if the structure has the `item` layer (flower), uproot it into the hand. Fails if hands are full (2) or nothing matches. |
-| `drop` (`put`, `place`) | 0 | optional `item`, target cell | Moves a held item (named or first) to the target cell's ground list; fails if the cell already holds 4 items. |
+| `take` (`pickup`, `grab`, `pick`) | 0 | `dir`/`x,y`, optional `item` (`what`) | *(Dec 2026)* From a burning cell with at least 30 fuel (and `item` absent or `brand`): a `brand` into the hand, the fire loses 30, `brandLeft = 90`. Otherwise: (1) if `item` given, move a matching ground item to hand; (2) else take the first ground item; (3) else if the cell is a tree with apples, take one apple (decrements `fruit`); (4) else if the structure has the `item` layer (flower), uproot it into the hand. Fails if hands are full (2) or nothing matches. |
+| `drop` (`put`, `place`) | 0 | optional `item`, target cell | Moves a held item (named or first) to the target cell's ground list; fails if the cell already holds 4 items. *(Dec 2026)* A `brand` is laid on the cell in `dir` (default: the facing direction); if no agent stands there and it can burn, a fire starts (40 fuel); else it fails ("nothing can burn there"). |
 | `use` (`chop`, `carve`, `cut`, `harvest`, `mine`, `hit`) | 2.5 tool / 0.5 bare hand | optional `item` (`tool`), `dir`/`x,y` | Uses the named held tool, or the first held tool if `item` is omitted, on the target cell (default own cell). Without a tool (or when no tool is held) it uses bare hands. Details in 7.2. |
 | `plant` (`sow`) | 1.5 | `dir`/`x,y`, optional `item` = seed | Needs a held `seed`, target terrain `grass` or `dirt`, no structure. Removes the seed, sets structure `sprout`, growth 0, variant `tree` with 30% chance else `flower`. |
-| `eat` (`consume`) | 0.5 | optional `item` (default first hand) | Held, edible (`apple`, `seed`). Apple: energy +15, hydration +5, comfort +6, and a `seed` is added to the hand (or dropped on the cell if hands are full). Seed: energy +2, comfort -1. Sets `lastMeal`. |
-| `drink` | 0.5 | optional `dir`/`x,y` | Drinks if the target cell is water; otherwise searches the four cardinal neighbours for water. Hydration +40 (max 100), comfort +2, `lastMeal` water. |
+| `eat` (`consume`) | 0.5 | optional `item` (default: the first edible thing held) | *(Dec 2026)* With nothing edible held and no `item` named: an apple within reach, looked for here, then north, east, south, west, lying on the ground or hanging on a tree (`fruit -= 1`); it is eaten like a held apple but leaves no seed. Otherwise held and edible (`apple`, `seed`). Apple: energy +15, hydration +5, comfort +6, and a `seed` is added to the hand (or dropped on the cell if hands are full). Seed: energy +2, comfort -1. Sets `lastMeal`. |
+| `drink` | 0.5 | optional `dir`/`x,y` | Drinks if the target cell is water; otherwise searches the four cardinal neighbours for water. Hydration +40 (max 100), comfort +2, `lastMeal` water. *(Dec 2026)* With no water beside it, a puddle: the agent's own grass or dirt cell with `moisture >= 0.85` gives hydration +15 and loses 0.3 moisture ("muddy but wet"). |
 | `speak` (`say`, `talk`, `tell`, `yell`, `shout`, `whisper`) | 1 | `text` (`message`, `say`, `value`), optional `volume` (`loudness`) | Text is trimmed to 280 characters. Volume defaults to `talk`; unknown values fall back to `talk`. Alias `shout`/`yell` implies `shout`, `whisper` implies `whisper` when `volume` is absent. Emits a `speak` event with `loud` and `range`; a shout also lowers comfort of every other agent within Chebyshev distance 2 by 2. |
 | `give` (`hand`, `transfer`) | 0 | `to` (`agent`, `name`, `target`), optional `item` (default first hand) | Recipient must exist, not be self, be within Chebyshev distance 1, and have a free hand slot; giver must hold the item. Transfers it and emits `give`. |
 | `build` (`construct`, `help`) | 7 | `dir` (defaults to facing) | Co-op house construction, see 7.3. |
@@ -380,6 +435,14 @@ Deterministic; all randomness comes from the world RNG after it is seeded with `
 | `village` | All grass; dirt cross roads where `abs(x-cx) <= 1` or `abs(y-cy) <= 1` (moisture 0.45) | 3 houses at `(cx-8, cy-8)`, `(cx+8, cy-8)`, `(cx-8, cy+8)`; 4x4 grid of apple trees from `(cx+6, cy+6)` step 3 (fruit 2); 5% flowers within 10 of centre | Clear radius 2 around centre; item scatter |
 | `arena` | All grass (cleared) | Rock ring where `19 < d <= 20.5`; inside `d <= 19`: 0.8% tree (fruit 2), else 2% flower | Clear radius 4; item scatter; no house |
 
+After a scenario is built *(Dec 2026)*: `Worldgen.connect` joins every patch of ground (4-connected) to the largest
+one along the cheapest way (a 0-1 search: crossing ground costs 0, opening a cell 1): water becomes `dirt` (a ford,
+moisture 0.9), a blocking structure is removed. It also runs when a saved world is resumed. Then, in the meadow,
+`Worldgen.springsAndHollows(world, 30, 60)` places 30 springs and 60 hollows one at a time, each on open grass
+outside the spawn clearing where the walking distance to existing water (or shelter) is greatest; a spring only
+where `keepsGroundWhole` allows. Water is then a median 6 steps from any ground cell (90% within 12), shelter 7
+(90% within 12); before, water was a median 14 steps away (up to 60) and the house was the only shelter.
+
 `clearArea(world, cx, cy, r)` resets every cell in the square to grass with no structure/items and default state (moisture 0.5). `scatterItems` places starting supplies relative to centre: axe `(+2, 0)`, chisel `(-2, 0)`, knife `(0, +2)`, seeds `(+3, +2)`, `(-3, +2)`, `(+3, -2)`, apples `(+2, +3)`, `(-2, +3)`; placements fail silently on water, occupied structure or full item list.
 
 NPC agents: `Worldgen.NAMES = { Ada, Bram, Cleo, Dane, Eli, Fay, Gus, Hana }`. `agents = N` (default 3, 0 for none; the names cycle if N > 8) spawns them on free cells within radius 6 of centre, facing successive compass directions. Each generated NPC has `wander = true` and an initial `roamIn` of 2-12 ticks, so it roams on its own with the built-in autopilot (§5.3): walking, running, resting, drinking from the lake and sleeping at night. Agents that join later over `/join` do not wander; an external simulation drives them, or they stay put as company, witnesses and co-op partners. The `roamIn` draws happen after the terrain is generated, so they do not change the generated map.
@@ -446,7 +509,7 @@ Authentication: `X-Operator: <token>`, `X-Session: <token>`, `Authorization: Bea
 
 The visualizer is assembled in pure Luau with no build step. `src/Web.luau` exposes:
 
-- `Web.emoji[id]` / `Web.icon(id)` - an emoji icon for each of the 19 elements (grass, water, dirt, rock, flower, tree, house, log, stone, stump, sprout, sapling, sculpture, scaffold, apple, seed, axe, chisel, knife), falling back to the element's ASCII glyph.
+- `Web.emoji[id]` / `Web.icon(id)` - an emoji icon for each of the 22 elements (grass, water, dirt, rock, flower, tree, house, hollow, log, stone, stump, sprout, sapling, sculpture, scaffold, apple, seed, axe, chisel, knife, stick, brand), falling back to the element's ASCII glyph; a burning cell shows the fire icon.
 - `Web.data(world, info)` - builds the `/live/data` JSON payload without mutating the world. `info` supplies `paused`, `tickInterval`, `maxAgents`.
 - `Web.script()` / `Web.page()` - the inline JavaScript (an IIFE concatenation of `WebCore`, `WebBoard`, `WebInput`, `WebDom`, `WebUi`) and the full HTML document (`HEAD` + `WebStyle` + `BODY` + script + `TAIL`).
 
@@ -511,7 +574,7 @@ CLI defaults when no file or flags are given: host `127.0.0.1`, port 4780, seed 
 | `rng` | integer | xorshift32 state |
 | `theme` | table | `{ palette, overrides = { [elementId] = { fg = "#rrggbb", bg = "#rrggbb" } } }` |
 | `env` | table | `tick, day, seasonIndex, phase, light, temperature, weather, weatherIntensity, weatherLeft, windDir, windStrength, rain, snow, sun` |
-| `cells` | array of `width*height` objects | Sparse cell: only non-default fields (`terrain` when not grass, `structure`, `items`, `moisture` when not 0.4, `snow`, `growth`, `variant`, `fruit`, `work`, `polish`, `trample`, `age`, `blueprint`). Empty cell = `{}` |
+| `cells` | array of `width*height` objects | Sparse cell: only non-default fields (`terrain` when not grass, `structure`, `items`, `moisture` when not 0.4, `snow`, `growth`, `variant`, `fruit`, `work`, `polish`, `trample`, `age`, `blueprint`, and *Dec 2026* `flooded`, `spring`, `fire`). Empty cell = `{}` |
 | `agents` | array | `Agents.toTable`: `id, name, colorIndex, x, y, facing, energy, hydration, comfort, health, wetness, warmth, hurt, hands, handLimit, toolWear, lastMeal, lastSpeech, alive, joinedAt, actions, lastSenseTick, spawnX, spawnY, wander, roamIn` in join order |
 | `sessions` | object | `{ [sessionToken] = agentId }` |
 | `coop` | table | `{ lift = { ["x,y"] = { helpers = { [agentId] = true }, tick, dx, dy, x, y } } }` |
@@ -589,29 +652,39 @@ It writes `out/demo.txt` (full transcript), `out/demo.svg` (colored map), `out/d
 
 An agent joined with `profile = "physical"` (stored on the agent, kept in snapshots) is served
 `Physical.observation` instead of the word observation, and `POST /input` answers it with `{ ok, tick, observation }`
-only.
+only (with `"quiet": true` in the request body, just `{ ok, tick }`).
+
+- **Acting in its own frame.** A physical agent's `dir` may be `ahead`, `ahead-right`, `right`, `behind-right`,
+  `behind`, `behind-left`, `left` or `ahead-left`; `Physical.compass` turns it into the compass direction from the way
+  the body faces. Compass words still work.
+- **Lockstep.** A driver starts the server `--paused` and steps it with `POST /admin/tick` once per moment;
+  `{"hash": false}` leaves out the state hash, which encodes the whole world (most of a tick's cost).
 
 - **Frame.** Every position is given in the body's frame. With facing vector `(fx, fy)` normalised, a cell offset
   `(dx, dy)` becomes `f = dx*fx + dy*fy` (ahead) and `r = -dx*fy + dy*fx` (right).
 - **Colours.** Fixed physical colours per element (`Physical.QUALITIES`), independent of the display theme, multiplied
   by `env:lightAt` at the cell. Bodies all share one colour (`Physical.BODY`).
 - **Sight.** The same radius, light threshold and line of sight as `Senses.sight`. Per cell: `ground`, `light`, and
-  as present `thing { c, h, view, way, spots }`, `loose[] { c, h }`, `body { c, h, turned }`, `snow`. A structure's
+  as present `thing { c, h, view, way, spots }`, `loose[] { c, h }`, `body { c, h, turned }`, `snow`, and *(Dec 2026)*
+`glow { c, h }` where a fire burns: a self-lit colour (not dimmed by the dark) that flickers, height `0.3 + 0.7 * strength`. A structure's
   height scales with `growth` (at least 0.2), except trees, houses and rocks.
 - **Hearing.** Events of the last 2 ticks, including the agent's own (heard from `f = r = 0`). Range is as in
   `Senses.hearing`, with wind and the weather mask. `level = loud * clamp(1 - dist/(1.7*range))`. Each sound kind
   has a fixed `pitch` and `length` (`Physical.SOUNDS`). Speech: `pitch` and `grain` from the FNV-1a hash of its
   text, `length` from its length. No speaker id is given. Ambient: `rain`, `wind { level, f, r }` (where it comes
-  from), `hum` (sunny daytime).
+  from), `hum` (sunny daytime). Fires within 7 cells are sounds too *(Dec 2026)*: `pitch` 0.8, `length` 0.3,
+  `grain` 0.6, from where they burn.
 - **Touch.** Here and the four sides, plus the hands: `hard`, `rough`, `soft`, `sharp`, `wet` (ground: at least the
-  cell's moisture), `temp` (air plus the element's offset, snow −8×cover); hands also carry `mass`.
+  cell's moisture), `temp` (air plus the element's offset, snow −8×cover, a fire +40×strength); hands also carry `mass`.
 - **Taste.** The last meal's `sweet`, `earthy`, `fresh`, `intensity` and `ago`.
-- **Skin.** `air`, `felt`, `wet`, plus `rain`, `snow`, `sun` and `wind` on the skin (0 when sheltered; sun times
-  light times (1 − shade)), and `light`.
+- **Skin.** `air`, `felt` (with a fire's heat and the body's own warmth, §5.1), `wet`, plus `rain`, `snow` and
+  `wind` on the skin (times `1 − cover`), `sun` (0 when sheltered; sun times light times (1 − shade)), and `light`.
 - **Body.** `energy`, `hydration`, `health`, `hurt`, `held`, `alive`, `last { ok, ago }`.
-- **Health of a physical body** (`Agents.passive`): −0.05 per tick when hydration is 0; −0.05 when felt temperature
-  is below 1 and wetness above 0.5; −0.02 when energy is 0; +0.02 when hydration > 50, energy > 50 and warmth > 0.4.
-  The world's comfort is still computed but is neither shown nor used for its health.
+- **Health of a physical body** (`Agents.passive`, §5.1): −0.05 per tick when hydration is 0; −0.05 when felt
+  temperature is below 1 and wetness above 0.5; −0.02 when energy is 0; +0.06 when hydration > 30, energy > 30 and
+  warmth > 0.3. It never falls below 1. The world's comfort is still computed but is neither shown nor used for its
+  health.
+- **Effort.** A physical body pays a tenth of each act's energy cost (§7).
 - **No words.** The test `physical: an observation names nothing` scans a full observation (trees, rocks, a house,
   loose items, speech, rain and wind present) for every element id and name, every agent name, and labels such as
   comfort, message, status and weather.

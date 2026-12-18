@@ -10,6 +10,7 @@ local Util = require("./Util")
 local Elements = require("./Elements")
 local Agents = require("./Agents")
 local Env = require("./Environment")
+local Fire = require("./Fire")
 
 local Senses = {}
 
@@ -109,6 +110,9 @@ function Senses.sight(world, agent, opts)
 						if cell.structure == "tree" then
 							entry.apples = cell.fruit or 0
 						end
+					end
+					if (cell.fire or 0) > 0 then
+						entry.fire = Util.round(Fire.strength(cell), 2)     -- a fire burns here (0..1 strength)
 					end
 					if #cell.items > 0 then
 						entry.items = {}
@@ -218,6 +222,17 @@ function Senses.hearing(world, agent)
 	if env.weather == "sunshine" and env.phase == "day" then
 		sounds[#sounds + 1] = { kind = "nature", clarity = "ambient", text = "insects hum in the warm air" }
 	end
+	for _, c in ipairs(Fire.crackles(world, agent.x, agent.y, 7)) do
+		if c.level > 0.005 then
+			sounds[#sounds + 1] = {
+				kind = "fire",
+				clarity = c.dist <= 3 and "clear" or "faint",
+				dir = c.dist > 0 and Util.dirName(c.dx, c.dy) or nil,
+				dist = Util.round(c.dist, 1),
+				text = "a fire crackles",
+			}
+		end
+	end
 
 	return { sounds = sounds }
 end
@@ -274,6 +289,10 @@ function Senses.touch(world, agent)
 		if cell.snow > 0.1 then
 			offset += TEMP_OFFSET.snow * cell.snow
 			entry.snow = Util.round(cell.snow, 2)
+		end
+		if (cell.fire or 0) > 0 then
+			offset += 40 * Fire.strength(cell)                   -- a fire burns here
+			entry.fire = true
 		end
 		entry.temperature = round1(env.temperature + offset)
 		result.cells[#result.cells + 1] = entry

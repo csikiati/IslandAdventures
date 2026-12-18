@@ -279,7 +279,7 @@ def({
 def({
 	id = "stick",
 	name = "stick",
-	glyph = "/",
+	glyph = "_",
 	kind = "item",
 	layers = { "item" },
 	weight = "light",

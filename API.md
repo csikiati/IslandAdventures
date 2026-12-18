@@ -103,7 +103,7 @@ you can do right now, including which direction and which item (`walk` and
 | `^` | hollow | structure | shelter |
 | `.` | bare soil | terrain | - |
 | `=` | log | item | - |
-| `/` | stick | item | - |
+| `_` | stick | item | - |
 | `!` | brand | item | light 0.6 |
 | `0` | stone block | item | - |
 | `t` | stump | structure | - |
@@ -122,6 +122,8 @@ you can do right now, including which direction and which item (`walk` and
 * **Touch** describes the four neighbouring cells and whatever is in your hands
   (texture, temperature, sharpness).
 * **Taste** is the memory of your last meal or drink.
+* **Fire**: a burning cell is marked `fire` (its strength) in sight; you hear it crackle within 7 cells, and touch
+  feels its heat.
 * **Comfort** is a number from 0 to 100 with named factors (shelter, wet, cold,
   hungry, dark, beauty, noise). **Discomfort** lists the negative factors.
 * **Health** falls when comfort stays near zero, when you freeze, or when you
@@ -144,7 +146,13 @@ you can do right now, including which direction and which item (`walk` and
 * Get food: `use` a tree with bare hands to shake an apple loose, `take` it, `eat` it.
 * Make a house: chop a tree with an axe for a log, carve a boulder with a chisel
   for a stone block, then `build` the same empty cell from two sides.
-* Survive weather: rain and snow soak you; stand in a house to dry off and warm up.
+* Survive weather: rain and snow soak you; stand in a house or a hollow (a natural shelter) to dry off and warm up.
+  Among trees you are half out of the rain and wind. Moving warms you for a while, and so does company.
+* Eat and drink near at hand: `eat` with nothing edible in hand bites an apple lying or hanging within reach;
+  after rain you can `drink` from a puddle where you stand. Springs are scattered over the meadow.
+* Fire: lightning sets heaps of fallen sticks burning. Beside a fire you are warmer, dry fast and can see in the
+  dark; standing in it burns. `take` from a fire gives a burning `brand`; `drop` it on open ground ahead to start a
+  fire there; sticks dropped beside a fire feed it.
 
 ## The physical view (`profile: "physical"`)
 
@@ -157,16 +165,18 @@ sound, feel and taste, and from what follows.
 * `sight.cells[]`: `ground` colour as seen (fixed physical colours times the light there), `light`, and when
   present `thing` (colour `c`, height `h`, `view` = blocks the view, `way` = blocks the way, `spots` = small
   coloured things on it), `loose[]` (colour, height), `body` (another body: colour, height, `turned` = its facing
-  in your frame), `snow`.
+  in your frame), `snow`, `glow` (something that gives its own light and flickers: colour, height).
 * `hearing.sounds[]`: `f`, `r` (unit direction), `level`, `pitch`, `length`, `grain`. Your own sounds come from
-  `f = r = 0`. Speech sounds like its words, with no speaker named. Also `rain`, `wind` (`level`, from `f`, `r`),
-  `hum`.
+  `f = r = 0`. Speech sounds like its words, with no speaker named. A crackle is a sound too. Also `rain`, `wind`
+  (`level`, from `f`, `r`), `hum`.
 * `touch`: `cells[]` (here and the four sides: `ground` and `thing` with `hard`, `rough`, `soft`, `sharp`, `wet`,
   `temp`; `loose` count and sharpness; `snow`), `hands[]` (the same qualities and `mass`).
 * `taste` (last thing swallowed): `sweet`, `earthy`, `fresh`, `intensity`, `ago` ticks.
 * `skin`: `air` and `felt` temperature, `wet`, `rain`, `snow`, `sun`, `wind` on the skin, ambient `light`.
 * `body`: `energy`, `hydration`, `health`, `hurt`, `held`, `alive`, `last` (`ok`, `ago`: whether the last act worked).
-* `POST /input` answers a physical agent with `ok`, `tick` and the new observation only.
+* `POST /input` answers a physical agent with `ok`, `tick` and the new observation only (with `"quiet": true`,
+  just `ok` and `tick`). Directions may be given in your own frame: `ahead`, `ahead-right`, `right`,
+  `behind-right`, `behind`, `behind-left`, `left`, `ahead-left`.
 * A physical body's health follows physical conditions only: it suffers when thirst runs dry, when freezing while
   wet, or with no energy left, and mends when watered, fed and warm. It never falls below 1: a physical body suffers but does not die. It pays a tenth of the energy for each act (a step 0.1, a run 0.2): it acts every few ticks, not once every few minutes.
 

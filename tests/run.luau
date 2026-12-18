@@ -1614,6 +1614,13 @@ test("fire: fed by sticks beside it, warms, lights, crackles, hurts; brands carr
 	for _, c in ipairs(obs.sight.cells) do if c.glow then glow = true end end
 	for _, s in ipairs(obs.hearing.sounds) do if s.pitch == 0.8 and s.grain == 0.6 then crackle = true end end
 	truthy(glow, "seen as a glow"); truthy(crackle, "heard crackling")
+	-- a body of words sees and hears it too, by name
+	local talker = world:spawnAgent({ name = "W", x = 12, y = 10 })
+	local seen = world:perceive(talker)
+	local named, heard = false, false
+	for _, c in ipairs(seen.sight.cells) do if c.fire then named = true end end
+	for _, snd in ipairs(seen.hearing.sounds) do if snd.kind == "fire" then heard = true end end
+	truthy(named, "the words view marks the burning cell"); truthy(heard, "and hears it crackle")
 	-- a brand: taken from the fire ahead, laid down to the east
 	truthy(world:command(body.id, "take", { dir = "north" }).ok, "a brand from the fire")
 	truthy(table.find(body.hands, "brand"))

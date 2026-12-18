@@ -1,6 +1,6 @@
 # Clawfield
 
-A 2D, color-customizable, 100x100-cell element world for **multiplayer AI simulations**, written in Luau. It is a board-game-style sandbox in the spirit of `nacloos/clawblox`, simplified to two dimensions with light, rule-based physics: rain wets soil, seeds grow into flowers and trees, wind blows loose apples and seeds, boulders only move when two agents lift together.
+A 2D, color-customizable, 100x100-cell element world for **multiplayer AI simulations**, written in Luau. It is a board-game-style sandbox in the spirit of `nacloos/clawblox`, simplified to two dimensions with light, rule-based physics: rain wets soil, seeds grow into flowers and trees, wind blows loose apples and seeds, lightning sets fallen sticks burning, boulders only move when two agents lift together.
 
 <img width="1722" height="1228" alt="image" src="https://github.com/user-attachments/assets/bac5e593-6ccb-4b21-9b81-d9840d3cc46f" />
 
@@ -20,14 +20,14 @@ Clawfield | day 1 07:12 spring | sunshine 70% | wind east 0.30 | 20.2C | light 0
 
 | Requirement | Where it lives |
 |---|---|
-| 100x100 grid | `src/World.luau` (each cell: terrain, one structure, up to 4 items, moisture, snow, growth, fruit, work, polish, trample, age, blueprint) |
-| Starting elements: rock, flower, tree, apple, seed, axe, chisel, house, water, grass, knife | `src/Elements.luau` (plus derived: dirt, log, stone, stump, sprout, sapling, sculpture, scaffold) |
+| 100x100 grid | `src/World.luau` (each cell: terrain, one structure, up to 4 items, moisture, snow, growth, fruit, work, polish, trample, age, blueprint, fire, spring, flooded) |
+| Starting elements: rock, flower, tree, apple, seed, axe, chisel, house, water, grass, knife, and the hollow (a natural shelter) | `src/Elements.luau` (plus derived: dirt, log, stone, stump, sprout, sapling, sculpture, scaffold, stick, brand) |
 | Transformable elements | `src/Actions.luau` (`use`: axe chops trees into stumps + logs, chisel carves rocks into sculptures + stone blocks, knife harvests flowers into seeds and cuts grass to soil, bare hands shake apples from trees, `plant` starts sprout -> sapling -> flower/tree) |
-| Environment: darkness, light, rain, sunshine, snow, wind | `src/Environment.luau`, `src/Physics.luau` (day/night curve, seasons, weather, wind, shade, lamps, snow cover) |
+| Environment: darkness, light, rain, sunshine, snow, wind, fire | `src/Environment.luau`, `src/Physics.luau`, `src/Fire.luau` (day/night curve, seasons, weather, wind, shade, lamps, snow cover, lightning, fires and firelight) |
 | Speech | `speak` action (`whisper` / `talk` / `shout`), heard through the hearing sense |
 | Multiplayer actions | `build` (two agents, one log + one stone), `lift` (two agents brace the same boulder within 5 ticks), `give`, `speak` |
 | Senses: hearing, sight, taste, touch, comfort, discomfort | `src/Senses.luau`, `src/Agents.luau` |
-| Simplified physics | `src/Physics.luau` (diffusion, growth, decay, wind drift; no rigid bodies) |
+| Simplified physics | `src/Physics.luau` (diffusion, growth, decay, rot, wind drift, floods that recede, ground that stays one piece; no rigid bodies), `src/Fire.luau` (sticks, burning, spreading to sticks, brands) |
 | Color customization | `src/Theme.luau` (5 palettes, per-element overrides, live via `/admin/theme` and `/admin/setcolor`, saved in snapshots, ANSI + SVG + live web renderers) |
 | Movement and built-in NPC roaming | `walk` / `run` / `stay` / `turn` actions; generated NPCs roam on a deterministic autopilot (walk, run, rest, drink, sleep) so their positions keep changing on the live map (`src/Actions.luau`, spec §5.3) |
 | Multiplayer AI simulation | `src/Server.luau` (host-agnostic protocol), `server.luau` (Lune HTTP host with auto-ticker), `main.luau` (CLI) |
@@ -201,13 +201,14 @@ curl.exe -s -X POST -H "X-Session: s1a2b3c4d..." -H "Content-Type: application/j
 curl.exe -s -X POST -H "X-Session: s1a2b3c4d..." "http://127.0.0.1:4780/leave"
 ```
 
-`GET /api.md` serves the full agent manual: observation shape, all 19 actions with parameters and costs, the 19 elements with glyphs and notes, senses and multiplayer rules. Action names and directions are case-insensitive and have aliases (`move`/`go`/`step` -> `walk`, `wait`/`idle`/`noop` -> `stay`, `sprint`/`dash` -> `run`, `chop`, `carve`, `cut`, `say`, `shout`, `whisper`, `pickup`, `construct`, ...).
+`GET /api.md` serves the full agent manual: observation shape, all 19 actions with parameters and costs, the 22 elements with glyphs and notes, senses and multiplayer rules. Action names and directions are case-insensitive and have aliases (`move`/`go`/`step` -> `walk`, `wait`/`idle`/`noop` -> `stay`, `sprint`/`dash` -> `run`, `chop`, `carve`, `cut`, `say`, `shout`, `whisper`, `pickup`, `construct`, ...).
 
 ### What an agent can do
 
 - **Movement: walk / run / stay / turn** - `walk` steps one cell in any of 8 compass directions (1 energy, quiet, +0.34 trample on grass; aliases `move`, `go`, `step`); `run` covers up to two cells in a straight line in one action (2 energy, loud, +0.5 trample per cell; it stops after the first cell if the way beyond is blocked and fails without spending energy if the first cell is blocked; aliases `sprint`, `dash`, `rush`, `jog`); `stay` holds your ground without moving, optionally facing a direction with `{"dir":"east"}` (0 energy, silent; aliases `wait`, `idle`, `noop`, `hold`, `still`, `stand`); `turn` faces a direction in place. Walking or running over grass wears it into soil.
 - **Look / listen / feel** - explore the board; observations list concrete `walk`, `run`, `turn` and `stay` suggestions for your surroundings.
-- **Take / drop / give / eat / drink / rest / sleep** - manage two hand slots, tools with limited uses, hunger, thirst, energy and health.
+- **Take / drop / give / eat / drink / rest / sleep** - manage two hand slots, tools with limited uses, hunger, thirst, energy and health. `eat` with nothing edible in hand bites an apple within reach (lying here or beside you, or hanging on a tree beside you); `drink` finds water beside you, or after rain a puddle where you stand.
+- **Fire** - `take` from a burning cell gives a burning `brand` (it burns out in hand); `drop` a brand to lay it on open ground ahead (or in a given direction) and start a fire there; sticks dropped beside a fire feed it.
 - **Use** - `axe` on a tree (2 hits -> stump + log), house (4 hits -> log + stone) or stump; `chisel` on a rock (3 hits -> sculpture + stone block) or sculpture (3 polish steps); `knife` on a flower (-> seed) or grass (-> soil); bare hands shake apples from a tree, pick a flower, or sit on a stump.
 - **Plant** - a seed in grass or soil becomes a sprout, then a sapling, then (30% chance for seeds you plant) a flower or an apple tree.
 - **Speak** - `whisper` (range 2), `talk` (range 6, `say`), `shout` (range 12, `shout`/`yell`); faint hearing reaches 1.7x range; wind carries sound downwind (up to +60% / -45%) and rain, storms and snow muffle it.
@@ -232,7 +233,35 @@ For exactly repeatable runs, start the server `--paused` and let the driver step
 - **Hearing**: recent events (last 2 ticks) are heard if loud enough; range = `(2 + 10 * loud) * windFactor * weatherMask`, clear within range, faint (text hidden) out to 1.7x. Ambient entries report rain, snow, strong wind, sunny daytime insects.
 - **Touch**: own cell + four neighbours + held items: textures, soft/sharp, temperatures offset by terrain/structure/snow.
 - **Taste**: memory of the last meal or drink.
+- **Fire**: a burning cell is marked in sight (`fire`, its strength), its crackle is heard within 7 cells, touch feels its heat.
 - **Comfort**: 0-100 with named factors (shelter, shade, freezing/cold/heat, wet, hungry, thirsty, fear of the dark, hurt, beauty, startling shout). **Discomfort** lists negative factors sorted by severity. Health drains at very low comfort, when freezing wet, or at zero energy; it regenerates slowly when rested, fed, hydrated and comfortable.
+
+### Living in the meadow
+
+The meadow is meant to be livable by a body that does not plan, not only a puzzle for agents that do
+(December 2026, for the ELEMER study):
+
+- **Water and shelter are near.** Thirty springs (they never dry) and sixty hollows (natural shelters: walk in,
+  out of the rain and wind) are placed where water or shelter was farthest away, so both are a few steps from
+  anywhere. After rain, soaked ground holds puddles to drink from. Among two or more trees a body is half out of the
+  rain and wind.
+- **The climate is mild.** Rain or snow falls about a quarter of the time; winter nights are near freezing. Wet skin
+  dries faster whenever it is not raining.
+- **A body warms itself.** Moving warms it for a while (up to +4 degrees felt), another body beside it warms it
+  (+2.5 each, two at most), resting or sleeping in a shelter warms it (+4).
+- **Fire.** Sticks fall from trees in the wind and lie about (they rot in about 13 world days). Lightning in storms,
+  and now and then on a hot summer day, sets a heap of sticks burning: about one fire burns somewhere at a time.
+  A fire burns a stick for 180 ticks, takes the next stick lying in it or beside it, catches sticks beside it when
+  strong (never grass or trees), and is damped by rain. Beside it the air feels 10 degrees warmer (5 at two cells),
+  wet skin dries fast, the dark is lit for 4 cells, and it crackles; standing in it burns. Anyone can carry fire
+  with a brand.
+- **Fruit rots.** A fallen apple rots in about two world days and a loose seed is gone in about four, so the ground
+  does not fill up.
+- **The ground stays one piece.** Every cut-off patch of land is joined to the rest when a world is made or resumed
+  (a ford of bare soil, a gap in a wood); spreading water and growing trees never cut the ground in two; flood water
+  recedes in dry weather, from the shore. Nothing ever spills into water.
+- **Physical bodies** (`profile: "physical"`) never die (health stays at 1 or more), pay a tenth of the energy for
+  each act (they act every few ticks), and mend three times as fast when their needs are fair.
 
 ## Operator surface
 
@@ -286,7 +315,7 @@ Colors are data, never hardcoded in the renderers. Every element has a foregroun
 
 - **Palettes**: `meadow` (default), `dusk` (cool, darkened), `paper` (light, low-saturation), `contrast` (high contrast, saturated), `mono` (grayscale).
 - **Overrides**: `--color water=#3355aa` at startup, `[theme.colors]` in `world.toml`, or live via `POST /admin/setcolor` / `POST /admin/theme`. Overrides sit on top of the active palette, survive palette changes, and are stored in snapshots (`theme = { palette, overrides }`).
-- **Renderers**: `GET /render` (ANSI 24-bit truecolor, 256-color, or plain text; dimmed by cell light; snow tint), `GET /map.svg` (full board, agent dots and names, night overlay, legend of all 19 elements), the live web map at `GET /live` (canvas, emoji or glyph mode, live palette/color changes and weather effects), and the demo writes `out/demo.svg`.
+- **Renderers**: `GET /render` (ANSI 24-bit truecolor, 256-color, or plain text; dimmed by cell light; snow tint), `GET /map.svg` (full board, agent dots and names, night overlay, legend of all 22 elements), the live web map at `GET /live` (canvas, emoji or glyph mode, live palette/color changes and weather effects), and the demo writes `out/demo.svg`.
 
 The demo shows the board in plain text (`out/demo.txt`), writes a colored SVG (`out/demo.svg`), a complete snapshot (`out/demo-snapshot.json`) and a full observation (`out/demo-observation.json`). Its printed state hash equals the hash of the written snapshot, so runs can be compared for determinism.
 
@@ -305,7 +334,8 @@ src/
   Rng.luau              deterministic xorshift32 stream (save/load)
   Json.luau             deterministic JSON encoder/decoder (sorted keys, null marker)
   Config.luau           pure-Luau TOML-subset parser for world.toml
-  Elements.luau         registry of 20 elements (12 starting + 8 derived)
+  Elements.luau         registry of 22 elements (12 starting + 10 derived)
+  Fire.luau             sticks, lightning, burning, firelight and warmth, brands
   Theme.luau            palettes, overrides, color math, ANSI codes
   Events.luau           bounded event log (speech, noise, growth, weather)
   Environment.luau      clock, day phases, seasons, weather, wind, light, temperature
