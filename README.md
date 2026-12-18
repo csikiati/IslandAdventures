@@ -58,15 +58,6 @@ lune run main.luau api
 
 `lune run server.luau [options]` is equivalent to `lune run main.luau serve [options]`.
 
-In this workspace the toolchains live outside the project at
-`C:\Users\csattila\AppData\Local\Temp\opencode\luau\luau.exe` and
-`C:\Users\csattila\AppData\Local\Temp\opencode\lune\lune.exe`, so the same commands can be run as:
-
-```powershell
-& "C:\Users\csattila\AppData\Local\Temp\opencode\luau\luau.exe" tests\run.luau
-& "C:\Users\csattila\AppData\Local\Temp\opencode\lune\lune.exe" run tests\http_smoke.luau
-& "C:\Users\csattila\AppData\Local\Temp\opencode\lune\lune.exe" run main.luau serve
-```
 
 ## Running the server
 
