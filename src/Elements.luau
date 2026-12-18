@@ -275,6 +275,32 @@ def({
 	description = "A trimmed log. One of the two materials a house needs.",
 }, true)
 
+-- (18 Dec 2026) Fire: sticks fall from trees and feed fires; a brand is a burning stick taken from a fire.
+def({
+	id = "stick",
+	name = "stick",
+	glyph = "/",
+	kind = "item",
+	layers = { "item" },
+	weight = "light",
+	tags = { "wood", "fuel" },
+	touch = { texture = "bark", temperature = "cool" },
+	description = "A dry stick fallen from a tree. Fire feeds on sticks lying in it or beside it.",
+}, true)
+
+def({
+	id = "brand",
+	name = "brand",
+	glyph = "!",
+	kind = "item",
+	layers = { "item" },
+	weight = "light",
+	light = 0.6,
+	tags = { "fire", "warm" },
+	touch = { texture = "bark", temperature = "hot" },
+	description = "A burning stick taken from a fire. Dropped on open ground it starts a fire there; in hand it soon burns out.",
+}, true)
+
 def({
 	id = "stone",
 	name = "stone block",

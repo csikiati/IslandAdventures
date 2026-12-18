@@ -103,6 +103,8 @@ you can do right now, including which direction and which item (`walk` and
 | `^` | hollow | structure | shelter |
 | `.` | bare soil | terrain | - |
 | `=` | log | item | - |
+| `/` | stick | item | - |
+| `!` | brand | item | light 0.6 |
 | `0` | stone block | item | - |
 | `t` | stump | structure | - |
 | `v` | sprout | structure | grows in ~60 ticks |

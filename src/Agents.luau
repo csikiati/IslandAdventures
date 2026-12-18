@@ -7,6 +7,7 @@
 
 local Util = require("./Util")
 local Elements = require("./Elements")
+local Fire = require("./Fire")
 
 local Agents = {}
 
@@ -290,7 +291,9 @@ function Agents.passive(world, agent)
 	-- raining or snowing: before, a soaked body stayed damp for a world day).
 	local exposure = 1 - cover
 	local wetGain = env.rain * 0.012 * exposure + env.snow * 0.006 * exposure
+	local heat = Fire.heatAt(world, agent.x, agent.y)
 	local dryRate = 0.003 + 0.02 * cover + env.sun * 0.006 + ((env.rain == 0 and env.snow == 0) and 0.007 or 0)
+		+ 0.004 * heat                -- beside a fire wet skin dries fast
 	agent.wetness = Util.clamp(agent.wetness + wetGain - dryRate, 0, 1)
 
 	agent.energy = Util.clamp(agent.energy - 0.02, 0, 100)
@@ -300,7 +303,7 @@ function Agents.passive(world, agent)
 	local target = Agents.comfortTarget(world, agent)
 	agent.comfort = Util.clamp(agent.comfort + (target - agent.comfort) * 0.08, 0, 100)
 
-	local felt = env:feltTemperature(agent.wetness, sheltered, cover)
+	local felt = env:feltTemperature(agent.wetness, sheltered, cover) + heat
 	agent.warmth = Util.clamp((felt + 10) / 30, 0, 1)
 
 	if agent.profile == "physical" then
@@ -323,6 +326,11 @@ function Agents.passive(world, agent)
 		agent.health -= 0.02
 	elseif agent.comfort > 85 and agent.hydration > 50 and agent.energy > 50 then
 		agent.health += 0.02
+	end
+	local here = world:cell(agent.x, agent.y)
+	if here and (here.fire or 0) > 0 then             -- standing in a fire burns
+		agent.health -= Fire.HURT * Fire.strength(here)
+		agent.hurt = math.min(3, (agent.hurt or 0) + 0.2)
 	end
 	agent.health = Util.clamp(agent.health, agent.profile == "physical" and Agents.PHYSICAL_FLOOR or 0, 100)
 

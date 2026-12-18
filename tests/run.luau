@@ -1592,6 +1592,47 @@ test("living: springs, hollows, puddles, cover, eating within reach (18 Dec 2026
 	world:cell(5, 4).fruit = 0
 	falsy(world:command(body.id, "eat", {}).ok, "nothing within reach")
 end)
+test("fire: fed by sticks beside it, warms, lights, crackles, hurts; brands carry it (18 Dec 2026)", function()
+	local Fire = require("../src/Fire")
+	local Physical = require("../src/Physical")
+	local world = blankWorld(11)
+	world.env.weather = "sunshine"; world.env.rain = 0; world.env.snow = 0
+	truthy(Fire.ignite(world, 10, 10, 50))
+	world:cell(11, 10).items = { "stick" }
+	world:step(1)
+	truthy(world:cell(10, 10).fire > 100, "it took the stick lying beside it")
+	eq(#world:cell(11, 10).items, 0)
+	local body = world:spawnAgent({ name = "P", x = 10, y = 11, profile = "physical" })
+	body.facing = "north"
+	truthy(Fire.heatAt(world, 10, 11) >= 9, "warm beside it")
+	eq(Fire.heatAt(world, 10, 14), 0, "not three cells away")
+	truthy(world.env:lightAt(world, 10, 12) > 0.4, "it lights the dark around it")
+	local obs = Physical.observation(world, body)
+	local glow, crackle = false, false
+	for _, c in ipairs(obs.sight.cells) do if c.glow then glow = true end end
+	for _, s in ipairs(obs.hearing.sounds) do if s.pitch == 0.8 and s.grain == 0.6 then crackle = true end end
+	truthy(glow, "seen as a glow"); truthy(crackle, "heard crackling")
+	-- a brand: taken from the fire ahead, laid down to the east
+	truthy(world:command(body.id, "take", { dir = "north" }).ok, "a brand from the fire")
+	truthy(table.find(body.hands, "brand"))
+	truthy(world:command(body.id, "drop", { dir = "east" }).ok, "laid down, it starts a fire")
+	truthy((world:cell(11, 11).fire or 0) > 0)
+	-- standing in a fire hurts, but a physical body does not die
+	body.health = 50
+	world:cell(10, 11).fire = 200
+	Fire.burning(world)[(11 - 1) * world.width + 10] = true
+	world:step(3)
+	truthy(body.health < 50, "it burns"); truthy(body.health >= 1)
+	-- with no fuel a fire goes out; a brand in hand burns out
+	local w2 = blankWorld(12)
+	Fire.ignite(w2, 5, 5, 20)
+	w2:step(30)
+	eq(w2:cell(5, 5).fire, nil, "out of fuel, out")
+	local b2 = w2:spawnAgent({ name = "Q", x = 8, y = 8, profile = "physical" })
+	Agents.handAdd(b2, "brand"); b2.brandLeft = 5
+	w2:step(10)
+	eq(table.find(b2.hands, "brand"), nil, "the brand burned out")
+end)
 --------------------------------------------------------------------------------
 
 print(string.format("\n%d passed, %d failed", passed, #failures))

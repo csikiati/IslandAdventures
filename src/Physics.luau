@@ -12,6 +12,7 @@
 local Util = require("./Util")
 local Elements = require("./Elements")
 
+local Fire = require("./Fire")
 local Physics = {}
 
 -- A fallen apple rots in about two world days (1200 ticks), a loose seed is gone in about four.
@@ -132,6 +133,9 @@ function Physics.step(world)
 						text = "an apple falls from the tree",
 					})
 				end
+				if rng:chance(Fire.STICK_FALL * (0.5 + env.windStrength)) then
+					Fire.dropStick(world, x, y)
+				end
 			elseif structure == "stump" then
 				cell.age = (cell.age or 0) + 1
 				if cell.age > 600 then
@@ -170,7 +174,8 @@ function Physics.step(world)
 		elseif #items > 0 then
 			for i = #items, 1, -1 do
 				local it = items[i]
-				if (it == "apple" and rng:chance(Physics.ROT_APPLE)) or (it == "seed" and rng:chance(Physics.LOSE_SEED)) then
+				if (it == "apple" and rng:chance(Physics.ROT_APPLE)) or (it == "seed" and rng:chance(Physics.LOSE_SEED))
+					or (it == "stick" and rng:chance(Fire.STICK_ROT)) then
 					table.remove(items, i)
 				end
 			end

@@ -31,6 +31,7 @@ Web.emoji = {
 	rock = "🪨", flower = "🌸", tree = "🌳", house = "🏠", hollow = "⛰️", log = "🪵",
 	stone = "🧱", stump = "🪵", sprout = "🌱", sapling = "🌲", sculpture = "🗿", scaffold = "🚧",
 	apple = "🍎", seed = "🌰", axe = "🪓", chisel = "⛏️", knife = "🔪",
+	stick = "🥢", brand = "🔥", fire = "🔥",
 }
 
 function Web.icon(id)
@@ -114,7 +115,8 @@ function Web.data(world, info)
 			end
 			return rec
 		end
-		if cell.structure then ensure().s = cell.structure end
+		if cell.structure then ensure().s = cell.structure
+		elseif (cell.fire or 0) > 0 then ensure().s = "fire" end      -- a burning cell shows as a fire
 		if #cell.items > 0 then
 			local items = {}
 			for k, item in ipairs(cell.items) do items[k] = item end

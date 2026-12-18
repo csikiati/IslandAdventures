@@ -12,6 +12,7 @@
 
 local Util = require("./Util")
 local Elements = require("./Elements")
+local Fire = require("./Fire")
 local Agents = require("./Agents")
 
 local Actions = {}
@@ -298,6 +299,17 @@ register("take", {
 		if not cell then return fail("there is nothing " .. where) end
 		local wanted = arg(data, "item", "what", "value")
 
+		-- (18 Dec 2026) from a fire, a burning brand
+		if (cell.fire or 0) >= Fire.BRAND_FUEL and (not wanted or wanted == "brand") then
+			if not Agents.handAdd(agent, "brand") then
+				return fail("your hands are full (" .. holdingList(agent) .. ")")
+			end
+			cell.fire -= Fire.BRAND_FUEL
+			agent.brandLeft = Fire.BRAND_TICKS
+			emit(world, agent, "take", { loud = 0.2, text = "takes a burning brand from the fire" })
+			return succeed("you take a burning brand from the fire", { item = "brand" })
+		end
+
 		if wanted then
 			for i, item in ipairs(cell.items) do
 				if item == wanted then
@@ -361,6 +373,21 @@ register("drop", {
 		if not item then return fail("you are not holding anything") end
 		if not Agents.hasItem(agent, item) then
 			return fail("you are not holding a " .. Elements.name(item) .. " (" .. holdingList(agent) .. ")")
+		end
+		if item == "brand" then
+			-- a brand laid on open ground (ahead, unless a direction is given) starts a fire there
+			local dir = arg(data, "dir", "direction") or agent.facing or "south"
+			local dx, dy = Util.delta(dir)
+			if not dx then return fail("drop a brand in a direction") end
+			local x, y = agent.x + dx, agent.y + dy
+			if world:agentAt(x, y) or not Fire.canBurn(world, x, y) then
+				return fail("nothing can burn there (" .. dir .. ")")
+			end
+			Agents.handRemove(agent, "brand")
+			agent.brandLeft = nil
+			Fire.ignite(world, x, y, Fire.BRAND_STARTS)
+			emit(world, agent, "drop", { loud = 0.2, x = x, y = y, text = "lays a burning brand down; a fire starts" })
+			return succeed("you lay the brand down to the " .. dir .. "; a fire starts there", { item = "brand" })
 		end
 		local cell, where = cellAt(world, agent, data)
 		if not cell then return fail("there is nowhere to put it " .. where) end

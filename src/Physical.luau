@@ -13,6 +13,7 @@
 
 local Util = require("./Util")
 local Elements = require("./Elements")
+local Fire = require("./Fire")
 local Agents = require("./Agents")
 local Env = require("./Environment")
 local Senses = require("./Senses")
@@ -48,6 +49,8 @@ Physical.QUALITIES = {
 	house = { color = rgb("#e0a267"), h = 3.5, mass = 5000, hard = 0.7, rough = 0.5, heat = 5 },
 	hollow = { color = rgb("#8d8270"), h = 1.8, mass = 5000, hard = 0.9, rough = 0.7, heat = 2 },
 	log = { color = rgb("#b07a4d"), h = 0.4, mass = 30, hard = 0.7, rough = 0.8, heat = -1 },
+	stick = { color = rgb("#9c7a55"), h = 0.1, mass = 0.3, hard = 0.6, rough = 0.7 },
+	brand = { color = rgb("#ff8a2a"), h = 0.15, mass = 0.3, hard = 0.6, rough = 0.7, heat = 40 },
 	stone = { color = rgb("#a8a8a8"), h = 0.3, mass = 25, hard = 1, rough = 0.7, heat = -2 },
 	stump = { color = rgb("#8f6a48"), h = 0.5, mass = 200, hard = 0.7, rough = 0.8, heat = -1 },
 	sprout = { color = rgb("#a5d96b"), h = 0.15, mass = 0.02, hard = 0.05, soft = 0.9, heat = 0 },
@@ -121,6 +124,12 @@ function Physical.sight(world, agent)
 						if cell.structure == "tree" and (cell.fruit or 0) > 0 then
 							entry.thing.spots = { c = seen(q("apple").color, light), n = cell.fruit }
 						end
+					end
+					if (cell.fire or 0) > 0 then
+						-- a flame gives its own light: its colour is not dimmed by the dark; it flickers
+						local s = Fire.strength(cell)
+						local flick = 0.85 + 0.15 * math.sin(world.tick * 1.7 + x * 3.1 + y * 5.3)
+						entry.glow = { c = { r2(1.0 * flick), r2(0.55 * flick), r2(0.15 * flick) }, h = r2(0.3 + 0.7 * s) }
 					end
 					if #cell.items > 0 then
 						entry.loose = {}
@@ -200,6 +209,13 @@ function Physical.hearing(world, agent)
 			end
 		end
 	end
+	for _, c in ipairs(Fire.crackles(world, agent.x, agent.y, 7)) do     -- fires crackle
+		if c.level > 0.005 then
+			local f, r = 0, 0
+			if c.dist > 0 then f, r = toBody(c.dx / c.dist, c.dy / c.dist) end
+			sounds[#sounds + 1] = { f = f, r = r, level = r2(c.level * mask), pitch = 0.8, length = 0.3, grain = 0.6 }
+		end
+	end
 	local wdx, wdy = env:windVector()
 	local wf, wr = 0, 0
 	if wdx ~= 0 or wdy ~= 0 then
@@ -233,7 +249,8 @@ function Physical.touch(world, agent)
 		if not cell then return end
 		local f, r = toBody(dx, dy)
 		local snowHeat = cell.snow > 0.1 and -8 * cell.snow or 0
-		local e = { f = f, r = r, ground = feel(cell.terrain, snowHeat, env) }
+		local fireHeat = (cell.fire or 0) > 0 and 40 * Fire.strength(cell) or 0
+		local e = { f = f, r = r, ground = feel(cell.terrain, snowHeat + fireHeat, env) }
 		e.ground.wet = r2(math.max(e.ground.wet, cell.moisture or 0))
 		if cell.structure then e.thing = feel(cell.structure, 0, env) end
 		if #cell.items > 0 then
@@ -272,7 +289,7 @@ function Physical.skin(world, agent)
 	local shade = Agents.shade(world, agent)
 	return {
 		air = r1(env.temperature),
-		felt = r1(env:feltTemperature(agent.wetness, sheltered, cover)),
+		felt = r1(env:feltTemperature(agent.wetness, sheltered, cover) + Fire.heatAt(world, agent.x, agent.y)),
 		wet = r2(agent.wetness),
 		rain = r2(env.rain * (1 - cover)),
 		snow = r2(env.snow * (1 - cover)),

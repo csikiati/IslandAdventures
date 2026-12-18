@@ -7,6 +7,7 @@
 
 local Util = require("./Util")
 local Elements = require("./Elements")
+local Fire = require("./Fire")
 
 local Env = {}
 Env.__index = Env
@@ -174,6 +175,7 @@ function Env:lightAt(world, x, y)
 	if emission > 0 then
 		light = math.max(light, emission * (0.75 + 0.25 * self.light))
 	end
+	light = math.max(light, Fire.lightAt(world, x, y))      -- firelight
 	if cell.snow > 0.15 then
 		light += 0.06 * cell.snow * self.light
 	end

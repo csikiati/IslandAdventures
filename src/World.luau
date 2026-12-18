@@ -14,6 +14,7 @@ local Events = require("./Events")
 local Environment = require("./Environment")
 local Agents = require("./Agents")
 local Physics = require("./Physics")
+local Fire = require("./Fire")
 local Senses = require("./Senses")
 local Actions = require("./Actions")
 
@@ -318,6 +319,7 @@ function World:step(n)
 			})
 		end
 		Physics.step(self)
+		Fire.step(self)
 		for _, id in ipairs(self.agentOrder) do
 			local agent = self.agents[id]
 			if agent and agent.alive then
@@ -427,6 +429,7 @@ function World:snapshot()
 		if cell.fruit ~= 0 then c.fruit = cell.fruit end
 		if cell.flooded then c.flooded = true end
 		if cell.spring then c.spring = true end
+		if cell.fire then c.fire = cell.fire end
 		if cell.work ~= 0 then c.work = cell.work end
 		if cell.polish ~= 0 then c.polish = cell.polish end
 		if cell.trample ~= 0 then c.trample = cell.trample end
@@ -503,6 +506,7 @@ function World.restore(snap)
 		cell.fruit = src.fruit or 0
 		cell.flooded = src.flooded
 		cell.spring = src.spring
+		cell.fire = src.fire
 		cell.work = src.work or 0
 		cell.polish = src.polish or 0
 		cell.trample = src.trample or 0
