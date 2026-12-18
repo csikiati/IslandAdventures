@@ -102,6 +102,7 @@ local BASE = {
 	log = { "#b07a4d", "#29451f" },
 	stick = { "#9c7a55", "#29451f" },
 	brand = { "#ff8a2a", "#29451f" },
+	fire = { "#ff7a1a", "#3a2a12" },      -- not an element: a burning cell, shown on the map
 	stone = { "#a8a8a8", "#29451f" },
 	stump = { "#8f6a48", "#29451f" },
 	sprout = { "#a5d96b", "#29451f" },
@@ -186,7 +187,9 @@ function Theme:reset()
 	local p = Theme.palettes[self.palette]
 	local kind = p.variant
 	self.colors = {}
-	for _, id in ipairs(Elements.list) do
+	local ids = table.clone(Elements.list)
+	ids[#ids + 1] = "fire"           -- a burning cell: not an element, but drawn on the map
+	for _, id in ipairs(ids) do
 		local pair = BASE[id] or { "#ff00ff", "#000000" }
 		local fg = hexToRgb(pair[1])
 		local bg = hexToRgb(pair[2])

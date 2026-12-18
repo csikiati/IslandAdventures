@@ -509,7 +509,7 @@ Authentication: `X-Operator: <token>`, `X-Session: <token>`, `Authorization: Bea
 
 The visualizer is assembled in pure Luau with no build step. `src/Web.luau` exposes:
 
-- `Web.emoji[id]` / `Web.icon(id)` - an emoji icon for each of the 22 elements (grass, water, dirt, rock, flower, tree, house, hollow, log, stone, stump, sprout, sapling, sculpture, scaffold, apple, seed, axe, chisel, knife, stick, brand), falling back to the element's ASCII glyph; a burning cell shows the fire icon.
+- `Web.emoji[id]` / `Web.icon(id)` - an emoji icon for each of the 22 elements (grass, water, dirt, rock, flower, tree, house, hollow, log, stone, stump, sprout, sapling, sculpture, scaffold, apple, seed, axe, chisel, knife, stick, brand), falling back to the element's ASCII glyph. A burning cell is not an element but the map draws it as one: `fire` (🔥, glyph `f`), listed last in the legend with the number of burning cells; a brand is 🪔.
 - `Web.data(world, info)` - builds the `/live/data` JSON payload without mutating the world. `info` supplies `paused`, `tickInterval`, `maxAgents`.
 - `Web.script()` / `Web.page()` - the inline JavaScript (an IIFE concatenation of `WebCore`, `WebBoard`, `WebInput`, `WebDom`, `WebUi`) and the full HTML document (`HEAD` + `WebStyle` + `BODY` + script + `TAIL`).
 

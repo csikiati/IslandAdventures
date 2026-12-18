@@ -13,6 +13,7 @@
 
 local Json = require("./Json")
 local Elements = require("./Elements")
+local Fire = require("./Fire")
 local Theme = require("./Theme")
 local WebStyle = require("./WebStyle")
 local WebCore = require("./WebCore")
@@ -31,7 +32,7 @@ Web.emoji = {
 	rock = "🪨", flower = "🌸", tree = "🌳", house = "🏠", hollow = "⛰️", log = "🪵",
 	stone = "🧱", stump = "🪵", sprout = "🌱", sapling = "🌲", sculpture = "🗿", scaffold = "🚧",
 	apple = "🍎", seed = "🌰", axe = "🪓", chisel = "⛏️", knife = "🔪",
-	stick = "🥢", brand = "🔥", fire = "🔥",
+	stick = "🥢", brand = "🪔", fire = "🔥",
 }
 
 function Web.icon(id)
@@ -85,6 +86,8 @@ local function themePublic(theme)
 		local color = theme:get(id)
 		elements[id] = { fg = Theme.hex(color.fg), bg = Theme.hex(color.bg) }
 	end
+	local fire = theme:get("fire")
+	elements.fire = { fg = Theme.hex(fire.fg), bg = Theme.hex(fire.bg) }
 	local agents = Json.array({})
 	local list = theme.agents or {}
 	for i = 1, #list do agents[i] = Theme.hex(list[i]) end
@@ -155,10 +158,16 @@ function Web.data(world, info)
 		}
 		order[i] = id
 	end
+	-- a burning cell is not an element, but the map and its legend show it as one
+	elements.fire = { name = "fire", glyph = "f", icon = Web.icon("fire"), layers = { "structure" } }
+	order[#order + 1] = "fire"
 
 	local palettes = Json.array(Theme.paletteNames())
 	local env = world.env:describe()
 	local counts = world:statistics()
+	local burning = 0
+	for _ in pairs(Fire.burning(world)) do burning += 1 end
+	counts.structures.fire = burning
 
 	return {
 		ok = true,
