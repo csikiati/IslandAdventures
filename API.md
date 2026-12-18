@@ -70,7 +70,7 @@ are elements, and a space is unseen. `sight.cells` has the same cells as data.
 | `drop` | 0 |  | `dir` (e.g. "south"), `item` (e.g. "log") | Put an item down in your cell or an adjacent cell. |
 | `use` | 2.5 |  | `dir` (e.g. "north"), `item` (e.g. "axe") | Use a tool from your hand on a neighbouring structure (chop, carve, cut), or use bare hands. |
 | `plant` | 1.5 |  | `dir` (e.g. "south") | Plant a seed in grass or soil, in your cell or an adjacent one. |
-| `eat` | 0.5 |  | `item` (e.g. "apple") | Eat an edible item from your hand (apple, seed). |
+| `eat` | 0.5 |  | `item` (e.g. "apple") | Eat an edible item from your hand (apple, seed); with empty hands, an apple within reach (lying here or beside you, or hanging on a tree beside you). |
 | `drink` | 0.5 |  | `dir` (e.g. "west") | Drink from water in your cell or an adjacent cell. |
 | `speak` | 1 | yes | `text` (e.g. "hello"), `volume` (e.g. "talk") | Speak aloud. Nearby agents hear it through the hearing sense; wind and weather change who hears you. |
 | `give` | 1 | yes | `item` (e.g. "apple"), `to` (e.g. "Bram") | Hand an item to an adjacent agent. |
@@ -100,6 +100,7 @@ you can do right now, including which direction and which item (`walk` and
 | `|` | chisel | item | tool (15 uses) |
 | `-` | knife | item | tool (12 uses) |
 | `H` | house | structure | shelter, light 0.65, needs 4 axe hits, beautiful |
+| `^` | hollow | structure | shelter |
 | `.` | bare soil | terrain | - |
 | `=` | log | item | - |
 | `0` | stone block | item | - |

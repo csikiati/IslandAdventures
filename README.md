@@ -305,7 +305,7 @@ src/
   Rng.luau              deterministic xorshift32 stream (save/load)
   Json.luau             deterministic JSON encoder/decoder (sorted keys, null marker)
   Config.luau           pure-Luau TOML-subset parser for world.toml
-  Elements.luau         registry of 19 elements (11 starting + 8 derived)
+  Elements.luau         registry of 20 elements (12 starting + 8 derived)
   Theme.luau            palettes, overrides, color math, ANSI codes
   Events.luau           bounded event log (speech, noise, growth, weather)
   Environment.luau      clock, day phases, seasons, weather, wind, light, temperature

@@ -98,6 +98,7 @@ local BASE = {
 	chisel = { "#b9c4cb", "#29451f" },
 	knife = { "#f2f5f7", "#29451f" },
 	house = { "#e0a267", "#5a3a22" },
+	hollow = { "#8d8270", "#3b352b" },
 	log = { "#b07a4d", "#29451f" },
 	stone = { "#a8a8a8", "#29451f" },
 	stump = { "#8f6a48", "#29451f" },

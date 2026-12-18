@@ -24,6 +24,7 @@ local TEMP_OFFSET = {
 	rock = -2,
 	snow = -8,
 	house = 5,
+	hollow = 2,
 	tree = -1,
 	grass = 0,
 	dirt = 0,

@@ -181,6 +181,8 @@ function Worldgen.scenarios.meadow(world)
 	Worldgen.clearArea(world, cx, cy, 6)
 	Worldgen.placeHouse(world, cx + 4, cy - 4)
 	Worldgen.scatterItems(world, cx, cy, 5)
+	Worldgen.connect(world)
+	Worldgen.springsAndHollows(world, 30, 60)
 end
 
 function Worldgen.scenarios.island(world)
@@ -307,6 +309,68 @@ function Worldgen.spawnAgents(world, count)
 		spawned[#spawned + 1] = agent
 	end
 	return spawned
+end
+
+-- (18 Dec 2026) Spread n of something over the meadow, each where it is farthest (in steps over the ground) from
+-- what is already there: springs far from any water, hollows far from any shelter. `isSource(cell)` marks what is
+-- already there, `place(cell)` puts one down. Only open grass outside the spawn clearing is used.
+local function spreadOut(world, n, isSource, place, keepClear)
+	local W, H = world.width, world.height
+	local cx, cy = center(world)
+	for _ = 1, n do
+		local dist, q, h = {}, {}, 1
+		for y = 1, H do
+			for x = 1, W do
+				if isSource(world:cell(x, y)) then
+					dist[(y - 1) * W + x] = 0
+					q[#q + 1] = { x, y }
+				end
+			end
+		end
+		while h <= #q do
+			local c = q[h]
+			h += 1
+			local dc = dist[(c[2] - 1) * W + c[1]]
+			for _, d in ipairs({ { 0, 1 }, { 1, 0 }, { 0, -1 }, { -1, 0 } }) do
+				local nx, ny = c[1] + d[1], c[2] + d[2]
+				local k = (ny - 1) * W + nx
+				if world:inside(nx, ny) and dist[k] == nil and world:isGround(nx, ny) then
+					dist[k] = dc + 1
+					q[#q + 1] = { nx, ny }
+				end
+			end
+		end
+		local best, bestD = nil, -1
+		for y = 2, H - 1 do
+			for x = 2, W - 1 do
+				local cell = world:cell(x, y)
+				local d = dist[(y - 1) * W + x]
+				if d and d > bestD and cell.terrain == "grass" and not cell.structure and #cell.items == 0
+					and math.max(math.abs(x - cx), math.abs(y - cy)) > 7
+					and (not keepClear or world:keepsGroundWhole(x, y)) then
+					best, bestD = cell, d + world.rng:float() * 0.5
+				end
+			end
+		end
+		if not best then return end
+		place(best)
+	end
+end
+
+-- About 30 small springs (never dry), and about 60 natural hollows to shelter in, spread over the meadow so that
+-- water and shelter are a few steps away from anywhere.
+function Worldgen.springsAndHollows(world, springs, hollows)
+	spreadOut(world, springs or 30, function(cell) return cell.terrain == "water" end, function(cell)
+		cell.terrain = "water"
+		cell.moisture = 1
+		cell.spring = true
+	end, true)
+	spreadOut(world, hollows or 30, function(cell)
+		return cell.structure ~= nil and (Elements.get(cell.structure).shelter or 0) > 0
+	end, function(cell)
+		cell.structure = "hollow"
+		cell.growth = 1
+	end, false)
 end
 
 -- (17 Dec 2026) Join every patch of ground to the largest one: a ford (bare soil) across water, a gap in a wood or

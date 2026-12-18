@@ -23,7 +23,8 @@ local WEATHER = {
 	snow = { light = 0.72, temp = -7.0, sun = 0.2 },
 }
 
-local SEASON_TEMP = { spring = 2, summer = 8, autumn = -2, winter = -12 }
+-- (18 Dec 2026) about 5 degrees milder in every season: winter nights near freezing, not far below it
+local SEASON_TEMP = { spring = 7, summer = 13, autumn = 3, winter = -7 }
 
 local SEASON_WEATHER = {
 	spring = { { "sunshine", 3 }, { "cloudy", 2 }, { "rain", 4 }, { "storm", 1 }, { "snow", 1 } },
@@ -179,13 +180,13 @@ function Env:lightAt(world, x, y)
 	return Util.clamp(light, 0, 1)
 end
 
-function Env:feltTemperature(wetness, sheltered)
+function Env:feltTemperature(wetness, sheltered, cover)
 	local t = self.temperature
 	if wetness > 0.25 then t -= 4 * wetness end
 	if sheltered then
 		t += 3
 	else
-		t -= 2 * self.windStrength
+		t -= 2 * self.windStrength * (1 - (cover or 0))
 	end
 	return t
 end

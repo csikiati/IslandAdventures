@@ -46,6 +46,7 @@ Physical.QUALITIES = {
 	chisel = { color = rgb("#b9c4cb"), h = 0.05, mass = 0.5, hard = 1, rough = 0.1, sharp = 1, heat = -2 },
 	knife = { color = rgb("#f2f5f7"), h = 0.03, mass = 0.3, hard = 1, rough = 0.1, sharp = 1, heat = -2 },
 	house = { color = rgb("#e0a267"), h = 3.5, mass = 5000, hard = 0.7, rough = 0.5, heat = 5 },
+	hollow = { color = rgb("#8d8270"), h = 1.8, mass = 5000, hard = 0.9, rough = 0.7, heat = 2 },
 	log = { color = rgb("#b07a4d"), h = 0.4, mass = 30, hard = 0.7, rough = 0.8, heat = -1 },
 	stone = { color = rgb("#a8a8a8"), h = 0.3, mass = 25, hard = 1, rough = 0.7, heat = -2 },
 	stump = { color = rgb("#8f6a48"), h = 0.5, mass = 200, hard = 0.7, rough = 0.8, heat = -1 },
@@ -110,7 +111,7 @@ function Physical.sight(world, agent)
 						local s = q(cell.structure)
 						local def = Elements.get(cell.structure)
 						local grown = (cell.growth or 1)
-						if cell.structure == "tree" or cell.structure == "house" or cell.structure == "rock" then grown = 1 end
+						if cell.structure == "tree" or cell.structure == "house" or cell.structure == "rock" or cell.structure == "hollow" then grown = 1 end
 						entry.thing = {
 							c = seen(s.color, light),
 							h = r2(s.h * math.max(grown, 0.2)),
@@ -267,15 +268,16 @@ end
 function Physical.skin(world, agent)
 	local env = world.env
 	local sheltered = Agents.sheltered(world, agent)
+	local cover = Agents.cover(world, agent)
 	local shade = Agents.shade(world, agent)
 	return {
 		air = r1(env.temperature),
-		felt = r1(env:feltTemperature(agent.wetness, sheltered)),
+		felt = r1(env:feltTemperature(agent.wetness, sheltered, cover)),
 		wet = r2(agent.wetness),
-		rain = r2(sheltered and 0 or env.rain),
-		snow = r2(sheltered and 0 or env.snow),
+		rain = r2(env.rain * (1 - cover)),
+		snow = r2(env.snow * (1 - cover)),
 		sun = r2(sheltered and 0 or env.sun * env.light * (1 - shade)),
-		wind = r2(sheltered and 0 or env.windStrength),
+		wind = r2(env.windStrength * (1 - cover)),
 		light = r2(env:lightAt(world, agent.x, agent.y)),
 	}
 end

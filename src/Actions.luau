@@ -75,6 +75,8 @@ end
 -- A physical body (ELEMER's) acts every few ticks, not once every few minutes as a body of words does: it pays a
 -- tenth of the effort for each act. Food, drink and rest give back what they give everyone.
 Actions.PHYSICAL_EFFORT = 0.1
+-- Soaked ground (moisture at least this) holds a puddle one can drink from.
+Actions.PUDDLE = 0.85
 
 local function spend(world, agent, cost)
 	if agent.profile == "physical" then cost *= Actions.PHYSICAL_EFFORT end
@@ -622,11 +624,33 @@ register("plant", {
 
 register("eat", {
 	cost = 0.5,
-	description = "Eat an edible item from your hand (apple, seed).",
+	description = "Eat an edible item from your hand (apple, seed); with empty hands, an apple within reach (lying here or beside you, or hanging on a tree beside you).",
 	params = { item = "apple" },
 	run = function(world, agent, data)
 		local item = arg(data, "item", "what", "value") or agent.hands[1]
-		if not item then return fail("you are not holding anything to eat") end
+		if not item then
+			-- (18 Dec 2026) empty hands: bite into an apple within reach, as one act
+			local found = nil
+			for _, d in ipairs({ { 0, 0 }, { 0, -1 }, { 1, 0 }, { 0, 1 }, { -1, 0 } }) do
+				local c = world:cell(agent.x + d[1], agent.y + d[2])
+				if c then
+					local at = table.find(c.items, "apple")
+					if at then found = function() table.remove(c.items, at) end break end
+					if c.structure == "tree" and (c.fruit or 0) > 0 then found = function() c.fruit -= 1 end break end
+				end
+			end
+			if not found then return fail("you are not holding anything to eat, and no apple is within reach") end
+			if not spend(world, agent, 0.5) then return fail("you are too tired to eat") end
+			found()
+			local def = Elements.get("apple")
+			agent.lastMeal = { item = "apple", flavor = def.taste and def.taste.flavor or "plain",
+				intensity = def.taste and def.taste.intensity or 0.5, tick = world.tick, effect = "sweet and filling" }
+			agent.energy = Util.clamp(agent.energy + 15, 0, 100)
+			agent.hydration = Util.clamp(agent.hydration + 5, 0, 100)
+			agent.comfort = Util.clamp(agent.comfort + 6, 0, 100)
+			emit(world, agent, "eat", { loud = 0.15, text = "crunches an apple" })
+			return succeed("you eat an apple within reach; it is sweet and filling")
+		end
 		if not Agents.hasItem(agent, item) then
 			return fail("you are not holding a " .. Elements.name(item) .. " (" .. holdingList(agent) .. ")")
 		end
@@ -680,8 +704,23 @@ register("drink", {
 				end
 			end
 		end
-		if not cell then return fail("there is no water within reach") end
+		-- (18 Dec 2026) after rain, soaked ground holds puddles: a smaller drink from where you stand
+		local puddle = nil
+		if not cell then
+			local here = world:cell(agent.x, agent.y)
+			if here and here.moisture >= Actions.PUDDLE and (here.terrain == "grass" or here.terrain == "dirt") then
+				puddle = here
+			end
+		end
+		if not cell and not puddle then return fail("there is no water within reach") end
 		if not spend(world, agent, 0.5) then return fail("you are too tired to drink") end
+		if puddle then
+			agent.hydration = Util.clamp(agent.hydration + 15, 0, 100)
+			puddle.moisture = math.max(0, puddle.moisture - 0.3)
+			agent.lastMeal = { item = "water", flavor = "fresh", intensity = 0.35, tick = world.tick, effect = "muddy but wet" }
+			emit(world, agent, "drink", { loud = 0.12, text = "drinks from a puddle" })
+			return succeed("you drink from a puddle; muddy but wet", { hydration = agent.hydration })
+		end
 		agent.hydration = Util.clamp(agent.hydration + 40, 0, 100)
 		agent.comfort = Util.clamp(agent.comfort + 2, 0, 100)
 		agent.lastMeal = {

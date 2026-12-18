@@ -134,6 +134,20 @@ function Agents.sheltered(world, agent)
 	return (Elements.get(cell.structure).shelter or 0) > 0
 end
 
+-- (18 Dec 2026) How much the body is out of the rain and wind: 1 in a shelter, 0.5 among trees (two or more
+-- around it), else 0.
+function Agents.cover(world, agent)
+	if Agents.sheltered(world, agent) then return 1 end
+	local trees = 0
+	for dy = -1, 1 do
+		for dx = -1, 1 do
+			local cell = world:cell(agent.x + dx, agent.y + dy)
+			if cell and cell.structure == "tree" then trees += 1 end
+		end
+	end
+	return trees >= 2 and 0.5 or 0
+end
+
 function Agents.shade(world, agent)
 	local best = 0
 	for dy = -1, 1 do
@@ -270,11 +284,13 @@ end
 function Agents.passive(world, agent)
 	local env = world.env
 	local sheltered = Agents.sheltered(world, agent)
+	local cover = Agents.cover(world, agent)
 
-	-- Wetness from rain and snow, drying in shelter and sunshine.
-	local exposure = sheltered and 0 or 1
+	-- Wetness from rain and snow, drying in shelter and sunshine (and, 18 Dec 2026, faster whenever it is not
+	-- raining or snowing: before, a soaked body stayed damp for a world day).
+	local exposure = 1 - cover
 	local wetGain = env.rain * 0.012 * exposure + env.snow * 0.006 * exposure
-	local dryRate = 0.003 + (sheltered and 0.02 or 0) + env.sun * 0.006
+	local dryRate = 0.003 + 0.02 * cover + env.sun * 0.006 + ((env.rain == 0 and env.snow == 0) and 0.007 or 0)
 	agent.wetness = Util.clamp(agent.wetness + wetGain - dryRate, 0, 1)
 
 	agent.energy = Util.clamp(agent.energy - 0.02, 0, 100)
@@ -284,7 +300,7 @@ function Agents.passive(world, agent)
 	local target = Agents.comfortTarget(world, agent)
 	agent.comfort = Util.clamp(agent.comfort + (target - agent.comfort) * 0.08, 0, 100)
 
-	local felt = env:feltTemperature(agent.wetness, sheltered)
+	local felt = env:feltTemperature(agent.wetness, sheltered, cover)
 	agent.warmth = Util.clamp((felt + 10) / 30, 0, 1)
 
 	if agent.profile == "physical" then
@@ -296,8 +312,8 @@ function Agents.passive(world, agent)
 			agent.health -= 0.05
 		elseif agent.energy <= 0 then
 			agent.health -= 0.02
-		elseif agent.hydration > 50 and agent.energy > 50 and agent.warmth > 0.4 then
-			agent.health += 0.02
+		elseif agent.hydration > 30 and agent.energy > 30 and agent.warmth > 0.3 then
+			agent.health += 0.06       -- (18 Dec 2026) mends three times as fast, whenever its needs are met
 		end
 	elseif agent.comfort < 12 then
 		agent.health -= 0.05

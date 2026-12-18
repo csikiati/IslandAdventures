@@ -80,7 +80,7 @@ end
 test("element registry is internally consistent", function()
 	local problems = Elements.validate()
 	eq(#problems, 0, "registry problems: " .. table.concat(problems, "; "))
-	eq(#Elements.startingIds, 11, "starting element count")
+	eq(#Elements.startingIds, 12, "starting element count (the hollow joined on 18 Dec 2026)")
 	for _, id in ipairs(Elements.startingIds) do
 		truthy(Elements.get(id), "missing " .. id)
 	end
@@ -1555,6 +1555,42 @@ test("map: a cell that joins two pieces is not closed; things never spill into w
 	for y = 1, world.height do
 		if y ~= 5 then eq(#world:cell(5, y).items, 0, "nothing lands in the water at row " .. y) end
 	end
+end)
+test("living: springs, hollows, puddles, cover, eating within reach (18 Dec 2026)", function()
+	local w = World.new({ seed = 2 })
+	Worldgen.generate(w, "meadow", false)
+	local springs, hollows = 0, 0
+	for _, cell in ipairs(w.cells) do
+		if cell.spring then springs += 1 end
+		if cell.structure == "hollow" then hollows += 1 end
+	end
+	eq(springs, 30, "thirty springs")
+	eq(hollows, 60, "sixty hollows")
+	local back = World.restore(Json.decode(Json.encode(w:snapshot())))
+	local kept = 0
+	for _, cell in ipairs(back.cells) do if cell.spring then kept += 1 end end
+	eq(kept, 30, "springs survive a snapshot")
+
+	local world = blankWorld(10)
+	local body = world:spawnAgent({ name = "P", x = 5, y = 5, profile = "physical" })
+	body.hydration = 10
+	falsy(world:command(body.id, "drink", {}).ok, "no water, dry ground: nothing to drink")
+	world:cell(5, 5).moisture = 0.95
+	truthy(world:command(body.id, "drink", {}).ok, "a puddle after rain")
+	eq(body.hydration, 25)
+	eq(Agents.cover(world, body), 0)
+	world:cell(4, 4).structure = "tree"
+	world:cell(6, 4).structure = "tree"
+	eq(Agents.cover(world, body), 0.5, "among trees, half out of the rain")
+	world:cell(5, 5).structure = "hollow"
+	eq(Agents.cover(world, body), 1, "in a hollow, out of it")
+	world:cell(5, 4).structure = "tree"
+	world:cell(5, 4).fruit = 2
+	body.energy = 50
+	truthy(world:command(body.id, "eat", {}).ok, "an apple hanging beside the body, eaten in one act")
+	eq(world:cell(5, 4).fruit, 1)
+	world:cell(5, 4).fruit = 0
+	falsy(world:command(body.id, "eat", {}).ok, "nothing within reach")
 end)
 --------------------------------------------------------------------------------
 

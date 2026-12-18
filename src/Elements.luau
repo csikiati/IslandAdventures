@@ -53,7 +53,7 @@ local function def(spec, derived)
 end
 
 --------------------------------------------------------------------------------
--- The eleven starting elements
+-- The starting elements (eleven, and the hollow since 18 Dec 2026)
 --------------------------------------------------------------------------------
 
 def({
@@ -227,6 +227,22 @@ def({
 	tags = { "building", "shelter", "warm", "beauty" },
 	touch = { texture = "timber", temperature = "warm" },
 	description = "A snug timber house. Stand inside for shelter, warmth and lamplight. Two agents must build it.",
+})
+
+-- (18 Dec 2026) Natural shelter, scattered over the meadow: nobody builds it, anyone can step in.
+def({
+	id = "hollow",
+	name = "hollow",
+	glyph = "^",
+	kind = "structure",
+	layers = { "structure" },
+	walkable = true,
+	opaque = false,
+	hardness = 5,
+	shelter = 1,
+	tags = { "shelter", "natural" },
+	touch = { texture = "rough", temperature = "cool" },
+	description = "A hollow under an overhang of rock, half grown over: room for one, out of the rain and wind.",
 })
 
 --------------------------------------------------------------------------------

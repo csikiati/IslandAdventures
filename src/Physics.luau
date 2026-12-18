@@ -194,7 +194,9 @@ function Physics.step(world)
 			end
 			-- (17 Dec 2026) flood water goes back in dry weather: before, lakes only grew (the meadow lost about 600
 			-- cells of ground every 30000 ticks, and over a long life drowned into strips and islands)
-			if cell.flooded and sun > 0.3 and rng:chance(Physics.FLOOD_RECEDES)
+			if cell.spring then
+				-- a spring never dries up
+			elseif cell.flooded and sun > 0.3 and rng:chance(Physics.FLOOD_RECEDES)
 				and not world:agentAt(x, y) and Physics.touchesGround(world, x, y) then
 				cell.terrain = "grass"
 				cell.moisture = 0.8

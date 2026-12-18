@@ -28,7 +28,7 @@ local Web = {}
 -- ASCII glyphs as the terminal renderer.
 Web.emoji = {
 	grass = "🌿", water = "🌊", dirt = "🟫",
-	rock = "🪨", flower = "🌸", tree = "🌳", house = "🏠", log = "🪵",
+	rock = "🪨", flower = "🌸", tree = "🌳", house = "🏠", hollow = "⛰️", log = "🪵",
 	stone = "🧱", stump = "🪵", sprout = "🌱", sapling = "🌲", sculpture = "🗿", scaffold = "🚧",
 	apple = "🍎", seed = "🌰", axe = "🪓", chisel = "⛏️", knife = "🔪",
 }

@@ -425,6 +425,8 @@ function World:snapshot()
 		if cell.growth ~= 0 then c.growth = cell.growth end
 		if cell.variant then c.variant = cell.variant end
 		if cell.fruit ~= 0 then c.fruit = cell.fruit end
+		if cell.flooded then c.flooded = true end
+		if cell.spring then c.spring = true end
 		if cell.work ~= 0 then c.work = cell.work end
 		if cell.polish ~= 0 then c.polish = cell.polish end
 		if cell.trample ~= 0 then c.trample = cell.trample end
@@ -499,6 +501,8 @@ function World.restore(snap)
 		cell.growth = src.growth or 0
 		cell.variant = src.variant
 		cell.fruit = src.fruit or 0
+		cell.flooded = src.flooded
+		cell.spring = src.spring
 		cell.work = src.work or 0
 		cell.polish = src.polish or 0
 		cell.trample = src.trample or 0
