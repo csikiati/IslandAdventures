@@ -52,7 +52,7 @@ const WEATHERS = [
   { id: 'snow', label: 'Snow', icon: '❄️' },
 ];
 const PHASE_ICONS = { dawn: '🌅', day: '☀️', dusk: '🌇', night: '🌙' };
-const KIND_ICONS = { move: '🚶', speak: '💬', weather: '🌦️', break: '💥', death: '💀', damage: '💢', build: '🏗️', lift: '🪨', growth: '🌱', grow: '🌱', decay: '🍂', house: '🏠', eat: '🍎', drink: '💧', drop: '📦', take: '✋', craft: '🔨' };
+const KIND_ICONS = { fire: '🔥', move: '🚶', speak: '💬', weather: '🌦️', break: '💥', death: '💀', damage: '💢', build: '🏗️', lift: '🪨', growth: '🌱', grow: '🌱', decay: '🍂', house: '🏠', eat: '🍎', drink: '💧', drop: '📦', take: '✋', craft: '🔨' };
 const STATUS_CLASS = { rested: 'good', comfortable: 'good', uneasy: 'warn', distressed: 'bad', miserable: 'bad', failing: 'bad' };
 const TERRAIN_CHAR = { g: 'grass', w: 'water', d: 'dirt' };
 const FALLBACK_EL = {
@@ -76,7 +76,20 @@ let lastEventsHtml = '';
 let lastInspectorHtml = '';
 let lastLegendSig = '';
 let lastPaletteSig = '';
-const ui = { mode: 'emoji', picked: null, selectedAgent: null, hoverAgent: null };
+const ui = { mode: 'emoji', picked: null, selectedAgent: null, hoverAgent: null, evWho: '', evKind: '', evHeld: false };
+// The page's own event history (by seq), longer than one poll's, so a filter still finds an inhabitant's events.
+const eventLog = new Map();
+const EVENT_LOG_MAX = 1500;
+let eventLogLast = -1;
+function absorbEvents(events) {
+  for (const ev of events) {
+    const seq = num(ev.seq, NaN);
+    if (!Number.isFinite(seq)) continue;
+    if (seq + 400 < eventLogLast) { eventLog.clear(); eventLogLast = -1; }   // a different (reloaded) world
+    if (seq > eventLogLast) { eventLog.set(seq, ev); eventLogLast = seq; }
+  }
+  while (eventLog.size > EVENT_LOG_MAX) eventLog.delete(eventLog.keys().next().value);
+}
 // Recent agent moves: id -> { fx, fy, tx, ty, start } (cells and timestamp).
 // Lets the board glide tokens between cells and draw fading movement trails.
 const agentMoves = new Map();

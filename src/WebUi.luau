@@ -28,6 +28,7 @@ function setLoading(text) {
 function clearSidebar() {
   state = null;
   agentMoves.clear();
+  eventLog.clear(); eventLogLast = -1;
   lastAgentsHtml = ''; lastEventsHtml = ''; lastInspectorHtml = ''; lastLegendSig = ''; lastPaletteSig = '';
   pendingColor = null;
   const set = (id, html) => { const el = $(id); if (el) el.innerHTML = html; };
@@ -295,6 +296,16 @@ function bindUi() {
     if (ui.hoverAgent) { ui.hoverAgent = null; requestDraw(); }
   });
 
+  $('evWho').addEventListener('change', (ev) => { ui.evWho = ev.target.value; lastEventsHtml = ''; renderEvents(); });
+  $('evKind').addEventListener('change', (ev) => { ui.evKind = ev.target.value; lastEventsHtml = ''; renderEvents(); });
+  $('evPause').addEventListener('click', (ev) => {
+    ui.evHeld = !ui.evHeld;
+    ev.currentTarget.classList.toggle('on', ui.evHeld);
+    ev.currentTarget.textContent = ui.evHeld ? '▶' : '⏸';
+    ev.currentTarget.title = ui.evHeld ? 'Let the list run again' : 'Hold the list still (events keep being collected)';
+    lastEventsHtml = '';
+    renderEvents();
+  });
   $('eventsList').addEventListener('click', (ev) => {
     const el = ev.target.closest ? ev.target.closest('.ev') : null;
     if (!el || !state) return;

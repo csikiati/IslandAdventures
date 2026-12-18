@@ -40,7 +40,7 @@ function Web.icon(id)
 end
 
 local TERRAIN_CHAR = { grass = "g", water = "w", dirt = "d" }
-local EVENT_KEYS = { "kind", "tick", "x", "y", "text", "agent", "volume", "loud", "range", "item", "target", "name", "by", "action" }
+local EVENT_KEYS = { "seq", "kind", "tick", "x", "y", "text", "agent", "volume", "loud", "range", "item", "target", "name", "by", "action" }
 
 local function publicEvent(ev)
 	local out = {}
@@ -140,7 +140,7 @@ function Web.data(world, info)
 	end
 
 	local events = Json.array({})
-	for _, ev in ipairs(world.events:recent(48)) do
+	for _, ev in ipairs(world.events:recent(200)) do        -- the page keeps its own longer history (by seq)
 		events[#events + 1] = publicEvent(ev)
 	end
 
@@ -317,6 +317,11 @@ local BODY = [====[
 
     <section class="panel">
       <div class="panel-head"><h2>Events</h2><span class="muted" id="eventCount"></span></div>
+      <div class="ev-filters">
+        <select id="evWho" aria-label="Show events of"><option value="">Everyone</option></select>
+        <select id="evKind" aria-label="Show events of kind"><option value="">All events</option></select>
+        <button type="button" class="ev-pause" id="evPause" title="Hold the list still (events keep being collected)">⏸</button>
+      </div>
       <div class="events" id="eventsList"><p class="empty">Nothing has happened yet.</p></div>
     </section>
 

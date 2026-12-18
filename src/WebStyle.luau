@@ -125,6 +125,10 @@ h1{font-size:22px;line-height:1.1;margin:0;letter-spacing:.2px;display:flex;alig
 .hands{font-size:11.5px;color:#c5d2e0;display:flex;flex-wrap:wrap;gap:3px 8px}
 .hands.empty{color:var(--muted);font-style:italic}
 .empty{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.ev-filters{display:flex;gap:6px;margin-bottom:8px;align-items:center}
+.ev-filters select{flex:1;min-width:0;background:#0b1420;border:1px solid var(--panel-line);border-radius:9px;padding:5px 6px;font-size:12px;color:#e7eff8;outline:none}
+.ev-pause{flex:none;background:#0b1420;border:1px solid var(--panel-line);border-radius:9px;padding:4px 8px;font-size:12px;cursor:pointer}
+.ev-pause.on{background:#3a2a12;border-color:#ff9a3a}
 .events{display:flex;flex-direction:column;gap:3px;max-height:232px;overflow-y:auto;padding-right:2px;scrollbar-width:thin}
 .ev{display:flex;align-items:flex-start;gap:7px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:5px 6px;color:#d9e3ee;font-size:12px;line-height:1.4}
 .ev:hover{background:rgba(255,255,255,.06)}

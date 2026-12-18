@@ -128,22 +128,63 @@ function renderInspector() {
   if (html !== lastInspectorHtml) { box.innerHTML = html; lastInspectorHtml = html; }
 }
 
+function fillEventFilters(all) {
+  // who: every inhabitant seen in the history or living now, and "the world" (events nobody did)
+  const who = $('evWho'), what = $('evKind');
+  if (who) {
+    const names = new Map();
+    for (const a of state.agents) names.set(a.id, a.name);
+    for (const ev of all) if (ev.agent && !names.has(ev.agent)) names.set(ev.agent, ev.agent);
+    const opts = [['', 'Everyone'], ['~', 'The world (no one)']].concat(
+      Array.from(names.entries()).sort((a, b) => String(a[1]).localeCompare(String(b[1]))));
+    const sig = opts.map((o) => o[0] + ':' + o[1]).join('|');
+    if (who.dataset.sig !== sig) {
+      who.dataset.sig = sig;
+      who.innerHTML = opts.map((o) => '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>').join('');
+      who.value = ui.evWho;
+      if (who.value !== ui.evWho) ui.evWho = who.value;
+    }
+  }
+  if (what) {
+    const kinds = Array.from(new Set(all.map((ev) => String(ev.kind || 'event')))).sort();
+    if (ui.evKind && kinds.indexOf(ui.evKind) < 0) kinds.push(ui.evKind);
+    const sig = kinds.join('|');
+    if (what.dataset.sig !== sig) {
+      what.dataset.sig = sig;
+      what.innerHTML = '<option value="">All events</option>' +
+        kinds.map((k) => '<option value="' + esc(k) + '">' + esc(kindIcon(k) + ' ' + k) + '</option>').join('');
+      what.value = ui.evKind;
+    }
+  }
+}
+
 function renderEvents() {
   const box = $('eventsList');
   if (!box) return;
+  if (state) absorbEvents(state.events);
+  if (ui.evHeld) return;            // held still: keep collecting, do not redraw
   let html;
   let count = 0;
-  if (!state || !state.events.length) {
-    html = '<p class="empty">Nothing has happened yet.</p>';
+  const all = Array.from(eventLog.values());
+  if (state) fillEventFilters(all);
+  const shown = all.filter((ev) => {
+    if (ui.evKind && String(ev.kind || 'event') !== ui.evKind) return false;
+    if (ui.evWho === '~') return !ev.agent;
+    if (ui.evWho) return ev.agent === ui.evWho;
+    return true;
+  });
+  if (!state || !shown.length) {
+    html = '<p class="empty">' + (all.length ? 'No such events in the last ' + all.length + '.' : 'Nothing has happened yet.') + '</p>';
   } else {
-    const list = state.events.slice().reverse().slice(0, 30);
-    count = state.events.length;
+    const list = shown.slice().reverse().slice(0, (ui.evWho || ui.evKind) ? 80 : 30);
+    count = shown.length;
     html = list.map((ev) => {
       const kind = String(ev.kind || 'event').replace(/[^a-z0-9_-]/gi, '') || 'event';
       const x = clamp(Math.round(num(ev.x, 1)), 1, state.width), y = clamp(Math.round(num(ev.y, 1)), 1, state.height);
       let text = String(ev.text == null ? '' : ev.text);
       const actor = (ev.agent && state.agentById.has(ev.agent)) ? state.agentById.get(ev.agent).name : '';
       if (ev.kind === 'speak' && actor) text = actor + ': ' + text;
+      else if (actor && text && text.indexOf(actor) < 0) text = actor + ' ' + text;
       if (!text) {
         const who = actor || 'someone';
         if (ev.kind === 'move') text = who + ' moves to (' + x + ', ' + y + ')';
@@ -155,7 +196,7 @@ function renderEvents() {
     }).join('');
   }
   const ec = $('eventCount');
-  if (ec) ec.textContent = count ? count + ' recent' : '';
+  if (ec) ec.textContent = count ? ((ui.evWho || ui.evKind) ? count + ' of ' + all.length : count + ' recent') : '';
   if (html !== lastEventsHtml) { box.innerHTML = html; lastEventsHtml = html; }
 }
 
