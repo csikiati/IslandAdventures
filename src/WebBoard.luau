@@ -407,7 +407,7 @@ function drawBoard() {
     }
   }
 
-  // 5. Night dimming and warm house lamplight.
+  // 5. Night dimming, and the warm light of houses and fires (a fire lights the dark as far as a house: 4 cells).
   const lightNow = clamp(num(state.time.light, 1), 0, 1);
   const dark = clamp((0.56 - lightNow) * 0.98, 0, 0.58);
   if (dark > 0.004) {
@@ -416,16 +416,25 @@ function drawBoard() {
     const strength = clamp(dark / 0.45, 0, 1.3);
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
+    const now = performance.now() / 1000;
     for (const rec of state.records) {
-      if (rec.s !== 'house') continue;
+      if (rec.s !== 'house' && rec.s !== 'fire') continue;
       const x = rec.i % W + 1, y = Math.floor(rec.i / W) + 1;
       if (x < x0 - 5 || x > x1 + 5 || y < y0 - 5 || y > y1 + 5) continue;
       const gx = ox + (x - 0.5) * cpx, gy = oy + (y - 0.5) * cpx;
       const rad = cpx * 4.4;
       const grad = ctx.createRadialGradient(gx, gy, cpx * 0.1, gx, gy, rad);
-      grad.addColorStop(0, 'rgba(255,205,110,' + (0.34 * strength).toFixed(3) + ')');
-      grad.addColorStop(0.45, 'rgba(255,180,80,' + (0.12 * strength).toFixed(3) + ')');
-      grad.addColorStop(1, 'rgba(255,170,60,0)');
+      if (rec.s === 'fire') {
+        // the same reach as a house, a little more orange, and it flickers
+        const f = 0.85 + 0.15 * Math.sin(now * 7.3 + rec.i * 1.7) * Math.sin(now * 3.1 + rec.i);
+        grad.addColorStop(0, 'rgba(255,170,70,' + (0.38 * strength * f).toFixed(3) + ')');
+        grad.addColorStop(0.45, 'rgba(255,130,40,' + (0.14 * strength * f).toFixed(3) + ')');
+        grad.addColorStop(1, 'rgba(255,110,30,0)');
+      } else {
+        grad.addColorStop(0, 'rgba(255,205,110,' + (0.34 * strength).toFixed(3) + ')');
+        grad.addColorStop(0.45, 'rgba(255,180,80,' + (0.12 * strength).toFixed(3) + ')');
+        grad.addColorStop(1, 'rgba(255,170,60,0)');
+      }
       ctx.fillStyle = grad;
       ctx.fillRect(gx - rad, gy - rad, rad * 2, rad * 2);
     }
