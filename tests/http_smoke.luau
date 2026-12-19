@@ -120,7 +120,7 @@ local savedHash = stateBody.hash
 
 local liveDataRes, liveData = request("GET", "/live/data", { headers = op })
 check(liveDataRes.statusCode == 200 and liveData.ok == true, "GET /live/data works for the operator")
-check(#liveData.terrain == 10000 and #liveData.order == #require("../src/Elements").list, "live payload carries the 100x100 terrain and every element")
+check(#liveData.terrain == 10000 and #liveData.order == #require("../src/Elements").list + 1, "live payload carries the 100x100 terrain and every element (and fire, shown as one)")
 check(#liveData.agents == 3 and liveData.agents[1].name ~= nil, "live payload lists the inhabitants")
 check(liveData.theme.elements.grass.fg ~= nil and liveData.elements.tree.icon ~= nil, "live payload carries resolved colors and icons")
 check(type(liveData.paused) == "boolean" and type(liveData.tickInterval) == "number" and liveData.time.weather.kind ~= nil, "live payload carries operator and environment state")
