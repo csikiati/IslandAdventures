@@ -1591,6 +1591,7 @@ test("living: springs, hollows, puddles, cover, eating within reach (18 Dec 2026
 	truthy(world:command(body.id, "eat", {}).ok, "an apple hanging beside the body, eaten in one act")
 	eq(world:cell(5, 4).fruit, 1)
 	Agents.handAdd(body, "stick")
+	body.stomach = 0
 	truthy(world:command(body.id, "eat", {}).ok, "a stick in hand does not stop it biting the apple beside it")
 	eq(world:cell(5, 4).fruit, 0)
 	falsy(world:command(body.id, "eat", {}).ok, "nothing within reach")
@@ -1656,6 +1657,26 @@ test("warmth a body makes: moving, company, a hollow to rest in (18 Dec 2026)", 
 	world:cell(b.x, b.y).structure = "hollow"
 	truthy(world:command(b.id, "rest", {}).ok)
 	truthy(Agents.bodyHeat(world, b) >= 6.4, "resting in a hollow, beside another body")
+end)
+test("a stomach of fixed size and a slow reserve (19 Dec 2026)", function()
+	local world = blankWorld(14)
+	local body = world:spawnAgent({ name = "P", x = 5, y = 5, profile = "physical" })
+	local talker = world:spawnAgent({ name = "W", x = 9, y = 9 })
+	body.stomach, body.reserve = 0, 0
+	eq(Agents.hunger(body), 1, "an empty stomach and no reserve: hungry")
+	for i = 1, 3 do body.hands = { "apple" }; truthy(world:command(body.id, "eat", {}).ok, "apple " .. i) end
+	truthy(body.stomach > 1, "three apples fill it")
+	body.hands = { "apple" }
+	local r = world:command(body.id, "eat", {})
+	falsy(r.ok, "a fourth is refused"); truthy(string.find(r.message or r.error or "", "too full"))
+	talker.hands = { "apple" }
+	truthy(world:command(talker.id, "eat", {}).ok, "a body of words has no such stomach")
+	world:step(600)
+	truthy(body.stomach < 0.6 and body.reserve > 0.15, "digested, half laid by")
+	truthy(Agents.hunger(body) < 1 - body.stomach, "a reserve softens hunger")
+	world:step(3000)
+	eq(body.stomach, 0)
+	truthy(body.reserve > 0 and body.reserve < 0.4, "and the reserve is slowly burned")
 end)
 --------------------------------------------------------------------------------
 

@@ -677,8 +677,10 @@ register("eat", {
 				end
 			end
 			if not found then return fail("you are not holding anything to eat, and no apple is within reach") end
+			if not Agents.hasRoomFor(agent, "apple") then return fail("you are too full to eat") end
 			if not spend(world, agent, 0.5) then return fail("you are too tired to eat") end
 			found()
+			Agents.swallow(agent, "apple")
 			local def = Elements.get("apple")
 			agent.lastMeal = { item = "apple", flavor = def.taste and def.taste.flavor or "plain",
 				intensity = def.taste and def.taste.intensity or 0.5, tick = world.tick, effect = "sweet and filling" }
@@ -695,8 +697,10 @@ register("eat", {
 		if not def.edible then
 			return fail("the " .. Elements.name(item) .. " is not edible")
 		end
+		if not Agents.hasRoomFor(agent, item) then return fail("you are too full to eat") end
 		if not spend(world, agent, 0.5) then return fail("you are too tired to eat") end
 		Agents.handRemove(agent, item)
+		Agents.swallow(agent, item)
 		agent.lastMeal = {
 			item = item,
 			flavor = def.taste and def.taste.flavor or "plain",

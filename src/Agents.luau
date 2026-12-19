@@ -24,6 +24,8 @@ function Agents.new(id, opts)
 		facing = opts.facing or "south",
 		energy = 100,
 		hydration = 100,
+		stomach = 0.6,                -- (19 Dec 2026) how full the stomach is (0..1), and the body's slow reserve
+		reserve = 0.5,
 		comfort = 70,
 		health = 100,
 		wetness = 0,
@@ -167,6 +169,37 @@ function Agents.bodyHeat(world, agent)
 		heat += 4
 	end
 	return heat
+end
+
+-- (19 Dec 2026) A stomach of fixed size, and a slow reserve. A physical body cannot eat more than its stomach holds
+-- (Eat is refused: "too full"); what it holds is digested in about 1200 ticks (two world days), half of it laid by
+-- in the reserve (at most 1), which the body slowly burns (in 9000 ticks from full). Hunger is the empty stomach,
+-- softened by a good reserve (see Agents.hunger).
+Agents.BULK = { apple = 0.35, seed = 0.08 }
+Agents.STOMACH_ROOM = 1.15        -- a meal is refused if it would fill the stomach beyond this
+Agents.DIGEST = 1 / 1200
+Agents.RESERVE_KEEPS = 0.5
+Agents.RESERVE_BURNS = 1 / 9000
+
+function Agents.hasRoomFor(agent, item)
+	if agent.profile ~= "physical" then return true end
+	return (agent.stomach or 0) + (Agents.BULK[item] or 0.1) <= Agents.STOMACH_ROOM
+end
+
+function Agents.swallow(agent, item)
+	if agent.profile ~= "physical" then return end
+	agent.stomach = math.min(Agents.STOMACH_ROOM, (agent.stomach or 0) + (Agents.BULK[item] or 0.1))
+end
+
+function Agents.digest(agent)
+	local d = math.min(agent.stomach or 0, Agents.DIGEST)
+	agent.stomach = (agent.stomach or 0) - d
+	agent.reserve = Util.clamp((agent.reserve or 0) + d * Agents.RESERVE_KEEPS - Agents.RESERVE_BURNS, 0, 1)
+end
+
+-- 0..1: an empty stomach is hunger; a full reserve halves it.
+function Agents.hunger(agent)
+	return Util.clamp((1 - math.min(1, agent.stomach or 0)) * (1 - 0.5 * (agent.reserve or 0)), 0, 1)
 end
 
 function Agents.shade(world, agent)
@@ -318,6 +351,7 @@ function Agents.passive(world, agent)
 
 	agent.energy = Util.clamp(agent.energy - 0.02, 0, 100)
 	agent.hydration = Util.clamp(agent.hydration - 0.035, 0, 100)
+	if agent.profile == "physical" then Agents.digest(agent) end
 
 	agent.factors = Agents.comfortFactors(world, agent)
 	local target = Agents.comfortTarget(world, agent)
@@ -409,6 +443,8 @@ function Agents.toTable(agent)
 		facing = agent.facing,
 		energy = agent.energy,
 		hydration = agent.hydration,
+		stomach = agent.stomach,
+		reserve = agent.reserve,
 		comfort = agent.comfort,
 		health = agent.health,
 		wetness = agent.wetness,
@@ -457,6 +493,8 @@ function Agents.fromTable(tbl)
 	agent.wander = tbl.wander == true
 	agent.roamIn = tbl.roamIn or 0
 	agent.profile = tbl.profile == "physical" and "physical" or "words"
+	agent.stomach = tbl.stomach or 0.6
+	agent.reserve = tbl.reserve or 0.5
 	agent.lastOk = tbl.lastOk
 	agent.lastOkTick = tbl.lastOkTick
 	return agent
