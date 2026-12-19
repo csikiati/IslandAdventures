@@ -182,7 +182,7 @@ function Worldgen.scenarios.meadow(world)
 	Worldgen.placeHouse(world, cx + 4, cy - 4)
 	Worldgen.scatterItems(world, cx, cy, 5)
 	Worldgen.connect(world)
-	Worldgen.springsAndHollows(world, 30, 60)
+	Worldgen.springsAndHollows(world, 60, 60)   -- (19 Dec 2026) 60 springs: water in sight from most places
 end
 
 function Worldgen.scenarios.island(world)

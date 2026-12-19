@@ -438,7 +438,7 @@ Deterministic; all randomness comes from the world RNG after it is seeded with `
 After a scenario is built *(Dec 2026)*: `Worldgen.connect` joins every patch of ground (4-connected) to the largest
 one along the cheapest way (a 0-1 search: crossing ground costs 0, opening a cell 1): water becomes `dirt` (a ford,
 moisture 0.9), a blocking structure is removed. It also runs when a saved world is resumed. Then, in the meadow,
-`Worldgen.springsAndHollows(world, 30, 60)` places 30 springs and 60 hollows one at a time, each on open grass
+`Worldgen.springsAndHollows(world, 60, 60)` places 60 springs (30 until 19 Dec 2026) and 60 hollows one at a time, each on open grass
 outside the spawn clearing where the walking distance to existing water (or shelter) is greatest; a spring only
 where `keepsGroundWhole` allows. Water is then a median 6 steps from any ground cell (90% within 12), shelter 7
 (90% within 12); before, water was a median 14 steps away (up to 60) and the house was the only shelter.

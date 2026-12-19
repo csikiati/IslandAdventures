@@ -1565,12 +1565,12 @@ test("living: springs, hollows, puddles, cover, eating within reach (18 Dec 2026
 		if cell.spring then springs += 1 end
 		if cell.structure == "hollow" then hollows += 1 end
 	end
-	eq(springs, 30, "thirty springs")
+	eq(springs, 60, "sixty springs")
 	eq(hollows, 60, "sixty hollows")
 	local back = World.restore(Json.decode(Json.encode(w:snapshot())))
 	local kept = 0
 	for _, cell in ipairs(back.cells) do if cell.spring then kept += 1 end end
-	eq(kept, 30, "springs survive a snapshot")
+	eq(kept, 60, "springs survive a snapshot")
 
 	local world = blankWorld(10)
 	local body = world:spawnAgent({ name = "P", x = 5, y = 5, profile = "physical" })
