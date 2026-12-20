@@ -184,20 +184,22 @@ Agents.RESERVE_BURNS = 1 / 9000
 
 -- (20 Dec 2026) Water goes into the stomach too. A drink (0.3 of the stomach; a puddle's sip 0.12) is taken up
 -- into the body from there, quickly (a drink in about 100 ticks) while the body is short of water, and only as fast as
--- the body loses water once it is full: a well-watered body's drink stays in the stomach. A drink is refused when food
--- and water together would fill the stomach beyond DRINK_ROOM (water fills the gaps food leaves, so this is more than
--- the room for food); a meal is refused when food and half the water would fill it beyond STOMACH_ROOM.
+-- the body loses water once it is full: a well-watered body's drink stays in the stomach, and passes on only slowly
+-- (WATER_PASSES: a drink in about 600 ticks). A drink is refused when food and water together would fill the stomach
+-- beyond DRINK_ROOM (water fills the gaps food leaves, so this is more than the room for food); a meal is refused
+-- when food and a quarter of the water would fill it beyond STOMACH_ROOM.
 Agents.WATER_BULK = { spring = 0.3, puddle = 0.12 }
 Agents.WATER_WORTH = 40 / 0.3     -- hydration per stomach-full of water taken up
 Agents.WATER_UPTAKE = 0.003       -- stomach-full per tick, at most
 Agents.DRINK_ROOM = 1.45
+Agents.WATER_PASSES = 0.0005      -- stomach-full per tick that leaves the stomach whatever the body needs
 
 function Agents.hasRoomFor(agent, item)
 	if agent.profile ~= "physical" then return true end
 	if Agents.WATER_BULK[item] then
 		return (agent.stomach or 0) + (agent.gutwater or 0) + Agents.WATER_BULK[item] <= Agents.DRINK_ROOM
 	end
-	return (agent.stomach or 0) + 0.5 * (agent.gutwater or 0) + (Agents.BULK[item] or 0.1) <= Agents.STOMACH_ROOM
+	return (agent.stomach or 0) + 0.25 * (agent.gutwater or 0) + (Agents.BULK[item] or 0.1) <= Agents.STOMACH_ROOM
 end
 
 function Agents.swallowWater(agent, kind)
@@ -210,6 +212,9 @@ function Agents.takeUpWater(agent)
 	if d > 0 then
 		agent.gutwater = agent.gutwater - d
 		agent.hydration = math.min(100, agent.hydration + d * Agents.WATER_WORTH)
+	end
+	if agent.hydration >= 99 then        -- what the body has no room for passes on
+		agent.gutwater = math.max(0, (agent.gutwater or 0) - Agents.WATER_PASSES)
 	end
 end
 
