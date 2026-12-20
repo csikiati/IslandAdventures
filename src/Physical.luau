@@ -306,6 +306,7 @@ function Physical.body(world, agent)
 		hydration = r1(agent.hydration),
 		stomach = r2(agent.stomach or 0),
 		reserve = r2(agent.reserve or 0),
+		gut = r2(agent.gutwater or 0),
 		health = r1(agent.health),
 		hurt = r2(agent.hurt or 0),
 		held = #agent.hands,

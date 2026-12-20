@@ -1578,7 +1578,9 @@ test("living: springs, hollows, puddles, cover, eating within reach (18 Dec 2026
 	falsy(world:command(body.id, "drink", {}).ok, "no water, dry ground: nothing to drink")
 	world:cell(5, 5).moisture = 0.95
 	truthy(world:command(body.id, "drink", {}).ok, "a puddle after rain")
-	eq(body.hydration, 25)
+	eq(body.gutwater, 0.12, "a sip, into the stomach (20 Dec 2026)")
+	world:step(60)
+	truthy(body.hydration > 22 and body.hydration < 26, "and taken up")
 	eq(Agents.cover(world, body), 0)
 	world:cell(4, 4).structure = "tree"
 	world:cell(6, 4).structure = "tree"
@@ -1677,6 +1679,30 @@ test("a stomach of fixed size and a slow reserve (19 Dec 2026)", function()
 	world:step(3000)
 	eq(body.stomach, 0)
 	truthy(body.reserve > 0 and body.reserve < 0.4, "and the reserve is slowly burned")
+end)
+
+test("water goes into the stomach and is taken up while the body is short of it (20 Dec 2026)", function()
+	local world = blankWorld(14)
+	world:cell(6, 5).terrain = "water"
+	local body = world:spawnAgent({ name = "P", x = 5, y = 5, profile = "physical" })
+	local talker = world:spawnAgent({ name = "W", x = 7, y = 5 })
+	body.stomach, body.hydration, body.gutwater = 0.3, 40, 0
+	truthy(world:command(body.id, "drink", { dir = "east" }).ok, "a thirsty body drinks")
+	truthy(body.hydration < 41 and body.gutwater > 0.29, "the water is in the stomach first")
+	world:step(120)
+	truthy(body.hydration > 72 and body.gutwater < 0.02, "and taken up within about a hundred ticks")
+	body.hydration, body.gutwater = 100, 0
+	truthy(world:command(body.id, "drink", { dir = "east" }).ok, "a sated body can still take a drink")
+	world:step(120)
+	truthy(body.gutwater > 0.25, "but it stays in the stomach")
+	body.stomach = 0.9
+	local r = world:command(body.id, "drink", { dir = "east" })
+	falsy(r.ok, "and with a meal inside, another is refused"); truthy(string.find(r.message or r.error or "", "too full"))
+	body.hydration = 30
+	world:step(150)
+	truthy(world:command(body.id, "drink", { dir = "east" }).ok, "once it is taken up, a drink goes down again")
+	talker.hydration = 40
+	truthy(world:command(talker.id, "drink", { dir = "west" }).ok and talker.hydration == 80, "a body of words drinks as before")
 end)
 --------------------------------------------------------------------------------
 

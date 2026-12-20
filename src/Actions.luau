@@ -754,15 +754,27 @@ register("drink", {
 			end
 		end
 		if not cell and not puddle then return fail("there is no water within reach") end
+		if not Agents.hasRoomFor(agent, puddle and "puddle" or "spring") then
+			return fail("you are too full to drink")
+		end
 		if not spend(world, agent, 0.5) then return fail("you are too tired to drink") end
+		local physical = agent.profile == "physical"     -- (20 Dec 2026) a physical body's drink goes into its stomach
 		if puddle then
-			agent.hydration = Util.clamp(agent.hydration + 15, 0, 100)
+			if physical then
+				Agents.swallowWater(agent, "puddle")
+			else
+				agent.hydration = Util.clamp(agent.hydration + 15, 0, 100)
+			end
 			puddle.moisture = math.max(0, puddle.moisture - 0.3)
 			agent.lastMeal = { item = "water", flavor = "fresh", intensity = 0.35, tick = world.tick, effect = "muddy but wet" }
 			emit(world, agent, "drink", { loud = 0.12, text = "drinks from a puddle" })
 			return succeed("you drink from a puddle; muddy but wet", { hydration = agent.hydration })
 		end
-		agent.hydration = Util.clamp(agent.hydration + 40, 0, 100)
+		if physical then
+			Agents.swallowWater(agent, "spring")
+		else
+			agent.hydration = Util.clamp(agent.hydration + 40, 0, 100)
+		end
 		agent.comfort = Util.clamp(agent.comfort + 2, 0, 100)
 		agent.lastMeal = {
 			item = "water",

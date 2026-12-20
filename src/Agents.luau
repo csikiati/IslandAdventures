@@ -24,6 +24,7 @@ function Agents.new(id, opts)
 		facing = opts.facing or "south",
 		energy = 100,
 		hydration = 100,
+		gutwater = 0,                 -- (20 Dec 2026) water in the stomach, not yet taken up
 		stomach = 0.6,                -- (19 Dec 2026) how full the stomach is (0..1), and the body's slow reserve
 		reserve = 0.5,
 		comfort = 70,
@@ -181,9 +182,35 @@ Agents.DIGEST = 1 / 1200
 Agents.RESERVE_KEEPS = 0.5
 Agents.RESERVE_BURNS = 1 / 9000
 
+-- (20 Dec 2026) Water goes into the stomach too. A drink (0.3 of the stomach; a puddle's sip 0.12) is taken up
+-- into the body from there, quickly (a drink in about 100 ticks) while the body is short of water, and only as fast as
+-- the body loses water once it is full: a well-watered body's drink stays in the stomach. A drink is refused when food
+-- and water together would fill the stomach beyond DRINK_ROOM (water fills the gaps food leaves, so this is more than
+-- the room for food); a meal is refused when food and half the water would fill it beyond STOMACH_ROOM.
+Agents.WATER_BULK = { spring = 0.3, puddle = 0.12 }
+Agents.WATER_WORTH = 40 / 0.3     -- hydration per stomach-full of water taken up
+Agents.WATER_UPTAKE = 0.003       -- stomach-full per tick, at most
+Agents.DRINK_ROOM = 1.45
+
 function Agents.hasRoomFor(agent, item)
 	if agent.profile ~= "physical" then return true end
-	return (agent.stomach or 0) + (Agents.BULK[item] or 0.1) <= Agents.STOMACH_ROOM
+	if Agents.WATER_BULK[item] then
+		return (agent.stomach or 0) + (agent.gutwater or 0) + Agents.WATER_BULK[item] <= Agents.DRINK_ROOM
+	end
+	return (agent.stomach or 0) + 0.5 * (agent.gutwater or 0) + (Agents.BULK[item] or 0.1) <= Agents.STOMACH_ROOM
+end
+
+function Agents.swallowWater(agent, kind)
+	agent.gutwater = (agent.gutwater or 0) + Agents.WATER_BULK[kind]
+end
+
+function Agents.takeUpWater(agent)
+	local short = math.max(0, 100 - agent.hydration) / Agents.WATER_WORTH
+	local d = math.min(agent.gutwater or 0, Agents.WATER_UPTAKE, short)
+	if d > 0 then
+		agent.gutwater = agent.gutwater - d
+		agent.hydration = math.min(100, agent.hydration + d * Agents.WATER_WORTH)
+	end
 end
 
 function Agents.swallow(agent, item)
@@ -351,7 +378,10 @@ function Agents.passive(world, agent)
 
 	agent.energy = Util.clamp(agent.energy - 0.02, 0, 100)
 	agent.hydration = Util.clamp(agent.hydration - 0.035, 0, 100)
-	if agent.profile == "physical" then Agents.digest(agent) end
+	if agent.profile == "physical" then
+		Agents.digest(agent)
+		Agents.takeUpWater(agent)
+	end
 
 	agent.factors = Agents.comfortFactors(world, agent)
 	local target = Agents.comfortTarget(world, agent)
@@ -444,6 +474,7 @@ function Agents.toTable(agent)
 		energy = agent.energy,
 		hydration = agent.hydration,
 		stomach = agent.stomach,
+		gutwater = agent.gutwater,
 		reserve = agent.reserve,
 		comfort = agent.comfort,
 		health = agent.health,
@@ -494,6 +525,7 @@ function Agents.fromTable(tbl)
 	agent.roamIn = tbl.roamIn or 0
 	agent.profile = tbl.profile == "physical" and "physical" or "words"
 	agent.stomach = tbl.stomach or 0.6
+	agent.gutwater = tbl.gutwater or 0
 	agent.reserve = tbl.reserve or 0.5
 	agent.lastOk = tbl.lastOk
 	agent.lastOkTick = tbl.lastOkTick
