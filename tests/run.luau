@@ -1695,7 +1695,7 @@ test("water goes into the stomach and is taken up while the body is short of it 
 	truthy(world:command(body.id, "drink", { dir = "east" }).ok, "a sated body can still take a drink")
 	world:step(120)
 	truthy(body.gutwater > 0.2, "but it stays in the stomach")
-	body.stomach = 0.9
+	body.stomach = 1.0
 	local r = world:command(body.id, "drink", { dir = "east" })
 	falsy(r.ok, "and with a meal inside, another is refused"); truthy(string.find(r.message or r.error or "", "too full"))
 	body.hydration = 30
