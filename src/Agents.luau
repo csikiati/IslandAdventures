@@ -186,8 +186,8 @@ Agents.RESERVE_BURNS = 1 / 9000
 -- into the body from there, quickly (a drink in about 100 ticks) while the body is short of water, and only as fast as
 -- the body loses water once it is full: a well-watered body's drink stays in the stomach, and passes on only slowly
 -- (WATER_PASSES: a drink in about 600 ticks). A drink is refused when food and water together would fill the stomach
--- beyond DRINK_ROOM (water fills the gaps food leaves, so this is more than the room for food); a meal is refused
--- when food and a quarter of the water would fill it beyond STOMACH_ROOM.
+-- beyond DRINK_ROOM (water fills the gaps food leaves, so this is more than the room for food). A meal is refused, as
+-- before, only by the food in the stomach (a test with water counted in left bodies hungry).
 Agents.WATER_BULK = { spring = 0.3, puddle = 0.12 }
 Agents.WATER_WORTH = 40 / 0.3     -- hydration per stomach-full of water taken up
 Agents.WATER_UPTAKE = 0.003       -- stomach-full per tick, at most
@@ -199,7 +199,7 @@ function Agents.hasRoomFor(agent, item)
 	if Agents.WATER_BULK[item] then
 		return (agent.stomach or 0) + (agent.gutwater or 0) + Agents.WATER_BULK[item] <= Agents.DRINK_ROOM
 	end
-	return (agent.stomach or 0) + 0.25 * (agent.gutwater or 0) + (Agents.BULK[item] or 0.1) <= Agents.STOMACH_ROOM
+	return (agent.stomach or 0) + (Agents.BULK[item] or 0.1) <= Agents.STOMACH_ROOM
 end
 
 function Agents.swallowWater(agent, kind)
