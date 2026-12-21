@@ -81,7 +81,7 @@ def watery(c):
     """Ground the eye takes for water: bluer than green and much bluer than red, at any light (no name: a colour)."""
     return c[2] > 0.04 and c[2] > 1.1 * c[1] and c[2] > 1.5 * c[0]
 RELIEF_LAGS = (12, 48, 192)             # relief over a longer horizon: the fall in discomfort after 12, 48 and 192
-RELIEF_LAG_WEIGHTS = (0.5, 0.3, 0.2)
+RELIEF_LAG_WEIGHTS = (0.5, 0.3, 0.2)    # moments, weighed: a step toward water earns part of the drink that follows
 # (20 Dec 2026) the third kind (grid_life10): relief learned slowly and passed back along the chain of acts. An act's
 # worth is the fall in discomfort until the next act (against the usual fall, in its own spread), plus CHAIN_GAMMA times
 # the worth of the act that follows. It is learned with a small step (RELIEF_ETA of the error, against 1 before), so
@@ -91,7 +91,7 @@ RELIEF_ETA = 0.01
 # (21 Dec 2026) the fourth kind (grid_life11): as the third, but at a choice relief counts only what is special about
 # the moment: each hand's worth against its own usual worth (a slow mean over all the body's choices, BASE_RATE). In
 # grid_life10 relief taught "eating usually feels good", so A tried Eat everywhere; this keeps "eating feels better now".
-BASE_RATE = 0.002    # moments, weighed: a step toward water earns part of the drink that follows
+BASE_RATE = 0.002
 
 EYE_FAR = 12.0              # what is not seen in a direction is "far" (sight never reaches beyond about 8 cells)
 CORE_SETTLE = 60.0          # the body cools through over about an hour of world time (60 ticks)
