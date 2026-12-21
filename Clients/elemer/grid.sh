@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# (17 Dec 2026) ELEMER in Clawfield: start the world (paused: ELEMER steps it, one tick per moment), let the three
+# bodies live N moments (they go on from their saved lives and the saved world), save both, write the reports.
+#   ./grid.sh [moments=86400]
+# 86400 moments are as many as a 6-hour island session; here they take about 50 minutes.
+# Settings (environment):
+#   CLAWFIELD=~/IslandAdventures   the Clawfield checkout (csikiati/IslandAdventures, main)
+#   LUNE=lune                      the Lune runtime (https://github.com/lune-org/lune/releases)
+#   LIFE=grid_life11               (21 Dec) the fourth kind (KIND=4): as the third, with each hand's relief counted
+#                                  against its own usual at a choice (default)
+#        grid_life10               (20 Dec) the third kind (KIND=3): as the second, with relief learned slowly and
+#                                  passed back along the chain of acts
+#        grid_life9                (19 Dec) the second kind of life (KIND=2): an eye for what lasts, aimed steps,
+#                                  relief over a longer horizon
+#        grid_life8                the first kind, with a stomach of fixed size (KIND=1)
+#        grid_life3                (17 Dec) three new lives; bodies never die and pay a tenth of the effort
+#        grid_life2                bodies that never die, at full effort (worn out: energy 6-12 of 100)
+#        grid_life1                the first three lives (A answer + relief, B relief at random, C answer only),
+#                                  whose bodies died of thirst every ~5000 moments
+#   SEED=1                         the world's seed, used only the first time (later the saved world goes on)
+#   PORT=4780
+set -euo pipefail
+cd "$(dirname "$0")"
+N=${1:-86400}; PORT=${PORT:-4780}; PY=${PY:-.venv/bin/python}; LIFE=${LIFE:-grid_life11}
+case "$LIFE" in grid_life11) KIND=${KIND:-4} ;; grid_life10) KIND=${KIND:-3} ;; grid_life9) KIND=${KIND:-2} ;; *) KIND=${KIND:-1} ;; esac
+CLAWFIELD=${CLAWFIELD:-$HOME/IslandAdventures}; LUNE=${LUNE:-lune}; SEED=${SEED:-1}
+[ -f "$CLAWFIELD/main.luau" ] || { echo "Clawfield not found at $CLAWFIELD (set CLAWFIELD=...)"; exit 1; }
+command -v "$LUNE" > /dev/null || [ -x "$LUNE" ] || { echo "Lune not found (set LUNE=/path/to/lune)"; exit 1; }
+OUT="elemer/$LIFE"; SES="$OUT/sessions/$(date +%F_%H%M)"
+mkdir -p "$SES"
+WORLD="$PWD/$OUT/world.json"
+OP=$(head -c 12 /dev/urandom | od -An -tx1 | tr -d ' \n')
+ARGS=(serve --port "$PORT" --paused --operator "$OP" --no-config --quiet --seed "$SEED" --save "$WORLD")
+if [ -f "$WORLD" ]; then ARGS+=(--resume "$WORLD"); echo "The world goes on from where it was left ($LIFE)."
+else echo "A new world (seed $SEED)."; fi
+(cd "$CLAWFIELD" && exec setsid "$LUNE" run main.luau "${ARGS[@]}") > "$SES/world.log" 2>&1 &
+WPID=$!
+trap 'kill $WPID 2>/dev/null || true' EXIT
+for i in $(seq 1 60); do curl -s "http://127.0.0.1:$PORT/health" > /dev/null && break; sleep 1; done
+echo "Clawfield is up (paused; ELEMER steps it). To watch (it slows the run): http://127.0.0.1:$PORT/live?token=$OP"
+if [ -f "$OUT/A/life.pkl" ]; then echo "The bodies (A B C) wake up and go on with their lives ($LIFE)."
+else echo "Three new lives begin, each in a body of its own ($LIFE)."; fi
+trap '' INT
+"$PY" elemer/elemer_grid.py --endolexis endolexis --url "http://127.0.0.1:$PORT" --operator "$OP" --moments "$N" \
+    --out "$OUT" --session "$SES" --bodies A,B,C --kind "$KIND" --world-save "$WORLD" 2>&1 | tee "$SES/run.log"
+kill $WPID 2>/dev/null || true; wait $WPID 2>/dev/null || true
+trap - EXIT INT
+"$PY" - "$SES" <<'EOF'
+import json, sys
+from pathlib import Path
+for b in "ABC":
+    p = Path(sys.argv[1]) / b / "session_report.json"
+    if not p.exists():
+        continue
+    r = json.loads(p.read_text())
+    print(f"\n=== body {b} ===")
+    print("Reading while active:", {k: v["read_when_active"] for k, v in r["reading"].items()})
+    print("Make-believe:", r["drift_read_make_believe"])
+    print("Acting:", r["acting"])
+    print("Eating:", r["eating"], "| drinking:", r["drinking"])
+    print("Body:", r["body"])
+    print("Weather:", r["weather"], "| company:", r["company"])
+    print("Places:", r.get("places"))
+    print("Wellbeing:", r.get("wellbeing"))
+    if r.get("returns"):
+        print("Returns:", r["returns"])
+EOF
+(cd "$SES" && tar czf "upload_$(basename "$SES").tgz" run.log world.log */session_report.json */acts.jsonl */moments.jsonl */where.jsonl) \
+    && echo && echo "To upload: $SES/upload_$(basename "$SES").tgz"

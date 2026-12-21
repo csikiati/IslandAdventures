@@ -1,0 +1,5 @@
+
+# ELEMER client: lives, uploads and the fetched engine are not kept
+Clients/elemer/endolexis/
+Clients/elemer/elemer/grid_life*/
+Clients/elemer/elemer/__pycache__/
