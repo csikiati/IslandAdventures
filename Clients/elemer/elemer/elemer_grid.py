@@ -50,7 +50,16 @@ SENSE_NAMES = ["body", "touch", "eye", "ground", "scene", "ear", "air", "skin", 
 LETTERS = "bteushakiqg"
 FIRST_WORDS = [40, 40, 140, 40, 30, 40, 20, 20, 10, 20, 10]
 FELT = ["stamina", "weight", "tension", "ache", "glow", "hunger", "thirst", "chill", "damp", "drift"]
-ACTIVE = dict(ei.ACTIVE, thirst=lambda v: v > 0.6)
+FELT5 = FELT[:-1] + ["slow", "drift"]         # (22 Dec 2026) the fifth kind's: a slow control beside the quick one
+
+
+def use_kind(kind):
+    """What the body feels, by the kind of life (all bodies of a session are of one kind)."""
+    global FELT
+    if kind >= 5:
+        FELT = list(FELT5)
+
+ACTIVE = dict(ei.ACTIVE, thirst=lambda v: v > 0.6, slow=lambda v: v > 0.6)
 
 # --- the hands -------------------------------------------------------------------------------------------------------
 REL = ["ahead", "ahead-right", "right", "behind-right", "behind", "behind-left", "left", "ahead-left"]
@@ -92,6 +101,22 @@ RELIEF_ETA = 0.01
 # the moment: each hand's worth against its own usual worth (a slow mean over all the body's choices, BASE_RATE). In
 # grid_life10 relief taught "eating usually feels good", so A tried Eat everywhere; this keeps "eating feels better now".
 BASE_RATE = 0.002
+# (22 Dec 2026) the fifth kind (grid_life12), after an audit of what was assumed and never tested:
+#   discomfort   each need by its own level, squared (NEED_POWER), added up: the hungrier, the more a meal relieves.
+#                Before, each need was counted in units of its own recent spread. That made the quick little ones the
+#                loudest (tension and ache were 88% of all relief, hunger 5%, thirst 2%), made a lasting need fade into
+#                "the usual", and made a meal worth the same at any hunger.
+#   startle      the body's own noise no longer makes it tense: its own running did, and that is what "running feels
+#                bad" (grid_life10) was.
+#   sleep        all bodies sleep at the world's night. The world's day is 600 moments; the minds kept a day of 1200,
+#                each shifted by a third, so A slept mostly by day and C mostly by night, in every life.
+#   the chain    relief is not carried over a night: the last act of a day was credited with the whole night's change.
+#   relief       learned and used as in the third kind (not against its own usual, as in the fourth).
+#   slow         a second control beside drift: linked to nothing, but as slow as hunger. Drift is quick; whether a
+#                slow state is read falsely was never tested.
+NEED_POWER = 2.0
+WORLD_DAY, NIGHT_FROM = 600, 512     # ticks; the night is dark from 500 to 125: they sleep a third of the day, 512-112
+SLOW_FADE = 900.0
 
 EYE_FAR = 12.0              # what is not seen in a direction is "far" (sight never reaches beyond about 8 cells)
 CORE_SETTLE = 60.0          # the body cools through over about an hour of world time (60 ticks)
@@ -190,6 +215,7 @@ class GridSenses:
         hearing = obs.get("hearing") or {}
         S = hearing.get("sounds") or []
         loud = sum(s["level"] for s in S) * (1.0 + 0.4 * self.mood)
+        startling = sum(s["level"] for s in S if s["f"] or s["r"]) * (1.0 + 0.4 * self.mood)     # not its own noise
         side = np.zeros(2)
         pitch, grain = np.zeros(4), np.zeros(4)
         for s in S:
@@ -212,7 +238,7 @@ class GridSenses:
         else:
             taste = [0.0, 0.0, 0.0, 0.0]
         groups = [np.asarray(x, float) for x in (body, touch, eye, ground, scene, ear, air, skin, light, taste)]
-        touched = dict(vec=np.concatenate(groups), T=T, cells=cells, bodies=bodies, loud=loud, bump=self.bump,
+        touched = dict(vec=np.concatenate(groups), T=T, cells=cells, bodies=bodies, loud=loud, startling=startling, bump=self.bump,
                        skin_felt=sk.get("felt", 15.0), wet=sk.get("wet", 0.0), sun=sk.get("sun", 0.0),
                        light=sk.get("light", 1.0), rain=sk.get("rain", 0.0), snow=sk.get("snow", 0.0),
                        held_mass=body[3], holding=len(hands) > 0,
@@ -284,7 +310,7 @@ class GridInterior(ei.Interior):
         v["stamina"] = float(np.clip(body.get("energy", 100) / 100.0, 0, 1))
         v["thirst"] = float(np.clip(1.0 - body.get("hydration", 100) / 100.0, 0, 1))
         near = any(b[2] <= 2.0 for b in touched["bodies"])
-        target = max(0.6 if near else 0.0, 0.5 * float(np.clip(touched["loud"] - 0.6, 0, 1)))
+        target = max(0.6 if near else 0.0, 0.5 * float(np.clip(touched["startling" if "slow" in FELT else "loud"] - 0.6, 0, 1)))
         target *= 1.0 - 0.3 * v.get("mood", 0.0)
         v["tension"] += 0.3 * (target - v["tension"])
         v["glow"] += 0.2 * (self._novelty(touched["vec"]) - v["glow"])
@@ -294,6 +320,9 @@ class GridInterior(ei.Interior):
         heavy = min(1.5, 0.7 + 0.1 * np.log2(1 + touched["held_mass"] / 0.3)) if touched["holding"] else 0.0
         v["weight"] += 0.25 * (heavy - v["weight"])
         v["drift"] = 0.97 * v["drift"] + self.r.normal(0, 0.044)
+        if "slow" in FELT:                             # linked to nothing; wanders in the range of hunger, as slowly
+            z = v.get("slow_z", 0.0) * (1 - 1 / SLOW_FADE) + self.r.normal(0, np.sqrt(2 / SLOW_FADE))
+            v["slow_z"], v["slow"] = z, float(np.clip(0.35 + 0.25 * z, 0, 1))
         v["core"] = v.get("core", touched["skin_felt"]) + (touched["skin_felt"] - v.get("core", touched["skin_felt"])) / CORE_SETTLE
         v["chill"] = float(np.clip((CHILL_FROM - v["core"]) / CHILL_SCALE, 0, 1))
         v["damp"] += 0.05 * (touched["wet"] - v["damp"])
@@ -469,6 +498,14 @@ def make_readers():
         return GridReaders
     Base = ei.SteadyReaders
 
+    def shifted(w, v, temp):
+        """(22 Dec 2026) How much relief shifts the choice: the share of the chances over the hands that it moves (0-1).
+        `v_turns` says only whether the favourite changed, but the hand is drawn by chance, not the favourite taken."""
+        def chances(e):
+            p = np.exp((e - e.max()) / temp)
+            return p / p.sum()
+        return round(float(0.5 * np.abs(chances(w + v) - chances(w)).sum()), 3)
+
     class GridReaders(Base):
         def expect(self, x):
             """(20 Dec 2026) As SteadyReaders, and the two teachers' parts kept for the observer (how strongly each
@@ -525,7 +562,8 @@ def make_readers():
                     self.__dict__["last_pull"] = dict(w_spread=round(float(np.std(w)), 3),
                                                       v_spread=round(float(np.std(v)), 3),
                                                       v_turns=int(np.argmax(w + v) != np.argmax(w)),
-                                                      v_for_chosen=round(float(v[k] - v.mean()), 3))
+                                                      v_for_chosen=round(float(v[k] - v.mean()), 3),
+                                                      shift=shifted(w, v, self.temp))
                 request = super(Base, self)._intend(k, x, s_z, detail=detail, retry_of=retry_of)
                 if getattr(self, "relief_arm", None):
                     self._relief_ready()
@@ -592,7 +630,8 @@ class GridLife(ei.Life):
     version = 101
 
     def __init__(self, day=1200, seed=1, context="felt+senses", name="A", kind=1):
-        self.version = {1: 101, 2: 102, 3: 103, 4: 104}[kind]
+        self.version = {1: 101, 2: 102, 3: 103, 4: 104, 5: 105}[kind]
+        day = WORLD_DAY if kind >= 5 else day
         self.kind = kind
         sizes, words, hands, details = ((SIZES, FIRST_WORDS, HANDS, DETAILS) if kind == 1 else
                                         (SIZES2, FIRST_WORDS2, HANDS2, DETAILS2))
@@ -611,7 +650,7 @@ class GridLife(ei.Life):
                                        slow_fit=True, context=context, min_occasions=ei.MIN_OCCASIONS),
                  was_read=np.zeros(len(FELT), bool))
         m["mind"].relief_chain = kind >= 3      # (20 Dec 2026) relief learned slowly and passed back along the chain
-        m["mind"].relief_centred = kind >= 4    # (21 Dec 2026) and at a choice, each hand against its own usual
+        m["mind"].relief_centred = kind == 4    # (21 Dec 2026) and at a choice, each hand against its own usual
         m["at"] = [m["col"].felt_index(k) for k in range(len(FELT))]
         for p in m["mind"].parts:
             p.soft = True
@@ -625,6 +664,9 @@ class GridLife(ei.Life):
 
     def discomfort_now(self):
         v = self.inside.v
+        if self.kind >= 5:
+            return float(sum(max(0.0, float(v.get(k, 0.0))) ** NEED_POWER for k in DISCOMFORT_FROM)
+                         + max(0.0, -float(v.get("mood", 0.0))) ** NEED_POWER)
         vals = [float(v.get(k, 0.0)) for k in DISCOMFORT_FROM] + [-float(v.get("mood", 0.0))]
         st = getattr(self, "disc_stats", None)
         if st is None:
@@ -653,7 +695,8 @@ class GridLife(ei.Life):
         m = self.minds[0]
         mind = m["mind"]
         mind.discomfort = self.discomfort
-        st = ei.state_at((self.t % self.day) / self.day, m["sleep"], m["waking"], m["phase"])
+        clock = tick if self.kind >= 5 and tick is not None else self.t      # (22 Dec) sleep at the world's night
+        st = ei.state_at((clock % self.day) / self.day, m["sleep"], m["waking"], m["phase"])
         if st != "asleep" and m["state"] == "asleep":
             unplaced = sum(getattr(p, "crowded", 0) for p in mind.parts)
             gone, _ = mind.housekeeping(merge_dist=0)
@@ -664,6 +707,8 @@ class GridLife(ei.Life):
         if st == "asleep" and m["state"] != "asleep":
             mind.pending.clear()
             mind.s_hist.clear()
+            if self.kind >= 5:
+                mind.__dict__["chain_prev"] = None
         m["state"] = st
         g, f = m["col"].anonymise(groups, felt)
         if st == "asleep":
@@ -687,7 +732,7 @@ class GridLife(ei.Life):
         m["was_read"] = read
         self.rows.append(dict(t=self.t, tick=tick, read=[int(x) for x in read], by="".join(by),
                               states=ei.STATE[m["state"]], mood=round(float(self.inside.v["mood"]), 3),
-                              disc=round(self.discomfort, 2), felt_true=[round(float(x), 3) for x in true],
+                              disc=round(self.discomfort, 3 if self.kind >= 5 else 2), felt_true=[round(float(x), 3) for x in true],
                               belly=[round(float(x), 2) for x in belly],
                               body=[body.get("energy"), body.get("hydration"), body.get("health")],
                               wx=[round(float(touched["light"]), 2), round(float(touched["sun"]), 2),
@@ -698,7 +743,8 @@ class GridLife(ei.Life):
                               bodies=len(touched["bodies"]),
                               **({"water_d": round(min([w[2] for w in touched["water"]] or [EYE_FAR]), 1)}
                                  if "water" in touched else {}),
-                              **({"gut": body["gut"]} if "gut" in body else {})))
+                              **({"gut": body["gut"]} if "gut" in body else {}),
+                              **({"key": key} if (key := getattr(self, "key", None)) else {})))
         self.t += 1
         if request is None:
             return None, touched
@@ -725,6 +771,7 @@ class GridLife(ei.Life):
         self.acts.append(dict(t=self.t - 1, kind=kind, detail=detail, dir=data.get("dir"), refused=not ok,
                               who=m["name"], holding_before=int(touched["holding"]), in_reach=touched["in_reach"],
                               food_near=touched["food_near"],
+                              **({"key": key} if (key := getattr(self, "key", None)) else {}),
                               **({"aim": data["aim"]} if "aim" in data else {}),
                               **({"pull": m["mind"].__dict__.pop("last_pull")} if "last_pull" in m["mind"].__dict__ else {}),
                               **({"swallowed": round(swallowed, 3)} if kind == "Eat" else {}),
@@ -914,6 +961,81 @@ def returns(life, A, R):
             seen.add(blk)
         out["drink_places"] = {"blocks": len(seen), "drinks_placed": again + len(seen),
                                "at_a_block_before": round(again / max(again + len(seen), 1), 3)}
+    if getattr(life, "kind", 1) >= 5:              # (22 Dec 2026) withdrawn: they compared rain with dry weather
+        for k in ("same_distance", "drink_on_arrival", "drink_places"):
+            out.pop(k, None)
+    return out
+
+
+def audit(life, A, R):
+    """(22 Dec 2026, set before grid_life12) Measures that rest on the world's own key (what is truly within reach), not on
+    the driver's eye or on "something lies here", and that keep rain and dry weather apart.
+      eat: with food within reach and room for it, the share of choices that are Eat, by hunger
+      drink: with water within reach, the share that are Drink, by thirst, in and just after rain (50 moments) and dry
+      relief_by_need: how much discomfort falls from a meal (a drink) to the next act, by hunger (thirst)
+      longest_need: the longest unbroken stretch each need pressed (moments; a world day is 600)
+      relief_shift: how much of the choice relief moves (0-1); by how often it changes the favourite, see "pull"
+      slow_control: reading a slow state that is linked to nothing, when high and when not (hunger's own test beside it)
+      ground_kept: the share of a day's 5x5 blocks also stood in 1, 2, 4 and 8 days before (a home levels off; mere
+        wandering keeps falling)
+      asleep_in_the_dark: the share of sleep at light under 0.2"""
+    t0, n = R[0]["t"], len(R)
+    F = np.array([r["felt_true"] for r in R])
+    hu, th = F[:, FELT.index("hunger")], F[:, FELT.index("thirst")]
+    rain = np.array([r["wx"][2] > 0 for r in R])
+    c = np.cumsum(np.r_[0, rain])
+    wet = np.array([c[i + 1] - c[max(0, i - 50)] > 0 for i in range(n)])
+    disc = np.array([r["disc"] for r in R])
+    bands = ((0, .2), (.2, .4), (.4, .6), (.6, 1.01))
+    label = lambda b: f"{b[0]:.1f}-{min(b[1], 1):.1f}"
+    C = [(a["t"] - t0, a) for a in A if 0 <= a["t"] - t0 < n and a.get("key")]
+
+    def by(level, kind, cond):
+        out = {}
+        for b in bands:
+            sel = [a["kind"] == kind for i, a in C if b[0] <= level[i] < b[1] and cond(i, a)]
+            out[label(b)] = [round(float(np.mean(sel)), 4) if len(sel) >= 20 else None, len(sel)]
+        return out
+
+    def relief(level, kind):
+        out = {}
+        for b in bands:
+            sel = [disc[i] - disc[j] for (i, a), (j, _) in zip(C[:-1], C[1:])
+                   if a["kind"] == kind and not a["refused"] and b[0] <= level[i] < b[1] and j - i < 50]
+            out[label(b)] = [round(float(np.mean(sel)), 4) if len(sel) >= 5 else None, len(sel)]
+        return out
+
+    def longest(on):
+        best = run = 0
+        for x in on:
+            run = run + 1 if x else 0
+            best = max(best, run)
+        return best
+    out = {"eat": by(hu, "Eat", lambda i, a: a["key"][0] and a["key"][1]),
+           "drink_rain": by(th, "Drink", lambda i, a: a["key"][2] and wet[i]),
+           "drink_dry": by(th, "Drink", lambda i, a: a["key"][2] and not wet[i]),
+           "drink_no_water_rain": by(th, "Drink", lambda i, a: not a["key"][2] and wet[i]),
+           "relief_by_need": {"Eat": relief(hu, "Eat"), "Drink": relief(th, "Drink")},
+           "longest_need": {k: longest(F[:, FELT.index(k)] > v) for k, v in PRESSING.items()}}
+    sh = [a["pull"]["shift"] for a in A if "shift" in (a.get("pull") or {})]
+    out["relief_shift"] = round(float(np.mean(sh)), 3) if sh else None
+    if "slow" in FELT:
+        k = FELT.index("slow")
+        s, rd = F[:, k], np.array([r["read"][k] for r in R])
+        awake = np.array([r["states"] != "s" for r in R])
+        hi, lo = (s > 0.6) & awake, (s <= 0.6) & awake
+        out["slow_control"] = {"read_when_high": round(float(rd[hi].mean()), 3) if hi.any() else None, "n_high": int(hi.sum()),
+                               "read_when_not": round(float(rd[lo].mean()), 3) if lo.any() else None}
+    dark = [r["wx"][0] < 0.2 for r in R if r["states"] == "s"]
+    out["asleep_in_the_dark"] = round(float(np.mean(dark)), 3) if dark else None
+    days = {}
+    for t, x, y in getattr(life, "where", []):
+        if t >= t0:
+            days.setdefault((t - t0) // WORLD_DAY, set()).add((x // 5, y // 5))
+    out["ground_kept"] = {}
+    for lag in (1, 2, 4, 8):
+        v = [len(days[d] & days[d - lag]) / len(days[d]) for d in days if d - lag in days]
+        out["ground_kept"][str(lag)] = round(float(np.mean(v)), 3) if v else None
     return out
 
 
@@ -968,19 +1090,25 @@ def report(life, a0=0, m0=0, seconds=None):
         "wellbeing": wellbeing(R),
         "words_alive": int(mind["mind"].alive().sum()),
         "returns": returns(life, A, R),
+        **({"audit": audit(life, A, R)} if getattr(life, "kind", 1) >= 5 else {}),
         "vocabulary_sizes": {getattr(life, "sense_names", SENSE_NAMES)[i]: int(p.max_words) for i, p in enumerate(mind["mind"].parts)},
         "words_let_go": int(mind.get("let_go", 0)), "moments_unnamed": int(mind.get("unplaced", 0)),
     }
 
 
+# (22 Dec 2026) which teachers a body has. Two bodies to an arm from grid_life12 on: with one, what is one body's own way
+# cannot be told from what its teacher does.
+ARMS = {"A": "on", "B": "shuffled", "C": None, "D": "on", "E": "shuffled", "F": None}
+
+
 # --- living ------------------------------------------------------------------------------------------------------------
 def new_bodies(names, out, a):
-    third = round(1 / len(names), 4)
+    third = round(1 / len(names), 4) if a.kind < 5 else round(1 / 3, 4)
     for i, name in enumerate(names):
         life = GridLife(a.day, seed=1 + 1000 * i, context=a.context, name=name, kind=a.kind)
         m = life.minds[0]
-        m["sleep"], m["waking"], m["phase"] = third, 0.0, (0.5 + i * third) % 1.0
-        m["mind"].relief_arm = ei.RELIEF_ARMS.get(name)
+        m["sleep"], m["waking"], m["phase"] = third, 0.0, (0.5 + i * third) % 1.0 if a.kind < 5 else NIGHT_FROM / WORLD_DAY
+        m["mind"].relief_arm = ARMS.get(name)
         life.notes.append((0, "its acts learn from the world's answer"
                               + {"on": " and from relief", "shuffled": " and from relief credited at random"}
                               .get(m["mind"].relief_arm, " only")))
@@ -1020,12 +1148,14 @@ def main():
     ap.add_argument("--bodies", default="A,B,C")
     ap.add_argument("--kind", type=int, default=1, help="1: the first kind of life; 2 (19 Dec 2026): an eye for "
                     "what lasts, aimed hands, relief over a longer horizon; 3 (20 Dec 2026): as 2, relief learned slowly and passed "
-                    "back along the chain of acts; 4 (21 Dec 2026): as 3, each hand's relief against its own usual at a choice "
+                    "back along the chain of acts; 4 (21 Dec 2026): as 3, each hand's relief against its own usual at a choice; "
+                    "5 (22 Dec 2026): as 3, after the audit (needs squared, sleep at night, a slow control) "
                     "(only for new lives)")
     ap.add_argument("--world-save", default=None, help="where the world is saved with the lives (a snapshot)")
     a = ap.parse_args()
     ei.setup(a.endolexis)
     make_readers()
+    use_kind(a.kind)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     ses = Path(a.session) if a.session else out / "sessions" / time.strftime("%F_%H%M")
@@ -1065,7 +1195,8 @@ def main():
     lost = 0                                          # moments in a row in which no body could live
     while not stop["now"] and (n < a.moments if a.moments else time.time() < end):
         lived = 0
-        for b in bodies:
+        turn = n % len(bodies) if a.kind >= 5 else 0       # (22 Dec) who goes first in a moment takes turns
+        for b in bodies[turn:] + bodies[:turn]:
             life, field, senses = b["life"], b["field"], b["senses"]
             try:
                 c0 = time.perf_counter()
@@ -1127,7 +1258,7 @@ def main():
         if lost >= 100:
             print("No body could live for 100 moments in a row: the session ends here.", flush=True)
             break
-        if n % 25 == 0:                               # the observer's key: where each body stands (never told it)
+        if n % 25 == 0 and a.kind < 5:                # the observer's key: where each body stands (never told it)
             try:
                 import re
                 for line in operator(a.url, a.operator, "/state", method="GET").get("agents", []):
@@ -1138,7 +1269,16 @@ def main():
             except Exception:
                 pass
         c0 = time.perf_counter()
-        operator(a.url, a.operator, "/admin/tick", {"n": 1, "hash": False})
+        stepped = operator(a.url, a.operator, "/admin/tick", {"n": 1, "hash": False, "watch": a.kind >= 5})
+        # (22 Dec 2026) the observer's key for the next moment, by the world's own rules (never told to the body): food
+        # (an apple or something edible within reach), room for it, water within reach (open or a puddle), the nearest
+        for k in stepped.get("key") or []:
+            for b in bodies:
+                if k["name"] == b["field"].name_now:
+                    b["life"].key = [int(k["food"]), int(k["room"]), {"water": 1, "puddle": 2}.get(k.get("water"), 0),
+                                     k.get("waterAt", -1)]
+                    if n % 25 == 0:
+                        b["life"].where.append((b["life"].t, k["x"], k["y"]))
         spent["tick"] += time.perf_counter() - c0
         n += 1
         if n % 1000 == 0:

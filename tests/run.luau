@@ -1576,9 +1576,16 @@ test("living: springs, hollows, puddles, cover, eating within reach (18 Dec 2026
 	local body = world:spawnAgent({ name = "P", x = 5, y = 5, profile = "physical" })
 	body.hydration = 10
 	falsy(world:command(body.id, "drink", {}).ok, "no water, dry ground: nothing to drink")
+	-- (22 Dec 2026) a puddle stands only in a dip; soaked ground elsewhere is no water
+	world.dips = {}
 	world:cell(5, 5).moisture = 0.95
+	falsy(world:command(body.id, "drink", {}).ok, "soaked ground is not a puddle")
+	world.dips[world:index(5, 5)] = true
 	truthy(world:command(body.id, "drink", {}).ok, "a puddle after rain")
 	eq(body.hydration, 25)
+	world.dips = { [world:index(6, 5)] = true }
+	world:cell(6, 5).moisture = 0.95
+	truthy(world:command(body.id, "drink", {}).ok, "a puddle beside the body")
 	eq(Agents.cover(world, body), 0)
 	world:cell(4, 4).structure = "tree"
 	world:cell(6, 4).structure = "tree"
@@ -1678,6 +1685,45 @@ test("a stomach of fixed size and a slow reserve (19 Dec 2026)", function()
 	eq(body.stomach, 0)
 	truthy(body.reserve > 0 and body.reserve < 0.4, "and the reserve is slowly burned")
 end)
+test("puddles can be seen and felt as water, and the observer's key tells the truth (22 Dec 2026)", function()
+	local world = blankWorld(12)
+	world.env.light = 1
+	local body = world:spawnAgent({ name = "P", x = 5, y = 5, profile = "physical" })
+	world.dips = { [world:index(7, 5)] = true, [world:index(6, 5)] = true }
+	world:cell(7, 5).moisture = 1          -- a puddle two cells away
+	world:cell(5, 7).moisture = 1          -- soaked, but no dip
+	local function ground(dx, dy)
+		for _, c in ipairs(Physical.sight(world, body).cells) do
+			if math.abs(c.d - math.sqrt(dx * dx + dy * dy)) < 0.06 then
+				local toBody = Physical.frame(body)
+				local f, r = toBody(dx, dy)
+				if c.f == f and c.r == r then return c.ground end
+			end
+		end
+	end
+	local function blue(c) return c[3] > c[2] and c[3] > 1.5 * c[1] end
+	truthy(blue(ground(2, 0)), "the puddle looks like water")
+	falsy(blue(ground(0, 2)), "soaked ground does not")
+	local key = Actions.key(world, body)
+	eq(key.water, nil, "nothing to drink within reach")
+	eq(key.waterAt, 2, "water two cells away")
+	eq(key.food, false)
+	world:cell(6, 5).moisture = 1
+	eq(Actions.key(world, body).water, "puddle")
+	truthy(world:command(body.id, "drink", {}).ok, "what the key says, the act finds")
+	world:cell(5, 4).items = { "stick" }
+	eq(Actions.key(world, body).food, false, "a stick is not food")
+	world:cell(5, 4).items = { "apple" }
+	eq(Actions.key(world, body).food, true)
+	local a, b = World.new({ seed = 9 }), World.new({ seed = 9 })
+	local n = 0
+	for y = 1, 100 do for x = 1, 100 do
+		eq(a:isDip(x, y), b:isDip(x, y))
+		if a:isDip(x, y) then n += 1 end
+	end end
+	truthy(n > 300 and n < 500, "about one cell in twenty-five is a dip: " .. n)
+end)
+
 --------------------------------------------------------------------------------
 
 print(string.format("\n%d passed, %d failed", passed, #failures))

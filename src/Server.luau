@@ -18,6 +18,7 @@ local Api = require("./Api")
 local Physical = require("./Physical")
 local Render = require("./Render")
 local Agents = require("./Agents")
+local Actions = require("./Actions")
 local Web = require("./Web")
 
 local Server = {}
@@ -346,7 +347,17 @@ function Server:adminTick(request)
 	if not body then return fail(400, "invalid JSON: " .. tostring(err)) end
 	local n = queryInt({ n = body.n or body.ticks }, "n", 1, 1, 2000)
 	self.world:step(n)
+	-- (22 Dec 2026) {"watch": true}: the observer's key for every physical body (Actions.key), in the same call
+	local key = nil
+	if body.watch then
+		key = Json.array({})
+		for _, id in ipairs(self.world.agentOrder) do
+			local agent = self.world.agents[id]
+			if agent and agent.profile == "physical" then key[#key + 1] = Actions.key(self.world, agent) end
+		end
+	end
 	return json(200, {
+		key = key,
 		ok = true,
 		tick = self.world.tick,
 		steps = n,

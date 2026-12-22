@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
 # (17 Dec 2026) ELEMER in Clawfield: start the world (paused: ELEMER steps it, one tick per moment), let the three
 # bodies live N moments (they go on from their saved lives and the saved world), save both, write the reports.
-#   ./grid.sh [moments=86400]
+#   ./grid.sh [moments]            default 86400; 43200 for grid_life12 (six bodies: about the same time)
+#   BODIES=A,B,C                   the bodies (grid_life12: A,B,C,D,E,F; A D relief, B E relief at random, C F answer)
 # 86400 moments are as many as a 6-hour island session; here they take about 50 minutes.
 # Settings (environment):
 #   CLAWFIELD=~/IslandAdventures   the Clawfield checkout (csikiati/IslandAdventures, main)
 #   LUNE=lune                      the Lune runtime (https://github.com/lune-org/lune/releases)
-#   LIFE=grid_life11               (21 Dec) the fourth kind (KIND=4): as the third, with each hand's relief counted
-#                                  against its own usual at a choice (default)
+#   LIFE=grid_life12               (22 Dec) the fifth kind (KIND=5), after the audit: six bodies, two to each teacher; needs
+#                                  that press harder as they grow; sleep at night; puddles that can be seen (default)
+#        grid_life11               (21 Dec) the fourth kind (KIND=4): as the third, with each hand's relief counted
+#                                  against its own usual at a choice
 #        grid_life10               (20 Dec) the third kind (KIND=3): as the second, with relief learned slowly and
 #                                  passed back along the chain of acts
 #        grid_life9                (19 Dec) the second kind of life (KIND=2): an eye for what lasts, aimed steps,
@@ -21,8 +24,9 @@
 #   PORT=4780
 set -euo pipefail
 cd "$(dirname "$0")"
-N=${1:-86400}; PORT=${PORT:-4780}; PY=${PY:-.venv/bin/python}; LIFE=${LIFE:-grid_life11}
-case "$LIFE" in grid_life11) KIND=${KIND:-4} ;; grid_life10) KIND=${KIND:-3} ;; grid_life9) KIND=${KIND:-2} ;; *) KIND=${KIND:-1} ;; esac
+PORT=${PORT:-4780}; PY=${PY:-.venv/bin/python}; LIFE=${LIFE:-grid_life12}
+case "$LIFE" in grid_life12) KIND=${KIND:-5} ;; grid_life11) KIND=${KIND:-4} ;; grid_life10) KIND=${KIND:-3} ;; grid_life9) KIND=${KIND:-2} ;; *) KIND=${KIND:-1} ;; esac
+if [ "$KIND" -ge 5 ]; then N=${1:-43200}; BODIES=${BODIES:-A,B,C,D,E,F}; else N=${1:-86400}; BODIES=${BODIES:-A,B,C}; fi
 CLAWFIELD=${CLAWFIELD:-$HOME/IslandAdventures}; LUNE=${LUNE:-lune}; SEED=${SEED:-1}
 [ -f "$CLAWFIELD/main.luau" ] || { echo "Clawfield not found at $CLAWFIELD (set CLAWFIELD=...)"; exit 1; }
 command -v "$LUNE" > /dev/null || [ -x "$LUNE" ] || { echo "Lune not found (set LUNE=/path/to/lune)"; exit 1; }
@@ -38,17 +42,17 @@ WPID=$!
 trap 'kill $WPID 2>/dev/null || true' EXIT
 for i in $(seq 1 60); do curl -s "http://127.0.0.1:$PORT/health" > /dev/null && break; sleep 1; done
 echo "Clawfield is up (paused; ELEMER steps it). To watch (it slows the run): http://127.0.0.1:$PORT/live?token=$OP"
-if [ -f "$OUT/A/life.pkl" ]; then echo "The bodies (A B C) wake up and go on with their lives ($LIFE)."
-else echo "Three new lives begin, each in a body of its own ($LIFE)."; fi
+if [ -f "$OUT/A/life.pkl" ]; then echo "The bodies ($BODIES) wake up and go on with their lives ($LIFE)."
+else echo "New lives begin ($BODIES), each in a body of its own ($LIFE)."; fi
 trap '' INT
 "$PY" elemer/elemer_grid.py --endolexis endolexis --url "http://127.0.0.1:$PORT" --operator "$OP" --moments "$N" \
-    --out "$OUT" --session "$SES" --bodies A,B,C --kind "$KIND" --world-save "$WORLD" 2>&1 | tee "$SES/run.log"
+    --out "$OUT" --session "$SES" --bodies "$BODIES" --kind "$KIND" --world-save "$WORLD" 2>&1 | tee "$SES/run.log"
 kill $WPID 2>/dev/null || true; wait $WPID 2>/dev/null || true
 trap - EXIT INT
-"$PY" - "$SES" <<'EOF'
+"$PY" - "$SES" "$BODIES" <<'EOF'
 import json, sys
 from pathlib import Path
-for b in "ABC":
+for b in sys.argv[2].split(","):
     p = Path(sys.argv[1]) / b / "session_report.json"
     if not p.exists():
         continue
@@ -62,6 +66,8 @@ for b in "ABC":
     print("Weather:", r["weather"], "| company:", r["company"])
     print("Places:", r.get("places"))
     print("Wellbeing:", r.get("wellbeing"))
+    if r.get("audit"):
+        print("Audit:", r["audit"])
     if r.get("returns"):
         print("Returns:", r["returns"])
 EOF

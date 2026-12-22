@@ -110,6 +110,10 @@ function Web.data(world, info)
 	for i, cell in ipairs(world.cells) do
 		idx = i - 1
 		terrain[i] = TERRAIN_CHAR[cell.terrain] or "g"
+		if (cell.moisture or 0) >= world.PUDDLE and cell.terrain ~= "water" then
+			local px, py = world:coords(i)
+			if world:puddleAt(px, py) then terrain[i] = "w" end          -- a puddle shows as water
+		end
 		local rec = nil
 		local function ensure()
 			if not rec then

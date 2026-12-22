@@ -105,6 +105,34 @@ function World:agentAt(x, y)
 	return self.agents[id]
 end
 
+-- (22 Dec 2026) Puddles stand in dips: one cell in World.DIPS of the ground, fixed by the world's seed. Before, any soaked
+-- cell could be drunk from and looked like any other, so in rain a drink worked almost anywhere with no water to be
+-- seen, and ELEMER's bodies learned "drink when it rains" and went thirsty beside springs. Now water that can be drunk
+-- can be seen: a dip that holds a puddle looks and feels like water.
+World.DIPS = 25
+World.PUDDLE = 0.85            -- a dip this wet holds a puddle
+
+function World:isDip(x, y)
+	local dips = self.dips
+	if not dips then
+		dips = {}
+		local h = (self.seed * 7919 + 104729) % 2147483647
+		for i = 1, self.width * self.height do
+			h = (h * 48271) % 2147483647          -- a stream of its own: the world's dice are not touched
+			dips[i] = h % World.DIPS == 0
+		end
+		self.dips = dips
+	end
+	return dips[self:index(x, y)] == true
+end
+
+-- Does a puddle stand here? Bare or grassy ground, nothing solid on it, no fire.
+function World:puddleAt(x, y)
+	local cell = self:cell(x, y)
+	return cell ~= nil and (cell.moisture or 0) >= World.PUDDLE and (cell.terrain == "grass" or cell.terrain == "dirt")
+		and cell.structure == nil and (cell.fire or 0) <= 0 and self:isDip(x, y)
+end
+
 -- Ground a body can stand on (agents aside).
 function World:isGround(x, y)
 	local cell = self:cell(x, y)

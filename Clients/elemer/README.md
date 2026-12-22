@@ -1,5 +1,36 @@
 # E.L.E.M.E.R. on Mesa Island: the Linux bundle (Debian 13)
 
+## 22 December: after an audit, six new lives (grid_life12)
+grid_life11 did not do what it was built for, and looking for the reason led to a check of everything assumed and never
+tested. What was wrong, and what changed (a fifth kind of mind, `KIND=5`, and a new world):
+- **Sleep.** The world's day is 600 moments; the minds kept a day of 1200, each shifted by a third. So A slept mostly by
+  day and C mostly by night in every life, and the arms differed in that too. Now all sleep at the world's night.
+- **Discomfort.** Each need was counted in units of its own recent spread, so tension and ache made 88% of all relief,
+  hunger 5% and thirst 2%. Now each need counts by its own level, squared: the hungrier, the more a meal relieves.
+- **Startle.** A body's own running made it tense, and that was what "running feels bad" (grid_life10) was. Now only
+  sounds from elsewhere do.
+- **Puddles.** In rain a drink worked on any soaked ground, with no water to be seen. Now puddles stand in dips and look
+  like water.
+- **One body to a teacher.** With one, a body's own way cannot be told from its teacher's. Now two: A and D relief, B and
+  E relief at random, C and F answer only.
+- **The night's relief** was credited to the last act of the day. Not any more.
+- **A slow control.** "Drift", the noise nothing explains, is quick; hunger is slow. A slow noise is now felt too, to test
+  whether slow states are read falsely.
+- **Measures** ("audit" in each report) rest on the world's own key: food and water truly within reach, rain and dry kept
+  apart, the longest stretch of each need, how much of the choice relief moves. `drink_on_arrival`, `same_distance` and
+  `drink_places` are withdrawn.
+- **Set before the run**, judged on the last six sessions, for both bodies of an arm:
+  - relief after a meal grows with hunger (a check of the change, not a finding);
+  - eating at hunger 0.4-0.6 against under 0.2, with food in reach and room for it: A and D above all of B, C, E, F;
+  - drinking in dry weather with water in reach at thirst 0.4 and more: above 2% of choices (it was 0.1%), and A and D
+    above all the others;
+  - the slow control read no more when high than 0.1;
+  - the wellbeing mark as before.
+- In a test of 43200 moments (one world, newborns) all six met the wellbeing mark (free 51-75%); relief after a meal grew
+  from about 0.06 at hunger under 0.2 to 0.15-0.19 at 0.4-0.6. The slow control was read falsely when high: A 29%, B 31%,
+  D 13%, the others 2-7%. So low make-believe on drift does not show that slow states are read truly.
+- First `git pull` in ~/IslandAdventures, then `./grid.sh` (43200 moments for six bodies).
+
 ## 21 December: relief counts what is special about the moment (grid_life11)
 In grid_life10 relief steered A for the first time (Run fell from 16% to 9% of its acts), but what it taught was
 "what usually feels good": A tried Eat everywhere (430-750 tries a session, a quarter of them going down) and ate

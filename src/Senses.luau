@@ -111,6 +111,7 @@ function Senses.sight(world, agent, opts)
 							entry.apples = cell.fruit or 0
 						end
 					end
+					if world:puddleAt(x, y) then entry.puddle = true end        -- water stands here: one can drink
 					if (cell.fire or 0) > 0 then
 						entry.fire = Util.round(Fire.strength(cell), 2)     -- a fire burns here (0..1 strength)
 					end
@@ -378,6 +379,7 @@ function Senses.describeCell(world, x, y)
 	local cell = world:cell(x, y)
 	if not cell then return "the edge of the world" end
 	local parts = { Elements.name(cell.terrain) }
+	if world:puddleAt(x, y) then parts[1] = parts[1] .. " under a puddle" end
 	if cell.structure then
 		local text = Elements.name(cell.structure)
 		if cell.structure == "tree" then

@@ -20,6 +20,7 @@ Physics.ROT_APPLE = 1 / 1200
 Physics.LOSE_SEED = 1 / 2400
 -- Flood water (land the lake spread over) goes back in dry weather in about this many sunny ticks.
 Physics.FLOOD_RECEDES = 1 / 1500
+Physics.PUDDLE_DRIES = 0.25              -- a puddle dries at this share of the soil's pace
 
 local WIND_ITEM_CHANCE = 0.05
 
@@ -60,8 +61,10 @@ function Physics.step(world)
 				if def then shade = def.shade end
 			end
 			moisture += rain * 0.02
-			moisture -= (0.0012 + 0.0035 * sun) * (1 - 0.6 * shade)
-			moisture = Util.clamp(moisture, 0, 1)
+			local drying = (0.0012 + 0.0035 * sun) * (1 - 0.6 * shade)
+			-- (22 Dec 2026) a full dip holds its water longer than the ground around it
+			if moisture >= world.PUDDLE and world:isDip(x, y) then drying *= Physics.PUDDLE_DRIES end
+			moisture = Util.clamp(moisture - drying, 0, 1)
 		end
 		cell.moisture = moisture
 

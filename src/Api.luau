@@ -254,7 +254,7 @@ you can do right now, including which direction and which item (`walk` and
 * Survive weather: rain and snow soak you; stand in a house or a hollow (a natural shelter) to dry off and warm up.
   Among trees you are half out of the rain and wind. Moving warms you for a while, and so does company.
 * Eat and drink near at hand: `eat` with nothing edible in hand bites an apple lying or hanging within reach;
-  after rain you can `drink` from a puddle where you stand. Springs are scattered over the meadow.
+  after rain you can `drink` from a puddle (`puddle: true` in what you see) where you stand or beside you. Springs are scattered over the meadow.
 * Fire: lightning sets heaps of fallen sticks burning. Beside a fire you are warmer, dry fast and can see in the
   dark; standing in it burns. `take` from a fire gives a burning `brand`; `drop` it on open ground ahead to start a
   fire there; sticks dropped beside a fire feed it.

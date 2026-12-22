@@ -76,8 +76,23 @@ end
 -- A physical body (ELEMER's) acts every few ticks, not once every few minutes as a body of words does: it pays a
 -- tenth of the effort for each act. Food, drink and rest give back what they give everyone.
 Actions.PHYSICAL_EFFORT = 0.1
--- Soaked ground (moisture at least this) holds a puddle one can drink from.
-Actions.PUDDLE = 0.85
+-- (22 Dec 2026) A sip empties a puddle by this much moisture; it fills again with the next rain (World:puddleAt).
+Actions.SIP = 0.05
+
+-- What Drink would find: open water in the chosen cell or beside the agent, else a puddle underfoot or beside it.
+-- Returns the cell and "water" or "puddle", or nil. The one rule for the act and for the observer's key.
+function Actions.waterInReach(world, agent)
+	local puddle = nil
+	for _, dir in ipairs({ "here", "north", "east", "south", "west" }) do
+		local dx, dy = 0, 0
+		if dir ~= "here" then dx, dy = Util.delta(dir) end
+		local c = world:cell(agent.x + dx, agent.y + dy)
+		if c and c.terrain == "water" then return c, "water", dir end
+		if c and not puddle and world:puddleAt(agent.x + dx, agent.y + dy) then puddle = { c, dir } end
+	end
+	if puddle then return puddle[1], "puddle", puddle[2] end
+	return nil
+end
 
 local function spend(world, agent, cost)
 	if agent.profile == "physical" then cost *= Actions.PHYSICAL_EFFORT end
@@ -727,37 +742,55 @@ register("eat", {
 	end,
 })
 
+-- (22 Dec 2026) The observer's key: what is true around an agent, by the same rules the acts follow. For whoever studies
+-- the inhabitants (/admin/tick with "watch"); it is never part of any inhabitant's view.
+function Actions.key(world, agent)
+	local food = false
+	for _, held in ipairs(agent.hands) do
+		if Elements.get(held).edible then food = true end
+	end
+	for _, d in ipairs({ { 0, 0 }, { 0, -1 }, { 1, 0 }, { 0, 1 }, { -1, 0 } }) do
+		local c = world:cell(agent.x + d[1], agent.y + d[2])
+		if c and (table.find(c.items, "apple") or (c.structure == "tree" and (c.fruit or 0) > 0)) then food = true end
+	end
+	local _, kind = Actions.waterInReach(world, agent)
+	local near = nil
+	for y = agent.y - 8, agent.y + 8 do
+		for x = agent.x - 8, agent.x + 8 do
+			local c = world:cell(x, y)
+			if c and (c.terrain == "water" or world:puddleAt(x, y)) then
+				local d = math.sqrt((x - agent.x) ^ 2 + (y - agent.y) ^ 2)
+				if d <= 8 and (not near or d < near) then near = d end
+			end
+		end
+	end
+	return { name = agent.name, x = agent.x, y = agent.y, food = food, room = Agents.hasRoomFor(agent, "apple"),
+		water = kind, waterAt = near and math.floor(near * 10 + 0.5) / 10 or nil, season = world.env:season() }
+end
+
 register("drink", {
 	cost = 0.5,
 	description = "Drink from water in your cell or an adjacent cell.",
 	params = { dir = "west" },
 	run = function(world, agent, data)
 		local cell, where = cellAt(world, agent, data)
-		if not (cell and cell.terrain == "water") then
-			cell = nil
-			for _, dir in ipairs({ "north", "east", "south", "west" }) do
-				local dx, dy = Util.delta(dir)
-				local c = world:cell(agent.x + dx, agent.y + dy)
-				if c and c.terrain == "water" then
-					cell = c
-					where = "to the " .. dir
-					break
-				end
-			end
-		end
-		-- (18 Dec 2026) after rain, soaked ground holds puddles: a smaller drink from where you stand
+		-- (18 Dec 2026) after rain, a smaller drink from a puddle; (22 Dec) puddles stand in dips and can be seen
 		local puddle = nil
-		if not cell then
-			local here = world:cell(agent.x, agent.y)
-			if here and here.moisture >= Actions.PUDDLE and (here.terrain == "grass" or here.terrain == "dirt") then
-				puddle = here
+		if not (cell and cell.terrain == "water") then
+			local found, kind, dir = Actions.waterInReach(world, agent)
+			cell = nil
+			if kind == "water" then
+				cell = found
+				where = dir == "here" and "here" or "to the " .. dir
+			elseif kind == "puddle" then
+				puddle = found
 			end
 		end
 		if not cell and not puddle then return fail("there is no water within reach") end
 		if not spend(world, agent, 0.5) then return fail("you are too tired to drink") end
 		if puddle then
 			agent.hydration = Util.clamp(agent.hydration + 15, 0, 100)
-			puddle.moisture = math.max(0, puddle.moisture - 0.3)
+			puddle.moisture = math.max(0, puddle.moisture - Actions.SIP)
 			agent.lastMeal = { item = "water", flavor = "fresh", intensity = 0.35, tick = world.tick, effect = "muddy but wet" }
 			emit(world, agent, "drink", { loud = 0.12, text = "drinks from a puddle" })
 			return succeed("you drink from a puddle; muddy but wet", { hydration = agent.hydration })

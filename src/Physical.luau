@@ -109,7 +109,8 @@ function Physical.sight(world, agent)
 				local light = env:lightAt(world, x, y)
 				if (light >= 0.09 or dist <= 1.5) and Senses.lineOfSight(world, agent, x, y) then
 					local f, r = toBody(dx, dy)
-					local entry = { f = f, r = r, d = r1(dist), light = r2(light), ground = seen(q(cell.terrain).color, light) }
+					local entry = { f = f, r = r, d = r1(dist), light = r2(light),
+						ground = seen(q(world:puddleAt(x, y) and "water" or cell.terrain).color, light) }     -- a puddle looks like water
 					if cell.structure then
 						local s = q(cell.structure)
 						local def = Elements.get(cell.structure)
@@ -250,7 +251,8 @@ function Physical.touch(world, agent)
 		local f, r = toBody(dx, dy)
 		local snowHeat = cell.snow > 0.1 and -8 * cell.snow or 0
 		local fireHeat = (cell.fire or 0) > 0 and 40 * Fire.strength(cell) or 0
-		local e = { f = f, r = r, ground = feel(cell.terrain, snowHeat + fireHeat, env) }
+		local under = world:puddleAt(agent.x + dx, agent.y + dy) and "water" or cell.terrain
+		local e = { f = f, r = r, ground = feel(under, snowHeat + fireHeat, env) }
 		e.ground.wet = r2(math.max(e.ground.wet, cell.moisture or 0))
 		if cell.structure then e.thing = feel(cell.structure, 0, env) end
 		if #cell.items > 0 then

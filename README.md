@@ -198,7 +198,7 @@ curl.exe -s -X POST -H "X-Session: s1a2b3c4d..." "http://127.0.0.1:4780/leave"
 
 - **Movement: walk / run / stay / turn** - `walk` steps one cell in any of 8 compass directions (1 energy, quiet, +0.34 trample on grass; aliases `move`, `go`, `step`); `run` covers up to two cells in a straight line in one action (2 energy, loud, +0.5 trample per cell; it stops after the first cell if the way beyond is blocked and fails without spending energy if the first cell is blocked; aliases `sprint`, `dash`, `rush`, `jog`); `stay` holds your ground without moving, optionally facing a direction with `{"dir":"east"}` (0 energy, silent; aliases `wait`, `idle`, `noop`, `hold`, `still`, `stand`); `turn` faces a direction in place. Walking or running over grass wears it into soil.
 - **Look / listen / feel** - explore the board; observations list concrete `walk`, `run`, `turn` and `stay` suggestions for your surroundings.
-- **Take / drop / give / eat / drink / rest / sleep** - manage two hand slots, tools with limited uses, hunger, thirst, energy and health. `eat` with nothing edible in hand bites an apple within reach (lying here or beside you, or hanging on a tree beside you); `drink` finds water beside you, or after rain a puddle where you stand.
+- **Take / drop / give / eat / drink / rest / sleep** - manage two hand slots, tools with limited uses, hunger, thirst, energy and health. `eat` with nothing edible in hand bites an apple within reach (lying here or beside you, or hanging on a tree beside you); `drink` finds water beside you, or a puddle underfoot or beside you (puddles stand in dips after rain, and look like water).
 - **Fire** - `take` from a burning cell gives a burning `brand` (it burns out in hand); `drop` a brand to lay it on open ground ahead (or in a given direction) and start a fire there; sticks dropped beside a fire feed it.
 - **Use** - `axe` on a tree (2 hits -> stump + log), house (4 hits -> log + stone) or stump; `chisel` on a rock (3 hits -> sculpture + stone block) or sculpture (3 polish steps); `knife` on a flower (-> seed) or grass (-> soil); bare hands shake apples from a tree, pick a flower, or sit on a stump.
 - **Plant** - a seed in grass or soil becomes a sprout, then a sapling, then (30% chance for seeds you plant) a flower or an apple tree.
@@ -234,7 +234,7 @@ The meadow is meant to be livable by a body that does not plan, not only a puzzl
 
 - **Water and shelter are near.** Sixty springs (they never dry) and sixty hollows (natural shelters: walk in,
   out of the rain and wind) are placed where water or shelter was farthest away, so both are a few steps from
-  anywhere. After rain, soaked ground holds puddles to drink from. Among two or more trees a body is half out of the
+  anywhere. After rain, puddles stand in dips (one cell in 25), look like water and can be drunk from. Among two or more trees a body is half out of the
   rain and wind.
 - **The climate is mild.** Rain or snow falls about a quarter of the time; winter nights are near freezing. Wet skin
   dries faster whenever it is not raining.
