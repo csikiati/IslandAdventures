@@ -1,5 +1,14 @@
 # E.L.E.M.E.R. on Mesa Island: the Linux bundle (Debian 13)
 
+## 24 December: grid_life13 confirms it; hands that reach the water
+**The measure set before the run was met in six other bodies.** Last six of 12 sessions, food in reach and room for it,
+hunger 0.2-0.4: the relief bodies chose Eat in 18.6% (B) and 16.4% (E) of their choices, the others in 10.7 (D), 10.6 (F),
+9.7 (A) and 8.3% (C). All 72 body-sessions met the wellbeing mark. Relief still makes them readier to eat, not more
+led by hunger, and thirst still does not turn a body toward water.
+- **Mended:** with water or fruit on a diagonal, "toward" answered "here" and the body stopped, though no hand reaches a
+  diagonal. Now it takes the one step that brings it within reach (test: 88 of 102 times, before 0 of 72).
+  This changes the hands only, so any life of kind 2 and later goes on with it.
+
 ## 23 December, noon: six other bodies (grid_life13)
 In grid_life12's second 12 sessions the measure set before the run was met: with food in reach and room for it, at hunger
 0.2-0.4, both relief bodies chose Eat more often (A 10.2%, D 11.2%) than each of the others (B 6.5, E 6.6, C 5.0, F 6.2).

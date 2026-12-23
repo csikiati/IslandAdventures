@@ -448,6 +448,15 @@ def aim(kind, touched):
     f, r, d = pick[0], pick[1], pick[2]
     if kind == "Away-body":
         return {"dir": REL[(sector(f, r) + 4) % 8]}
+    if what in ("water", "spots") and 1.2 < d <= 1.5:
+        # (24 Dec 2026) water or fruit on a diagonal is beside the body, but no hand reaches it: drinking, eating and taking
+        # go here, ahead, behind and to the sides. Until now the step answered "here" and the body stopped one step short
+        # (4 in 10 of those stops at the water). One step to either side of the line brings it within reach.
+        blocked = {(c["f"], c["r"]) for c in touched["cells"] if c.get("thing")}
+        ways = [(sector(f, r) + turn) % 8 for turn in (1, -1)]
+        step = {0: (1, 0), 1: (1, 1), 2: (0, 1), 3: (-1, 1), 4: (-1, 0), 5: (-1, -1), 6: (0, -1), 7: (1, -1)}
+        ways.sort(key=lambda w: step[w] in blocked)
+        return {"dir": REL[ways[0]]}
     if d <= 1.5:
         return "here"
     return {"dir": REL[sector(f, r)]}
