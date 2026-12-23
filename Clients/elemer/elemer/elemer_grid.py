@@ -1101,14 +1101,21 @@ def report(life, a0=0, m0=0, seconds=None):
 ARMS = {"A": "on", "B": "shuffled", "C": None, "D": "on", "E": "shuffled", "F": None}
 
 
+def teachers(text):
+    """(23 Dec 2026) Which teacher each new body has, e.g. "A=answer,B=relief,C=random"; ARMS where nothing is said. So a
+    second series can hand the teachers round, and a result cannot hang on a body's letter (its seed, its turn)."""
+    kinds = {"relief": "on", "random": "shuffled", "answer": None}
+    return {**ARMS, **{n: kinds[k] for n, k in (p.split("=") for p in text.split(",") if p)}}
+
+
 # --- living ------------------------------------------------------------------------------------------------------------
 def new_bodies(names, out, a):
     third = round(1 / len(names), 4) if a.kind < 5 else round(1 / 3, 4)
     for i, name in enumerate(names):
-        life = GridLife(a.day, seed=1 + 1000 * i, context=a.context, name=name, kind=a.kind)
+        life = GridLife(a.day, seed=a.mind_seed + 1000 * i, context=a.context, name=name, kind=a.kind)
         m = life.minds[0]
         m["sleep"], m["waking"], m["phase"] = third, 0.0, (0.5 + i * third) % 1.0 if a.kind < 5 else NIGHT_FROM / WORLD_DAY
-        m["mind"].relief_arm = ARMS.get(name)
+        m["mind"].relief_arm = teachers(a.teachers).get(name)
         life.notes.append((0, "its acts learn from the world's answer"
                               + {"on": " and from relief", "shuffled": " and from relief credited at random"}
                               .get(m["mind"].relief_arm, " only")))
@@ -1146,6 +1153,8 @@ def main():
     ap.add_argument("--out", default=str(HERE / "grid_life1"))
     ap.add_argument("--session", default=None)
     ap.add_argument("--bodies", default="A,B,C")
+    ap.add_argument("--teachers", default="", help="A=relief,B=random,C=answer,... (only for new lives)")
+    ap.add_argument("--mind-seed", type=int, default=1, help="the seed new minds are born from (only for new lives)")
     ap.add_argument("--kind", type=int, default=1, help="1: the first kind of life; 2 (19 Dec 2026): an eye for "
                     "what lasts, aimed hands, relief over a longer horizon; 3 (20 Dec 2026): as 2, relief learned slowly and passed "
                     "back along the chain of acts; 4 (21 Dec 2026): as 3, each hand's relief against its own usual at a choice; "

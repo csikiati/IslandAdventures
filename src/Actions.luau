@@ -99,8 +99,17 @@ function Actions.waterInReach(world, agent)
 	return nil
 end
 
-local function spend(world, agent, cost)
-	if agent.profile == "physical" then cost *= Actions.PHYSICAL_EFFORT end
+-- (23 Dec 2026) `basic`: what a physical body can always still do, however exhausted: a step, a bite, a sip. Without it
+-- a body at zero energy could neither eat, drink nor walk to food, and since physical bodies never die, it stayed so
+-- for days (ELEMER, grid_life12). It still cannot run, work or build.
+local function spend(world, agent, cost, basic)
+	if agent.profile == "physical" then
+		cost *= Actions.PHYSICAL_EFFORT
+		if basic and agent.energy < cost then
+			agent.energy = 0
+			return true
+		end
+	end
 	if cost <= 0 then return true end
 	if agent.energy < cost then return false end
 	agent.energy = math.max(0, agent.energy - cost)
@@ -195,7 +204,7 @@ register("walk", {
 		if not cell then
 			return fail(problem)
 		end
-		if not spend(world, agent, 1) then
+		if not spend(world, agent, 1, true) then
 			return fail("you are too tired to walk; rest first")
 		end
 		stepOnto(world, agent, cell, x, y, 0.34)
@@ -698,7 +707,7 @@ register("eat", {
 			end
 			if not found then return fail("you are not holding anything to eat, and no apple is within reach") end
 			if not Agents.hasRoomFor(agent, "apple") then return fail("you are too full to eat") end
-			if not spend(world, agent, 0.5) then return fail("you are too tired to eat") end
+			if not spend(world, agent, 0.5, true) then return fail("you are too tired to eat") end
 			found()
 			Agents.swallow(agent, "apple")
 			local def = Elements.get("apple")
@@ -718,7 +727,7 @@ register("eat", {
 			return fail("the " .. Elements.name(item) .. " is not edible")
 		end
 		if not Agents.hasRoomFor(agent, item) then return fail("you are too full to eat") end
-		if not spend(world, agent, 0.5) then return fail("you are too tired to eat") end
+		if not spend(world, agent, 0.5, true) then return fail("you are too tired to eat") end
 		Agents.handRemove(agent, item)
 		Agents.swallow(agent, item)
 		agent.lastMeal = {
@@ -792,7 +801,7 @@ register("drink", {
 			end
 		end
 		if not cell and not puddle then return fail("there is no water within reach") end
-		if not spend(world, agent, 0.5) then return fail("you are too tired to drink") end
+		if not spend(world, agent, 0.5, true) then return fail("you are too tired to drink") end
 		if puddle then
 			agent.hydration = Util.clamp(agent.hydration + 15, 0, 100)
 			puddle.moisture = math.max(0, puddle.moisture - Actions.SIP)

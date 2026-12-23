@@ -66,6 +66,9 @@ function Host.new(config)
 		-- (17 Dec 2026) a world saved before the ground was kept whole may hold cut-off patches: join them now
 		local opened = Worldgen.connect(world)
 		if opened > 0 then print(string.format("[clawfield] opened %d cells to join cut-off ground", opened)) end
+		-- (23 Dec 2026) and a saved meadow may have glades without a fruit tree in sight
+		local planted = world.scenario == "meadow" and Worldgen.orchard(world) or 0
+		if planted > 0 then print(string.format("[clawfield] planted %d trees where none was in sight", planted)) end
 		if config.palette then world.theme:setPalette(config.palette) end
 		if config.colors then world.theme:apply(config.colors) end
 	else

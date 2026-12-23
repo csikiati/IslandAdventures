@@ -7,8 +7,10 @@
 # Settings (environment):
 #   CLAWFIELD=~/IslandAdventures   the Clawfield checkout (csikiati/IslandAdventures, main)
 #   LUNE=lune                      the Lune runtime (https://github.com/lune-org/lune/releases)
-#   LIFE=grid_life12               (22 Dec) the fifth kind (KIND=5), after the audit: six bodies, two to each teacher; needs
-#                                  that press harder as they grow; sleep at night; puddles that can be seen (default)
+#   LIFE=grid_life13               (23 Dec) six other bodies in another world, the same kind (KIND=5), the teachers handed
+#                                  round: B E relief, C F relief at random, A D answer (default)
+#        grid_life12               (22 Dec) the fifth kind (KIND=5), after the audit: six bodies, two to each teacher; needs
+#                                  that press harder as they grow; sleep at night; puddles that can be seen
 #        grid_life11               (21 Dec) the fourth kind (KIND=4): as the third, with each hand's relief counted
 #                                  against its own usual at a choice
 #        grid_life10               (20 Dec) the third kind (KIND=3): as the second, with relief learned slowly and
@@ -24,8 +26,11 @@
 #   PORT=4780
 set -euo pipefail
 cd "$(dirname "$0")"
-PORT=${PORT:-4780}; PY=${PY:-.venv/bin/python}; LIFE=${LIFE:-grid_life12}
-case "$LIFE" in grid_life12) KIND=${KIND:-5} ;; grid_life11) KIND=${KIND:-4} ;; grid_life10) KIND=${KIND:-3} ;; grid_life9) KIND=${KIND:-2} ;; *) KIND=${KIND:-1} ;; esac
+PORT=${PORT:-4780}; PY=${PY:-.venv/bin/python}; LIFE=${LIFE:-grid_life13}
+if [ "$LIFE" = grid_life13 ]; then
+  SEED=${SEED:-2}; MINDS=${MINDS:-700001}; TEACHERS=${TEACHERS:-A=answer,B=relief,C=random,D=answer,E=relief,F=random}
+fi
+case "$LIFE" in grid_life12|grid_life13) KIND=${KIND:-5} ;; grid_life11) KIND=${KIND:-4} ;; grid_life10) KIND=${KIND:-3} ;; grid_life9) KIND=${KIND:-2} ;; *) KIND=${KIND:-1} ;; esac
 if [ "$KIND" -ge 5 ]; then N=${1:-43200}; BODIES=${BODIES:-A,B,C,D,E,F}; else N=${1:-86400}; BODIES=${BODIES:-A,B,C}; fi
 CLAWFIELD=${CLAWFIELD:-$HOME/IslandAdventures}; LUNE=${LUNE:-lune}; SEED=${SEED:-1}
 [ -f "$CLAWFIELD/main.luau" ] || { echo "Clawfield not found at $CLAWFIELD (set CLAWFIELD=...)"; exit 1; }
@@ -46,7 +51,7 @@ if [ -f "$OUT/A/life.pkl" ]; then echo "The bodies ($BODIES) wake up and go on w
 else echo "New lives begin ($BODIES), each in a body of its own ($LIFE)."; fi
 trap '' INT
 "$PY" elemer/elemer_grid.py --endolexis endolexis --url "http://127.0.0.1:$PORT" --operator "$OP" --moments "$N" \
-    --out "$OUT" --session "$SES" --bodies "$BODIES" --kind "$KIND" --world-save "$WORLD" 2>&1 | tee "$SES/run.log"
+    --out "$OUT" --session "$SES" --bodies "$BODIES" --teachers "${TEACHERS:-}" --mind-seed "${MINDS:-1}" --kind "$KIND" --world-save "$WORLD" 2>&1 | tee "$SES/run.log"
 kill $WPID 2>/dev/null || true; wait $WPID 2>/dev/null || true
 trap - EXIT INT
 "$PY" - "$SES" "$BODIES" <<'EOF'

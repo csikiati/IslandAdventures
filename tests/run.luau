@@ -1685,6 +1685,31 @@ test("a stomach of fixed size and a slow reserve (19 Dec 2026)", function()
 	eq(body.stomach, 0)
 	truthy(body.reserve > 0 and body.reserve < 0.4, "and the reserve is slowly burned")
 end)
+test("an exhausted physical body can still walk, eat and drink (23 Dec 2026)", function()
+	local world = blankWorld(12)
+	local body = world:spawnAgent({ name = "P", x = 5, y = 5, profile = "physical" })
+	local talker = world:spawnAgent({ name = "W", x = 9, y = 9 })
+	body.energy, body.hydration, body.stomach, talker.energy = 0, 0, 0, 0
+	world:cell(5, 4).terrain = "water"
+	world:cell(4, 5).items = { "apple" }
+	truthy(world:command(body.id, "drink", {}).ok, "a sip")
+	truthy(world:command(body.id, "eat", {}).ok, "a bite")
+	truthy(body.energy > 10 and body.hydration > 40, "and both do it good")
+	body.energy = 0
+	truthy(world:command(body.id, "walk", { dir = "south" }).ok, "a step")
+	eq(body.energy, 0)
+	falsy(world:command(body.id, "run", { dir = "south" }).ok, "but no running")
+	falsy(world:command(talker.id, "walk", { dir = "south" }).ok, "the word bodies are as before")
+end)
+
+test("a fruit tree within sight of anywhere in a meadow (23 Dec 2026)", function()
+	local world = World.new({ seed = 1 })
+	Worldgen.generate(world, "meadow", 0)
+	eq(Worldgen.orchard(world), 0, "nothing left to plant after generation")
+	local _, patches = nil, Worldgen.connect(world)
+	eq(patches, 0, "and the ground is still whole")
+end)
+
 test("fruit carries water (22 Dec 2026)", function()
 	local world = blankWorld(12)
 	local body = world:spawnAgent({ name = "P", x = 5, y = 5, profile = "physical" })

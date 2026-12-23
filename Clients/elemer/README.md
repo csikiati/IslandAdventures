@@ -1,5 +1,18 @@
 # E.L.E.M.E.R. on Mesa Island: the Linux bundle (Debian 13)
 
+## 23 December, noon: six other bodies (grid_life13)
+In grid_life12's second 12 sessions the measure set before the run was met: with food in reach and room for it, at hunger
+0.2-0.4, both relief bodies chose Eat more often (A 10.2%, D 11.2%) than each of the others (B 6.5, E 6.6, C 5.0, F 6.2).
+Relief makes them readier to eat at any hunger, not more when hungrier. But these are two bodies.
+- **grid_life13 repeats it with others**: new minds, another world (seed 2), and the teachers handed round (B E relief,
+  C F relief at random, A D answer only), so that nothing hangs on a body's letter.
+- **The world**: an exhausted body can always still walk, eat and drink (before, at zero energy it could not, and stayed
+  so for days); a fruit tree is in sight from anywhere (there were glades of 20 by 30 cells without one).
+- **Set before the run**, on the last six of 12 sessions: at hunger 0.2-0.4, food in reach and room for it, B and E each
+  choose Eat more often than each of A, C, D, F. The same under 0.2 is reported too. The wellbeing mark; no thirst or
+  hunger longer than 1200 moments after the first session.
+- `git pull` in ~/IslandAdventures, unpack the update, `./grid.sh`. (`LIFE=grid_life12 ./grid.sh` goes on with the others.)
+
 ## 23 December: fruit carries water (grid_life12 goes on)
 In the first 12 sessions of grid_life12, 39 of 72 body-sessions missed the wellbeing mark, all from thirst: puddles only in
 dips had taken away more water than the bodies made up for. An apple now gives 12 hydration (it was 5). The minds and the

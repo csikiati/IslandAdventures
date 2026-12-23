@@ -183,6 +183,7 @@ function Worldgen.scenarios.meadow(world)
 	Worldgen.scatterItems(world, cx, cy, 5)
 	Worldgen.connect(world)
 	Worldgen.springsAndHollows(world, 60, 60)   -- (19 Dec 2026) 60 springs: water in sight from most places
+	Worldgen.orchard(world)
 end
 
 function Worldgen.scenarios.island(world)
@@ -314,9 +315,10 @@ end
 -- (18 Dec 2026) Spread n of something over the meadow, each where it is farthest (in steps over the ground) from
 -- what is already there: springs far from any water, hollows far from any shelter. `isSource(cell)` marks what is
 -- already there, `place(cell)` puts one down. Only open grass outside the spawn clearing is used.
-local function spreadOut(world, n, isSource, place, keepClear)
+local function spreadOut(world, n, isSource, place, keepClear, beyond)
 	local W, H = world.width, world.height
 	local cx, cy = center(world)
+	local placed = 0
 	for _ = 1, n do
 		local dist, q, h = {}, {}, 1
 		for y = 1, H do
@@ -352,9 +354,24 @@ local function spreadOut(world, n, isSource, place, keepClear)
 				end
 			end
 		end
-		if not best then return end
+		if not best or (beyond and bestD <= beyond) then return placed end
 		place(best)
+		placed += 1
 	end
+	return placed
+end
+
+-- (23 Dec 2026) A fruit tree within sight of anywhere: where the nearest is more than TREE_REACH steps away, one more is
+-- planted, the farthest spot first (birds carry seeds). ELEMER's bodies wandered into glades of 20 by 30 cells
+-- without a single tree and starved there. Returns how many were planted.
+Worldgen.TREE_REACH = 8
+
+function Worldgen.orchard(world)
+	return spreadOut(world, 400, function(cell) return cell.structure == "tree" end, function(cell)
+		cell.structure = "tree"
+		cell.growth = 1
+		cell.fruit = 2
+	end, true, Worldgen.TREE_REACH)
 end
 
 -- About 30 small springs (never dry), and about 60 natural hollows to shelter in, spread over the meadow so that
