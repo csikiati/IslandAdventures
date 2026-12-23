@@ -232,7 +232,7 @@ For exactly repeatable runs, start the server `--paused` and let the driver step
 The meadow is meant to be livable by a body that does not plan, not only a puzzle for agents that do
 (December 2026, for the ELEMER study):
 
-- **A fruit tree is in sight** from anywhere: never more than eight steps to the nearest.
+- **A fruit tree is in sight** from anywhere: eight steps or fewer to the nearest, but for a few spots (11 at most in the worlds checked).
 - **Water and shelter are near.** Sixty springs (they never dry) and sixty hollows (natural shelters: walk in,
   out of the rain and wind) are placed where water or shelter was farthest away, so both are a few steps from
   anywhere. After rain, puddles stand in dips (one cell in 25), look like water and can be drunk from. Among two or more trees a body is half out of the
