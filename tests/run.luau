@@ -1685,6 +1685,15 @@ test("a stomach of fixed size and a slow reserve (19 Dec 2026)", function()
 	eq(body.stomach, 0)
 	truthy(body.reserve > 0 and body.reserve < 0.4, "and the reserve is slowly burned")
 end)
+test("fruit carries water (22 Dec 2026)", function()
+	local world = blankWorld(12)
+	local body = world:spawnAgent({ name = "P", x = 5, y = 5, profile = "physical" })
+	body.stomach, body.hydration = 0.2, 50
+	world:cell(5, 4).items = { "apple" }
+	truthy(world:command(body.id, "eat", {}).ok)
+	eq(body.hydration, 62, "an apple within reach")
+end)
+
 test("puddles can be seen and felt as water, and the observer's key tells the truth (22 Dec 2026)", function()
 	local world = blankWorld(12)
 	world.env.light = 1

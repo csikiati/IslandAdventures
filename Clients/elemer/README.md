@@ -1,5 +1,13 @@
 # E.L.E.M.E.R. on Mesa Island: the Linux bundle (Debian 13)
 
+## 23 December: fruit carries water (grid_life12 goes on)
+In the first 12 sessions of grid_life12, 39 of 72 body-sessions missed the wellbeing mark, all from thirst: puddles only in
+dips had taken away more water than the bodies made up for. An apple now gives 12 hydration (it was 5). The minds and the
+driver are unchanged: `git pull` in ~/IslandAdventures and `./grid.sh`; the same six lives go on.
+- **Set before the next 12 sessions** (judged on the last six): with food in reach and room for it, at hunger 0.2-0.4, both
+  relief bodies (A, D) choose Eat more often than each of the other four; the wellbeing mark; no thirst longer than 1200
+  moments in any body after the first session.
+
 ## 22 December: after an audit, six new lives (grid_life12)
 grid_life11 did not do what it was built for, and looking for the reason led to a check of everything assumed and never
 tested. What was wrong, and what changed (a fifth kind of mind, `KIND=5`, and a new world):

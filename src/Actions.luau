@@ -76,6 +76,11 @@ end
 -- A physical body (ELEMER's) acts every few ticks, not once every few minutes as a body of words does: it pays a
 -- tenth of the effort for each act. Food, drink and rest give back what they give everyone.
 Actions.PHYSICAL_EFFORT = 0.1
+-- (22 Dec 2026) Fruit is mostly water. An apple gives this much (it was 5): with puddles only in dips, ELEMER's bodies
+-- drank too little and lived thirsty for days (at 8, one of six still did). A body that eats its fill now gets most of its
+-- water from fruit; without drinking it still dries out, slowly.
+Actions.APPLE_WATER = 12
+
 -- (22 Dec 2026) A sip empties a puddle by this much moisture; it fills again with the next rain (World:puddleAt).
 Actions.SIP = 0.05
 
@@ -700,7 +705,7 @@ register("eat", {
 			agent.lastMeal = { item = "apple", flavor = def.taste and def.taste.flavor or "plain",
 				intensity = def.taste and def.taste.intensity or 0.5, tick = world.tick, effect = "sweet and filling" }
 			agent.energy = Util.clamp(agent.energy + 15, 0, 100)
-			agent.hydration = Util.clamp(agent.hydration + 5, 0, 100)
+			agent.hydration = Util.clamp(agent.hydration + Actions.APPLE_WATER, 0, 100)
 			agent.comfort = Util.clamp(agent.comfort + 6, 0, 100)
 			emit(world, agent, "eat", { loud = 0.15, text = "crunches an apple" })
 			return succeed("you eat an apple within reach; it is sweet and filling")
@@ -724,7 +729,7 @@ register("eat", {
 		}
 		if item == "apple" then
 			agent.energy = Util.clamp(agent.energy + 15, 0, 100)
-			agent.hydration = Util.clamp(agent.hydration + 5, 0, 100)
+			agent.hydration = Util.clamp(agent.hydration + Actions.APPLE_WATER, 0, 100)
 			agent.comfort = Util.clamp(agent.comfort + 6, 0, 100)
 			agent.lastMeal.effect = "sweet and filling"
 			local where = addItem(world, agent, "seed")
