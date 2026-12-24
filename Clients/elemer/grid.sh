@@ -7,8 +7,10 @@
 # Settings (environment):
 #   CLAWFIELD=~/IslandAdventures   the Clawfield checkout (csikiati/IslandAdventures, main)
 #   LUNE=lune                      the Lune runtime (https://github.com/lune-org/lune/releases)
-#   LIFE=grid_life13               (23 Dec) six other bodies in another world, the same kind (KIND=5), the teachers handed
-#                                  round: B E relief, C F relief at random, A D answer (default)
+#   LIFE=grid_life14               (24 Dec) a dry mouth, hands that feel water and fruit in reach, a fill of water (KIND=6); six
+#                                  new bodies in a third world: C F relief, A D relief at random, B E answer (default)
+#        grid_life13               (23 Dec) six other bodies in another world, the same kind (KIND=5), the teachers handed
+#                                  round: B E relief, C F relief at random, A D answer
 #        grid_life12               (22 Dec) the fifth kind (KIND=5), after the audit: six bodies, two to each teacher; needs
 #                                  that press harder as they grow; sleep at night; puddles that can be seen
 #        grid_life11               (21 Dec) the fourth kind (KIND=4): as the third, with each hand's relief counted
@@ -26,11 +28,14 @@
 #   PORT=4780
 set -euo pipefail
 cd "$(dirname "$0")"
-PORT=${PORT:-4780}; PY=${PY:-.venv/bin/python}; LIFE=${LIFE:-grid_life13}
+PORT=${PORT:-4780}; PY=${PY:-.venv/bin/python}; LIFE=${LIFE:-grid_life14}
 if [ "$LIFE" = grid_life13 ]; then
   SEED=${SEED:-2}; MINDS=${MINDS:-700001}; TEACHERS=${TEACHERS:-A=answer,B=relief,C=random,D=answer,E=relief,F=random}
 fi
-case "$LIFE" in grid_life12|grid_life13) KIND=${KIND:-5} ;; grid_life11) KIND=${KIND:-4} ;; grid_life10) KIND=${KIND:-3} ;; grid_life9) KIND=${KIND:-2} ;; *) KIND=${KIND:-1} ;; esac
+if [ "$LIFE" = grid_life14 ]; then
+  SEED=${SEED:-3}; MINDS=${MINDS:-1400001}; TEACHERS=${TEACHERS:-A=random,B=answer,C=relief,D=random,E=answer,F=relief}
+fi
+case "$LIFE" in grid_life14) KIND=${KIND:-6} ;; grid_life12|grid_life13) KIND=${KIND:-5} ;; grid_life11) KIND=${KIND:-4} ;; grid_life10) KIND=${KIND:-3} ;; grid_life9) KIND=${KIND:-2} ;; *) KIND=${KIND:-1} ;; esac
 if [ "$KIND" -ge 5 ]; then N=${1:-43200}; BODIES=${BODIES:-A,B,C,D,E,F}; else N=${1:-86400}; BODIES=${BODIES:-A,B,C}; fi
 CLAWFIELD=${CLAWFIELD:-$HOME/IslandAdventures}; LUNE=${LUNE:-lune}; SEED=${SEED:-1}
 [ -f "$CLAWFIELD/main.luau" ] || { echo "Clawfield not found at $CLAWFIELD (set CLAWFIELD=...)"; exit 1; }

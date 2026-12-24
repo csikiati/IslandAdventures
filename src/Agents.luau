@@ -26,6 +26,7 @@ function Agents.new(id, opts)
 		hydration = 100,
 		stomach = 0.6,                -- (19 Dec 2026) how full the stomach is (0..1), and the body's slow reserve
 		reserve = 0.5,
+		mouth = 0,                    -- (24 Dec 2026) how dry the mouth is (0..1)
 		comfort = 70,
 		health = 100,
 		wetness = 0,
@@ -180,6 +181,22 @@ Agents.STOMACH_ROOM = 1.15        -- a meal is refused if it would fill the stom
 Agents.DIGEST = 1 / 1200
 Agents.RESERVE_KEEPS = 0.5
 Agents.RESERVE_BURNS = 1 / 9000
+
+-- (24 Dec 2026) The mouth of a physical body goes dry within half a world day of the last drink, however much water the body
+-- still holds; any drink wets it wholly. It harms nothing: it is only felt, a mild thirst that comes often and is
+-- settled at once, long before the body truly lacks water.
+Agents.MOUTH_DRIES = 1 / 300
+
+-- (24 Dec 2026) And a body that has drunk its fill cannot drink more, as a full one cannot eat: well watered, and the mouth
+-- still wet from a drink a short while ago (75 ticks). Before, water was never refused: one body stood at a pool and drank a
+-- hundred times over while it starved, and nothing in the world tied drinking to being thirsty.
+Agents.WATER_FULL = 90
+Agents.MOUTH_WET = 0.25
+
+function Agents.canDrink(agent)
+	if agent.profile ~= "physical" then return true end
+	return agent.hydration <= Agents.WATER_FULL or (agent.mouth or 0) >= Agents.MOUTH_WET
+end
 
 function Agents.hasRoomFor(agent, item)
 	if agent.profile ~= "physical" then return true end
@@ -351,7 +368,10 @@ function Agents.passive(world, agent)
 
 	agent.energy = Util.clamp(agent.energy - 0.02, 0, 100)
 	agent.hydration = Util.clamp(agent.hydration - 0.035, 0, 100)
-	if agent.profile == "physical" then Agents.digest(agent) end
+	if agent.profile == "physical" then
+		Agents.digest(agent)
+		agent.mouth = math.min(1, (agent.mouth or 0) + Agents.MOUTH_DRIES)
+	end
 
 	agent.factors = Agents.comfortFactors(world, agent)
 	local target = Agents.comfortTarget(world, agent)
@@ -445,6 +465,7 @@ function Agents.toTable(agent)
 		hydration = agent.hydration,
 		stomach = agent.stomach,
 		reserve = agent.reserve,
+		mouth = agent.mouth,
 		comfort = agent.comfort,
 		health = agent.health,
 		wetness = agent.wetness,
@@ -495,6 +516,7 @@ function Agents.fromTable(tbl)
 	agent.profile = tbl.profile == "physical" and "physical" or "words"
 	agent.stomach = tbl.stomach or 0.6
 	agent.reserve = tbl.reserve or 0.5
+	agent.mouth = tbl.mouth or 0
 	agent.lastOk = tbl.lastOk
 	agent.lastOkTick = tbl.lastOkTick
 	return agent

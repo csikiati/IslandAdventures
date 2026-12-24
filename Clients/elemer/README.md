@@ -1,5 +1,28 @@
 # E.L.E.M.E.R. on Mesa Island: the Linux bundle (Debian 13)
 
+## 24 December, morning: hands that feel water, and enough is enough (grid_life14)
+Thirst turned no body to water. Four things were tried on the bench (twelve bodies in two worlds, other seeds than here):
+1. **A dry mouth** (the world's: dry half a day after a drink, wet after any; felt as thirst up to 0.4, under what
+   counts as pressing). Alone it changed nothing.
+2. **Senses that tell what is within reach.** The world's touch always reached the four cells round the body; this client
+   passed on only the ground underfoot. And the eye gave plain distance, 12 for nothing, so 1 and 3 cells were almost the
+   same. From all its senses a body could hardly tell that water was in reach (0.69; 0.5 is a guess). Now the hands feel
+   the wettest and softest ground and the fruit in reach, and the eye gives how large a thing looks.
+   The bodies now drink readily on reaching water, but by the swap test (below) not because they are thirsty.
+3. **A body that has drunk its fill cannot drink more**, as a full one cannot eat. This did it.
+4. Hunger already worked so: Eat is refused when full, so the world itself teaches when eating works.
+- **The swap test** (report: `audit.swap`): at the last 2000-3000 choices only one feeling is changed, from its own low to its
+  own high, and the mind says what it would choose. The two states linked to nothing (slow, drift) show what means nothing.
+  Bench, 12 bodies, points of change in the chance of Drink with water in reach: by thirst +2 without the limit, +33 with it
+  (+17 to +45, every body); slow +2, drift +1. Eat by hunger: +11 (every body). No difference between the teachers.
+- **Set before the run** (last six of 12 sessions, each body's mean):
+  - in all six bodies, thirst moves Drink, and hunger moves Eat, upward and by more than slow and drift do either way;
+  - relief's own question: thirst moves Toward-water more in both relief bodies (C, F) than in each of the other four (on
+    the bench it did not);
+  - the wellbeing mark; no hunger or thirst longer than 1200 moments after the first session.
+- **KIND=6**, a third world (seed 3), six new minds: C F relief, A D relief at random, B E answer only.
+- The limit on drinking holds in the world for every physical body, so also for earlier lives that go on.
+
 ## 24 December: grid_life13 confirms it; hands that reach the water
 **The measure set before the run was met in six other bodies.** Last six of 12 sessions, food in reach and room for it,
 hunger 0.2-0.4: the relief bodies chose Eat in 18.6% (B) and 16.4% (E) of their choices, the others in 10.7 (D), 10.6 (F),

@@ -173,7 +173,7 @@ sound, feel and taste, and from what follows.
   `temp`; `loose` count and sharpness; `snow`), `hands[]` (the same qualities and `mass`).
 * `taste` (last thing swallowed): `sweet`, `earthy`, `fresh`, `intensity`, `ago` ticks.
 * `skin`: `air` and `felt` temperature, `wet`, `rain`, `snow`, `sun`, `wind` on the skin, ambient `light`.
-* `body`: `energy`, `hydration`, `health`, `hurt`, `held`, `alive`, `last` (`ok`, `ago`: whether the last act worked).
+* `body`: `energy`, `hydration`, `stomach`, `reserve`, `mouth` (how dry, 0-1), `health`, `hurt`, `held`, `alive`, `last` (`ok`, `ago`: whether the last act worked).
 * `POST /input` answers a physical agent with `ok`, `tick` and the new observation only (with `"quiet": true`,
   just `ok` and `tick`). Directions may be given in your own frame: `ahead`, `ahead-right`, `right`,
   `behind-right`, `behind`, `behind-left`, `left`, `ahead-left`.

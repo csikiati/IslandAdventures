@@ -1702,6 +1702,24 @@ test("an exhausted physical body can still walk, eat and drink (23 Dec 2026)", f
 	falsy(world:command(talker.id, "walk", { dir = "south" }).ok, "the word bodies are as before")
 end)
 
+test("a dry mouth comes within half a day and any drink settles it (24 Dec 2026)", function()
+	local world = blankWorld(12)
+	local body = world:spawnAgent({ name = "P", x = 5, y = 5, profile = "physical" })
+	eq(body.mouth, 0)
+	for _ = 1, 150 do Agents.passive(world, body) end
+	truthy(math.abs(body.mouth - 0.5) < 0.01, "half dry after a quarter of a day")
+	for _ = 1, 200 do Agents.passive(world, body) end
+	eq(body.mouth, 1, "and no drier than dry")
+	truthy(body.hydration > 80, "while the body itself is well watered")
+	eq(Agents.fromTable(Agents.toTable(body)).mouth, 1, "it is saved")
+	world:cell(5, 4).terrain = "water"
+	truthy(world:command(body.id, "drink", {}).ok)
+	truthy(body.mouth < 0.01, "one drink settles it")
+	falsy(world:command(body.id, "drink", {}).ok, "and it has drunk its fill")
+	body.hydration = 50
+	truthy(world:command(body.id, "drink", {}).ok, "unless it truly lacks water")
+end)
+
 test("a fruit tree within sight of anywhere in a meadow (23 Dec 2026)", function()
 	local world = World.new({ seed = 1 })
 	Worldgen.generate(world, "meadow", 0)
@@ -1744,6 +1762,10 @@ test("puddles can be seen and felt as water, and the observer's key tells the tr
 	eq(key.food, false)
 	world:cell(6, 5).moisture = 1
 	eq(Actions.key(world, body).water, "puddle")
+	eq(Actions.key(world, body).drinks, false, "but it has had its fill (24 Dec 2026)")
+	falsy(world:command(body.id, "drink", {}).ok)
+	body.hydration = 60
+	eq(Actions.key(world, body).drinks, true)
 	truthy(world:command(body.id, "drink", {}).ok, "what the key says, the act finds")
 	world:cell(5, 4).items = { "stick" }
 	eq(Actions.key(world, body).food, false, "a stick is not food")

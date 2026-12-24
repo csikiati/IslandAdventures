@@ -779,6 +779,7 @@ function Actions.key(world, agent)
 		end
 	end
 	return { name = agent.name, x = agent.x, y = agent.y, food = food, room = Agents.hasRoomFor(agent, "apple"),
+		drinks = Agents.canDrink(agent),
 		water = kind, waterAt = near and math.floor(near * 10 + 0.5) / 10 or nil, season = world.env:season() }
 end
 
@@ -801,15 +802,18 @@ register("drink", {
 			end
 		end
 		if not cell and not puddle then return fail("there is no water within reach") end
+		if not Agents.canDrink(agent) then return fail("you have drunk your fill") end
 		if not spend(world, agent, 0.5, true) then return fail("you are too tired to drink") end
 		if puddle then
 			agent.hydration = Util.clamp(agent.hydration + 15, 0, 100)
+			agent.mouth = 0
 			puddle.moisture = math.max(0, puddle.moisture - Actions.SIP)
 			agent.lastMeal = { item = "water", flavor = "fresh", intensity = 0.35, tick = world.tick, effect = "muddy but wet" }
 			emit(world, agent, "drink", { loud = 0.12, text = "drinks from a puddle" })
 			return succeed("you drink from a puddle; muddy but wet", { hydration = agent.hydration })
 		end
 		agent.hydration = Util.clamp(agent.hydration + 40, 0, 100)
+		agent.mouth = 0
 		agent.comfort = Util.clamp(agent.comfort + 2, 0, 100)
 		agent.lastMeal = {
 			item = "water",

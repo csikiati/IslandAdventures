@@ -81,6 +81,9 @@ SIZES2 = [4, 9, 48, 8, 8, 4, 12, 5, 6, 2, 4, 2]
 SENSE_NAMES2 = ["body", "touch", "eye", "litter", "ground", "scene", "ear", "air", "skin", "light", "taste", "belly"]
 LETTERS2 = "btelushakiqg"
 FIRST_WORDS2 = [40, 40, 160, 30, 40, 30, 40, 20, 20, 10, 20, 10]
+# (24 Dec 2026) the sixth kind: what the hands feel round the body (the wettest and the softest ground they reach, fruit that
+# hangs there), and an eye that tells near from far by how large a thing looks (see looks).
+SIZES6 = [4, 12, 48, 8, 8, 4, 12, 5, 6, 2, 4, 2]
 AIMS = {"Toward-standing": "standing", "Toward-water": "water", "Toward-spots": "spots", "Toward-glow": "glow",
         "Toward-body": "body", "Away-body": "body"}
 HANDS2 = ["Walk", "Run", "Toward-standing", "Toward-water", "Toward-spots", "Toward-glow", "Toward-body", "Away-body",
@@ -114,6 +117,11 @@ BASE_RATE = 0.002
 #   relief       learned and used as in the third kind (not against its own usual, as in the fourth).
 #   slow         a second control beside drift: linked to nothing, but as slow as hunger. Drift is quick; whether a
 #                slow state is read falsely was never tested.
+# (24 Dec 2026) the sixth kind (grid_life14): as the fifth, and a dry mouth. In grid_life13 a body was truly thirsty when it
+# drank only 1 to 14 times in six sessions, so relief had almost nothing to teach about water. The mouth (the world's:
+# dry half a day after the last drink, wet after any) is felt as thirst up to MOUTH_FELT, well under what counts as
+# pressing (0.6); the body's real lack of water is felt as before, whichever is more.
+MOUTH_FELT = 0.4
 NEED_POWER = 2.0
 WORLD_DAY, NIGHT_FROM = 600, 512     # ticks; the night is dark from 500 to 125: they sleep a third of the day, 512-112
 SLOW_FADE = 900.0
@@ -130,6 +138,14 @@ DISCOMFORT_FROM = ("hunger", "thirst", "chill", "damp", "ache", "tension")     #
 def sector(f, r):
     """Which of the 8 directions round the body (f ahead, r right), clockwise from ahead."""
     return int(round(np.degrees(np.arctan2(r, f)) / 45.0)) % 8
+
+
+def looks(d):
+    """(24 Dec 2026) How large something looks at a distance of d cells: 1 beside the body, half at two cells, a quarter at
+    four; nothing seen is 0. The kinds before had the distance itself, 12 where nothing was seen: to them 1 and 3 cells
+    away were almost the same. Whether water was within reach could hardly be told from all their senses together
+    (0.69, where 0.5 is a guess), so no relief could teach them when to drink."""
+    return 0.0 if d >= EYE_FAR else float(1.0 / max(d, 0.7))
 
 
 def lightness(c):
@@ -277,14 +293,22 @@ def _second(self, obs):
     T = touched["T"]
     body, touch, _eye, ground, _scene, ear, air, skin, light, taste = groups
     eye = _second_eye(self, obs, T, dull)
+    size = looks if self.kind >= 6 else (lambda d: d)
+    if self.kind >= 6:                                         # six numbers a direction: the first and the last are distances
+        for k in range(8):
+            eye[6 * k], eye[6 * k + 5] = looks(eye[6 * k]), looks(eye[6 * k + 5])
+        # the world's touch has always reached here and the four sides; only the ground underfoot was passed on
+        under = [c["ground"] for c in touched["cells"]] or [{}]
+        touch = np.r_[touch, max(g.get("wet", 0) for g in under), max(g.get("soft", 0) for g in under),
+                      float(sum(t[6] for t in T if t[6] > 0 and t[2] <= 1.05))]
     loose = [t for t in T if t[3] == "loose"]
     litter = []
     for q in range(4):                                         # ahead, right, behind, left
         mine = [t for t in loose if ((sector(t[0], t[1]) + 1) % 8) // 2 == q]
-        litter += [float(len(mine)), float(min([t[2] for t in mine] or [EYE_FAR]))]
+        litter += [float(len(mine)), float(size(min([t[2] for t in mine] or [EYE_FAR])))]
     bodies = touched["bodies"]
     near = min(bodies, key=lambda t: t[2]) if bodies else None
-    scene = [float(len(bodies)), float(near[2]) if near else EYE_FAR,
+    scene = [float(len(bodies)), float(size(near[2] if near else EYE_FAR)),
              float(near[0] / max(near[2], 0.5)) if near else 0.0, float(near[1] / max(near[2], 0.5)) if near else 0.0]
     groups = [np.asarray(x, float) for x in (body, touch, eye, litter, ground, scene, ear, air, skin, light, taste)]
     touched["vec"] = np.concatenate(groups)
@@ -309,6 +333,8 @@ class GridInterior(ei.Interior):
         v = self.v
         v["stamina"] = float(np.clip(body.get("energy", 100) / 100.0, 0, 1))
         v["thirst"] = float(np.clip(1.0 - body.get("hydration", 100) / 100.0, 0, 1))
+        if getattr(self, "mouth", False):
+            v["thirst"] = max(v["thirst"], MOUTH_FELT * float(body.get("mouth", 0.0)))
         near = any(b[2] <= 2.0 for b in touched["bodies"])
         target = max(0.6 if near else 0.0, 0.5 * float(np.clip(touched["startling" if "slow" in FELT else "loud"] - 0.6, 0, 1)))
         target *= 1.0 - 0.3 * v.get("mood", 0.0)
@@ -565,6 +591,10 @@ def make_readers():
 
         def _intend(self, k, x, s_z, detail=None, retry_of=None):
             if getattr(self, "relief_chain", False):
+                recent = self.__dict__.setdefault("recent_x", [])     # (24 Dec 2026) what it had in front of it at its last
+                recent.append((self.t, np.asarray(x, "float32")))     # choices, for the observer's swap test (audit)
+                if len(recent) > 3000:
+                    del recent[:1000]
                 parts = self.__dict__.get("last_parts")
                 if parts is not None:
                     w, v = parts
@@ -639,16 +669,17 @@ class GridLife(ei.Life):
     version = 101
 
     def __init__(self, day=1200, seed=1, context="felt+senses", name="A", kind=1):
-        self.version = {1: 101, 2: 102, 3: 103, 4: 104, 5: 105}[kind]
+        self.version = {1: 101, 2: 102, 3: 103, 4: 104, 5: 105, 6: 106}[kind]
         day = WORLD_DAY if kind >= 5 else day
         self.kind = kind
         sizes, words, hands, details = ((SIZES, FIRST_WORDS, HANDS, DETAILS) if kind == 1 else
-                                        (SIZES2, FIRST_WORDS2, HANDS2, DETAILS2))
+                                        (SIZES2 if kind < 6 else SIZES6, FIRST_WORDS2, HANDS2, DETAILS2))
         self.letters, self.sense_names = (LETTERS, SENSE_NAMES) if kind == 1 else (LETTERS2, SENSE_NAMES2)
         Readers = ei.SteadyReaders if kind == 1 else make_readers()
         self.day, self.t, self.seed = day, 0, seed
         self.rng = np.random.default_rng(seed + 77)
         self.inside = GridInterior(seed)
+        self.inside.mouth = kind >= 6           # (24 Dec 2026) a dry mouth
         self.minds = []
         m = dict(name=name, sleep=round(1 / 3, 4), waking=0.0, phase=0.5, state="awake",
                  col=ei.GroupCollector(sizes, len(FELT), seed=seed),
@@ -976,6 +1007,42 @@ def returns(life, A, R):
     return out
 
 
+def swap(life, F, t0, key):
+    """(24 Dec 2026) The same moments, one feeling changed: at the choices still remembered (the last 2000-3000), only the felt
+    need is set to its own low (10th percentile) and its own high (90th); the chance of the act, by the mind as it is now.
+    A log shows what goes together (a body is thirsty when it arrives at water after a while); this shows what the
+    feeling itself does. The slow control, linked to nothing, gives the size of what means nothing. The other senses
+    stay as they were (a growling belly too), so it is a probe of the mind and not of a moment that could be."""
+    minds = life.minds[0]
+    m, at = minds["mind"], minds["at"]
+    rec = [(t, x) for t, x in getattr(m, "recent_x", []) if 0 <= t - t0 < len(F) and key.get(t)]
+    if len(rec) < 200:
+        return None
+    X = np.c_[np.clip(np.array([x for _, x in rec], float), -3, 3), np.ones(len(rec))]
+    f = F[[t - t0 for t, _ in rec]]
+    K = np.array([(list(key[t]) + [1])[:5] for t, _ in rec], float)
+    E = m.W + (ei.RELIEF_WEIGHT * m.V if getattr(m, "relief_arm", None) and hasattr(m, "V") else 0.0)
+    places = {"Eat": (K[:, 0] > 0) & (K[:, 1] > 0), "Drink": (K[:, 2] > 0) & (K[:, 4] > 0),
+              "Toward-water": (K[:, 2] == 0) & (K[:, 3] >= 0), "Toward-spots": K[:, 0] == 0}
+    out = {}
+    for hand, need in (("Eat", "hunger"), ("Drink", "thirst"), ("Toward-water", "thirst"), ("Toward-spots", "hunger")):
+        sel = places[hand]
+        if sel.sum() < 30:
+            out[hand] = None
+            continue
+        row = {"n": int(sel.sum())}
+        for name in (need, "slow", "drift"):
+            c, y = at[FELT.index(name)], X[sel].copy()
+            chance = []
+            for q in (10, 90):
+                y[:, c] = np.percentile(X[:, c], q if np.corrcoef(X[:, c], f[:, FELT.index(name)])[0, 1] > 0 else 100 - q)
+                p = np.exp((y @ E.T - (y @ E.T).max(1, keepdims=True)) / m.temp)
+                chance.append(round(float((p / p.sum(1, keepdims=True))[:, m.hands.index(hand)].mean()), 4))
+            row[name] = chance
+        out[hand] = row
+    return out
+
+
 def audit(life, A, R):
     """(22 Dec 2026, set before grid_life12) Measures that rest on the world's own key (what is truly within reach), not on
     the driver's eye or on "something lies here", and that keep rain and dry weather apart.
@@ -1025,6 +1092,10 @@ def audit(life, A, R):
            "drink_dry": by(th, "Drink", lambda i, a: a["key"][2] and not wet[i]),
            "drink_no_water_rain": by(th, "Drink", lambda i, a: not a["key"][2] and wet[i]),
            "relief_by_need": {"Eat": relief(hu, "Eat"), "Drink": relief(th, "Drink")},
+           # (24 Dec 2026) with water within 8 cells but not within reach: the share that are steps toward water
+           "toward_water": by(th, "Toward-water", lambda i, a: not a["key"][2] and a["key"][3] >= 0),
+           "drink_any": by(th, "Drink", lambda i, a: a["key"][2] and a["key"][4]),
+           "swap": swap(life, F, t0, {a["t"]: a["key"] for _, a in C}),
            "longest_need": {k: longest(F[:, FELT.index(k)] > v) for k, v in PRESSING.items()}}
     sh = [a["pull"]["shift"] for a in A if "shift" in (a.get("pull") or {})]
     out["relief_shift"] = round(float(np.mean(sh)), 3) if sh else None
@@ -1167,7 +1238,8 @@ def main():
     ap.add_argument("--kind", type=int, default=1, help="1: the first kind of life; 2 (19 Dec 2026): an eye for "
                     "what lasts, aimed hands, relief over a longer horizon; 3 (20 Dec 2026): as 2, relief learned slowly and passed "
                     "back along the chain of acts; 4 (21 Dec 2026): as 3, each hand's relief against its own usual at a choice; "
-                    "5 (22 Dec 2026): as 3, after the audit (needs squared, sleep at night, a slow control) "
+                    "5 (22 Dec 2026): as 3, after the audit (needs squared, sleep at night, a slow control); "
+                    "6 (24 Dec 2026): as 5, and a dry mouth, hands that feel water and fruit in reach, an eye for nearness "
                     "(only for new lives)")
     ap.add_argument("--world-save", default=None, help="where the world is saved with the lives (a snapshot)")
     a = ap.parse_args()
@@ -1294,7 +1366,7 @@ def main():
             for b in bodies:
                 if k["name"] == b["field"].name_now:
                     b["life"].key = [int(k["food"]), int(k["room"]), {"water": 1, "puddle": 2}.get(k.get("water"), 0),
-                                     k.get("waterAt", -1)]
+                                     k.get("waterAt", -1), int(k.get("drinks", True))]
                     if n % 25 == 0:
                         b["life"].where.append((b["life"].t, k["x"], k["y"]))
         spent["tick"] += time.perf_counter() - c0
