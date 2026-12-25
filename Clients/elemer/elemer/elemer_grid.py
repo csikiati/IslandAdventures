@@ -1371,7 +1371,8 @@ def main():
                         if ok:
                             senses.moved = 1.0
                             senses.turned = abs(((REL.index(on["dir"]) + 4) % 8) - 4) / 4.0
-                            life.acts[-1]["went_on"] = life.acts[-1].get("went_on", 0) + 1
+                            if life.acts:             # none yet when a session wakes in the middle of an aim
+                                life.acts[-1]["went_on"] = life.acts[-1].get("went_on", 0) + 1
                         else:
                             senses.bump, life.aiming = 1.0, None
                     continue
