@@ -121,6 +121,14 @@ BASE_RATE = 0.002
 # drank only 1 to 14 times in six sessions, so relief had almost nothing to teach about water. The mouth (the world's:
 # dry half a day after the last drink, wet after any) is felt as thirst up to MOUTH_FELT, well under what counts as
 # pressing (0.6); the body's real lack of water is felt as before, whichever is more.
+# (25 Dec 2026) the seventh kind (grid_life15): as the sixth, and relief that reaches the acts before. In grid_life14 thirst
+# led all six bodies to drink where water was, and none to go to water it saw. The relief teacher had learned the worth of a
+# drink (about 0.2) and next to nothing of the step before it (0.01), in a voice 25 times quieter than the answer teacher's.
+# Now a fall in discomfort is credited to the last few acts, each by TRACE less than the one after it (times CHAIN_GAMMA),
+# and learned ten times faster. On 24 recorded sessions no speed alone (0.01 to 0.3) turned thirst toward water; the trace
+# did at every speed, and not when relief came at random. No act, feeling or thing is named: it holds for all alike.
+TRACE = 0.8
+TRACE_ETA = 0.1
 MOUTH_FELT = 0.4
 NEED_POWER = 2.0
 WORLD_DAY, NIGHT_FROM = 600, 512     # ticks; the night is dark from 500 to 125: they sleep a third of the day, 512-112
@@ -567,6 +575,7 @@ def make_readers():
             prev = self.__dict__.get("chain_prev")
             self.__dict__["chain_prev"] = (k, x.copy(), d_now)
             if prev is None:
+                self.__dict__["trace"] = None                  # a night, or the first act: nothing before it is credited
                 return
             k0, x0, d0 = prev
             r = d0 - d_now
@@ -587,6 +596,14 @@ def make_readers():
             xb0 = np.r_[np.clip(x0, -3, 3), 1.0]
             xb = np.r_[np.clip(x, -3, 3), 1.0]
             target = z + CHAIN_GAMMA * float(self.V[k] @ xb)
+            if getattr(self, "relief_trace", False):           # (25 Dec 2026) the acts before share in it, fading
+                miss = target - float(self.V[k0] @ xb0)
+                e = self.__dict__.get("trace")
+                e = np.zeros_like(self.V) if e is None else e * (CHAIN_GAMMA * TRACE)
+                e[k0] += xb0 / float(xb0 @ xb0)
+                self.__dict__["trace"] = e
+                self.V += TRACE_ETA * miss * e
+                return
             self.V[k0] += RELIEF_ETA / float(xb0 @ xb0) * (target - float(self.V[k0] @ xb0)) * xb0
 
         def _intend(self, k, x, s_z, detail=None, retry_of=None):
@@ -669,7 +686,7 @@ class GridLife(ei.Life):
     version = 101
 
     def __init__(self, day=1200, seed=1, context="felt+senses", name="A", kind=1):
-        self.version = {1: 101, 2: 102, 3: 103, 4: 104, 5: 105, 6: 106}[kind]
+        self.version = {1: 101, 2: 102, 3: 103, 4: 104, 5: 105, 6: 106, 7: 107}[kind]
         day = WORLD_DAY if kind >= 5 else day
         self.kind = kind
         sizes, words, hands, details = ((SIZES, FIRST_WORDS, HANDS, DETAILS) if kind == 1 else
@@ -690,6 +707,7 @@ class GridLife(ei.Life):
                                        slow_fit=True, context=context, min_occasions=ei.MIN_OCCASIONS),
                  was_read=np.zeros(len(FELT), bool))
         m["mind"].relief_chain = kind >= 3      # (20 Dec 2026) relief learned slowly and passed back along the chain
+        m["mind"].relief_trace = kind >= 7      # (25 Dec 2026) and credited to the last few acts
         m["mind"].relief_centred = kind == 4    # (21 Dec 2026) and at a choice, each hand against its own usual
         m["at"] = [m["col"].felt_index(k) for k in range(len(FELT))]
         for p in m["mind"].parts:
@@ -1039,6 +1057,12 @@ def swap(life, F, t0, key):
                 p = np.exp((y @ E.T - (y @ E.T).max(1, keepdims=True)) / m.temp)
                 chance.append(round(float((p / p.sum(1, keepdims=True))[:, m.hands.index(hand)].mean()), 4))
             row[name] = chance
+            if name == need and getattr(m, "relief_arm", None) and hasattr(m, "V"):
+                # (25 Dec 2026) what the relief teacher alone says: how much more this act is worth when the need is high,
+                # against the other acts (in the units of its own worths; the answer teacher's are about 1)
+                up = np.sign(np.corrcoef(X[:, c], f[:, FELT.index(name)])[0, 1])
+                width = np.percentile(X[:, c], 90) - np.percentile(X[:, c], 10)
+                row["relief_says"] = round(float(up * width * (m.V[m.hands.index(hand), c] - m.V[:, c].mean())), 3)
         out[hand] = row
     return out
 
@@ -1239,7 +1263,8 @@ def main():
                     "what lasts, aimed hands, relief over a longer horizon; 3 (20 Dec 2026): as 2, relief learned slowly and passed "
                     "back along the chain of acts; 4 (21 Dec 2026): as 3, each hand's relief against its own usual at a choice; "
                     "5 (22 Dec 2026): as 3, after the audit (needs squared, sleep at night, a slow control); "
-                    "6 (24 Dec 2026): as 5, and a dry mouth, hands that feel water and fruit in reach, an eye for nearness "
+                    "6 (24 Dec 2026): as 5, and a dry mouth, hands that feel water and fruit in reach, an eye for nearness; "
+                    "7 (25 Dec 2026): as 6, and relief credited to the last few acts "
                     "(only for new lives)")
     ap.add_argument("--world-save", default=None, help="where the world is saved with the lives (a snapshot)")
     a = ap.parse_args()

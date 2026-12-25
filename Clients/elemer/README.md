@@ -1,5 +1,25 @@
 # E.L.E.M.E.R. on Mesa Island: the Linux bundle (Debian 13)
 
+## 25 December: relief that reaches the acts before (grid_life15)
+**grid_life14 met what was set before it**, but for relief's own question. In all six bodies thirst moves Drink (+27 to +45
+points) and hunger moves Eat (+16 to +27), the controls within 7. All 72 body-sessions met the wellbeing mark, and after
+the first session no hunger or thirst was ever pressing. But thirst turned no body toward water it only saw (-1 to +1).
+- **Why:** the relief teacher had learned the worth of a drink and almost nothing of the step before it, in a voice 25
+  times quieter than the answer teacher's. On 24 recorded sessions no learning speed alone changed that; crediting the
+  last few acts did, and not when relief came at random.
+- **KIND=7:** a fall in discomfort is credited to the last few acts, fading (TRACE), and learned ten times faster. Nothing
+  names water, thirst or any act.
+- **Bench** (12 bodies, two worlds, 65,000-76,000 moments): what relief itself says of going toward water when thirsty is
+  above zero in all six relief bodies (+0.11 to +0.39, growing) and in none of the four with random relief (-0.13 to
+  -0.01). In what the bodies do it did not show yet. For fruit and hunger: nothing.
+- **Set before the run** (last six of 12 sessions, each body's mean; report `audit.swap`):
+  - `relief_says` for Toward-water by thirst is higher in A, C and E than in each of B, D and F (by chance 1 in 20);
+  - and it shows in what they do: thirst moves Toward-water more in A, C and E than in each of B, D and F;
+  - as before: thirst moves Drink and hunger moves Eat in all six, more than the controls; the wellbeing mark; no hunger
+    or thirst longer than 1200 moments after the first session.
+- A fourth world (seed 4), six new minds: A C E relief, B D F relief at random. No answer-only bodies this time: in three
+  series they did not differ from relief at random, and three against three says more.
+
 ## 24 December, morning: hands that feel water, and enough is enough (grid_life14)
 Thirst turned no body to water. Four things were tried on the bench (twelve bodies in two worlds, other seeds than here):
 1. **A dry mouth** (the world's: dry half a day after a drink, wet after any; felt as thirst up to 0.4, under what
