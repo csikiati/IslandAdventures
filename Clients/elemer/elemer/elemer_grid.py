@@ -129,6 +129,11 @@ BASE_RATE = 0.002
 # did at every speed, and not when relief came at random. No act, feeling or thing is named: it holds for all alike.
 TRACE = 0.8
 TRACE_ETA = 0.1
+# (25 Dec 2026) the eighth kind (grid_life16): as the seventh, and an intention that lasts. The mind chooses about every third
+# moment and the body stood still in between, so "toward water" was one cell: in grid_life15 91% of such acts were a
+# single step before something else, and what lay four cells off was as good as out of reach on purpose. Now the body goes
+# on with an aimed act (toward or away from anything, all alike) until it is there, is stopped, sleeps, or the mind
+# chooses again. The mind is as free as before: it chooses as often, and any choice ends what was going on.
 MOUTH_FELT = 0.4
 NEED_POWER = 2.0
 WORLD_DAY, NIGHT_FROM = 600, 512     # ticks; the night is dark from 500 to 125: they sleep a third of the day, 512-112
@@ -686,7 +691,7 @@ class GridLife(ei.Life):
     version = 101
 
     def __init__(self, day=1200, seed=1, context="felt+senses", name="A", kind=1):
-        self.version = {1: 101, 2: 102, 3: 103, 4: 104, 5: 105, 6: 106, 7: 107}[kind]
+        self.version = {1: 101, 2: 102, 3: 103, 4: 104, 5: 105, 6: 106, 7: 107, 8: 108}[kind]
         day = WORLD_DAY if kind >= 5 else day
         self.kind = kind
         sizes, words, hands, details = ((SIZES, FIRST_WORDS, HANDS, DETAILS) if kind == 1 else
@@ -814,12 +819,25 @@ class GridLife(ei.Life):
             data["text"] = SYLLABLES[self.sound_of(m)]
         return (kind, detail, data), touched
 
+    def go_on(self, touched):
+        """(25 Dec 2026) Between two choices: the next step of the aimed act the body is on, or None."""
+        kind = getattr(self, "aiming", None)
+        if kind is None or self.kind < 8 or self.minds[0]["state"] == "asleep":
+            self.aiming = None
+            return None
+        data = data_for(kind, 0, touched, self.rng)
+        if not isinstance(data, dict):             # it is there, or sees it no more
+            self.aiming = None
+            return None
+        return data
+
     def settle(self, request, touched, ok, energy_before, energy_after):
         """What the act came to: the mind is told whether it worked; the body what it swallowed."""
         kind, detail, data = request
         data = data if isinstance(data, dict) else {"aim": data or "nothing seen"}
         m = self.minds[0]
         m["mind"].outcome(bool(ok))
+        self.aiming = kind if ok and kind in AIMS and self.kind >= 8 else None      # (25 Dec) any choice ends the last aim
         swallowed = 0.0
         if kind == "Eat" and ok and energy_after is not None:
             swallowed = float(energy_after)                     # (18 Dec) worth, by taste: apple 0.36, seed 0.04
@@ -1268,7 +1286,8 @@ def main():
                     "back along the chain of acts; 4 (21 Dec 2026): as 3, each hand's relief against its own usual at a choice; "
                     "5 (22 Dec 2026): as 3, after the audit (needs squared, sleep at night, a slow control); "
                     "6 (24 Dec 2026): as 5, and a dry mouth, hands that feel water and fruit in reach, an eye for nearness; "
-                    "7 (25 Dec 2026): as 6, and relief credited to the last few acts "
+                    "7 (25 Dec 2026): as 6, and relief credited to the last few acts; "
+                    "8 (25 Dec 2026): as 7, and an aimed act goes on until it is there or another is chosen "
                     "(only for new lives)")
     ap.add_argument("--world-save", default=None, help="where the world is saved with the lives (a snapshot)")
     a = ap.parse_args()
@@ -1344,6 +1363,17 @@ def main():
                 senses.moved = senses.turned = senses.bump = 0.0
                 if request is None:
                     b["last"] = {"kind": None, "done": False}
+                    on = life.go_on(touched)
+                    if on is not None:                # (25 Dec 2026) it goes on with what it set out to do
+                        c0 = time.perf_counter()
+                        ok = bool(field.act("walk", on, quiet=True).get("ok"))
+                        spent["act"] += time.perf_counter() - c0
+                        if ok:
+                            senses.moved = 1.0
+                            senses.turned = abs(((REL.index(on["dir"]) + 4) % 8) - 4) / 4.0
+                            life.acts[-1]["went_on"] = life.acts[-1].get("went_on", 0) + 1
+                        else:
+                            senses.bump, life.aiming = 1.0, None
                     continue
                 kind, detail, data = request
                 if not isinstance(data, dict):        # (19 Dec) an aim at nothing seen, or at what is within reach

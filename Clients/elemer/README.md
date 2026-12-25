@@ -1,5 +1,24 @@
 # E.L.E.M.E.R. on Mesa Island: the Linux bundle (Debian 13)
 
+## 25 December, evening: an intention that lasts (grid_life16)
+**grid_life15:** relief learned the step before the drink (its say for Toward-water by thirst: +0.44 to +0.53 in all three
+relief bodies, +0.01 to +0.12 in the others), but it said "walk" and "run" about as loudly, and in what they chose it did not
+separate them. The reason was mine: an aimed act was one step, and the body stood still until its next choice. Water four cells
+off could not be reached on purpose, and going toward it paid no more than running about.
+- **KIND=8:** the body goes on with an aimed act until it is there, is stopped, sleeps, or the mind chooses again. The same
+  for every aim. The mind chooses as often as before.
+- **Bench** (12 bodies, two worlds, 86,400 moments): thirsty, with water 4 and more cells off, setting out for it brings a drink
+  within 15 moments 28% of the time (Run 10%, Walk 6%). Thirst moves Toward-water by +4 to +23 points in the six relief
+  bodies and by -1 to +6 in the six with relief at random (34 of 36 pairs; 1 in 230 by chance). All met the wellbeing mark
+  in every short session.
+- **Set before the run** (last six of 12 sessions, each body's mean):
+  - **seeking:** thirst moves Toward-water more in B, D and F than in each of A, C and E (1 in 20 by chance);
+  - it is about water: in B, D and F relief's say for Toward-water is above its say for Walk;
+  - **does it help them?** B, D and F are thirsty (0.3 and more) a smaller share of the time than each of A, C and E;
+  - as before: thirst moves Drink and hunger moves Eat in all six, more than the controls; the wellbeing mark; no hunger or
+    thirst longer than 1200 moments after the first session.
+- A fifth world (seed 5), six new minds: B D F relief, A C E relief at random.
+
 ## 25 December: relief that reaches the acts before (grid_life15)
 **grid_life14 met what was set before it**, but for relief's own question. In all six bodies thirst moves Drink (+27 to +45
 points) and hunger moves Eat (+16 to +27), the controls within 7. All 72 body-sessions met the wellbeing mark, and after
