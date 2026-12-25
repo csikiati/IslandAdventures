@@ -14,6 +14,8 @@ the first session no hunger or thirst was ever pressing. But thirst turned no bo
   -0.01). In what the bodies do it did not show yet. For fruit and hunger: nothing.
 - **Set before the run** (last six of 12 sessions, each body's mean; report `audit.swap`):
   - `relief_says` for Toward-water by thirst is higher in A, C and E than in each of B, D and F (by chance 1 in 20);
+  - and it is about water, not just moving: in A, C and E it is higher than relief's say for Walk (on the bench only in
+    three of six, so this is open);
   - and it shows in what they do: thirst moves Toward-water more in A, C and E than in each of B, D and F;
   - as before: thirst moves Drink and hunger moves Eat in all six, more than the controls; the wellbeing mark; no hunger
     or thirst longer than 1200 moments after the first session.

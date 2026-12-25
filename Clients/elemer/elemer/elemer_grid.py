@@ -1062,7 +1062,11 @@ def swap(life, F, t0, key):
                 # against the other acts (in the units of its own worths; the answer teacher's are about 1)
                 up = np.sign(np.corrcoef(X[:, c], f[:, FELT.index(name)])[0, 1])
                 width = np.percentile(X[:, c], 90) - np.percentile(X[:, c], 10)
-                row["relief_says"] = round(float(up * width * (m.V[m.hands.index(hand), c] - m.V[:, c].mean())), 3)
+                says = up * width * (m.V[:, c] - m.V[:, c].mean())
+                row["relief_says"] = round(float(says[m.hands.index(hand)]), 3)
+                # is it this act, or just moving? what it says of the other ways to move, for comparison
+                row["relief_says_of"] = {h: round(float(says[m.hands.index(h)]), 3) for h in
+                                         ("Walk", "Run", "Toward-standing", "Toward-spots", "Toward-water") if h != hand}
         out[hand] = row
     return out
 
