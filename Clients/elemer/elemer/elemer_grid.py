@@ -1235,6 +1235,20 @@ def teachers(text):
 
 
 # --- living ------------------------------------------------------------------------------------------------------------
+def hand_over(life, teacher):
+    """(26 Dec 2026) A living body gets another teacher of its acts. Nothing it has learned is touched, from either teacher:
+    only what is credited from now on. The credit under way is dropped, as at the start of a night."""
+    mind = life.minds[0]["mind"]
+    if getattr(mind, "relief_arm", None) == teacher:
+        return False
+    say = {"on": "relief", "shuffled": "relief at random", None: "no relief"}
+    life.notes.append((life.t, f"its teacher changes from {say[mind.relief_arm]} to {say[teacher]}"))
+    print(f"{life.minds[0]['name']}: from {say[mind.relief_arm]} to {say[teacher]}, at moment {life.t}", flush=True)
+    mind.relief_arm = teacher
+    mind.__dict__["chain_prev"] = mind.__dict__["trace"] = None
+    return True
+
+
 def new_bodies(names, out, a):
     third = round(1 / len(names), 4) if a.kind < 5 else round(1 / 3, 4)
     for i, name in enumerate(names):
@@ -1280,6 +1294,7 @@ def main():
     ap.add_argument("--session", default=None)
     ap.add_argument("--bodies", default="A,B,C")
     ap.add_argument("--teachers", default="", help="A=relief,B=random,C=answer,... (only for new lives)")
+    ap.add_argument("--hand-over", action="store_true", help="give living bodies the teachers named in --teachers")
     ap.add_argument("--mind-seed", type=int, default=1, help="the seed new minds are born from (only for new lives)")
     ap.add_argument("--kind", type=int, default=1, help="1: the first kind of life; 2 (19 Dec 2026): an eye for "
                     "what lasts, aimed hands, relief over a longer horizon; 3 (20 Dec 2026): as 2, relief learned slowly and passed "
@@ -1305,6 +1320,8 @@ def main():
     bodies = []
     for name in names:
         life = pickle.loads((out / name / "life.pkl").read_bytes())
+        if a.hand_over:
+            hand_over(life, teachers(a.teachers).get(name))
         field = Field(a.url, f"ELEMER_{name}", getattr(life, "session_token", None), getattr(life, "world_name", None))
         life.session_token, life.world_name = field.session, field.name_now
         if not hasattr(life, "where"):

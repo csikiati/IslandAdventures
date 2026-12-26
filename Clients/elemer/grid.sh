@@ -7,8 +7,10 @@
 # Settings (environment):
 #   CLAWFIELD=~/IslandAdventures   the Clawfield checkout (csikiati/IslandAdventures, main)
 #   LUNE=lune                      the Lune runtime (https://github.com/lune-org/lune/releases)
-#   LIFE=grid_life16               (25 Dec) an intention that lasts: an aimed act goes on until it is there or another is
-#                                  chosen (KIND=8); six new bodies in a fifth world: B D F relief, A C E relief at random (default)
+#   LIFE=grid_life17               (26 Dec) the six bodies of grid_life16 go on, copied, with their teachers changed over:
+#                                  A C E get relief, B D F get it at random (default)
+#        grid_life16               (25 Dec) an intention that lasts: an aimed act goes on until it is there or another is
+#                                  chosen (KIND=8); six new bodies in a fifth world: B D F relief, A C E relief at random
 #        grid_life15               (25 Dec) relief credited to the last few acts, not only the last (KIND=7); six new bodies
 #                                  in a fourth world: A C E relief, B D F relief at random
 #        grid_life14               (24 Dec) a dry mouth, hands that feel water and fruit in reach, a fill of water (KIND=6); six
@@ -32,7 +34,7 @@
 #   PORT=4780
 set -euo pipefail
 cd "$(dirname "$0")"
-PORT=${PORT:-4780}; PY=${PY:-.venv/bin/python}; LIFE=${LIFE:-grid_life16}
+PORT=${PORT:-4780}; PY=${PY:-.venv/bin/python}; LIFE=${LIFE:-grid_life17}
 if [ "$LIFE" = grid_life13 ]; then
   SEED=${SEED:-2}; MINDS=${MINDS:-700001}; TEACHERS=${TEACHERS:-A=answer,B=relief,C=random,D=answer,E=relief,F=random}
 fi
@@ -45,7 +47,20 @@ fi
 if [ "$LIFE" = grid_life16 ]; then
   SEED=${SEED:-5}; MINDS=${MINDS:-2800001}; TEACHERS=${TEACHERS:-A=random,B=relief,C=random,D=relief,E=random,F=relief}
 fi
-case "$LIFE" in grid_life16) KIND=${KIND:-8} ;; grid_life15) KIND=${KIND:-7} ;; grid_life14) KIND=${KIND:-6} ;; grid_life12|grid_life13) KIND=${KIND:-5} ;; grid_life11) KIND=${KIND:-4} ;; grid_life10) KIND=${KIND:-3} ;; grid_life9) KIND=${KIND:-2} ;; *) KIND=${KIND:-1} ;; esac
+if [ "$LIFE" = grid_life17 ]; then
+  SEED=${SEED:-5}; TEACHERS=${TEACHERS:-A=relief,B=random,C=relief,D=random,E=relief,F=random}; HANDOVER=1
+  if [ ! -d elemer/grid_life17 ]; then                # the same six bodies and their world, copied; grid_life16 stays as it is
+    for f in world.json {A,B,C,D,E,F}/life.pkl; do
+      [ -f "elemer/grid_life16/$f" ] || { echo "grid_life17 goes on from grid_life16, and elemer/grid_life16/$f is missing."; exit 1; }
+    done
+    echo "Copying the six lives and their world from grid_life16 ..."
+    rm -rf elemer/.grid_life17; mkdir -p elemer/.grid_life17/{A,B,C,D,E,F}
+    cp elemer/grid_life16/world.json elemer/.grid_life17/
+    for b in A B C D E F; do cp "elemer/grid_life16/$b/life.pkl" "elemer/.grid_life17/$b/"; done
+    mv elemer/.grid_life17 elemer/grid_life17
+  fi
+fi
+case "$LIFE" in grid_life16|grid_life17) KIND=${KIND:-8} ;; grid_life15) KIND=${KIND:-7} ;; grid_life14) KIND=${KIND:-6} ;; grid_life12|grid_life13) KIND=${KIND:-5} ;; grid_life11) KIND=${KIND:-4} ;; grid_life10) KIND=${KIND:-3} ;; grid_life9) KIND=${KIND:-2} ;; *) KIND=${KIND:-1} ;; esac
 if [ "$KIND" -ge 5 ]; then N=${1:-43200}; BODIES=${BODIES:-A,B,C,D,E,F}; else N=${1:-86400}; BODIES=${BODIES:-A,B,C}; fi
 CLAWFIELD=${CLAWFIELD:-$HOME/IslandAdventures}; LUNE=${LUNE:-lune}; SEED=${SEED:-1}
 [ -f "$CLAWFIELD/main.luau" ] || { echo "Clawfield not found at $CLAWFIELD (set CLAWFIELD=...)"; exit 1; }
@@ -66,7 +81,7 @@ if [ -f "$OUT/A/life.pkl" ]; then echo "The bodies ($BODIES) wake up and go on w
 else echo "New lives begin ($BODIES), each in a body of its own ($LIFE)."; fi
 trap '' INT
 "$PY" elemer/elemer_grid.py --endolexis endolexis --url "http://127.0.0.1:$PORT" --operator "$OP" --moments "$N" \
-    --out "$OUT" --session "$SES" --bodies "$BODIES" --teachers "${TEACHERS:-}" --mind-seed "${MINDS:-1}" --kind "$KIND" --world-save "$WORLD" 2>&1 | tee "$SES/run.log"
+    --out "$OUT" --session "$SES" --bodies "$BODIES" --teachers "${TEACHERS:-}" ${HANDOVER:+--hand-over} --mind-seed "${MINDS:-1}" --kind "$KIND" --world-save "$WORLD" 2>&1 | tee "$SES/run.log"
 kill $WPID 2>/dev/null || true; wait $WPID 2>/dev/null || true
 trap - EXIT INT
 "$PY" - "$SES" "$BODIES" <<'EOF'

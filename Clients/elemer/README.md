@@ -1,5 +1,19 @@
 # E.L.E.M.E.R. on Mesa Island: the Linux bundle (Debian 13)
 
+## 26 December: the teachers change over (grid_life17)
+**grid_life16 met every measure set before it.** Last six of 12 sessions: thirst moves Toward-water by +30, +23 and +13 points in the
+three relief bodies (B D F), by +5, +2 and +4 in the others; relief says "toward water" far more than "walk" in all three; and they
+are thirsty 20-22% of the time against 27-33%. From the moment thirst comes they drink after 87-88 moments (median), the others
+after 104-138. 72 of 72 body-sessions met the wellbeing mark.
+- **grid_life17 is the same six bodies, copied, with their teachers changed over:** A C E now get relief, B D F get it at random.
+  Nothing they have learned is touched, only what is credited from now on. grid_life16 stays as it is.
+- **Set before the run** (last six of 12 sessions against the same body's last six in grid_life16):
+  - relief's say for Toward-water by thirst rises in A, C and E and falls in B, D and F (all six right: 1 in 64 by chance);
+  - so does what they choose: thirst moves Toward-water more than before in A, C, E and less than before in B, D, F;
+  - and how they live: A, C and E are thirsty (0.3 and more) less of the time than before, B, D and F more;
+  - the wellbeing mark; no hunger or thirst longer than 1200 moments.
+- KIND, world and bodies as in grid_life16. `git pull` is not needed.
+
 ## 25 December, evening: an intention that lasts (grid_life16)
 **grid_life15:** relief learned the step before the drink (its say for Toward-water by thirst: +0.44 to +0.53 in all three
 relief bodies, +0.01 to +0.12 in the others), but it said "walk" and "run" about as loudly, and in what they chose it did not
