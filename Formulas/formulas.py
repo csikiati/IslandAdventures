@@ -4,7 +4,8 @@
     lead(policy, X, column=3, act=0)              # how far a state moves an act, in points: any agent that can be given a moment and answers with the chance of each act
     can_be_known(state, sign)                     # how often a state could be told from a sign, from a record of both
     company_needed(usual=.2)                      # how much company a word (an alarm, a signal) needs to be used, and to be believed
-    word_lives_on(time_there, learning)           # does a word, or a practice, outlive those who have it?
+    word_lives_on(stays, learning)                # does a word, or a practice, outlive those who have it?
+    share_enough(relief, spread)                  # how much of another's need must be felt before all of its relief is, for one whose own life goes up and down so much?
 
 Every function says what it takes. The text beside it (formulas.md) says where each comes from, how well it held, and where it ends."""
 from math import ceil, erf, sqrt
@@ -149,3 +150,26 @@ def word_lives_on(stays, learning):
 def _small(t, learning):
     """The part just above the edge, to first order: a place from which to look for the root."""
     return min(.5, (time_there(t) / learning - 1) * 6 * t.mean() * learning ** 2 / (t ** 3).mean() * .5)
+
+
+# --- 6. For somebody else --------------------------------------------------------------------------------------------------------------
+def for_whom(policy, X, column, act, open=None):
+    """How many times as likely an act is if another needs it as if it does not. As in lead, but divided: `column` holds the other's need, and X the moments at which the agent does not need the thing itself."""
+    X = np.asarray(X, float)
+    X = X if open is None else X[np.asarray(open, bool)]
+    a, b = X.copy(), X.copy()
+    a[:, column], b[:, column] = np.percentile(X[:, column], [10, 90])
+    return float(np.asarray(policy(b))[:, act].mean() / np.asarray(policy(a))[:, act].mean())
+
+
+def felt(share, relief, spread, others=1, most=3.):
+    """The law of the share: what part of the most that can be felt is felt of another's relief by one who has this share in its discomfort. relief: by how much the other's discomfort falls when it is eased (one number
+    or many); spread: the usual spread of the falls of one's own from one act to the next; others: among how many the share is divided; most: beyond so many usual changes the teacher feels no more."""
+    s, r = share / others, np.asarray(relief, float)
+    return float(np.minimum(1, s * r / (most * spread * np.sqrt(1 + others * s * s))).mean())
+
+
+def share_enough(relief, spread, most=3.):
+    """The share from which on all is felt that can be felt of another's relief (between two). Infinite where the relief is too small against one's own usual ups and downs."""
+    e = relief / spread
+    return most / sqrt(e * e - most * most) if e > most else float("inf")

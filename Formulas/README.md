@@ -1,6 +1,6 @@
 # The formulas
 
-Push, lead, be known, tell: the formal part of the ten papers in `../Studies/leading-and-knowing/papers`, by itself, so that it can be used without our creatures.
+Push, lead, be known, tell: the formal part of the eleven papers in `../Studies/leading-and-knowing/papers`, by itself, so that it can be used without our creatures.
 
 | | |
 |---|---|
@@ -14,6 +14,7 @@ from formulas import *
 company_needed(usual=.2)                      # (0.36, 0.94): from here on a word (an alarm, a signal) is used, and from here on believed
 news_for_a_lesson(usual=.2)                   # (1.78, 0.06): how much news it can carry for each lesson before that ends
 word_lives_on(stays, learning)                # does a word, or a practice, outlive those who have it?
+share_enough(relief=.7, spread=.046)          # 0.2: how much of another's need must be felt before all of its relief is
 ```
 
     python3 -m pytest -q test_formulas.py     # a few seconds

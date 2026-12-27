@@ -6,7 +6,7 @@ What a feeling can do in a small mind: push it, lead it, be known to it. The pre
 |---|---|
 | `PREDICTIONS.md` | what was expected, written and pushed before each run; what failed stays here as it was |
 | `RESULTS.md` | what came, judged against it |
-| `papers/` | the ten papers and an overview in plain words. Paper 10 is about `../../Village`; the formulas of all ten stand by themselves in `../../Formulas` |
+| `papers/` | the eleven papers and an overview in plain words. Papers 10 and 11 are about `../../Village`; the formulas of all eleven stand by themselves in `../../Formulas` |
 | `src/`, `meadow.py` | the meadow: a small fast world with ELEMER's hands and teachers, in C |
 | `src/reader.c`, `readers.py` | ELEMER's reader (Olvasó) in C |
 | `big_world.py` | the numbers of the living bodies in papers 2 and 4, counted from the sessions' own records (`data/big_world.json`) |

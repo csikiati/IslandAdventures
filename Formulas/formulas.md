@@ -8,13 +8,13 @@ Cite as: Csiki, A. (2026). *The formulas: push, lead, be known, tell.* Preprint,
 
 # What this is
 
-Ten papers of this series tell how a felt state comes to do something in small creatures [1 to 10]. This text keeps only their formal part, so that it can be used without the creatures. Every formula here can be asked of an agent, an animal, a person or a group, as soon as the few numbers that it names can be had. Beside it lies one file of code, `formulas.py`, which needs nothing but numpy. Each function in it was tested against a small made-up world in which the answer can be counted.
+Eleven papers of this series tell how a felt state comes to do something in small creatures [1 to 11]. This text keeps only their formal part, so that it can be used without the creatures. Every formula here can be asked of an agent, an animal, a person or a group, as soon as the few numbers that it names can be had. Beside it lies one file of code, `formulas.py`, which needs nothing but numpy. Each function in it was tested against a small made-up world in which the answer can be counted.
 
 Three kinds of sentences are kept apart.
 
 - **Measure.** A way to put a number on something. It may be useless, but it cannot be wrong.
 - **Follows.** Something that can be checked with pencil and paper from what is said beside it.
-- **Law.** A sentence about learners of a certain kind. The numbers in it belong to the learner and have to be measured anew in each. Section 8 says where each law held, how well, and where not.
+- **Law.** A sentence about learners of a certain kind. The numbers in it belong to the learner and have to be measured anew in each. Section 9 says where each law held, how well, and where not.
 
 # 1. What there is at one moment
 
@@ -93,7 +93,7 @@ So a need does not have to be loud. It has to ease more than what usually happen
 
 If the need is highest when nothing is there, it seems to speak against reaching. It then does so also when something is there.
 
-**Law of the wiring.** Whatever is put into *D* about others, with some weight, comes out as a lead towards them or away from them, with the sign of that weight. The size of the lead does not tell the size of the weight.
+**Law of the wiring.** Whatever is put into *D* about others, with some weight, comes out as a lead towards them or away from them, with the sign of that weight. The size of the lead does not tell the size of the weight. (Section 8 says why.)
 
 # 4. The second door: the echo
 
@@ -257,7 +257,39 @@ Only one number has to be measured, in a calm group: the time that a newcomer ta
 
 Those who meet another language understand it long before they speak it. And two words for one thing can live side by side for a long time. In our villages that did no harm.
 
-# 8. How well each held
+# 8. For somebody else
+
+**Measure: for whom.** An act may help another: a call, a hand that opens a door. Take moments at which the agent does not need the thing itself. Put the other's need to its high and to its low, touch nothing else, and divide where section 2 subtracts.
+
+```math
+\mathrm{for}(a) \;=\; \frac{P(a \mid \text{the other's need high})}{P(a \mid \text{the other's need low})}
+```
+
+At 1 the act has nothing to do with that need. Above 1 three more things have to be asked before one can say that it is done *for* the other. Does another need of the other move it as well? (Then it is a cry.) Does an act that helps nobody go up in the same way? (Then it is the moment that is worth something, and not the act.) And is it gone where the act has no effect? That an act stops when the other has what it needs proves little. It can be so where nobody cares.
+
+**Law of the share.** Let an agent feel, beside its own discomfort, *s* times that of another. When the other is in need and is eased, the other's discomfort falls by *r*. Let *σ* be the usual spread of the agent's own falls from one choice to the next. A teacher that counts in usual changes, and never more than *L* of them at once, then feels of the other's relief the part
+
+```math
+w(s) \;=\; \operatorname*{mean}_{r} \; \min\Big(\, 1,\; \frac{s\,r}{L\,\sigma\,\sqrt{1 + s^2}} \,\Big)
+```
+
+and the logarithm of for(*a*) goes from where it is without a share to its highest as *w* goes from 0 to 1. Where it begins and where it ends the law does not say. If there are *N* bodies and the share is divided among the others, *s*/(*N* − 1) stands in the place of *s*, and 1 + *s*²/(*N* − 1) under the root.
+
+(If the other's ups and downs are like one's own, and go their own way, then the two together have the spread *σ*√(1 + *s*²). That is the yardstick of one who shares.)
+
+**Follows 8. The share that is enough.** Let *E* be the other's relief in one's own usual changes, *r*/*σ*. All that can be felt is felt from the share
+
+```math
+s^* \;=\; \frac{L}{\sqrt{E^2 - L^2}} \;\approx\; \frac{L}{E} \quad (E \text{ large})
+```
+
+on, and for *E* under *L* never. More than *s*\* adds nothing. So how much of another's need one has to feel does not hang on the other alone. It hangs on how rough one's own life is. Twice the ups and downs take about twice the share.
+
+Our creatures have *L* = 3. In a calm life a relief is fifteen of their usual changes, and a share of a fifth is enough.
+
+**A share that ends at the edge of sight.** Let the other's need count only while it is seen. Whoever comes into sight in need and is eased there brings *s* · *D* when it comes and takes it away when it has drunk. In sum that is nothing, and the pain comes first. So such a share teaches no call, and teaches to keep away.
+
+# 9. How well each held
 
 | Law | Asked of | What came out |
 |-----|--------|-----------|
@@ -275,10 +307,12 @@ Those who meet another language understand it long before they speak it. And two
 | Company: the shared feeling | 24 settings that had never been tried | within 0.02 on average and 38 of 38 clear cases, once the misheard words were counted in. Without them it had failed |
 | The second word | two languages that meet, twelve villages for each of three memories | 75% was understood again when only 24% of the pairs said the same. With a memory of 30, 300 and 1,000 hearings: 77, 26 and 16% of the pairs in the same stretch of time |
 | The word and those who have it | two kinds of village, seven speeds of coming and going; bodies that leave by lot | the part who have it: within 5 in 100 on average. Kept or lost over generations: 30 of 30 clear cases. Where who goes is drawn by lot, tried for the first time: within 12 in 100 in 33 of 36 cases |
+| Share: how much of it | two bodies: 8 shares; 4 where needs rise half as fast; 8 where an ache makes life twice and four times as rough. None had been tried | the logarithm within 0.3 in 8 of 8 (it goes from 0.5 to 2.3); the part of the way within 0.2 in 12 of 12, off by 0.08 on average in the rough lives |
+| Share: among many | eight bodies, 3 shares | within 0.25 in 2 of 3. The law was ahead each time, by up to 0.29 |
 
-*The first nine rows are from papers 1 to 6 [1 to 6], the last five from paper 10 [10]. All of it is one family of small creatures and a few hundred small networks. Nothing here was measured in an animal or a person.*
+*The first nine rows are from papers 1 to 6 [1 to 6], the last two from paper 11 [11], the others from paper 10 [10]. All of it is one family of small creatures and a few hundred small networks. Nothing here was measured in an animal or a person.*
 
-# 9. To use it elsewhere
+# 10. To use it elsewhere
 
 | One asks | One records | One works out | In `formulas.py` |
 |--------|--------|-------|-------|
@@ -289,8 +323,10 @@ Those who meet another language understand it long before they speak it. And two
 | Is anything told here? | who says what when, who does what then | the two halves of the told lead | `told_lead` |
 | Will this signal be used? Believed? | how often the thing was there when the signal came, and how often it is there anyway | company, and what is needed | `strength`, `company_needed` |
 | Does this practice outlive those who have it? | how long people stay; how long a newcomer takes | the time there against *t*; the part who have it | `word_lives_on` |
+| Is this done for the other? | its chances with the other's need set high and set low, where the act has an effect and where it has none | for(*a*) | `for_whom` |
+| How much of another's need must one feel before one acts for it? | how much eases the other; one's own usual ups and downs | *w*; the share that is enough | `felt`, `share_enough` |
 
-Four examples, to show what is meant. In all of them the limits *m* and *c* have to be measured first, since people are not our readers.
+Five examples, to show what is meant. In all of them the limits *m*, *c* and *L* have to be measured first, since people are not our readers.
 
 **An alarm** is a word with one meaning. Its company is the part of its calls in which the thing was there. If the thing is there one time in a hundred anyway, a hearer as strict as ours believes the alarm only if it is right 997 times in a thousand. It is used long before that. So an alarm that is mostly wrong is not simply ignored. It becomes a word that everybody uses and nobody believes. (With people who judged with the help of a machine, a review put the point below which the help is worse than none at a machine that is right 70 times in a hundred: [Wickens and Dixon 2007](https://doi.org/10.1080/14639220500370105) (not read in full).)
 
@@ -298,18 +334,21 @@ Four examples, to show what is meant. In all of them the limits *m* and *c* have
 
 **A practice in a workplace** that is picked up from colleagues, and only from them. If a newcomer takes four months to get it, and who leaves is a matter of chance, then nine in ten have it where people stay forty months on average, one half where they stay eight, and nobody where they stay four or less, however good the practice is.
 
+**Somebody who looks after others.** Let what a visit eases in the other be five times as large as the usual ups and downs of the helper's own day. By the law it takes a share of three quarters until all of it is felt. Let the helper's days be half as rough. Then a share of a third is enough. So calmer days for those who help may do as much as more feeling.
+
 **A machine that is to come when it is called.** Look at both halves of the told lead. That it comes says nothing about what it was told.
 
-# 10. What it does not say
+# 11. What it does not say
 
 - None of these formulas says whether anything is felt, and none could be made to.
 - The laws were found in one family of small minds. That a law has the same form in another learner is a guess until it has been measured there. The sentences marked *Follows* need no such trust, only that what they start from is so.
 - The laws of company belong to a reader that asks two things: does the word say more than usual, and was what went with it alike? Other readers may ask other things. Then the two limits have to be found by trying, and the three ways to lose company stay the same.
-- Little of this is new taken by itself. Learning from the easing of a need is Hull's (1943). A mean and a spread for every sign is older than any of us. The two halves of the told lead are what [Lowe et al. (2019)](https://arxiv.org/abs/1903.05168) call positive signalling and positive listening. The law of section 7 is known for infections. A limit of another kind, how far two must expect the same topic before a language can begin, was worked out by [Blythe and Fisch (2025)](https://arxiv.org/abs/2504.05211). What we have not found elsewhere are the two limits of a word, the count of news for each lesson, and all of it in one frame with needs and acts. That may be our fault.
+- The law of the share knows how strongly another's relief is felt. It does not know how often that relief is one's own doing. Among many it promises too much.
+- Little of this is new taken by itself. Learning from the easing of a need is Hull's (1943). A mean and a spread for every sign is older than any of us. The two halves of the told lead are what [Lowe et al. (2019)](https://arxiv.org/abs/1903.05168) call positive signalling and positive listening. The law of section 7 is known for infections. A limit of another kind, how far two must expect the same topic before a language can begin, was worked out by [Blythe and Fisch (2025)](https://arxiv.org/abs/2504.05211). That those tell each other more who have more in common has been shown by degrees ([Noukhovitch et al. 2021](https://arxiv.org/abs/2101.10276)). What we have not found elsewhere are the two limits of a word, the count of news for each lesson, the share that is enough, and all of it in one frame with needs and acts. That may be our fault.
 
 # Code
 
-`formulas.py` and its tests lie in the folder `Formulas` of github.com/csikiati/IslandAdventures, with this text. The runs behind section 8 are in `Studies/leading-and-knowing` and in `Village`.
+`formulas.py` and its tests lie in the folder `Formulas` of github.com/csikiati/IslandAdventures, with this text. The runs behind section 9 are in `Studies/leading-and-knowing` and in `Village`.
 
 The text and the code were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 
@@ -327,5 +366,6 @@ Coverage: the papers by others that are not marked came to the assistant as thei
 8. Csiki, A. (2026). What does a thirst say? Order, news and unrest. Preprint (this series, 8).
 9. Csiki, A. (2026). To call is one deed, to come is a journey: what it takes for a voice to say something. Preprint (this series, 9).
 10. Csiki, A. (2026). A village finds its words: how much must be shared before a sound can mean something. Preprint (this series, 10).
+11. Csiki, A. (2026). A call that is meant: what it takes for a word to be said for somebody else. Preprint (this series, 11).
 
 Hull, C. L. (1943). *Principles of Behavior.* Appleton-Century. Other papers are linked where they are used.

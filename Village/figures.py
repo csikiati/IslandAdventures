@@ -253,26 +253,33 @@ def what_it_takes():
 
 
 def how_much_shared():
-    r, x = E.load("W20"), J.W20()
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.05, 2.95), layout="constrained", width_ratios=[1.35, 1])
+    r, x, rough = E.load("W20"), J.W20(), J.W30()
+    fig, (a, c, b) = plt.subplots(1, 3, figsize=(7.05, 3.0), layout="constrained", width_ratios=[1.25, 1.1, 1])
     s = np.geomspace(.0185, 4.9, 200)
-    rel, spread = np.array(J.col(r["slow"]["0.0"], "reliefs")).ravel(), J.of(r["slow"]["0.0"], "spread")
     zero = E.load("W19")["nothing_shared"]
-    own = np.array(J.col(zero, "reliefs")).ravel(), J.of(zero, "spread")
-    a.plot(s, [100 * L.part_felt(q, *own) for q in s], color=WATER, lw=1.4)
-    way = [100 * (v - L.LEAD[0]) / L.LEAD[1] for v in x["pairs"][0].values()]
-    a.plot(list(x["pairs"][0]), way, "o", color=WATER, ms=6, mec="white", mew=.5, label="pairs")
-    a.plot(s, [100 * L.part_felt(q, rel, spread) / L.part_felt(2., rel, spread) for q in s], color=FRUIT, lw=1.4, ls="--")
-    a.plot(list(x["slow"][0]), [100 * v for v in x["slow"][0].values()], "s", color=FRUIT, ms=5.5, mec="white", mew=.5, label="pairs with slower needs")
-    e = np.array(J.col(r["eight"]["0.0"], "reliefs")).ravel(), J.of(r["eight"]["0.0"], "spread")
-    s8 = np.geomspace(.05, 4.9, 200)
-    a.plot(s8, [100 * L.part_felt(q, *e, others=7) / L.part_felt(7., *e, others=7) for q in s8], color=FLOWER, lw=1.4, ls="-.")
-    a.plot(list(x["eight"][0]), [100 * v for v in x["eight"][0].values()], "^", color=FLOWER, ms=6, mec="white", mew=.5, label="villages of eight")
-    a.set(xscale="log", xlim=(.018, 5), ylim=(-6, 128), xlabel="share in what the others need", ylabel="part of the way to the full lead, %", yticks=[0, 25, 50, 75, 100])
-    a.set_xticks([.02, .05, .1, .2, .5, 1, 2, 4], ["0.02", "0.05", "0.1", "0.2", "0.5", "1", "2", "4"])
-    a.minorticks_off()
-    a.legend(loc="upper left", bbox_to_anchor=(.0, 1.02), handletextpad=.2, borderaxespad=0)
-    a.set_title("A fifth of the other's need is enough")
+
+    def law(rows, top, colour, dash, others=1):
+        own = np.array(J.col(rows, "reliefs")).ravel(), J.of(rows, "spread")
+        return [100 * L.part_felt(q, *own, others=others) / L.part_felt(top, *own, others=others) for q in s], dash, colour
+
+    def draw(ax, line, dash, colour, way, mark, name):
+        ax.plot(s, line, color=colour, lw=1.4, ls=dash)
+        ax.plot(list(way), [100 * v for v in way.values()], mark, color=colour, ms=5.5, mec="white", mew=.5, label=name)
+
+    calm = {k: (v - L.LEAD[0]) / L.LEAD[1] for k, v in x["pairs"][0].items()}
+    draw(a, *law(zero, 3., WATER, "-"), calm, "o", "calm")
+    draw(a, *law(E.load("W30")["0.2"]["0.0"], 3., FRUIT, "--"), rough["0.2"][0], "s", "twice as rough")
+    draw(a, *law(E.load("W30")["0.5"]["0.0"], 3., FLOWER, "-."), rough["0.5"][0], "^", "four times")
+    draw(c, *law(r["slow"]["0.0"], 2., GREY, "--"), x["slow"][0], "s", "two, slower needs")
+    draw(c, *law(r["eight"]["0.0"], 7., INK, "-", others=7), x["eight"][0], "D", "eight")
+    for ax in (a, c):
+        ax.set(xscale="log", xlim=(.018, 5), ylim=(-6, 148), xlabel="share in what the others need", yticks=[0, 25, 50, 75, 100])
+        ax.set_xticks([.03, .1, .3, 1, 3], ["0.03", "0.1", "0.3", "1", "3"])
+        ax.minorticks_off()
+        ax.legend(loc="upper left", bbox_to_anchor=(.0, 1.02), handletextpad=.2, borderaxespad=0, labelspacing=.35)
+    a.set(ylabel="part of the way to the full lead, %")
+    a.set_title("A rough life needs more")
+    c.set_title("Among eight the law is ahead")
     keys = ("-1.5", "-0.75", "-0.35", "-0.1")
     got = {k: middle(each_chance(r[k]))[0] for k in keys}
     got["0"] = middle(each_chance(zero))[0]
@@ -281,12 +288,15 @@ def how_much_shared():
     q = np.arange(len(got))
     b.plot(q, [v[0] for v in got.values()], "o-", color=WATER, ms=5, lw=1.4)
     b.plot(q, [v[1] for v in got.values()], "o--", color=WATER, mfc="white", ms=5, lw=1.2)
+    b.text(8.3, .9, "if needed", color=WATER, ha="right", va="center")
+    b.text(8.3, .053, "if not", color=WATER, ha="right", va="center")
     b.axvline(4, color=GREY, lw=.8, ls=":")
     b.set(ylim=(0, 1), ylabel="chance that it says the word", xlabel="share", yticks=[0, .25, .5, .75, 1], yticklabels=["0", "0.25", "0.5", "0.75", "1"])
-    b.set_xticks(q, [k.replace("-", "\u2212") for k in got], rotation=45)
-    b.set_title("Below nothing it is kept back")
-    letter(a, "a", -.13)
-    letter(b, "b", -.24)
+    b.set_xticks(q, [k.replace("-", "\u2212") for k in got], rotation=60)
+    b.set_title("Below 0 it is kept back")
+    letter(a, "a", -.2)
+    letter(c, "b", -.12)
+    letter(b, "c", -.3)
     return fig, "how_much_shared.png"
 
 

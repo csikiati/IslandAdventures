@@ -40,9 +40,9 @@ The full rules, formulas and data formats are in [`docs/SPEC.md`](docs/SPEC.md).
 | Folder | What it holds |
 |---|---|
 | `Clients/elemer` | ELEMER minds that live in Clawfield as bodies: the client, how to set it up and run it |
-| `Studies/leading-and-knowing` | what a feeling can do in a small mind: ten papers, an overview in plain words, their predictions with dates, runs and results |
-| `Village` | a small fast world in C in which a language comes about by itself (paper 10), and a page to watch it |
-| `Formulas` | the formal part of the ten papers by itself: a text, one file of code, its tests |
+| `Studies/leading-and-knowing` | what a feeling can do in a small mind: eleven papers, an overview in plain words, their predictions with dates, runs and results |
+| `Village` | a small fast world in C in which a language comes about by itself (paper 10) and a call comes to be meant (paper 11), and a page to watch it |
+| `Formulas` | the formal part of the eleven papers by itself: a text, one file of code, its tests |
 
 ## Quick start
 

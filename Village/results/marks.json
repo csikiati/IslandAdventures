@@ -328,5 +328,240 @@
   "mark": "17d",
   "met": true,
   "found": "the same word across, 100,000 to 200,000 moments after a late ferry has begun, with a memory of 30, 300 and 1,000 hearings: 0.77 0.26 0.16"
+ },
+ {
+  "mark": "18a",
+  "met": true,
+  "found": "turns to a near voice in 0.175 of its choices at first, 0.170 at last; with relief at random 0.162"
+ },
+ {
+  "mark": "18b",
+  "met": true,
+  "found": "with the teacher of answers in 0.095"
+ },
+ {
+  "mark": "18c",
+  "met": true,
+  "found": "same word for water, fruit: 1.00 1.00; believed by 1.00 1.00"
+ },
+ {
+  "mark": "18d",
+  "met": true,
+  "found": "the words are common after 6100 moments and 19 lessons, where eyes turn by themselves after 2725 and 46"
+ },
+ {
+  "mark": "18e",
+  "met": true,
+  "found": "discomfort 0.200, where eyes turn by themselves 0.206"
+ },
+ {
+  "mark": "18f",
+  "met": true,
+  "found": "if a look that finds nobody is written down: same word 1.00 1.00, believed by 0.00 0.00, discomfort 0.304; where words reach no hands 0.307"
+ },
+ {
+  "mark": "19a",
+  "met": true,
+  "found": "said with the chance 0.82 if needed, 0.09 if not; lead 10.4"
+ },
+ {
+  "mark": "19b",
+  "met": true,
+  "found": "lead of the other need 0.66, of a number that means nothing 1.04; 'flower' is said in 0.14, led by thirst, hunger 1.52 1.04"
+ },
+ {
+  "mark": "19c",
+  "met": true,
+  "found": "where nothing is shared: 0.35 0.21, lead 1.65"
+ },
+ {
+  "mark": "19d",
+  "met": true,
+  "found": "a share without effect (nobody hears; swapped syllables; words that reach no hands): lead 0.62 0.63 0.62, chance if needed 0.25 0.26 0.25"
+ },
+ {
+  "mark": "19e",
+  "met": true,
+  "found": "relief at random: lead 1.07"
+ },
+ {
+  "mark": "19f",
+  "met": true,
+  "found": "not told whose need it is: water, fruit, flower are said in 0.31 0.30 0.16 of the choices there"
+ },
+ {
+  "mark": "19g",
+  "met": true,
+  "found": "one hand for all words: lead of its own need 2.32, of the other 2.72"
+ },
+ {
+  "mark": "19h",
+  "met": true,
+  "found": "sharing only what is in sight: chance if needed 0.17, near another for 0.18 of the time (0.42), discomfort 0.501 (0.220)"
+ },
+ {
+  "mark": "19i",
+  "met": true,
+  "found": "usual hands: lead 2.30, where nothing is shared 1.16"
+ },
+ {
+  "mark": "19j",
+  "met": true,
+  "found": "lead of the other's nearness 1.59"
+ },
+ {
+  "mark": "19k",
+  "met": true,
+  "found": "discomfort 0.220, deaf 0.380, lower in 29 of 30; with a voice that sounds by itself 0.190"
+ },
+ {
+  "mark": "20a",
+  "met": true,
+  "found": "ln of the lead at the shares 0.03 0.07 0.12 0.20 0.35 0.75 1.50 3.00: 0.76 1.16 1.58 2.12 2.10 2.41 2.12 2.12, the law 0.79 1.14 1.57 2.00 2.27 2.31 2.31 2.31: within 0.3 in 8 of 8"
+ },
+ {
+  "mark": "20b",
+  "met": true,
+  "found": "needs half as fast: part of the way at the shares 0.04 0.08 0.15 0.30: 0.11 0.30 0.53 0.76, the law 0.20 0.39 0.61 0.87 (reliefs 0.32, usual spread 0.021; lead 1.93 to 14.82)"
+ },
+ {
+  "mark": "20c",
+  "met": false,
+  "found": "eight bodies: part of the way at the shares 0.50 1.00 2.00: 0.39 0.55 0.86, the law 0.45 0.83 0.97 (reliefs 0.82, usual spread 0.043; lead 1.87 to 7.81)"
+ },
+ {
+  "mark": "20d",
+  "met": true,
+  "found": "shares of -0.35, -0.75, -1.5: chance if needed 0.14 0.09 0.06, if not 0.23 0.22 0.19"
+ },
+ {
+  "mark": "21a",
+  "met": true,
+  "found": "chance if needed after 400, 402, 420, 500, 800 thousand moments: 0.82 0.80 0.81 0.77 0.75; if nobody hears from 400 on 0.82 0.63 0.30 0.33 0.40"
+ },
+ {
+  "mark": "21b",
+  "met": true,
+  "found": "if nothing is shared from 400 on 0.82 0.77 0.51 0.36 0.37"
+ },
+ {
+  "mark": "22a",
+  "met": true,
+  "found": "trace 0, 0.15: lead 1.11 1.21"
+ },
+ {
+  "mark": "22b",
+  "met": true,
+  "found": "trace 0.45, 0.7, 0.85: lead 1.90 6.65 9.47"
+ },
+ {
+  "mark": "23a",
+  "met": true,
+  "found": "'flower' at a flower, for a price of 0.01, 0.03, 0.07: 0.08 0.05 0.02; without a price 0.15"
+ },
+ {
+  "mark": "23b",
+  "met": true,
+  "found": "at 0.07 'fruit' if needed 0.07, 'water' 0.60"
+ },
+ {
+  "mark": "24a",
+  "met": true,
+  "found": "four who share: 0.59 0.06, lead 12.0"
+ },
+ {
+  "mark": "24b",
+  "met": true,
+  "found": "discomfort against the deaf: sharing 0.170 of 0.370, sharing nothing 0.477 of 0.419, sharing nothing with voices that sound by themselves 0.172 of 0.356"
+ },
+ {
+  "mark": "24c",
+  "met": true,
+  "found": "words are 0.54 of the acts of those who share nothing, 0.37 of those who share"
+ },
+ {
+  "mark": "24d",
+  "met": true,
+  "found": "with newcomers: same word 1.00 0.95, chance 0.51 0.10, lead 6.0"
+ },
+ {
+  "mark": "25a",
+  "met": true,
+  "found": "two, share 1: same word 1.00, believed 0.96; two, share 0: same word 1.00, believed 0.99; four, share 1: same word 0.96, believed 0.98; four, share 0: same word 1.00, believed 1.00"
+ },
+ {
+  "mark": "25b",
+  "met": true,
+  "found": "lead: two, share 1: 13.3; two, share 0: 1.6; four, share 1: 5.6; four, share 0: 1.7"
+ },
+ {
+  "mark": "26a",
+  "met": true,
+  "found": "same word at the end: from the first day, share 1: 0.00; from the first day, share 0: 0.00"
+ },
+ {
+  "mark": "26b",
+  "met": true,
+  "found": "same word at the end: freed, share 1: 0.00; freed, share 0: 0.00; freed, share -1: 0.00"
+ },
+ {
+  "mark": "27",
+  "met": true,
+  "found": "after 10, 20, 40, 80, 160, 320, 640 thousand moments the same word 0.38 0.78 0.93 1.00 1.00 1.00 0.97, believed 0.24 0.38 0.76 0.93 1.00 1.00 0.99, lead 0.8 0.6 0.8 1.5 3.7 7.3 10.0"
+ },
+ {
+  "mark": "28a",
+  "met": true,
+  "found": "words that take their time, two and four who share: 0.80 0.08, lead 12.8; 0.64 0.08, lead 9.4"
+ },
+ {
+  "mark": "28b",
+  "met": true,
+  "found": "'flower' at a flower in 0.06 0.06"
+ },
+ {
+  "mark": "28c",
+  "met": true,
+  "found": "discomfort of the middle village of those who share, deaf, and with voices that sound by themselves: 0.175, 0.401, 0.189; 0.143, 0.367, 0.147"
+ },
+ {
+  "mark": "28d",
+  "met": true,
+  "found": "of those who share nothing, and deaf: 0.263, 0.374; 0.201, 0.555"
+ },
+ {
+  "mark": "28e",
+  "met": true,
+  "found": "eight: 0.51 0.10, lead 5.3; discomfort sharing 0.191, deaf 0.572, by itself 0.164; sharing nothing 0.249, deaf 0.785"
+ },
+ {
+  "mark": "29a",
+  "met": true,
+  "found": "'water', 'fruit' in the 15 moments before the other drinks, eats: 0.88 0.89; from 5 to 20 moments after: 0.20 0.20"
+ },
+ {
+  "mark": "29b",
+  "met": true,
+  "found": "'flower' before and after the other's drink: 0.19 0.08"
+ },
+ {
+  "mark": "29c",
+  "met": true,
+  "found": "where nothing is shared: before 0.48 0.48, after 0.19 0.21"
+ },
+ {
+  "mark": "30a",
+  "met": true,
+  "found": "ache 0.2 (a relief is 7.4 spreads): part of the way at the shares 0.10 0.20 0.40 0.80: 0.23 0.45 0.96 1.10, the law 0.24 0.48 0.79 0.96; ache 0.5 (a relief is 3.8 spreads): part of the way at the shares 0.10 0.20 0.40 0.80: 0.09 0.20 0.47 0.93, the law 0.14 0.28 0.53 0.83: within 0.2 in 8 of 8"
+ },
+ {
+  "mark": "30b",
+  "met": true,
+  "found": "with the larger ache a share of a fifth goes 0.20 of the way"
+ },
+ {
+  "mark": "30c",
+  "met": true,
+  "found": "lead at a share of 3: 7.5 5.6; where nothing is shared 1.5 1.3"
  }
 ]

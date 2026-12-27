@@ -1,5 +1,5 @@
 ---
-title: "What a thirst can do: ten papers in plain words"
+title: "What a thirst can do: eleven papers in plain words"
 ---
 
 December 27, 2026 · Attila Csiki
@@ -76,6 +76,20 @@ A word outlives those who have it if they stay long enough to hand it on. Newcom
 
 Nobody in the village means to tell anybody anything. That is what comes next. *(Paper 10)*
 
+# A call that is meant
+
+So we took the yelp away. Nothing sounded by itself any more. To say *water* was now a deed, like drinking, and it could be left undone. And of two creatures each felt a little of what the other lacked.
+
+After some time the one that stood at the water, and was not thirsty, said *water* when the other was thirsty, and hardly ever when it was not. When the other was hungry it said *fruit*, from under the tree. It went on until the other had drunk, and then it stopped. If the other could not hear, it never learned to call, however much it felt.
+
+How much of another's thirst does one have to feel? A fifth of it did nearly as much as all of it. But only in a calm life. We gave some of them an ache that comes and goes and that nothing eases. Then a fifth did next to nothing, and it took a larger share until they called. We had worked out beforehand how much larger, and it was so. So whoever has it hard himself, and does not notice what another lacks, may not care less than others do. What he feels of it is lost in his own ups and downs.
+
+One kind of feeling with others did harm. Some of our creatures felt the other's need only as long as they saw it. That sounds like the most natural kind. They fell silent, kept away from each other, and lived worse than the deaf. When the thirsty one came into sight it hurt, and when it had drunk all was as before. So its coming brought them nothing but the pain.
+
+Is that what we call meaning it? It is the outside of it. The call is for the other, and for what the other lacks. But when we ended the sharing they went on calling for a while, out of habit. And they called to one that stood at the water already. A child would not do that.
+
+Nor were they honest by themselves. A creature could say *water* only at water. That we had given them. When we let them say anything at any time, the words were lost, also among those who felt everything with each other. *(Paper 11)*
+
 # What follows for animals and machines
 
 When we ask whether a crab feels pain, we look at what it does about it. Does it give something up to get away? Does it learn from its easing? Our creatures pass such tests, and they have no word for what moves them. That does not mean that crabs feel nothing. It means that these tests look at the first door only. We propose one that looks at the second. Rats have been given something very like it for seventy years, under another name, with mixed results. Bees could be asked tomorrow. *(Paper 5)*
@@ -100,7 +114,7 @@ Such lights exist already. What has never been asked is which part of them does 
 
 Everything about people in these papers is either somebody else's finding or a guess of ours, and we say each time which. What we have shown, we have shown in creatures that we made ourselves.
 
-Before almost every experiment we wrote down what we expected and published it, so that we could not be wise afterwards. That makes 218 marks. 138 were met, nine by half, and 71 were missed. We have left all of them standing. Several of the best things here came out of being wrong. The most important: in the first draft of paper 5 there was a test for the second door that we were proud of. We gave it to a creature that had no word for its thirst, and it passed.
+Before almost every experiment we wrote down what we expected and published it, so that we could not be wise afterwards. That makes 265 marks. 184 were met, nine by half, and 72 were missed. (Of the last paper's 47 we knew most from trial runs, so they were easier to meet.) We have left all of them standing. Several of the best things here came out of being wrong. The most important: in the first draft of paper 5 there was a test for the second door that we were proud of. We gave it to a creature that had no word for its thirst, and it passed.
 
 # The papers
 
@@ -114,8 +128,9 @@ Before almost every experiment we wrote down what we expected and published it, 
 8. **What does a thirst say?** Descartes' question, put to small creatures: order, news and unrest.
 9. **To call is one deed, to come is a journey.** What it takes for a voice to say something: the cry, the sign, and a beginning of telling.
 10. **A village finds its words.** How much must be shared before a sound can mean something, what words are worth, and when they outlive those who have them.
+11. **A call that is meant.** What it takes for a word to be said for somebody else: how much of another's need must be felt, and why a rough life needs more.
 
-**The formulas.** The formal part of all ten by itself, to be used elsewhere: what each formula asks for, how well it held, and where it did not.
+**The formulas.** The formal part of all eleven by itself, to be used elsewhere: what each formula asks for, how well it held, and where it did not.
 
 All code, all predictions with their dates and all results are in github.com/csikiati/IslandAdventures, in `Studies/leading-and-knowing`, `Village` and `Formulas`.
 

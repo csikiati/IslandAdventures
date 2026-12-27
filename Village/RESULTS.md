@@ -1,6 +1,13 @@
 # What came out
 
-27 December 2026. What we expected stands in `PREDICTIONS.md`, and each part of it was public before its runs. 66 marks were set, **55 were met and 11 missed**. Of the 25 marks that came from a law 18 were met. What it means is told in paper 10. Here are the numbers.
+27 December 2026. What we expected stands in `PREDICTIONS.md`, and each part of it was public before its runs. What it means is told in papers 10 and 11. Here are the numbers.
+
+| | Marks | Met | Missed | Of these from a law | Met |
+|---|---|---|---|---|---|
+| First part: a village finds its words (W1 to W17, paper 10) | 66 | **55** | 11 | 25 | 18 |
+| Second part: looking and calling left to the hands (W18 to W30, paper 11) | 47 | **46** | 1 | 6 | 5 |
+
+In the second part 40 of the 47 marks were known from trial runs when we set them. That they were met says that the runs can be repeated, and not that we are good at foretelling. The seven that could have shown us wrong are 20a, 20b, 20c, 30a, 30b and 30c, which come from the law of the share, and 28e, which had not been tried.
 
 <!-- marks -->
 | Mark | | What came out |
@@ -71,9 +78,56 @@
 | 17b | met | 500,000 moments after a late ferry has begun: 1.00 0.98 0.71 |
 | 17c | met | In between, told of water, fruit they understand 0.76 0.76 0.36, with 0.22 0.39 0.17 of the pairs across saying the same |
 | 17d | met | The same word across, 100,000 to 200,000 moments after a late ferry has begun, with a memory of 30, 300 and 1,000 hearings: 0.77 0.26 0.16 |
+| 18a | met | Turns to a near voice in 0.175 of its choices at first, 0.170 at last; with relief at random 0.162 |
+| 18b | met | With the teacher of answers in 0.095 |
+| 18c | met | Same word for water, fruit: 1.00 1.00; believed by 1.00 1.00 |
+| 18d | met | The words are common after 6100 moments and 19 lessons, where eyes turn by themselves after 2725 and 46 |
+| 18e | met | Discomfort 0.200, where eyes turn by themselves 0.206 |
+| 18f | met | If a look that finds nobody is written down: same word 1.00 1.00, believed by 0.00 0.00, discomfort 0.304; where words reach no hands 0.307 |
+| 19a | met | Said with the chance 0.82 if needed, 0.09 if not; lead 10.4 |
+| 19b | met | Lead of the other need 0.66, of a number that means nothing 1.04; 'flower' is said in 0.14, led by thirst, hunger 1.52 1.04 |
+| 19c | met | Where nothing is shared: 0.35 0.21, lead 1.65 |
+| 19d | met | A share without effect (nobody hears; swapped syllables; words that reach no hands): lead 0.62 0.63 0.62, chance if needed 0.25 0.26 0.25 |
+| 19e | met | Relief at random: lead 1.07 |
+| 19f | met | Not told whose need it is: water, fruit, flower are said in 0.31 0.30 0.16 of the choices there |
+| 19g | met | One hand for all words: lead of its own need 2.32, of the other 2.72 |
+| 19h | met | Sharing only what is in sight: chance if needed 0.17, near another for 0.18 of the time (0.42), discomfort 0.501 (0.220) |
+| 19i | met | Usual hands: lead 2.30, where nothing is shared 1.16 |
+| 19j | met | Lead of the other's nearness 1.59 |
+| 19k | met | Discomfort 0.220, deaf 0.380, lower in 29 of 30; with a voice that sounds by itself 0.190 |
+| 20a | met | Ln of the lead at the shares 0.03 0.07 0.12 0.20 0.35 0.75 1.50 3.00: 0.76 1.16 1.58 2.12 2.10 2.41 2.12 2.12, the law 0.79 1.14 1.57 2.00 2.27 2.31 2.31 2.31: within 0.3 in 8 of 8 |
+| 20b | met | Needs half as fast: part of the way at the shares 0.04 0.08 0.15 0.30: 0.11 0.30 0.53 0.76, the law 0.20 0.39 0.61 0.87 (reliefs 0.32, usual spread 0.021; lead 1.93 to 14.82) |
+| 20c | **missed** | Eight bodies: part of the way at the shares 0.50 1.00 2.00: 0.39 0.55 0.86, the law 0.45 0.83 0.97 (reliefs 0.82, usual spread 0.043; lead 1.87 to 7.81) |
+| 20d | met | Shares of -0.35, -0.75, -1.5: chance if needed 0.14 0.09 0.06, if not 0.23 0.22 0.19 |
+| 21a | met | Chance if needed after 400, 402, 420, 500, 800 thousand moments: 0.82 0.80 0.81 0.77 0.75; if nobody hears from 400 on 0.82 0.63 0.30 0.33 0.40 |
+| 21b | met | If nothing is shared from 400 on 0.82 0.77 0.51 0.36 0.37 |
+| 22a | met | Trace 0, 0.15: lead 1.11 1.21 |
+| 22b | met | Trace 0.45, 0.7, 0.85: lead 1.90 6.65 9.47 |
+| 23a | met | 'flower' at a flower, for a price of 0.01, 0.03, 0.07: 0.08 0.05 0.02; without a price 0.15 |
+| 23b | met | At 0.07 'fruit' if needed 0.07, 'water' 0.60 |
+| 24a | met | Four who share: 0.59 0.06, lead 12.0 |
+| 24b | met | Discomfort against the deaf: sharing 0.170 of 0.370, sharing nothing 0.477 of 0.419, sharing nothing with voices that sound by themselves 0.172 of 0.356 |
+| 24c | met | Words are 0.54 of the acts of those who share nothing, 0.37 of those who share |
+| 24d | met | With newcomers: same word 1.00 0.95, chance 0.51 0.10, lead 6.0 |
+| 25a | met | Two, share 1: same word 1.00, believed 0.96; two, share 0: same word 1.00, believed 0.99; four, share 1: same word 0.96, believed 0.98; four, share 0: same word 1.00, believed 1.00 |
+| 25b | met | Lead: two, share 1: 13.3; two, share 0: 1.6; four, share 1: 5.6; four, share 0: 1.7 |
+| 26a | met | Same word at the end: from the first day, share 1: 0.00; from the first day, share 0: 0.00 |
+| 26b | met | Same word at the end: freed, share 1: 0.00; freed, share 0: 0.00; freed, share -1: 0.00 |
+| 27 | met | After 10, 20, 40, 80, 160, 320, 640 thousand moments the same word 0.38 0.78 0.93 1.00 1.00 1.00 0.97, believed 0.24 0.38 0.76 0.93 1.00 1.00 0.99, lead 0.8 0.6 0.8 1.5 3.7 7.3 10.0 |
+| 28a | met | Words that take their time, two and four who share: 0.80 0.08, lead 12.8; 0.64 0.08, lead 9.4 |
+| 28b | met | 'flower' at a flower in 0.06 0.06 |
+| 28c | met | Discomfort of the middle village of those who share, deaf, and with voices that sound by themselves: 0.175, 0.401, 0.189; 0.143, 0.367, 0.147 |
+| 28d | met | Of those who share nothing, and deaf: 0.263, 0.374; 0.201, 0.555 |
+| 28e | met | Eight: 0.51 0.10, lead 5.3; discomfort sharing 0.191, deaf 0.572, by itself 0.164; sharing nothing 0.249, deaf 0.785 |
+| 29a | met | 'water', 'fruit' in the 15 moments before the other drinks, eats: 0.88 0.89; from 5 to 20 moments after: 0.20 0.20 |
+| 29b | met | 'flower' before and after the other's drink: 0.19 0.08 |
+| 29c | met | Where nothing is shared: before 0.48 0.48, after 0.19 0.21 |
+| 30a | met | Ache 0.2 (a relief is 7.4 spreads): part of the way at the shares 0.10 0.20 0.40 0.80: 0.23 0.45 0.96 1.10, the law 0.24 0.48 0.79 0.96; ache 0.5 (a relief is 3.8 spreads): part of the way at the shares 0.10 0.20 0.40 0.80: 0.09 0.20 0.47 0.93, the law 0.14 0.28 0.53 0.83: within 0.2 in 8 of 8 |
+| 30b | met | With the larger ache a share of a fifth goes 0.20 of the way |
+| 30c | met | Lead at a share of 3: 7.5 5.6; where nothing is shared 1.5 1.3 |
 <!-- end -->
 
-*Shares and strengths run from 0 to 1. Discomfort is the mean of the squared needs in the second half of a life; 0.55 is what the usual village has when it is deaf.*
+*Shares and strengths run from 0 to 1. Discomfort is the mean of the squared needs in the second half of a life; 0.55 is what the usual village has when it is deaf. From W19 on "if needed" and "if not" are the chances that a body says a useful word that it does not need itself, asked of its hands with the other's need set a spread above and a spread below its usual. "Lead" is how many times as likely the one is as the other (a geometric mean over the pairs, water and fruit together).*
 
 ## The misses
 
@@ -85,8 +139,13 @@
 - **5a, 5c, 5d. The shared feeling.** The law had been worked out for ears that never mishear, and the villages had the usual ones. A rare word is hurt most by mishearing. W16 asked again in new villages, once with nothing misheard and once with the misheard words counted: 48 of 48 settings within 0.06, 38 of 38 clear cases right.
 
 - **17a. A late ferry.** 100,000 moments after it had begun at most 15% of the pairs across the river were to have the same word for water and for fruit. For water it was 8%, for fruit 29%.
+- **20c. Among eight the law of the share runs ahead.** For the shares 0.5, 1 and 2 the lead had gone 39, 55 and 86 parts in 100 of its way, and the law said 45, 83 and 97. Two of the three are within the 25 that we had allowed. The law knows how strongly another's relief is felt. It does not know how seldom, among eight, it is one's own doing. (That is our guess, and has not been tested.) With slower needs (20b), too, the law was ahead each time, by about 9 parts in 100.
 
 A word on 4a to 4d: they count as missed, although we think that the law held. The marks were ours, and so was the oversight.
+
+## Met, and not for the reason that we had thought
+
+- **24b.** Four who shared nothing were to live about as badly as the deaf, and did (0.477 and 0.419). We took it to say that words which are acts are worth something only to those who share. It does not say that. In 48 of the 80 bodies there was a stretch of 25,000 moments, in the second half of life, in which at least eight of ten acts were words, and in such stretches the discomfort was 1.42 where it was 0.35 otherwise. None of the 80 that shared was caught like this, and 3 of the 80 deaf ones. A word took one moment and a stroll four, and hands that count by choices took talking for cheap. When a word takes as long as a stroll (W28) nobody is caught, and those who share nothing gain from words as well (0.201 against 0.555).
 
 ## Said wrongly in the predictions
 
@@ -99,7 +158,14 @@ These were not predicted, and count for nothing in the marks. They only help to 
 - **Where they are when they are together.** Where words reach the hands, another body is in sight for 64% of the time, and in 71 of 100 such moments a spring or a fruit tree is in sight as well. For a body alone it is 30 of 100. Where words do not reach the hands, another is in sight for 25% of the time, and a spring or a tree in 50 of 100 such moments.
 - **Words side by side.** See 4c.
 
+And for the second part (`experiments.py AFTER_CALLS`):
+
+- **What is left without a share.** In pairs that share nothing a useful word is still 1.65 times as likely if the other needs the thing. Is that a little care? The hands say no. What else can be done only at this place goes up as well when the other needs it: taking the thing without need has a chance of 0.13 against 0.08. "Flower" goes up with either need of the other (1.8 and 2.3 times). And where nobody hears it is gone (1.1). It seems to be the worth of the moment and not of the word: if the other is thirsty while one stands at the water oneself, it is somewhere else, and may soon name what one needs next.
+- **After hearing has ended (W21)** the chance if needed falls to 0.30 within 20,000 moments, and the chance if not is then 0.05. So what goes is the calling, and hardly its aim. After 400,000 moments it is 0.40 and 0.20.
+- **Breakdowns (W28).** In 9 of the 364 villages the discomfort was more than twice that of the middle village of their kind. All nine were among the 208 that share nothing, and none among the 156 that share. But in W19 there was one that shared, so we make nothing of it.
+
 ## Not in the marks, and said in the paper
 
 - The trial runs (seeds up to 1000) were not kept. What we learned from them is said in `PREDICTIONS.md`: among other things that a first law for a word and its speakers failed (0.90 expected, 0.41 found), and that a bare number need not be learned first.
-- `W1_W2.json` to `W17.json` hold one line for each village. Every number of the paper can be worked out from them.
+- For the second part they said, among other things, that what a call brings comes five to nine choices later; that hands with a longer memory live better; that where needs rise twice as fast the lead is small whatever is shared; and that in pairs of which only one could be heard the small lead without a share was with the one who hears, whether or not its own calls reached anybody.
+- `W1_W2.json` to `W30.json` hold one line for each village. Every number of the paper can be worked out from them.

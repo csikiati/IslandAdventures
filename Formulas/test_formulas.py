@@ -118,3 +118,31 @@ def test_a_word_and_those_who_have_it():
         assert abs(group(lambda r, n: r.exponential(T, n), 100) - F.word_lives_on(r.exponential(T, 100_000), 100)[1]) < .04
         assert abs(F.word_lives_on(r.exponential(T, 400_000), 100)[1] - (1 - 100 / T)) < .02
     assert F.time_there([10, 10]) == 5 and not F.word_lives_on([199], 100)[0] and F.word_lives_on([201], 100)[0]
+
+
+def test_an_act_for_another():
+    r = np.random.default_rng(8)
+    X, W = r.normal(size=(20_000, 4)), np.zeros((3, 4))
+    W[0, 1] = 1.                                                           # the other's need, the second number, moves the first act alone
+
+    def policy(x):
+        return softmax(x @ W.T)
+    low, high = X.copy(), X.copy()
+    low[:, 1], high[:, 1] = -1.2816, 1.2816
+    assert abs(F.for_whom(policy, X, 1, 0) - policy(high)[:, 0].mean() / policy(low)[:, 0].mean()) < .15 and F.for_whom(policy, X, 1, 0) > 4
+    assert abs(F.for_whom(policy, X, 2, 0) - 1) < 1e-9 and F.for_whom(policy, X, 1, 1) < 1
+
+
+def test_the_share_that_is_enough():
+    r = np.random.default_rng(9)
+    n, usual = 400_000, .05
+    own, theirs, relief = usual * r.normal(size=n), usual * r.normal(size=(7, n)), r.uniform(.4, 1., 1000)
+    for s in (.05, .2, .6, 2.):
+        yardstick = (own + s * theirs[0]).std()                            # the ups and downs of one who shares, counted
+        assert abs(F.felt(s, relief, usual) - np.minimum(3, s * relief / yardstick).mean() / 3) < .005
+        yardstick = (own + s * theirs.mean(0)).std()                       # and where the share is divided among seven
+        assert abs(F.felt(s, relief, usual, others=7) - np.minimum(3, s / 7 * relief / yardstick).mean() / 3) < .005
+    for e in (15., 7.5, 3.8):
+        s = F.share_enough(e, 1.)
+        assert abs(F.felt(s, e, 1.) - 1) < 1e-9 and F.felt(.9 * s, e, 1.) < 1 and F.felt(3 * s, e, 1.) == 1
+    assert abs(F.share_enough(15., 1.) - .2) < .01 and 1.9 < F.share_enough(15., 2.) / F.share_enough(15., 1.) < 2.3 and F.share_enough(2.9, 1.) == np.inf
