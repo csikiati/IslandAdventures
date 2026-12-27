@@ -170,3 +170,17 @@ Not set before: beside a clear feeling knowing adds nothing (time thirsty e minu
 So our reading of M2 (a better drinker beats a better finder only where water is near) is not right, and we do not know why bodies with the narrow credit are less thirsty.
 What it shows instead: **where water is far, relief teaches no way to it.** The lives in this world were harder than the one tried beforehand had shown (12 to 15% in pressing need instead of 2%); no more are
 run at this level.
+
+## M8. How long a way can relief teach? (40 worlds each) - 1 met, 2 missed
+| | lead over going: relief, random | relief's say for going, for drinking | what the teacher of answers says for going | time thirsty: relief, random | pressing need |
+|---|---|---|---|---|---|
+| usual world, usual reach (M2) | 9.7, -0.1 | 0.51, 1.10 | -0.06 | 0.252, 0.272 | under 1% |
+| usual world, long reach (0.97 x 0.95) | 6.0 [5.1, 7.0], -1.1 | 0.57, 0.39 | -0.06 | 0.401, 0.316 | under 1% |
+| half of the water, usual reach | 4.4 [3.6, 5.3], -2.5 | 0.40, 0.92 | -0.24 | 0.408, 0.407 | 2% |
+| half of the water, long reach | 2.5 [1.9, 3.2], -3.6 | 0.34, 0.23 | -0.21 | 0.537, 0.471 | 4% |
+
+1. Half of the water: less than two thirds of the usual lead: **met** (46%). 2. Longer reach: at least half as much again: **missed, the other way round** (56%). 3. Usual world, longer reach: changed by less
+than a third: **missed** (38% less).
+So it is not the reach of the credit that keeps relief from teaching the way where water is far. Found, not set before: (a) **credit that reaches far back leaves a body worse off than relief at random**
+(thirsty 0.086 [0.067, 0.106] more of the time in the usual world). What is given to the steps before is taken from the drink. With M2 there are now three reaches in the usual world: the last act only, about
+four acts, about thirteen; time thirsty 0.229, 0.252, 0.401; lead over going 4.5, 9.7, 6.0. (b) Where water is rare the *other* teacher speaks against going (-0.24, and -0.31 with a quarter, against -0.06).
