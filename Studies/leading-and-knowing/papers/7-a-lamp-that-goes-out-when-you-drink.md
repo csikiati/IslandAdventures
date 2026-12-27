@@ -20,7 +20,7 @@ What might open one is a small light that comes on when the person has fallen be
 - **It should come on by need and not by the clock.**
 - **It will not teach a habit.** Take it away and the drinking goes back to where it was. It is a pair of glasses and not a school.
 
-@@A1_ABS@@ In cars, where the same question has been put to people, belts were fastened far more when something unpleasant ended with the click, and no longer when it was taken out. We give a design, with its working program and tests, a trial of 48 people that could show us wrong, and the sum by which anybody can see whether it would pay.
+In small creatures whose thirst had faded, a lamp that goes out by the sip gave back four fifths of what they had lost. The same lamp with a button gave back a twelfth, and without its little unpleasantness nothing. In cars, where the same question has been put to people, belts were fastened far more when something unpleasant ended with the click, and no longer when it was taken out. We give a design, with its working program and tests, a trial of 48 people that could show us wrong, and the sum by which anybody can see whether it would pay.
 
 # 1. Introduction: the full glass
 
@@ -77,9 +77,29 @@ So there is no invention here. There is a question. If such a thing works, which
 
 # 5. In small creatures
 
-@@A1_TABLE@@
+We gave our creatures the old man's trouble. They lived for six sessions as healthy bodies. From the seventh on they felt their thirst at a quarter of its strength, while the mouth dried as before. Those that learn from what eases then drank 176 times a session instead of 222, and had a dry mouth for 38% of their time instead of 26%.
 
-@@A1_TEXT@@
+We put a lamp beside them, a little unpleasant while it was lit (0.4, where 1 is all the discomfort there is). There were six kinds, each in a hundred small worlds of six bodies.
+
+| The lamp | Comes on | Goes out | Time with a dry mouth | Drinks in a session |
+|---|---|---|---|---|
+| none | | | 37.6% (36.7 to 38.6) | 176 |
+| **the sip** | when the mouth is dry | by drinking | **28.2%** (27.4 to 29.1) | 207 |
+| the button | when the mouth is dry | by pressing it, for a while | 36.6% (35.7 to 37.5) | 179 |
+| the clock | for 40 of every 150 moments | by itself | 33.2% (32.2 to 34.1) | 193 |
+| somebody else's | when another's mouth is dry | when that one drinks | 36.2% (35.3 to 37.1) | 181 |
+| the sip, but not unpleasant | when the mouth is dry | by drinking | 38.6% (37.6 to 39.8) | 174 |
+| *before the feeling faded* | | | *25.8%* | *222* |
+
+*Bodies that learn from relief, sessions 13 to 18; in brackets the 95% interval over a hundred worlds.*
+
+![Six lamps beside bodies whose thirst has faded](figures/six_lamps.png)
+
+*Only the lamp that the sip puts out makes up for most of the lost thirst (blue). Bodies whose relief comes at random had lost nothing by the fading, and no lamp changes anything for them (red).*
+
+The lamp that went out by the sip gave back four fifths of what the fading had taken. The lamp with the button lit up at the very same need. It was put out at once, over and over, and gave back a twelfth. It had taught the button. And the same lamp without its unpleasantness did nothing at all. A light that one merely sees says nothing to somebody for whom it has never meant anything.
+
+Three things had been set otherwise. The good lamp was to take away 30% of the dry time, and it took away 25. The button was to be pressed three times as often as in the other worlds, and it was 1.7 times. And the lamp that goes by the clock was to be of no use, and it was of some, a little less than half as much as the good one. We do not know why. Our guess is that an unpleasantness which ends by itself makes a body listen less to relief altogether. With a thirst that has become so faint this is no loss: relief then draws a body away from the water, towards whatever eases more.
 
 # 6. In cars
 
@@ -156,7 +176,7 @@ There is another sum that is easier to believe. A drink that is offered takes a 
 # 10. Shown, argued, guessed
 
 - **Shown**, by others: that thirst is weaker in old age, that in frail people it may tell nothing, that drinking too little is common. In cars: that an unpleasantness which ends with the act brings the act, and that nothing stays when it is gone.
-- **Shown**, by us, in small creatures: @@A1_SHOWN@@
+- **Shown**, by us, in small creatures: that a lamp which is a little unpleasant and goes out by the sip makes up for most of a thirst that has faded, and that the same lamp with a button, or without the unpleasantness, does not.
 - **Argued:** that a light which ends with the sip can stand in for a thirst that no longer comes.
 - **A guess:** that a glow so mild that nobody minds it is still unwelcome enough to be ended. This is the weak point of the whole idea. If it is not, there will be nothing to be relieved of.
 
@@ -175,7 +195,7 @@ There is another sum that is easier to believe. A drink that is offered takes a 
 
 # Code and data
 
-The lamp's program, its tests and a sketch for a small Arduino are in `Studies/leading-and-knowing/lamp` of github.com/csikiati/IslandAdventures; the simulation is experiment A1 there, with its predictions and results.
+The lamp's program, its tests and a sketch for a small Arduino are in `Studies/leading-and-knowing/lamp` of github.com/csikiati/IslandAdventures; the simulation is experiment A1 there, with its predictions and results (one of three marks met).
 
 The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 

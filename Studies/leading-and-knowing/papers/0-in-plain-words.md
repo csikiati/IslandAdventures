@@ -62,7 +62,7 @@ Nobody had meant to build a lonely people. So there is now a short program that 
 
 # A lamp
 
-Back to the old man. He doesn't lack knowledge, so it is no use to tell him again. What he lacks is the little unpleasantness that comes when water is wanted and goes with the sip. Could one give him that from outside? A small warm light beside the glass, that comes on when he has fallen behind, and goes out by itself at the next sip. Not by a button: a button would teach the button. @@LAMP_PLAIN@@
+Back to the old man. He doesn't lack knowledge, so it is no use to tell him again. What he lacks is the little unpleasantness that comes when water is wanted and goes with the sip. Could one give him that from outside? A small warm light beside the glass, that comes on when he has fallen behind, and goes out by itself at the next sip. Not by a button: a button would teach the button. In creatures of ours whose thirst we had made faint, such a lamp gave back four fifths of what they had lost by it. With a button it gave back next to nothing, and when it was not a little unpleasant it did nothing at all.
 
 Such lights exist already. What has never been asked is which part of them does the work. We say what we expect, how forty-eight people could show us wrong, and what it would cost. The program for the lamp is written and tested. Nobody has built it yet. *(Paper 7)*
 

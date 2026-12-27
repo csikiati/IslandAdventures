@@ -62,7 +62,7 @@ The authors do not claim more than is there: no single point is a "smoking gun",
 
 **They weigh one need against another.** When they were thirsty and saw water, they set out for it in 30% of their choices as long as they were not hungry, and in 23% when they were. When they were hungry and had fruit in reach, they ate in 27% as long as they were not thirsty, and in 22% when they were. Each need gives way a little to the other, in 40 worlds of 40 for the way to the water and in 38 for eating. In bodies that got their relief at random eating did not give way to thirst at all.
 
-**They work to end what is unpleasant.** @@A1_WORK@@
+**They work to end what is unpleasant.** A lamp that was unpleasant while it was lit could be put out by pressing it. They learned to do so, and kept it dark for 99% of the time. They pressed it 333 times a session, where a lamp on which pressing had no effect was pressed about 200 times.
 
 **They use their thirst as a sign for something else.** We put up a lamp that was unpleasant while it was lit. In forty worlds pressing it put it out only when the body was thirsty, in forty others only when it was not. Neither has anything to do with water. They found it out in all eighty. In the first kind thirst raised pressing from 2 to 52% of their choices at a lit lamp, in the second it lowered it from 93 to 24%. (For this they did not even need relief. That the lamp answered was enough.)
 

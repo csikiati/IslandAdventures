@@ -298,3 +298,19 @@ One body (world 1, E, relief) was thirsty for 57% of its waking time as the tent
 1. At least 85% right, the kinds within 10 points: **met**. 2. P and N within 10 points of zero on average, F at least 50: **met** (single networks of the first two kinds stray from -188 to 88). 3. **Met**.
 One network of each kind had been tried before (seeds 900000 to 900002: -1.5, 13.6, 1.2; not counted).
 So a true report shows that the machine tells us how it is with it, and not that it tells the machine. Being shown the word beside the state was not enough either; the word has to lead back to the state.
+
+## A1. A lamp for a thirst that has faded (100 worlds each; from the seventh of 18 sessions on thirst is felt at a quarter) - 1 met, 2 missed
+| lamp | comes on, goes out | time really thirsty, sessions 13-18: relief | relief at random | drinks a session: relief, random | lit, % of the time | pressed, times a session |
+|---|---|---|---|---|---|---|
+| (0) none | | 37.6 [36.7, 38.6] | 28.3 | 176, 216 | 0 | 201 |
+| (3) by the sip | at real thirst, by drinking | **28.2 [27.4, 29.1]** (-25%, lower in 99 worlds of 100) | 28.4 | 207, 217 | 15 | 194 |
+| (1) the clock | 40 of every 150 moments | 33.2 [32.2, 34.1] (-12%) | 27.7 | 193, 219 | 20 | 155 |
+| (5) another's | at another's thirst, when that one drinks | 36.2 [35.3, 37.1] (-4%) | 28.7 | 181, 214 | 20 | 202 |
+| (2) a button | at real thirst, by pressing (then dark for 150) | 36.6 [35.7, 37.5] (-3%) | 29.0 | 179, 213 | 1 | 333 |
+| (4) as 3, not unpleasant | at real thirst, by drinking | 38.6 [37.6, 39.8] (+3%) | 28.4 | 174, 217 | 23 | 200 |
+| *sessions 4-6, before the fading* | | *25.8* | *28.5* | *222* | | |
+
+1. 3 at least 30% below 0: **missed** (25%); 2 and 5 within 10% of 0: met; 1 within 10%: **missed** (12% below). 2. In 2 the body presses at least three times as often as the others: **missed** (1.7 times). 3. In 4 the gain
+   is less than half of that in 3 (it is none), and with relief at random the gain of 3 is less than half (none): **met**.
+Counted against what the fading took (25.8 to 37.6), lamp 3 gives back 80%, the clock 37%, another's 12%, the button 8%, the lamp that is not unpleasant nothing.
+Not set before: bodies whose relief comes at random lose nothing by the fading, and no lamp changes anything for them. Why the clock's lamp helps we do not know.
