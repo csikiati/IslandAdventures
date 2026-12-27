@@ -21,26 +21,31 @@ static inline int ri(Rng *r, int n) { return (int)((rnext(r) >> 33) % (unsigned)
 static double nf(Rng *r) { double u = 1 - uf(r), v = uf(r); return sqrt(-2 * log(u)) * cos(6.283185307179586 * v); }
 
 /* --- the world ------------------------------------------------------------------------------------------------------------- */
-enum { STROLL, REST, TO_BODY, FROM_BODY, SPEAK, TOWARD };        /* then a hand toward each kind of place, then a taking hand for each */
+enum { STROLL, REST, TO_BODY, FROM_BODY, SPEAK, TOWARD };        /* then a hand toward each kind of place, then a taking hand for each, then the look to where a voice came from */
 #define FMAX 160
 static const int DX[8] = {0, 1, 1, 1, 0, -1, -1, -1}, DY[8] = {-1, -1, 0, 1, 1, 1, 0, -1};
 typedef struct { int kind, x, y, left, stock; unsigned seen; } Place;
 typedef struct { int x, y, left, told; double g; } Kept;         /* a place kept in mind: told, or seen a while ago */
+#define SEEN (3 * VK + 3)                                        /* what is seen, for the teacher of answers: of each kind of place, and of the nearest other body, whether it is there, how near, and whether within reach */
 typedef struct {
-    int x, y, face, id; long born;
+    int x, y, face, gaze, id; long born;                          /* face: the way of its last step; gaze: where its eyes are turned (after a step, the same) */
     double need[VK], mood, own_mood, drift;
     int near[VK], reach[VK], other; double dnear[VK], dother;    /* the nearest place of each kind in sight (-1: none), one within reach, the nearest other body in sight */
     double un, um[VC], us[VC], rm[VK];                           /* what is usual: every column of the dictionary, and having a place of each kind within reach */
     double n[VS], m[VS][VC], s[VS][VC];                          /* the dictionary: weight, mean and summed squares */
     Kept kept[VK]; int quiet;
+    struct { int left, u, x, y, column, wrong, fresh; double loud; } ear;      /* the last voice, as long as it is in the ear */
+    double said_need[VK]; int said_left[VK];                     /* what need another has named, how surely, and for how much longer it is in mind */
     float V[VH][VX], E[VH][VX], x0[VX]; int k0, has0, traced;    /* the hands: worth, credit, and the last choice */
+    float W[VH][VX], zs[4][SEEN]; double sm[SEEN], ss[SEEN], cmu[VK + 1], cm2[VK + 1], sn, cn; int nz, npend;     /* the teacher of answers: what it has learned, the last four sights in their usual spreads, and how much each usually changes */
+    struct { long due; int act; float x[VX], before[SEEN]; } pend[4];                                              /* acts whose answer is still to come */
     double d0, rn, rmu, rm2; float pool[500]; int npool;
     double xn, xm[VX], xs[VX];
     int act, aim_told, left, way;                                /* what it is doing (-1: nothing) */
     Rng r, e;                                                    /* chance for the life, and chance for the voice and the ear: a voice that changes nothing leaves the life as it was */
 } Body;
 struct World {
-    Params p; Rng r; long t; int N, K, nc, nh, nx, period, npl, ids;
+    Params p; Rng r; long t; int N, K, nc, nh, nx, one, more, say, period, npl, ids; double cosg;      /* say: the first of the hands that each say one thing */
     Place pl[VPL]; signed char who[FMAX][FMAX]; double common; Body b[VB]; Out *out;
     int nnow; Voice now[VB];                                     /* the voices of this moment */
 };
@@ -68,7 +73,7 @@ static void settle(World *w, Body *b, int i) {                   /* with a river
 static void born(World *w, int i, int new_hands) {
     Body *b = &w->b[i]; const Body old = *b;
     memset(b, 0, sizeof *b); b->r = old.r; b->e = old.e; settle(w, b, i);
-    b->id = w->ids++; b->born = w->t; b->act = -1; b->face = ri(&b->r, 8); b->quiet = 200; b->own_mood = nf(&b->r);
+    b->id = w->ids++; b->born = w->t; b->act = -1; b->face = b->gaze = ri(&b->r, 8); b->quiet = 200; b->own_mood = nf(&b->r);
     for (int k = 0; k < w->K; k++) if (w->p.rise[k] > 0) b->need[k] = .5 * uf(&b->r);
     if (!new_hands) {
         memcpy(b->V, old.V, sizeof b->V); memcpy(b->xm, old.xm, sizeof b->xm); memcpy(b->xs, old.xs, sizeof b->xs);
@@ -77,7 +82,8 @@ static void born(World *w, int i, int new_hands) {
 }
 World *v_new(const Params *p, Out *out) {
     World *w = calloc(1, sizeof *w); w->p = *p; w->out = out; w->N = p->bodies; w->K = p->kinds;
-    w->nc = 2 * w->K + 1; w->nh = TOWARD + 2 * w->K; w->nx = 5 * w->K + 6; memset(w->who, -1, sizeof w->who);
+    w->nc = 2 * w->K + 1; w->say = TOWARD + 2 * w->K + (p->look == 2); w->nh = w->say + (p->chosen >= 2 ? w->nc : 0); w->one = 5 * w->K + 5; w->more = p->look == 2 || p->feel || p->hear_need; w->nx = w->one + 1 + (w->more ? 2 * w->K + 2 : 0);
+    memset(w->who, -1, sizeof w->who); w->cosg = p->gaze > 0 && p->gaze < 180 ? cos(p->gaze * 0.017453292519943295) : -2;
     rseed(&w->r, p->seed * 7919 + 17); w->common = nf(&w->r);
     for (int k = 0; k < w->K; k++) for (int j = 0; j < p->places[k] && w->npl < VPL; j++) {
         Place q = open_place(w, k); q.left = 1 + (int)(uf(&w->r) * q.left); w->pl[w->npl++] = q;
@@ -91,12 +97,17 @@ void v_free(World *w) { free(w); }
 long v_time(const World *w) { return w->t; }
 
 /* --- what a body sees and feels, and what is usual for it ------------------------------------------------------------------- */
+static inline int in_view(const World *w, const Body *b, int dx, int dy, double d) {      /* d: the distance, squared */
+    if (w->cosg < -1 || d <= w->p.around * w->p.around) return 1;
+    return DX[b->gaze] * dx + DY[b->gaze] * dy >= w->cosg * sqrt(d * (b->gaze & 1 ? 2 : 1));
+}
+static inline int way_to(int dx, int dy) { return ((int)lround(atan2(dx, -dy) / 0.7853981633974483) + 8) & 7; }
 static void sense(World *w, int i) {
     const Params *p = &w->p; Body *b = &w->b[i]; const double far = p->eye * p->eye; double best[VK], o = 1e9;
     for (int k = 0; k < w->K; k++) { b->near[k] = b->reach[k] = -1; best[k] = 1e9; }
     for (int q = 0; q < w->npl; q++) {
         const Place *a = &w->pl[q]; const int k = a->kind, dx = a->x - b->x, dy = a->y - b->y; const double d = dx * dx + dy * dy;
-        if (d > far || !(a->seen >> i & 1) || apart(p, a->x, b->x)) continue;
+        if (d > far || !(a->seen >> i & 1) || apart(p, a->x, b->x) || !in_view(w, b, dx, dy, d)) continue;
         if (d < best[k]) { best[k] = d; b->near[k] = q; }
         if (d <= 2) b->reach[k] = q;
     }
@@ -107,7 +118,7 @@ static void sense(World *w, int i) {
     b->other = -1;
     for (int j = 0; j < w->N; j++) if (j != i && !apart(p, w->b[j].x, b->x)) {
         const int dx = w->b[j].x - b->x, dy = w->b[j].y - b->y; const double d = dx * dx + dy * dy;
-        if (d <= far && d < o) { o = d; b->other = j; }
+        if (d <= far && d < o && in_view(w, b, dx, dy, d)) { o = d; b->other = j; }
     }
     b->dother = b->other >= 0 ? sqrt(o) : 1e9;
 }
@@ -153,28 +164,30 @@ static void write(World *w, Body *b, int u, double weight, const double *v) {
 }
 
 /* --- the voice and the ear -------------------------------------------------------------------------------------------------- */
-static void speak(World *w, int i, int asked) {                  /* asked: it has chosen to; otherwise it sounds when something stands out enough */
+static void speak(World *w, int i, int asked) {                  /* asked: it has chosen to (2 + c: to say c); otherwise it sounds when something stands out enough */
     const Params *p = &w->p; Body *b = &w->b[i]; const int K = w->K; int c = -1; double z = -1e9;
     if (!asked && b->quiet > 0) { b->quiet--; return; }
-    if (!p->voice || asked != p->chosen) return;
-    for (int k = 0; k < K; k++) {                                /* a place that it stands at (or, with hearsay, that it was told of) */
+    if (!p->voice || (asked > 1 ? 2 : asked) != (p->chosen > 2 ? 2 : p->chosen)) return;
+    if (asked > 1) c = asked - 2;
+    else for (int k = 0; k < K; k++) {                                /* a place that it stands at (or, with hearsay, that it was told of) */
         const Kept *q = &b->kept[k]; const double here = b->reach[k] >= 0 ? 1 : p->hearsay && b->near[k] < 0 && q->left > 0 && q->told ? q->g : 0;
         const double e = (here - b->rm[k]) / (sqrt(b->rm[k] * (1 - b->rm[k])) + 1e-3); if (here > 0 && e > z && !(p->unsaid >> k & 1)) { z = e; c = k; }
     }
-    for (int k = K; k < w->nc; k++) {                            /* a need, or the mood */
+    if (asked < 2) for (int k = K; k < w->nc; k++) {             /* a need, or the mood */
         if (k < 2 * K ? p->rise[k - K] <= 0 : p->mood_slow <= 0) continue;
         const double e = (column(w, b, k) - b->um[k]) / (sqrt(var(b, k)) + 1e-3); if (e > z) { z = e; c = k; }
     }
     if (c < 0 || (!asked && (z <= p->stands_out || uf(&b->e) >= p->urge * (z - p->stands_out)))) return;
     double g; int u = p->voice == 3 ? c : name(w, b, c, &g); const int no_word = u < 0; if (no_word) u = babble(w, b);
-    Voice *v = &w->now[w->nnow++]; *v = (Voice){(int)w->t, i, c, u, no_word, b->x, b->y}; b->quiet = p->breath;
+    Voice *v = &w->now[w->nnow++]; *v = (Voice){(int)w->t, i, c, u, no_word, b->x, b->y}; b->quiet = p->breath; if (p->price > 0) b->need[0] = fmin(1, b->need[0] + p->price);
     Stats *S = stats(w, i); if (S) { S->voiced[c]++; S->babbled[c] += no_word; if (w->t >= p->log_from && w->out->nvoices < p->log_voices) w->out->voices[w->out->nvoices++] = *v; }
 }
 static void hear(World *w, const Voice *v, int i) {
     const Params *p = &w->p; Body *b = &w->b[i]; const int self = v->who == i, K = w->K; Stats *S = stats(w, i); int u = v->syllable;
-    if (self ? p->own <= 0 || p->voice == 3 : p->deaf || w->t < p->ears_from || apart(p, v->x, b->x)) return;
+    if (self ? p->own <= 0 || p->voice == 3 : p->deaf || w->t < p->ears_from || (p->ears_until > 0 && w->t >= p->ears_until) || apart(p, v->x, b->x)) return;
     const double d = hypot(v->x - b->x, v->y - b->y), L = self ? 1 : loudness(p, d); if (L < p->faint) return;
     if (!self) {
+        if (p->look == 1 && w->cosg > -1) { b->gaze = way_to(v->x - b->x, v->y - b->y); sense(w, i); }        /* its eyes turn by themselves */
         if (p->voice == 2 || (p->mishear && uf(&b->e) < .5 * sqrt(p->faint / L))) u = ri(&b->e, p->voice == 3 ? w->nc : p->syllables);
         /* what the word brings to mind, before anything new is written */
         int e = -1; double z = 0;
@@ -186,18 +199,23 @@ static void hear(World *w, const Voice *v, int i) {
                 if (g / (d + 3) >= was) *o = (Kept){v->x, v->y, p->keep, 1, g};
             }
         }
+        if (p->hear_need) { const int c = p->voice == 3 ? u : takes_for(w, b, u); if (c >= K && c < 2 * K) { b->said_need[c - K] = p->voice == 3 ? 1 : says(w, b, u, c); b->said_left[c - K] = p->keep; } }
         if (S) {
             const int sees = v->column < K && b->near[v->column] >= 0; S->heard++; S->heard_seen += sees; S->evoked += e >= 0;
             if (!sees) w->out->told[(w->period * (VC + 1) + (v->babble ? VC : v->column)) * (VC + 1) + (e < 0 ? VC : e)]++;
         }
     }
     /* what goes with it is written down */
+    if (!self && p->look == 2) {                                 /* it stays in the ear, for the hands to turn to; of two at once the louder one */
+        if (!b->ear.fresh || L > b->ear.loud) { b->ear.left = p->echo; b->ear.u = u; b->ear.x = v->x; b->ear.y = v->y; b->ear.column = v->column; b->ear.wrong = u != v->syllable; b->ear.loud = L; b->ear.fresh = 1; }
+        return;
+    }
     if (p->voice == 3 || (p->still_from >= 0 && w->t >= p->still_from)) return;
     double val[VC];
     if (p->look && !self) {
-        if (d > p->eye) return;
+        if (d > p->eye && !p->blank) return;
         for (int k = 0; k < K; k++) val[k] = 0;
-        for (int q = 0; q < w->npl; q++) { const Place *a = &w->pl[q]; if (a->seen >> i & 1 && abs(a->x - v->x) <= 1 && abs(a->y - v->y) <= 1) val[a->kind] = 1; }
+        if (d <= p->eye) for (int q = 0; q < w->npl; q++) { const Place *a = &w->pl[q]; if (a->seen >> i & 1 && abs(a->x - v->x) <= 1 && abs(a->y - v->y) <= 1) val[a->kind] = 1; }
     } else for (int k = 0; k < K; k++) val[k] = b->near[k] >= 0;
     for (int c = K; c < w->nc; c++) val[c] = column(w, b, c);
     const double weight = (self ? p->own : 1) * (p->teach == 0 ? 1 : pow(L, p->teach)); write(w, b, u, weight, val);
@@ -208,19 +226,57 @@ static void hear(World *w, const Voice *v, int i) {
 static int free_cell(const World *w, int x, int y) { const int F = w->p.field; return x >= 0 && y >= 0 && x < F && y < F && w->who[y][x] < 0 && !(w->p.river && x == F / 2); }
 static int step(World *w, int i, int way) {
     Body *b = &w->b[i]; const int x = b->x + DX[way & 7], y = b->y + DY[way & 7]; if (!free_cell(w, x, y)) return 0;
-    w->who[b->y][b->x] = -1; b->x = x; b->y = y; w->who[y][x] = i; b->face = way & 7; return 1;
+    w->who[b->y][b->x] = -1; b->x = x; b->y = y; w->who[y][x] = i; b->face = b->gaze = way & 7; return 1;
 }
 static int toward(World *w, int i, double dx, double dy) {       /* one step that way, or beside whatever is in the way */
     static const int T[5] = {0, 1, 7, 2, 6}; const int c = ((int)lround(atan2(dx, -dy) / 0.7853981633974483) + 8) & 7;
     for (int q = 0; q < 5; q++) if (step(w, i, c + T[q])) return 1;
     return 0;
 }
+static void glance(World *w, int i) {                            /* it turns to where the voice came from. What it sees there goes with the syllable */
+    const Params *p = &w->p; Body *b = &w->b[i]; const int K = w->K; Stats *S = stats(w, i); const double d = hypot(b->ear.x - b->x, b->ear.y - b->y);
+    if (d > 0) b->gaze = way_to(b->ear.x - b->x, b->ear.y - b->y);
+    sense(w, i); b->ear.left = 0;
+    double val[VC] = {0}; int found = 0;
+    if (d <= p->eye) for (int q = 0; q < w->npl; q++) { const Place *a = &w->pl[q]; if (a->seen >> i & 1 && abs(a->x - b->ear.x) <= 1 && abs(a->y - b->ear.y) <= 1) val[a->kind] = found = 1; }
+    if (S) { S->looks++; S->looks_near += d <= p->eye; S->looks_found += found; }
+    if ((d > p->eye && !p->blank) || p->voice == 3 || (p->still_from >= 0 && w->t >= p->still_from)) return;
+    for (int c = K; c < w->nc; c++) val[c] = column(w, b, c);
+    const double weight = p->teach == 0 ? 1 : pow(b->ear.loud, p->teach); write(w, b, b->ear.u, weight, val);
+    if (S) { const int c = b->ear.column; S->misheard += b->ear.wrong; S->lessons[c]++; S->written[c] += weight; S->company[c] += weight * val[c]; }
+}
 static double discomfort(const World *w, const Body *b) { double D = 0; for (int k = 0; k < w->K; k++) D += b->need[k] * b->need[k]; return D; }
+
+static double felt(const World *w, int i) {                      /* its own needs, and what it shares of the others' */
+    const Params *p = &w->p; const Body *b = &w->b[i]; double o = 0;
+    if (p->share != 0 && (p->share_until <= 0 || w->t < p->share_until)) for (int j = 0; j < w->N; j++) if (j != i) {
+        if (p->share_sight) { const int dx = w->b[j].x - b->x, dy = w->b[j].y - b->y; const double d = dx * dx + dy * dy; if (d > p->eye * p->eye || !in_view(w, b, dx, dy, d)) continue; }
+        o += discomfort(w, &w->b[j]);
+    }
+    return discomfort(w, b) + (w->N > 1 ? p->share * o / (w->N - 1) : 0);
+}
+
+/* ELEMER's other teacher. Every moment: what is seen, against its usual, and how much of each kind has changed in three moments, against its usual. An act that was done three moments ago is worth the largest of these */
+static void answers(World *w, int i) {
+    Body *b = &w->b[i]; const int K = w->K, G = K + 1, nx = w->nx; float s[SEEN], z[SEEN]; const double n = ++b->sn;
+    for (int g = 0; g < G; g++) { const int in = g < K ? b->near[g] >= 0 : b->other >= 0; const double d = g < K ? b->dnear[g] : b->dother; s[3 * g] = in; s[3 * g + 1] = in ? (float)(1 / (d > 1 ? d : 1)) : 0; s[3 * g + 2] = g < K ? b->reach[g] >= 0 : in && d < 1.5; }
+    for (int j = 0; j < 3 * G; j++) { const double d = s[j] - b->sm[j]; b->sm[j] += d / n; b->ss[j] += d * (s[j] - b->sm[j]); z[j] = n < 2 ? 0 : (float)((s[j] - b->sm[j]) / (sqrt(b->ss[j] / (n - 1)) + 1e-6)); }
+    if (b->nz == 4) { memmove(b->zs[0], b->zs[1], 3 * sizeof b->zs[0]); b->nz = 3; }
+    memcpy(b->zs[b->nz++], z, sizeof z);
+    if (b->nz == 4) { b->cn++; for (int g = 0; g < G; g++) { double a = 0; for (int j = 3 * g; j < 3 * g + 3; j++) a += fabs(z[j] - b->zs[0][j]) / 3; const double d = a - b->cmu[g]; b->cmu[g] += d / b->cn; b->cm2[g] += d * (a - b->cmu[g]); } }
+    while (b->npend && b->pend[0].due <= w->t) {
+        double best = -2; for (int g = 0; g < G; g++) { double a = 0; for (int j = 3 * g; j < 3 * g + 3; j++) a += fabs(z[j] - b->pend[0].before[j]) / 3; const double q = (a - b->cmu[g]) / (sqrt(b->cm2[g] / (b->cn > 1 ? b->cn - 1 : 1)) + 1e-6); if (q > best) best = q; }
+        if (best > 3) best = 3;
+        float *v = b->W[b->pend[0].act]; const float *x = b->pend[0].x; double was = 0, n2 = 0; for (int j = 0; j < nx; j++) { was += v[j] * x[j]; n2 += x[j] * x[j]; }
+        for (int j = 0; j < nx; j++) v[j] += (float)(w->p.eta * (best - was) / n2) * x[j];
+        if (--b->npend) memmove(&b->pend[0], &b->pend[1], b->npend * sizeof b->pend[0]);
+    }
+}
 
 /* What has been begun goes on until it is done: a stroll its few steps, a way until it is there or there is nothing to go to. 1: it goes on */
 static int goes_on(World *w, int i) {
     Body *b = &w->b[i]; Stats *S = stats(w, i); const int k = b->act - TOWARD;
-    if (b->act < 0 || b->act == SPEAK || k >= w->K) return 0;
+    if (b->act < 0 || b->act == SPEAK || k >= w->K) return 0;                    /* a look, too, is over at once */
     if (b->act == REST) return --b->left > 0;
     if (b->act == STROLL) {
         if (--b->left <= 0) return 0;
@@ -246,7 +302,12 @@ static void act(World *w, int i) {
     /* what there is to choose from: a hand reaches only for what is there, or what is told or remembered to be there */
     float x[VX]; int open = 1 << STROLL | 1 << REST, o = 0, told = 0;
     if (b->other >= 0) open |= 1 << TO_BODY | 1 << FROM_BODY;
-    if (p->chosen && p->voice) open |= 1 << SPEAK;
+    if (p->chosen == 1 && p->voice) open |= 1 << SPEAK;
+    if (p->chosen >= 2 && p->voice) for (int c = 0; c < w->nc; c++) {
+        if (c < K ? p->places[c] <= 0 : c < 2 * K ? p->rise[c - K] <= 0 : p->mood_slow <= 0) continue;               /* there is no such thing here */
+        if (p->chosen == 3 || (p->free_from > 0 && w->t >= p->free_from) || (c < K ? b->reach[c] >= 0 : column(w, b, c) > b->um[c])) open |= 1 << (w->say + c);
+    }
+    const int look = p->look == 2 ? TOWARD + 2 * K : -1; if (look >= 0 && b->ear.left > 0) open |= 1 << look;
     for (int k = 0; k < K; k++) {
         const Kept *q = &b->kept[k]; const int sees = b->near[k] >= 0, kept = !sees && q->left > 0, only = kept && q->told, at = b->reach[k] >= 0;
         const double d = sees ? b->dnear[k] : kept ? hypot(q->x - b->x, q->y - b->y) : 1e9;
@@ -261,19 +322,30 @@ static void act(World *w, int i) {
     }
     x[o++] = b->other >= 0 ? (float)(1 / (b->dother > 1 ? b->dother : 1)) : 0; x[o++] = (float)b->mood;
     x[o++] = (float)b->drift; x[o++] = (float)uf(&b->r); x[o++] = 0; x[o++] = 1;                 /* two numbers that mean nothing, for the swap test; the last is always there */
+    if (w->more) {
+        for (int k = 0; k < K; k++) { double s = 0; if (p->feel) for (int j = 0; j < w->N; j++) if (j != i) s += w->b[j].need[k]; x[o++] = w->N > 1 ? (float)(s / (w->N - 1)) : 0; }
+        for (int k = 0; k < K; k++) x[o++] = b->said_left[k] > 0 ? (float)b->said_need[k] : 0;
+        const int in = look >= 0 && b->ear.left > 0; const double d = in ? hypot(b->ear.x - b->x, b->ear.y - b->y) : 1e9;
+        x[o++] = in; x[o++] = in ? (float)(1 / (d > 1 ? d : 1)) : 0;             /* a voice in the ear, and how near it sounds */
+    }
     /* everything against its own usual */
     float z[VX] = {0}; const double n = ++b->xn;
-    for (int j = 0; j < nx - 1; j++) {
+    for (int j = 0; j < nx; j++) if (j != w->one) {
         const double d = x[j] - b->xm[j]; b->xm[j] += d / n; b->xs[j] += d * (x[j] - b->xm[j]);
         const double q = n < 2 ? 0 : (x[j] - b->xm[j]) / (sqrt(b->xs[j] / (n - 1)) + 1e-6); z[j] = (float)(q > 3 ? 3 : q < -3 ? -3 : q);
     }
-    z[nx - 1] = 1;
+    z[w->one] = 1;
     /* the choice */
     double e[VH], mx = -1e9, sum = 0; int a = STROLL;
-    for (int h = 0; h < nh; h++) { e[h] = 0; if (open >> h & 1) { for (int j = 0; j < nx; j++) e[h] += b->V[h][j] * z[j]; if (e[h] > mx) mx = e[h]; } }
+    for (int h = 0; h < nh; h++) { e[h] = 0; if (open >> h & 1) { for (int j = 0; j < nx; j++) e[h] += b->V[h][j] * z[j]; if (p->answers > 0) for (int j = 0; j < nx; j++) e[h] += p->answers * b->W[h][j] * z[j]; if (e[h] > mx) mx = e[h]; } }
     for (int h = 0; h < nh; h++) { e[h] = open >> h & 1 ? exp((e[h] - mx) / p->temp) : 0; sum += e[h]; }
     double u = uf(&b->r) * sum; for (int h = 0; h < nh; h++) if (e[h] > 0) { a = h; if ((u -= e[h]) < 0) break; }
-    const double D = discomfort(w, b); if (S) S->chosen++;
+    const double D = felt(w, i);
+    if (S) {
+        const int calls = a == SPEAK || a >= w->say; S->chosen++; S->calls += calls;
+        for (int k = 0; k < K; k++) if (b->reach[k] >= 0) { S->at[k]++; S->call_at[k] += calls; }
+        if (look >= 0 && b->ear.left > 0) { S->offered++; S->offered_near += hypot(b->ear.x - b->x, b->ear.y - b->y) <= p->eye; }
+    }
     if (w->out && w->t >= p->log_from && w->out->nchoices < p->log_choices) {
         Choice *q = &w->out->choices[w->out->nchoices++]; *q = (Choice){(int)w->t, i, a, b->id, open, told, (float)D, {0}}; memcpy(q->x, z, sizeof q->x);
     }
@@ -284,8 +356,12 @@ static void act(World *w, int i) {
         if (b->npool == 500) { memmove(b->pool, b->pool + 1, 499 * sizeof(float)); b->npool = 499; }
         b->pool[b->npool++] = (float)r; if (p->relief[i] == 2) r = b->pool[ri(&b->r, b->npool)];
         double now = 0, was = 0, n2 = 0; for (int j = 0; j < nx; j++) { now += b->V[a][j] * z[j]; was += b->V[b->k0][j] * b->x0[j]; n2 += b->x0[j] * b->x0[j]; }
-        const float f = b->traced ? (float)(p->gamma * p->trace) : 0, h = (float)(p->eta * (r + p->gamma * now - was)); b->traced = 1;
+        const float f = b->traced ? (float)(p->gamma * p->trace) : 0, h = p->relief[i] ? (float)(p->eta * (r + p->gamma * now - was)) : 0; b->traced = 1;
         for (int g = 0; g < nh; g++) for (int j = 0; j < nx; j++) { b->E[g][j] *= f; if (g == b->k0) b->E[g][j] += b->x0[j] / (float)n2; b->V[g][j] += h * b->E[g][j]; }
+    }
+    if (p->answers > 0) {                                        /* the answer to this act comes in three moments */
+        if (b->npend == 4) { memmove(&b->pend[0], &b->pend[1], 3 * sizeof b->pend[0]); b->npend = 3; }
+        b->pend[b->npend].due = w->t + 3; b->pend[b->npend].act = a; memcpy(b->pend[b->npend].x, z, sizeof z); memcpy(b->pend[b->npend].before, b->zs[b->nz - 1], sizeof b->zs[0]); b->npend++;
     }
     b->has0 = 1; b->k0 = a; b->d0 = D; memcpy(b->x0, z, sizeof z);
     /* the act */
@@ -293,11 +369,12 @@ static void act(World *w, int i) {
     if (a == STROLL) { b->left = p->stroll; b->way = b->face; if (!step(w, i, b->way)) b->way += 2 + ri(&b->r, 5); }
     else if (a == REST || a == FROM_BODY) b->left = p->stroll;
     else if (a == TO_BODY) b->left = 2 * p->stroll;
+    else if (a == look) glance(w, i);
     else if (a >= TOWARD && a < TOWARD + K) {
         const int k = a - TOWARD, sees = b->near[k] >= 0; const Kept *q = &b->kept[k]; b->left = 2 * p->field; b->aim_told = !sees && q->told;
         if (S) { if (b->aim_told) S->told_go[k]++; else S->seen_go[k]++; }
         const int dx = (sees ? w->pl[b->near[k]].x : q->x) - b->x, dy = (sees ? w->pl[b->near[k]].y : q->y) - b->y; if (dx * dx + dy * dy > 2) toward(w, i, dx, dy);
-    } else if (a >= TOWARD + K) {
+    } else if (a >= TOWARD + K && a < TOWARD + 2 * K) {
         const int k = a - TOWARD - K; Place *q = &w->pl[b->reach[k]]; b->need[k] = fmax(0, b->need[k] - p->eases[k]); if (S) S->takes[k]++;
         if (q->stock > 0 && --q->stock == 0) q->left = 0;
         b->act = REST; b->left = 2;
@@ -335,8 +412,9 @@ void v_step(World *w) {
     const double a = p->mood_slow > 0 ? 1 / p->mood_slow : 0; if (a > 0) w->common += -a * w->common + sqrt(2 * a) * nf(&w->r);
     for (int i = 0; i < N; i++) {
         Body *b = &w->b[i];
-        for (int k = 0; k < K; k++) { if (p->rise[k] > 0) b->need[k] = fmin(1, b->need[k] + 1 / p->rise[k]); if (b->kept[k].left > 0) b->kept[k].left--; }
-        b->drift = .97 * b->drift + .24 * (uf(&b->r) - .5);
+        for (int k = 0; k < K; k++) { if (p->rise[k] > 0) b->need[k] = fmin(1, b->need[k] + 1 / p->rise[k]); if (b->kept[k].left > 0) b->kept[k].left--; if (b->said_left[k] > 0) b->said_left[k]--; }
+        if (b->ear.left > 0) b->ear.left--;
+        b->ear.fresh = 0; b->drift = .97 * b->drift + .24 * (uf(&b->r) - .5);
         if (a > 0) {
             b->own_mood += -a * b->own_mood + sqrt(2 * a) * nf(&b->r);
             b->mood = fmin(1, fmax(0, .5 + (sqrt(p->mood_shared) * w->common + sqrt(1 - p->mood_shared) * b->own_mood) / 6));
@@ -344,8 +422,9 @@ void v_step(World *w) {
         sense(w, i); usual(w, b);
     }
     /* voices, all at once */
-    for (int q = 0; q < N; q++) { const int i = (q + turn) % N; speak(w, i, 0); if (w->b[i].act == SPEAK) speak(w, i, 1); }
+    for (int q = 0; q < N; q++) { const int i = (q + turn) % N; speak(w, i, 0); if (w->b[i].act == SPEAK) speak(w, i, 1); else if (w->b[i].act >= w->say) speak(w, i, 2 + w->b[i].act - w->say); }
     for (int v = 0; v < w->nnow; v++) for (int i = 0; i < N; i++) hear(w, &w->now[v], i);
+    if (p->answers > 0) for (int i = 0; i < N; i++) answers(w, i);
     if (w->out) for (int i = 0; i < N; i++) {
         const Body *b = &w->b[i]; Stats *S = stats(w, i); double top = 0;
         for (int k = 0; k < K; k++) { S->need[k] += b->need[k]; S->pressing[k] += b->need[k] > .75; S->in_sight[k] += b->near[k] >= 0; if (b->need[k] > top) top = b->need[k]; }
@@ -370,7 +449,7 @@ int village(const Params *p, Out *out) {
 int v_look(const World *w, Looks *L, Spot *s) {
     for (int i = 0; i < w->N; i++) {
         const Body *b = &w->b[i]; const int k = b->act - TOWARD; Looks *l = &L[i]; memset(l, 0, sizeof *l);
-        l->x = b->x; l->y = b->y; l->id = b->id; l->act = b->act; l->going = k >= 0 && k < w->K ? k : -1; l->told = b->aim_told == 1; l->to_x = l->to_y = -1; l->saying = -1; l->mood = (float)b->mood;
+        l->x = b->x; l->y = b->y; l->id = b->id; l->act = b->act; l->going = k >= 0 && k < w->K ? k : -1; l->told = b->aim_told == 1; l->to_x = l->to_y = -1; l->facing = b->gaze; l->saying = -1; l->mood = (float)b->mood;
         if (l->going >= 0) {
             const int g = l->going; if (b->near[g] >= 0) { l->to_x = w->pl[b->near[g]].x; l->to_y = w->pl[b->near[g]].y; } else if (b->kept[g].left > 0) { l->to_x = b->kept[g].x; l->to_y = b->kept[g].y; }
         }

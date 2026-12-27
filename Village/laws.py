@@ -91,3 +91,19 @@ def has_word(life, learning):
 def has_word_by_lot(life, learning):
     """The same where who goes is drawn by lot, so that stays are of every length and `life` is only their mean: x = 1 - 1/a, and a word dies out for a <= 1. (Nowak's law of a word, 2000.)"""
     return max(0., 1 - learning / life)
+
+
+# --- a call that is meant ----------------------------------------------------------------------------------------------------------------
+def part_felt(share, reliefs, spread, others=1, most=3.):
+    """How much of another's relief a body feels that has this share in the needs of the others. A relief is felt against the usual spread of one's own, and never as more than `most` spreads. So when one of the
+    others, in need, drinks, the body feels min(most, s r / (spread sqrt(1 + others s^2))) with s = share / others, and this is the mean of that over the reliefs r, as a part of the most that can be felt."""
+    s, r = share / others, np.asarray(reliefs, float)
+    return float(np.minimum(most, s * r / (spread * np.sqrt(1 + others * s * s))).mean() / most)
+
+
+LEAD = .53, 1.78                                                  # from the trial runs (pairs, eleven shares from 0 to 4): the lead of the other's need where nothing is shared, and what is added where all of a relief is felt
+
+
+def lead_of_the_need(share, reliefs, spread, others=1):
+    """How much oftener a useful word is said when the other needs the thing: ln of the chance when it does over the chance when it does not."""
+    return LEAD[0] + LEAD[1] * part_felt(share, reliefs, spread, others)

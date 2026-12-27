@@ -155,9 +155,95 @@ In W11 the ferry went from the first day. When we tried a late one on the page, 
 - 17c (L). In between, from the 100,000th to the 200,000th moment after it has begun, when fewer than half of the pairs across say the same, they understand each other all the same: what is told of water and of fruit is taken rightly in at least 70%.
 - 17d (L). The more they remember, the longer it takes. In that same time more pairs across have the same word with a memory of 30 hearings than with 300, and fewer with 1,000. (30 was tried, 1,000 was not.)
 
+# Second part: looking and calling left to the hands
+
+27 December 2026, in the evening. In the first part two things were given that need not be. A body looked by itself to where a voice came from, and its voice sounded by itself. Here both become acts of the hands, which learn from relief as all their acts do. And each body gets a share in what the others need: beside its own discomfort it feels *s* times theirs. Does a call then come to be meant?
+
+**What we call meant.** We cannot look into a body for an intention. We can ask four things of a call. Is it done for the one who needs it (oftener when the other is thirsty, and "fruit" when it is hungry)? Is it done for what it does (does it end when nobody hears, or nobody follows)? Is it done with the other in view (does it end at once when what it was good for has ended)? And does it take into account what the other sees itself? We expect the first two and not the last two.
+
+**How it is asked.** Every word is an act of its own ("say water"). It can be done only when what it names is so: by a body that stands at water. The needs of the others, their mean, are among the numbers that the hands choose by. We take the moments in which a body stands at the water and is in no need of it itself, and ask its hands, as they are at the end of its life: how likely would you say "water" now if the other were thirsty (a spread above its usual), and how likely if it were not (a spread below), with everything else as it was? The two chances are called *if needed* and *if not*. Their typical ratio over all pairs (the geometric mean, water and fruit together) is *the lead of its own need*. The same is asked with the other need (the hunger for "water"), with the nearness of the other body, and with a number that means nothing.
+
+**What is given.** The share, and the numbers that tell whose need it is. That a word can be said only when it is so. Hands that remember longer what they did, learn more slowly and choose more decidedly than those of the first part (trace 0.9, gamma 0.95, eta 0.03, temperature 0.25). We chose these in the trial runs, because such hands live better. The usual hands are asked too (19i).
+
+The villages have the seeds 2601 to 3620. Trial runs used 1 to 16. `judge.py` was written before the runs as well, and tried on three of the old villages.
+
+**W18. Looking, left to the hands** (20 villages of 8 for each; eyes in front, 10 cells far within 30 degrees to either side and 3 cells all round; usual hands; R)
+
+- 18a. The hands do not learn to look. In the last tenth of the life they turn to a near voice as often as in the first, within 0.03, and as often as hands whose relief comes at random, within 0.03.
+- 18b. ELEMER's other teacher, which rewards an act by how much the world changes after it, does not teach it either. With it they turn less often, at most three quarters as often.
+- 18c. The words come all the same. At the end at least 95% of the pairs have the same word for water and for fruit, and at least 95% of the bodies believe it.
+- 18d. They come later, after 1.3 to 5 times as many moments as where the eyes turn by themselves, but after fewer lessons.
+- 18e. Life is as good, within 10%.
+- 18f. A look that finds nobody must teach nothing. If it is written down as "nothing there", they still share the words (90%), nobody believes them (at most 5%), and they live as if words did not reach their hands, within 10%.
+
+**W19. A call comes to be meant** (30 pairs for each; R)
+
+- 19a. With a share of 1: said with a chance of at least 0.65 if needed and at most 0.2 if not. The lead of its own need is at least 5.
+- 19b. Each word goes with its own need. The lead of the other need is at most 1.1, that of a number that means nothing between 0.9 and 1.1. "Flower" is said at a flower in at most 20% of the choices, and neither need leads it by more than 2.
+- 19c. Where nothing is shared the lead of its own need is between 1.3 and 2.3, and the chance if needed at most 0.5.
+- 19d. A share without an effect does not do it. If nobody hears, if the syllables are swapped by chance (that somebody calls, and where, stays), or if the words are known and do not reach the hearer's hands: in each case the lead is at most 1 and the chance if needed at most 0.35.
+- 19e. With relief at random the lead is between 0.8 and 1.25.
+- 19f. If the share is felt and no number tells whose need it is, useful words are said at least 1.4 times as often as "flower", whoever needs them.
+- 19g. With one hand for all words (it speaks, and says what stands out most) the call goes with both needs alike: at most 1.6 times as much with its own as with the other.
+- 19h. Sharing only what is in sight teaches the opposite. A body that is thirsty hurts when it comes into sight, and it is relieved only later. So the chance if needed is at most 0.25, they are near each other at most 0.6 times as often as with the full share, and have at least 1.4 times its discomfort.
+- 19i. The usual hands show it too, more weakly: a lead of at least 1.7 with the share, at most 1.4 without.
+- 19j. The call does not take into account what the other sees itself: it is no rarer when the other is near (a lead of the nearness of at least 1).
+- 19k. Pairs that share and hear have less discomfort than pairs that share and are deaf, in at least 25 of 30. Those whose voice sounds by itself have no more discomfort than those whose calls are meant.
+
+**W20. How much must be shared?** (L)
+
+The fifth law. A relief is felt against the usual spread of one's own, and never as more than three spreads: that is how the hands' teacher works. When the other, in need, drinks, its discomfort falls by *r*. Of that a body with the share *s* feels min(3, s·r / (σ·sqrt(1 + s²))) spreads, where σ is the usual spread of its own falls from one choice to the next. Both can be measured in pairs that share nothing: there *r* is 0.68 on average and σ 0.047. So with a share of a fifth another's drink is already felt nearly as much as anything can be felt, and more sharing adds nothing. Among *N* bodies the share is divided: *s* / (*N* − 1) in the place of *s*, and 1 + s²/(N − 1) under the root. The law says at which shares the lead rises. How low it begins and how high it gets, the law does not say: these two numbers were fitted to the trial runs (ln of the lead 0.53 where nothing is shared, and 1.78 more where all of a relief is felt). The way between them was not fitted.
+
+- 20a. For the shares 0.03, 0.07, 0.12, 0.2, 0.35, 0.75, 1.5 and 3, none of them tried, ln of the lead of its own need is 0.79, 1.14, 1.57, 2.00, 2.27, 2.31, 2.31 and 2.31, within 0.3, in at least 7 of 8.
+- 20b. Where the needs rise half as fast, everything that is felt is smaller (a thirsty one's drink takes 0.34 off its discomfort in place of 0.68). But so is the usual spread, and by the law the lead rises at the same shares. For the shares 0.04, 0.08, 0.15 and 0.3 (never tried) the part of the way that the lead has gone from share 0 to share 2 is within 0.2 of the law, worked out from the pairs there that share nothing, in at least 3 of 4. (We had wanted to ask this of needs that rise twice as fast. In the trial runs the lead was small there whatever was shared, 1.3 without a share and 2.4 to 3.0 with it, so there is hardly a way to measure. Those who are hard pressed call whether it is needed or not.)
+- 20c. In the village of eight, for the shares 0.5, 1 and 2, the part of the way from share 0 to share 7 is within 0.25 of the law in all three.
+- 20d (R). A share below nothing, the other's relief being felt as a worsening: the word is kept back from the one who needs it. The chance if needed is lower than the chance if not at −0.35, −0.75 and −1.5, falls from each to the next, and is at most 0.15 at −0.75.
+
+**W21. Done for what it does** (20 pairs; R)
+
+- 21a. If nobody hears from the 400,000th moment on, the chance if needed is at most 0.45 after 20,000 moments and at most 0.5 after 400,000, while it stays at 0.65 or more in the same pairs with hearing.
+- 21b. It is a habit all the same. If nothing is shared any more from then on (the numbers still tell the other's need), the call goes on at first: after 2,000 moments the chance is still at least 0.8 of what it was. After 100,000 it is at most 0.6 of it.
+
+**W22. The hands must remember** (20 pairs; R)
+
+- 22a. What a call brings comes five to nine choices later (so it was in the trial runs). With hands that credit only their last act (trace 0) the lead is at most 1.3, with a trace of 0.15 at most 1.5.
+- 22b. With 0.45 it is between 1.5 and 4.5, with 0.7 and 0.85 at least 4.
+
+**W23. A price on the voice** (each word dries the mouth: thirst rises by 0.01, 0.03 or 0.07; 20 pairs; R)
+
+- 23a. A price silences the idle word: "flower" is said in at most 14%, 8% and 4% of the choices at a flower.
+- 23b. It silences the useful word that is dear as well. At 0.07 "fruit" has a chance of at most 0.25 if needed, and "water", which costs nothing at the water, still 0.4.
+
+**W24. What words are worth when speaking is an act** (20 villages of four for each; R)
+
+- 24a. In a village of four that shares, the chance if needed is at least 0.5 and the lead at least 5.
+- 24b. Words that are acts are worth something only to those who share. With the share there is at most 0.6 times the discomfort of deaf ones who share. Without it the discomfort is within 20% of deaf ones who share nothing. Words that sound by themselves are worth something also to those who share nothing: at most 0.6 times the discomfort of deaf ones whose voices sound by themselves.
+- 24c. Those who share nothing talk more: words are at least 1.3 times as large a part of their acts.
+- 24d. If one goes and a new one comes every 100,000 moments, the words last (90% of the pairs have the same), and the calls are still meant: a chance of at least 0.35 if needed and a lead of at least 3.
+
+Villages of eight will be run too. We have no expectation for them that we trust.
+
+**W25. Nothing wired** (eyes in front, the hands look, the hands speak; 20 villages of two and of four; R)
+
+- 25a. The words for water and fruit come: with the share 95% of the pairs have the same, and 90% of the bodies believe them; without it at least 80% and 80%.
+- 25b. With the share the lead is at least 3.5 among four and at least 7 among two. Without it, it is at most 2.3 in both.
+
+**W26. Words set free** (12 pairs for each; R)
+
+What holds a word to its thing here is the body: it can say "water" only at water. If any word can be said at any time, idle words are said everywhere, and a word that goes with everything means nothing.
+
+- 26a. If words are free from the first day, no word for water or fruit is shared (at most 10% of the pairs), whether anything is shared or not.
+- 26b. If they are set free after 250,000 moments, when words have long been found, the words are lost by the end: at most 10%, also among those who share. Truth is not taught by caring here. It is given.
+
+**W27. The order in which it comes** (20 pairs, ever longer; R)
+
+- 27. First they have the same word (80% of the pairs, water and fruit), then they believe it (80% of the bodies), then they mean it (a lead of at least 3). Each comes at a later one of the steps 10, 20, 40, 80, 160, 320 and 640 thousand moments than the one before, or at the same step for the first two.
+
 ## What would show us wrong
 
 - Words that come about where the law says that they cannot: for a thing with less company than is needed for use, or for a feeling that is not shared.
 - A word that is believed although it carries more news than lessons, with nobody looking.
 - A word that goes on through many generations whose lives are shorter than twice the time it takes to learn it.
 - A gain from words in a village whose syllables were swapped by chance.
+- A call that goes with the other's need where the call has no effect, or where nothing is shared, as strongly as where both are given.
+- A lead that keeps growing with the share beyond a third, or one that is at its highest with a share of a twentieth.

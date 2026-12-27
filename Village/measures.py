@@ -308,6 +308,140 @@ def words_side_by_side(x, c=V.SECRET):
     return dict(words=len(u), most=int(k.max()) if len(k) else 0)
 
 
+def looking(x):
+    """How often a body turns to a voice that is in its ear, near (within the eye's reach) and far, in each period; and what comes of it."""
+    s, h = x.stats, second_half(x)
+    n = {k: s[k].sum(0) for k in ("offered", "offered_near", "looks", "looks_near", "looks_found")}
+    far = n["offered"] - n["offered_near"]
+    return dict(summary(x), turns_near=n["looks_near"] / np.maximum(n["offered_near"], 1), turns_far=(n["looks"] - n["looks_near"]) / np.maximum(far, 1), near=n["looks_near"] / np.maximum(n["looks"], 1),
+                offered_near_share=n["offered_near"] / np.maximum(n["offered"], 1), looks=1000 * n["looks"] / s["moments"].sum(0), found=n["looks_found"] / np.maximum(n["looks_near"], 1), company=company(x),
+                discomforts=s["discomfort"].sum(0) / s["moments"].sum(0), believed=believed(x))
+
+
+def looking_and_words(x, least=1.):
+    """Looking, and when the words for water and fruit were common: the moment, and how many lessons in them a body had had by then."""
+    t, d = when_common(x, least)[:2], x.params
+    step = d["moments"] / d["periods"]
+    had = np.cumsum(x.stats["lessons"][:, :, :2].mean(0), 0)
+    lessons = [had[int(round(m / step)) - 1, c] if np.isfinite(m) else np.nan for c, m in enumerate(t)]
+    r = looking(x)
+    P = d["periods"]
+    n = {k: x.stats[k].sum(0) for k in ("offered_near", "looks_near")}
+    rate = lambda s: n["looks_near"][s].sum() / max(1, n["offered_near"][s].sum())
+    return dict({k: r[k] for k in ("discomfort", "agree", "understood", "company", "near")}, common=t, lessons=np.array(lessons), first=rate(slice(0, P // 10)), last=rate(slice(-(P // 10), None)), believed=r["believed"][-(P // 10):].mean(0),
+                turns_far=r["turns_far"][-(P // 10):].mean())
+
+
+def believed(x):
+    """[period, column]: the part of the bodies that have a word for it that they would believe."""
+    w = x.words
+    return ((w["name"] >= 0) & (w["spread"] < x.params["alike"])).mean(0)
+
+
+def calling(x):
+    """Speaking as an act: how often it is chosen, at each kind of place and in all; and what the village's words are worth."""
+    s, h, K = x.stats, second_half(x), x.params["kinds"]
+    at, calls = s["at"][:, h].sum((0, 1))[:K], s["call_at"][:, h].sum((0, 1))[:K]
+    n, m = s["chosen"][:, h].sum(), s["moments"][:, h].sum()
+    return dict(summary(x), call=s["calls"][:, h].sum() / n, call_at=calls / np.maximum(at, 1), elsewhere=(s["calls"][:, h].sum() - calls.sum()) / max(1, n - at.sum()), at=at / n, choices=n / m,
+                company=company(x), believed=believed(x)[-5:].mean(0), said=1000 * s["voiced"][:, h].sum() / m)
+
+
+def meant(x):
+    """What a call depends on. Of the choices of a body that stands at the water (at the fruit) and is not thirsty (hungry) itself: how often it calls when the others are thirsty, hungry, neither, both.
+    [water, fruit][others thirsty?][others hungry?] = (calls, choices). Needs of the others against their usual."""
+    c, K = x.choices, x.params["kinds"]
+    o = 5 * K + 6
+    out = np.zeros((2, 2, 2, 2))
+    for k in (V.WATER, V.FRUIT):
+        here = (c["x"][:, 5 * k + 3] > 0) & (c["x"][:, 5 * k] < 0)
+        for a in (0, 1):
+            for b in (0, 1):
+                m = here & ((c["x"][:, o] > .5) if a else (c["x"][:, o] < -.5)) & ((c["x"][:, o + 1] > .5) if b else (c["x"][:, o + 1] < -.5))
+                out[k, a, b] = (c["act"][m] == V.SPEAK).sum(), m.sum()
+    return dict(calling(x), meant=out)
+
+
+def would(x, body, rows, **put):
+    """The chance of each hand at these choices, by the hands that the body has at the end of its life. put: numbers that are set to something else, by their place in the row (n12=1.5)."""
+    X = rows["x"].astype(float).copy()
+    for name, v in put.items():
+        X[:, int(name[1:])] = v
+    e = X @ x.hands[body].astype(float).T / x.params["temp"]
+    e[(rows["open"][:, None] >> np.arange(V.VH) & 1) == 0] = -np.inf
+    e = np.exp(e - e.max(1, keepdims=True))
+    return e / e.sum(1, keepdims=True)
+
+
+def led(x, high=1., low=-1.):
+    """What a call at the water (at the fruit) is led by, asked of the hands themselves: of the choices of a body that stands there and is in no need of it itself, the chance that it calls when one number is set high
+    and when it is set low (a spread above and below its usual), all others left as they were.
+    [water, fruit][the others' thirst, the others' hunger, a number that means nothing, another one][high, low]"""
+    c, K = x.choices, x.params["kinds"]
+    o = 5 * K + 6
+    out = np.zeros((2, 4, 2))
+    n = np.zeros(2)
+    for i in range(x.params["bodies"]):
+        for k in (V.WATER, V.FRUIT):
+            m = c[(c["who"] == i) & (c["x"][:, 5 * k + 3] > 0) & (c["x"][:, 5 * k] < 0)][-4000:]
+            if len(m) < 50:
+                continue
+            for j, v in enumerate((o, o + 1, 5 * K + 2, 5 * K + 3)):
+                for q, y in enumerate((high, low)):
+                    out[k, j, q] += would(x, i, m, **{f"n{v}": y})[:, V.SPEAK].mean()
+            n[k] += 1
+    return dict(meant(x), led=out / np.maximum(n, 1)[:, None, None])
+
+
+def say(d, c):
+    """The hand that says this word, when every word is an act of its own; or the one hand that says whatever stands out."""
+    return V.SPEAK if d["chosen"] == 1 else V.TOWARD + 2 * d["kinds"] + (d["look"] == 2) + c
+
+
+def told_for(x, high=1., low=-1., least=50):
+    """When every word is an act of its own (chosen 2 or 3): what each word is said for.
+    said    [word][at the water, at the fruit, at a flower, at a grey thing, at none of these]: the part of the choices there in which it is said, over the second half of what was recorded
+    led     [water, fruit, flower][the others' thirst, the others' hunger, another body near, a number that means nothing, another one][high, low]: of the choices where the word is true and the body does not
+            need the thing itself, the chance that it is said if one number were set high and if it were set low, everything else as it was, by the hands that it has at the end"""
+    d, c, K = x.params, x.choices, x.params["kinds"]
+    c = c[c["t"] >= (d["log_from"] + d["moments"]) // 2]
+    o, C = 5 * K + 6, 2 * K + 1
+    at = np.stack([c["x"][:, 5 * k + 3] > 0 for k in range(K)] + [~(c["x"][:, [5 * k + 3 for k in range(K)]] > 0).any(1)])
+    said = np.array([[(c["act"][m] == say(d, w)).mean() if m.any() else np.nan for m in at] for w in range(C)])
+    numbers = o, o + 1, 5 * K, 5 * K + 2, 5 * K + 3
+    led, n = np.zeros((3, len(numbers), 2)), np.zeros(3)
+    for i in range(d["bodies"]):
+        for k in (V.WATER, V.FRUIT, V.FLOWER):
+            m = c[(c["who"] == i) & at[k] & ((c["x"][:, 5 * k] < 0) | (k == V.FLOWER))][-4000:]
+            if len(m) < least:
+                continue
+            n[k] += 1
+            for j, v in enumerate(numbers):
+                for q, y in enumerate((high, low)):
+                    led[k, j, q] += would(x, i, m, **{f"n{v}": y})[:, say(d, k)].mean()
+    led /= np.maximum(n, 1)[:, None, None]
+    log = np.log(np.maximum(led, 1e-4))
+    return dict(calling(x), said=said, led=led, lead=log[..., 0] - log[..., 1])
+
+
+def called(x):
+    """What is kept of a life in which speaking is an act: what each word is said for (told_for), how much is said, whether there is a language, and how they live. Where nothing is shared, also how large the
+    reliefs of a body in need are, and what the usual spread is of all falls of its discomfort from one choice to the next."""
+    r, d = told_for(x), x.params
+    out = {k: r[k] for k in ("led", "lead", "said", "discomfort", "call", "near", "goes", "found")}
+    out.update(same=r["agree"][-1][:3], believed=r["believed"][:3], understood=r["understood"][:3])
+    if d["share"] == 0 and len(x.choices):
+        big, spread = [], []
+        for i in range(d["bodies"]):
+            m = x.choices[x.choices["who"] == i]
+            falls, z, act = -np.diff(m["discomfort"].astype(float)), m["x"][:-1], m["act"][:-1]
+            spread.append(falls.std())
+            big += [falls[(act == V.TOWARD + d["kinds"] + k) & (z[:, 5 * k] > 1)] for k in (V.WATER, V.FRUIT)]
+        big = np.concatenate(big)
+        out.update(spread=np.mean(spread), reliefs=np.quantile(big, (np.arange(50) + .5) / 50) if len(big) else np.full(50, np.nan))
+    return out
+
+
 def pool(f, jobs):
     import os
     from multiprocessing import get_context

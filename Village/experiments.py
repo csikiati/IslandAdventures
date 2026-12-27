@@ -226,6 +226,88 @@ def W17():
         first_day={}, late=dict(ferry_from=100_000), late_short_memory=dict(ferry_from=100_000, memory=30.), late_long_memory=dict(ferry_from=100_000, memory=1000.)).items()})
 
 
+# --- looking and calling as acts, and a share in what the others need (paper 11) -------------------------------------------------------------
+EYES = dict(gaze=30., eye=10., around=3., keep_seen=10)          # eyes in front: ten cells far within thirty degrees to either side, three cells all round
+HANDS = dict(trace=.9, gamma=.95, temp=.25, eta=.03)             # hands that remember longer what they did, learn more slowly and choose more decidedly than the usual ones (trace .8, gamma .9, temp .5, eta .1)
+CALLS = dict(chosen=2, feel=1, moments=500_000, periods=20, log_from=440_000, log_choices=400_000, **HANDS)         # every word is an act of its own, and the needs of the others are among the numbers to choose by
+PAIR, FOUR = V.params(**CALLS, bodies=2, field=24, places=[1, 1, 1, 4, 0]), V.params(**CALLS, bodies=4, field=34, places=[2, 2, 2, 8, 0])
+EIGHT = V.params(**CALLS)
+
+
+def until(moments):
+    return dict(moments=moments, log_from=max(0, moments - 40_000))
+
+
+def W18():
+    """Looking to where a voice comes from, left to the hands."""
+    d = {**U, "periods": 400, **EYES}
+    save("W18", {name: V.run(d, range(2601, 2621), keep=A.looking_and_words, **over) for name, over in dict(
+        by_itself=dict(look=1), by_the_hands=dict(look=2), relief_at_random=dict(look=2, relief=2), answers=dict(look=2, answers=1.), noting_nothing=dict(look=2, blank=1),
+        reach_no_hands=dict(look=2, wake=-1)).items()})
+
+
+def W19():
+    """Does a call come to be meant? Pairs that share each other's needs, and everything that could be the reason instead."""
+    save("W19", {name: V.run(PAIR, range(2701, 2731), keep=A.called, **over) for name, over in dict(
+        share=dict(share=1.), nothing_shared={}, deaf=dict(share=1., deaf=1), nothing_shared_deaf=dict(deaf=1), chance_syllables=dict(share=1., voice=2), reach_no_hands=dict(share=1., wake=-1),
+        relief_at_random=dict(share=1., relief=2), not_told_whose=dict(share=1., feel=0), one_hand=dict(share=1., chosen=1), in_sight_only=dict(share=1., share_sight=1),
+        by_itself=dict(share=1., chosen=0), nothing_shared_by_itself=dict(chosen=0),
+        usual_hands=dict(share=1., trace=.8, gamma=.9, temp=.5, eta=.1), nothing_shared_usual_hands=dict(trace=.8, gamma=.9, temp=.5, eta=.1)).items()})
+
+
+SHARES = .03, .07, .12, .2, .35, .75, 1.5, 3.
+
+
+def W20():
+    """How much must be shared? Pairs; pairs whose needs rise half as fast; villages of eight; and shares below nothing."""
+    out = {str(s): V.run(PAIR, range(2801, 2821), keep=A.called, share=s) for s in SHARES + (-.1, -.35, -.75, -1.5)}
+    out["slow"] = {str(s): V.run(PAIR, range(2821, 2841), keep=A.called, share=s, rise=[800, 800, 0, 0, 0]) for s in (0., .04, .08, .15, .3, 2.)}
+    out["eight"] = {str(s): V.run(EIGHT, range(2841, 2853), keep=A.called, share=s) for s in (0., .5, 1., 2., 7.)}
+    save("W20", out)
+
+
+def W21():
+    """When nobody hears any more, and when nothing is shared any more, from the 400,000th moment on: the same pairs a while later."""
+    save("W21", {name: {str(t): V.run(PAIR, range(2901, 2921), keep=A.called, share=1., **over, **until(t)) for t in (400_000, 402_000, 420_000, 500_000, 800_000)}
+                 for name, over in dict(as_before={}, nobody_hears=dict(ears_until=400_000), nothing_shared=dict(share_until=400_000)).items()})
+
+
+def W22():
+    """How long the hands remember what they did."""
+    save("W22", {str(q): V.run(PAIR, range(3001, 3021), keep=A.called, share=1., trace=q) for q in (0., .15, .45, .7, .85)})
+
+
+def W23():
+    """A voice that dries the mouth."""
+    save("W23", {str(q): V.run(PAIR, range(3101, 3121), keep=A.called, share=1., price=q) for q in (0., .01, .03, .07)})
+
+
+def W24():
+    """Four bodies, and what words are worth to them; and four of whom one goes, and a new one comes, every 100,000 moments."""
+    d = dict(share=dict(share=1.), nothing_shared={}, share_deaf=dict(share=1., deaf=1), nothing_shared_deaf=dict(deaf=1), share_by_itself=dict(share=1., chosen=0), nothing_shared_by_itself=dict(chosen=0), nothing_shared_by_itself_deaf=dict(chosen=0, deaf=1),
+             share_newcomers=dict(share=1., newcomers=100_000), nothing_shared_newcomers=dict(newcomers=100_000))
+    out = {name: V.run(FOUR, range(3201, 3221), keep=A.called, **over) for name, over in d.items()}
+    out["eight"] = {name: V.run(EIGHT, range(3301, 3313), keep=A.called, **over) for name, over in d.items() if "newcomers" not in name}
+    save("W24", out)
+
+
+def W25():
+    """Both together: the hands look, and the hands speak."""
+    save("W25", {f"{name}, share {s:g}": V.run(d, range(3401, 3421), keep=A.called, share=s, look=2, **EYES) for name, d in (("two", PAIR), ("four", FOUR)) for s in (1., 0.)})
+
+
+def W26():
+    """Words that can be said at any time, whether so or not: from the first day, and from the 250,000th moment on."""
+    out = {f"from the first day, share {s:g}": V.run(PAIR, range(3501, 3513), keep=A.called, share=s, chosen=3) for s in (1., 0.)}
+    out.update({f"freed, share {s:g}": V.run(PAIR, range(3501, 3513), keep=A.called, share=s, free_from=250_000) for s in (1., 0., -1.)})
+    save("W26", out)
+
+
+def W27():
+    """In what order it comes: the same pairs, ever longer."""
+    save("W27", {str(t): V.run(PAIR, range(3601, 3621), keep=A.called, share=1., **until(t)) for t in (10_000, 20_000, 40_000, 80_000, 160_000, 320_000, 640_000)})
+
+
 def AFTER():
     """Not predicted and not judged: looked at afterwards, to understand what W4 and W8 had shown. Where are they when they are together? And the two settings of W4 in which fewer pairs had the same word
     than we had asked: how many words live there side by side?"""
@@ -237,7 +319,8 @@ def AFTER():
 
 
 if __name__ == "__main__":
-    every = dict(W1=W1_W2, W3=W3, W4=W4, W5=W5, W6=W6, W7=W7, W8=W8, W9=W9, W10=W10, W11=W11, W12=W12, W13=W13, W14=W14, W15=W15, W16=W16, W17=W17, AFTER=AFTER)
+    every = dict(W1=W1_W2, W3=W3, W4=W4, W5=W5, W6=W6, W7=W7, W8=W8, W9=W9, W10=W10, W11=W11, W12=W12, W13=W13, W14=W14, W15=W15, W16=W16, W17=W17, W18=W18, W19=W19, W20=W20, W21=W21, W22=W22, W23=W23, W24=W24, W25=W25,
+                 W26=W26, W27=W27, AFTER=AFTER)
     for name in sys.argv[1:] or every:
         t = time.time()
         every[name]()

@@ -287,7 +287,161 @@ def W17():
     return a, u
 
 
-ALL = (W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15, W16, W17)
+# --- looking and calling left to the hands ----------------------------------------------------------------------------------------------------
+NEEDS, NEAR_ONE, NOTHING = (0, 1), 2, 3                            # the numbers that a word is asked about: the others' thirst, their hunger, another body near, a number that means nothing
+
+
+def lead(rows, which="own"):
+    """ln of the lead, for each village, the mean over "water" and "fruit": of their own need, of the other need, of the nearness of another, or of a number that means nothing."""
+    a = col(rows, "lead")
+    j = {"own": (0, 1), "other": (1, 0), "near": (NEAR_ONE,) * 2, "nothing": (NOTHING,) * 2}[which]
+    return (a[:, 0, j[0]] + a[:, 1, j[1]]) / 2
+
+
+def times(rows, which="own"):
+    return float(np.exp(lead(rows, which).mean()))
+
+
+def chances(rows):
+    """The chance that a useful word is said if needed, and if not: means over the villages, water and fruit together."""
+    a = col(rows, "led").mean(0)
+    return (a[0, 0, 0] + a[1, 1, 0]) / 2, (a[0, 0, 1] + a[1, 1, 1]) / 2
+
+
+def of(rows, key):
+    return col(rows, key).mean(0)
+
+
+def W18():
+    r = E.load("W18")
+    first, last, D = ({k: of(v, q) for k, v in r.items()} for q in ("first", "last", "discomfort"))
+    h = "by_the_hands"
+    mark("18a", abs(last[h] - first[h]) <= .03 and abs(last[h] - last["relief_at_random"]) <= .03, f"turns to a near voice in {f(first[h], 3)} of its choices at first, {f(last[h], 3)} at last; with relief at random {f(last['relief_at_random'], 3)}")
+    mark("18b", last["answers"] <= .75 * last[h], f"with the teacher of answers in {f(last['answers'], 3)}")
+    same, bel = col(r[h], "agree")[:, -40:, :2].mean((0, 1)), of(r[h], "believed")[:2]
+    mark("18c", same.min() >= .95 and bel.min() >= .95, f"same word for water, fruit: {f(same)}; believed by {f(bel)}")
+    t, n = ({k: np.nanmean(col(r[k], q)) for k in (h, "by_itself")} for q in ("common", "lessons"))
+    late = t[h] / t["by_itself"]
+    mark("18d", 1.3 <= late <= 5 and n[h] < n["by_itself"], f"the words are common after {f(t[h], 0)} moments and {f(n[h], 0)} lessons, where eyes turn by themselves after {f(t['by_itself'], 0)} and {f(n['by_itself'], 0)}")
+    mark("18e", D[h] <= 1.1 * D["by_itself"], f"discomfort {f(D[h], 3)}, where eyes turn by themselves {f(D['by_itself'], 3)}")
+    same, bel = col(r["noting_nothing"], "agree")[:, -40:, :2].mean((0, 1)), of(r["noting_nothing"], "believed")[:2]
+    mark("18f", same.min() >= .9 and bel.max() <= .05 and abs(D["noting_nothing"] / D["reach_no_hands"] - 1) <= .1,
+         f"if a look that finds nobody is written down: same word {f(same)}, believed by {f(bel)}, discomfort {f(D['noting_nothing'], 3)}; where words reach no hands {f(D['reach_no_hands'], 3)}")
+
+
+def W19():
+    r = E.load("W19")
+    p, t, D = {k: chances(v) for k, v in r.items()}, {k: times(v) for k, v in r.items()}, {k: col(v, "discomfort") for k, v in r.items()}
+    s = "share"
+    mark("19a", p[s][0] >= .65 and p[s][1] <= .2 and t[s] >= 5, f"said with the chance {f(p[s][0])} if needed, {f(p[s][1])} if not; lead {f(t[s], 1)}")
+    a, fl = times(r[s], "other"), np.exp(of(r[s], "lead")[2, :2])
+    mark("19b", a <= 1.1 and .9 <= times(r[s], "nothing") <= 1.1 and of(r[s], "said")[2, 2] <= .2 and fl.max() <= 2 and fl.min() >= .5,
+         f"lead of the other need {f(a)}, of a number that means nothing {f(times(r[s], 'nothing'))}; 'flower' is said in {f(of(r[s], 'said')[2, 2])}, led by thirst, hunger {f(fl)}")
+    n = "nothing_shared"
+    mark("19c", 1.3 <= t[n] <= 2.3 and p[n][0] <= .5, f"where nothing is shared: {f(p[n])}, lead {f(t[n])}")
+    k = ("deaf", "chance_syllables", "reach_no_hands")
+    mark("19d", max(t[q] for q in k) <= 1 and max(p[q][0] for q in k) <= .35, f"a share without effect (nobody hears; swapped syllables; words that reach no hands): lead {f([t[q] for q in k])}, chance if needed {f([p[q][0] for q in k])}")
+    mark("19e", .8 <= t["relief_at_random"] <= 1.25, f"relief at random: lead {f(t['relief_at_random'])}")
+    a = of(r["not_told_whose"], "said")
+    mark("19f", (a[0, 0] + a[1, 1]) / 2 >= 1.4 * a[2, 2], f"not told whose need it is: water, fruit, flower are said in {f([a[0, 0], a[1, 1], a[2, 2]])} of the choices there")
+    a = times(r["one_hand"], "other")
+    mark("19g", t["one_hand"] <= 1.6 * a, f"one hand for all words: lead of its own need {f(t['one_hand'])}, of the other {f(a)}")
+    q = "in_sight_only"
+    near = {x: of(r[x], "near") for x in (s, q)}
+    mark("19h", p[q][0] <= .25 and near[q] <= .6 * near[s] and D[q].mean() >= 1.4 * D[s].mean(), f"sharing only what is in sight: chance if needed {f(p[q][0])}, near another for {f(near[q])} of the time ({f(near[s])}), discomfort {f(D[q].mean(), 3)} ({f(D[s].mean(), 3)})")
+    mark("19i", t["usual_hands"] >= 1.7 and t["nothing_shared_usual_hands"] <= 1.4, f"usual hands: lead {f(t['usual_hands'])}, where nothing is shared {f(t['nothing_shared_usual_hands'])}")
+    mark("19j", times(r[s], "near") >= 1, f"lead of the other's nearness {f(times(r[s], 'near'))}")
+    d = D["deaf"] - D[s]
+    mark("19k", (d > 0).sum() >= 25 and D["by_itself"].mean() <= D[s].mean(), f"discomfort {f(D[s].mean(), 3)}, deaf {f(D['deaf'].mean(), 3)}, lower in {(d > 0).sum()} of {len(d)}; with a voice that sounds by itself {f(D['by_itself'].mean(), 3)}")
+
+
+def W20():
+    r = E.load("W20")
+    x = {s: lead(r[str(s)]).mean() for s in E.SHARES}
+    law = dict(zip(E.SHARES, (.79, 1.14, 1.57, 2., 2.27, 2.31, 2.31, 2.31)))
+    good = sum(abs(x[s] - law[s]) <= .3 for s in E.SHARES)
+    mark("20a", good >= 7, f"ln of the lead at the shares {f(E.SHARES)}: {f(list(x.values()))}, the law {f(list(law.values()))}: within 0.3 in {good} of 8")
+    out = {"pairs": (x, law)}
+    for name, top, others in (("slow", 2., 1), ("eight", 7., 7)):
+        g = {float(k): v for k, v in r[name].items()}
+        spread, rel = of(g[0.], "spread"), col(g[0.], "reliefs").ravel()
+        a = {s: lead(v).mean() for s, v in g.items()}
+        way = {s: (a[s] - a[0.]) / (a[top] - a[0.]) for s in g if 0 < s < top}
+        said = {s: L.part_felt(s, rel, spread, others) / L.part_felt(top, rel, spread, others) for s in way}
+        good = sum(abs(way[s] - said[s]) <= (.2 if name == "slow" else .25) for s in way)
+        out[name] = (way, said, a, spread, np.nanmean(rel))
+        text = f"part of the way at the shares {f(list(way))}: {f(list(way.values()))}, the law {f(list(said.values()))} (reliefs {f(np.nanmean(rel))}, usual spread {f(spread, 3)}; lead {f(np.exp(a[0.]))} to {f(np.exp(a[top]))})"
+        if name == "slow":
+            mark("20b", good >= 3, "needs half as fast: " + text)
+        else:
+            mark("20c", good == 3, "eight bodies: " + text)
+    p = [chances(r[k]) for k in ("-0.35", "-0.75", "-1.5")]
+    mark("20d", all(a < b for a, b in p) and p[0][0] > p[1][0] > p[2][0] and p[1][0] <= .15, f"shares of -0.35, -0.75, -1.5: chance if needed {f([a for a, _ in p])}, if not {f([b for _, b in p])}")
+    out["below"] = {k: chances(r[k]) for k in ("-0.1", "-0.35", "-0.75", "-1.5")}
+    return out
+
+
+def W21():
+    p = {k: {int(t): chances(x)[0] for t, x in v.items()} for k, v in E.load("W21").items()}
+    a, h, s = p["as_before"], p["nobody_hears"], p["nothing_shared"]
+    mark("21a", h[420_000] <= .45 and h[800_000] <= .5 and min(a.values()) >= .65, f"chance if needed after 400, 402, 420, 500, 800 thousand moments: {f(list(a.values()))}; if nobody hears from 400 on {f(list(h.values()))}")
+    mark("21b", s[402_000] >= .8 * s[400_000] and s[500_000] <= .6 * s[400_000], f"if nothing is shared from 400 on {f(list(s.values()))}")
+    return p
+
+
+def W22():
+    t = {float(k): times(v) for k, v in E.load("W22").items()}
+    mark("22a", t[0.] <= 1.3 and t[.15] <= 1.5, f"trace 0, 0.15: lead {f([t[0.], t[.15]])}")
+    mark("22b", 1.5 <= t[.45] <= 4.5 and min(t[.7], t[.85]) >= 4, f"trace 0.45, 0.7, 0.85: lead {f([t[.45], t[.7], t[.85]])}")
+    return t
+
+
+def W23():
+    r = E.load("W23")
+    idle = [of(r[k], "said")[2, 2] for k in ("0.01", "0.03", "0.07")]
+    mark("23a", all(a <= b for a, b in zip(idle, (.14, .08, .04))), f"'flower' at a flower, for a price of 0.01, 0.03, 0.07: {f(idle)}; without a price {f(of(r['0.0'], 'said')[2, 2])}")
+    a = of(r["0.07"], "led")
+    mark("23b", a[1, 1, 0] <= .25 and a[0, 0, 0] >= .4, f"at 0.07 'fruit' if needed {f(a[1, 1, 0])}, 'water' {f(a[0, 0, 0])}")
+
+
+def W24():
+    r = E.load("W24")
+    D, p, t = {k: of(v, "discomfort") for k, v in r.items() if k != "eight"}, {k: chances(v) for k, v in r.items() if k != "eight"}, {k: times(v) for k, v in r.items() if k != "eight"}
+    mark("24a", p["share"][0] >= .5 and t["share"] >= 5, f"four who share: {f(p['share'])}, lead {f(t['share'], 1)}")
+    a = [D["share"] / D["share_deaf"], D["nothing_shared"] / D["nothing_shared_deaf"], D["nothing_shared_by_itself"] / D["nothing_shared_by_itself_deaf"]]
+    mark("24b", a[0] <= .6 and abs(a[1] - 1) <= .2 and a[2] <= .6, f"discomfort against the deaf: sharing {f(D['share'], 3)} of {f(D['share_deaf'], 3)}, sharing nothing {f(D['nothing_shared'], 3)} of {f(D['nothing_shared_deaf'], 3)}, sharing nothing with voices that sound by themselves {f(D['nothing_shared_by_itself'], 3)} of {f(D['nothing_shared_by_itself_deaf'], 3)}")
+    a, b = of(r["nothing_shared"], "call"), of(r["share"], "call")
+    mark("24c", a >= 1.3 * b, f"words are {f(a)} of the acts of those who share nothing, {f(b)} of those who share")
+    k = "share_newcomers"
+    mark("24d", of(r[k], "same")[:2].min() >= .9 and p[k][0] >= .35 and t[k] >= 3, f"with newcomers: same word {f(of(r[k], 'same')[:2])}, chance {f(p[k])}, lead {f(t[k], 1)}")
+    return D, p, t
+
+
+def W25():
+    r = E.load("W25")
+    w = np.array([[of(v, "same")[:2].min(), of(v, "believed")[:2].min()] for v in r.values()])
+    with_it = np.array(["share 1" in k for k in r])
+    mark("25a", w[with_it, 0].min() >= .95 and w[with_it, 1].min() >= .9 and w[~with_it].min() >= .8, "; ".join(f"{k}: same word {f(a)}, believed {f(b)}" for k, (a, b) in zip(r, w)))
+    t = {k: times(v) for k, v in r.items()}
+    mark("25b", t["four, share 1"] >= 3.5 and t["two, share 1"] >= 7 and max(t["four, share 0"], t["two, share 0"]) <= 2.3, "lead: " + "; ".join(f"{k}: {f(v, 1)}" for k, v in t.items()))
+    return t, {k: chances(v) for k, v in r.items()}
+
+
+def W26():
+    same = {k: of(v, "same")[:2].max() for k, v in E.load("W26").items()}
+    mark("26a", max(v for k, v in same.items() if "first" in k) <= .1, "same word at the end: " + "; ".join(f"{k}: {f(v)}" for k, v in same.items() if "first" in k))
+    mark("26b", max(v for k, v in same.items() if "freed" in k) <= .1, "same word at the end: " + "; ".join(f"{k}: {f(v)}" for k, v in same.items() if "freed" in k))
+
+
+def W27():
+    r = {int(k): v for k, v in E.load("W27").items()}
+    rows = {t: (of(v, "same")[:2].mean(), of(v, "believed")[:2].mean(), times(v)) for t, v in r.items()}
+    first = [next((t for t in rows if rows[t][j] >= least), np.inf) for j, least in enumerate((.8, .8, 3.))]
+    mark("27", first[0] <= first[1] < first[2] < np.inf, "after 10, 20, 40, 80, 160, 320, 640 thousand moments the same word " + f([v[0] for v in rows.values()]) + ", believed " + f([v[1] for v in rows.values()]) + ", lead " + f([v[2] for v in rows.values()], 1))
+    return rows
+
+
+ALL = (W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15, W16, W17, W18, W19, W20, W21, W22, W23, W24, W25, W26, W27)
 if __name__ == "__main__":
     for w in ALL:
         try:

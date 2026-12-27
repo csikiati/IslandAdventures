@@ -1,0 +1,108 @@
+"""Looking and calling as acts, and a share in what the others need: the C code against its own rules.
+
+    python3 -m pytest -q tests"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import measures as A  # noqa: E402
+import village as V  # noqa: E402
+
+PAIR = dict(bodies=2, field=24, places=[1, 1, 1, 4, 0], moments=20_000, periods=4)
+WAYS = np.array([(0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1)], float)
+
+
+def test_what_is_new_leaves_the_old_lives_as_they_were():
+    saved = json.loads((V.HERE / "results" / "W3.json").read_text())
+    for name, over in (("usual", {}), ("speaking_is_an_act", dict(chosen=1))):
+        now = A.summary(V.life(V.params(moments=400_000, periods=20, seed=1101, mind_seed=1101 + 5_000_000, **over)))
+        for k, v in saved[name][0].items():
+            was = np.array([np.nan if e is None else e for e in np.ravel(np.array(v, object))], float)
+            assert np.allclose(was, np.ravel(now[k]), atol=2e-6, equal_nan=True), (name, k)
+
+
+def test_eyes_in_front_see_far_ahead_and_near_all_round():
+    d = V.params(moments=1500, deaf=1, gaze=30., eye=10., around=3., look=0)
+    before, asked = None, 0
+    for t, b, places, read in V.watch(d):
+        if before is not None:
+            for i, (x, y, way) in enumerate(before):
+                dx, dy = places["x"] - x, places["y"] - y
+                far = np.hypot(dx, dy)
+                ahead = dx * WAYS[way][0] + dy * WAYS[way][1] >= np.cos(np.radians(30)) * far * np.hypot(*WAYS[way]) - 1e-9
+                sees = (places["seen"] >> i & 1).astype(bool) & (far <= 10) & (ahead | (far <= 3))
+                for k in range(d["kinds"]):
+                    assert b["near"][i][k] == (sees & (places["kind"] == k)).any()
+                    asked += 1
+        before = [(int(q["x"]), int(q["y"]), int(q["facing"])) for q in b]
+    assert asked > 40_000
+
+
+def test_only_a_look_that_finds_somebody_teaches():
+    eyes = dict(gaze=30., eye=10., around=3., keep_seen=10, look=2, moments=30_000, periods=3)
+    s = V.life(V.params(**eyes)).stats
+    assert s["looks_near"].sum() > 500 and s["looks"].sum() > s["looks_near"].sum()
+    assert s["lessons"].sum() == s["looks_near"].sum()             # a look too far to see anybody writes nothing
+    s = V.life(V.params(**eyes, blank=1)).stats
+    assert s["lessons"].sum() == s["looks"].sum()                  # unless it writes "nothing there"
+    assert s["looks"].sum() < s["offered"].sum() < s["chosen"].sum()
+
+
+def test_a_shared_need_is_felt_as_ones_own():
+    x = V.life(V.params(**PAIR, share=1., chosen=2, feel=1, log_choices=100_000))
+    c = x.choices
+    a, b = c[:-1], c[1:]
+    same = (a["t"] == b["t"]) & (a["who"] != b["who"]) & ((a["act"] < V.TOWARD + 4) | (a["act"] >= V.TOWARD + 8))      # both choose in the same moment, and the first does not take anything
+    assert same.sum() > 1000
+    assert np.allclose(a["discomfort"][same], b["discomfort"][same], atol=1e-6)
+    alone = V.life(V.params(**PAIR, chosen=2, feel=1, log_choices=100_000)).choices
+    a, b = alone[:-1], alone[1:]
+    same = (a["t"] == b["t"]) & (a["who"] != b["who"])
+    assert np.abs(a["discomfort"][same] - b["discomfort"][same]).mean() > .05
+
+
+def test_when_sharing_or_hearing_ends():
+    d = V.params(**PAIR, share=1., chosen=2, feel=1, log_choices=100_000, share_until=10_000, ears_until=10_000)
+    x = V.life(d)
+    assert x.stats["heard"][:, :2].sum() > 0 and x.stats["heard"][:, 2:].sum() == 0
+    c = x.choices
+    a, b = c[:-1], c[1:]
+    both = (a["t"] == b["t"]) & (a["who"] != b["who"]) & ((a["act"] < V.TOWARD + 4) | (a["act"] >= V.TOWARD + 8))
+    off = np.abs(a["discomfort"] - b["discomfort"])[both]
+    late = a["t"][both] >= 10_000
+    assert off[~late].max() < 1e-6 and off[late].mean() > .05
+
+
+def test_a_word_can_be_said_only_when_it_is_so_until_it_is_set_free():
+    d = V.params(**PAIR, chosen=2, feel=1, log_choices=100_000, free_from=10_000)
+    c = V.life(d).choices
+    c = c[c["t"] > 2000]
+    held = c["t"] < 10_000
+    for k in range(4):
+        at, can, does = c["x"][:, 5 * k + 3] > 0, c["open"] >> A.say(d, k) & 1 > 0, c["act"] == A.say(d, k)
+        assert (can[held] == at[held]).all() and not (does & ~at)[held].any()
+        assert can[~held].all() and (does & ~at)[~held].any()
+
+
+def test_a_word_has_its_price():
+    d = V.params(**{**PAIR, "moments": 5000}, chosen=2, price=.05)
+    before, paid, free = None, 0, 0
+    for t, b, places, read in V.watch(d):
+        need = b["need"][:, 0].astype(float).copy()
+        if before is not None:
+            for i in range(2):
+                if b["act"][i] != V.REST and before[i] < .9:       # (a taking ends as a rest)
+                    rise = need[i] - before[i]
+                    assert abs(rise - 1 / 400 - (.05 if b["saying"][i] >= 0 else 0)) < 1e-5
+                    paid, free = paid + (b["saying"][i] >= 0), free + (b["saying"][i] < 0)
+        before = need
+    assert paid > 50 and free > 500
+
+
+def test_the_other_teacher_knows_nothing_of_needs():
+    """Hands that only the teacher of answers has taught live like hands whose relief comes at random, and not like hands taught by relief."""
+    D = {n: V.life(V.params(moments=100_000, periods=2, deaf=1, **o)).stats["discomfort"][:, 1].sum() for n, o in dict(relief={}, answers=dict(relief=0, answers=1.), random=dict(relief=2)).items()}
+    assert D["relief"] < .7 * D["answers"] and D["answers"] > .8 * D["random"]
