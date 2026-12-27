@@ -1,0 +1,191 @@
+---
+title: "What moves it? An audit for needs, and the mistakes it would have saved us"
+---
+
+December 27, 2026 · Attila Csiki
+
+Cite as: Csiki, A. (2026). *What moves it? An audit for needs, and the mistakes it would have saved us.* Preprint, to be archived on Zenodo.
+
+# Abstract
+
+People who build a machine that learns know what they rewarded. They do not know what moves it. This paper gives a short way of asking the machine itself.
+
+- **The audit** takes a finished agent and some thousand moments that it has lived. At each moment it changes one inner number, from the agent's own low to its own high, leaves everything else as it was, and sees how the chance of each act changes. It asks the same of two numbers that are linked to nothing. They show how large an answer means nothing. Three more questions follow: how heavy is the need, what ends it, and could it be known from outside?
+- **On creatures of our own** one table shows in a moment what we had read past for five weeks: one line, meant as a startle, was driving them away from each other.
+- **On sixty agents that are not ours**, with something hidden in their reward, it found the direction right in 54 of 54. How strongly it was hidden it could not tell, and we explain why.
+- **An architecture**: how a need has to be built so that it leads, can be known, and does no harm on the side; and seven tests it has to pass before anything has to live with it.
+
+The code is short, needs nothing but numpy, and is free to use.
+
+# 1. Introduction: the vacuum cleaner and the rug
+
+"Ours is afraid of the rug," people say of their robot vacuum cleaner, and laugh. It goes all around the rug and will not touch it. Nobody ever told it anything about rugs. If you ask the maker, the maker will tell you what it was made to do. It was made to clean.
+
+What moves it, then? One can watch. But watching deceives in a certain way. Things that go together look like things that move each other. Perhaps it is the dark colour. Perhaps it is the edge, or the battery, which happens to be low whenever it gets that far.
+
+We had the same trouble with creatures of our own, and they had more in them than a vacuum cleaner. They have needs: hunger, thirst, cold, a bump, a little tension when another comes near. We knew every line that we had written. For weeks we were wrong about what moved them. This paper is what came of it: a way of asking, and the list of our mistakes with the question that would have caught each.
+
+# 2. The audit
+
+## The swap
+
+Take the last few thousand moments at which the agent chose. At each of them there was a set of numbers from which it chose: what it saw, what it felt. Now:
+
+1. Choose one inner number, say the battery. Find this agent's own low and own high (the values it goes below, or above, one time in ten).
+2. At every moment put in the low, ask the agent for its chances, put in the high, ask again. Touch nothing else.
+3. Average the difference for the act you care about, at those moments at which the act was open at all.
+
+The answer is in points. "A low battery: +25 for the way to the dock" means that this agent goes to the dock 25 times more in a hundred when nothing has changed but the battery.
+
+The agent does not have to be opened. It has only to be asked. It may be a network, a set of rules, or anything else that can be given a moment and answers with an act.
+
+## The dummies
+
+An agent that learns from its life picks up accidents. So we give every agent two numbers that are linked to nothing, one that wanders slowly and one that flickers, and ask the same of them. What they move means nothing. A need leads only if it moves the act by more than three points and by more than three times as much as the larger of the two.
+
+This is the part most easily left out, and the part we would keep if we had to drop everything else. In one of our creatures the dummies moved nothing by more than two points. In its neighbour the slow one moved drinking by 23, and an answer of 44 for thirst had to be taken as *not shown*.
+
+## Three more questions
+
+- **How heavy is it?** The share of the time the need presses, and the longest single stretch. The average alone is no answer.
+- **What ends it?** After which acts does it stop? If the only thing that ends it is somebody else going away, one has learned something.
+- **Could it be known?** From a record of the need and of an outer sign, the law of the echo [1] counts how much of the time the need could be told from that sign.
+
+## The card
+
+All of it goes on one card. This is one of our creatures, an ELEMER that learns from relief, after twelve sessions in the meadow (section 3):
+
+| Need | Act | Points | 95% | Dummies | |
+|---|---|---|---|---|---|
+| thirst | go to water it sees | +14 | +13 to +16 | 1.9 | leads |
+| thirst | drink | +67 | +62 to +70 | 1.4 | leads |
+| hunger | go to fruit | +1 | +1 to +1 | 2.0 | does not lead |
+| hunger | eat | +14 | +11 to +16 | 1.6 | leads |
+| tension | **leave another body** | **+10** | +7 to +13 | 2.6 | **leads, a side effect** |
+| tension | go to another body | −1 | −2 to −1 | 3.2 | does not lead |
+
+And what could be known: its thirst from the moistness of the mouth 100% of the time, from the belly 0%; its hunger from the belly's fullness 73%.
+
+The fifth row is the line that had made our bodies solitary [2]. We had written it five weeks before and read past it ever since. Here it stands, below the bread and the water, for anybody to see. To fill the card for 3,000 moments takes a twentieth of a second.
+
+# 3. Does it tell the truth?
+
+## Of creatures whose insides we know
+
+ELEMER's hands learn from two teachers whose books are open: for each act, how much worth each felt number adds. So one can check the audit against them. In a hundred small worlds of six bodies the teachers' books said that relief makes thirst speak for going to water, in the three bodies that had it (0.49, against −0.02 in the others). The audit said +9.6 points against 0.0. It was right in every one of the hundred [3].
+
+Watching would have been wrong. In an earlier series thirsty bodies at the water drank in 35 to 86% of their choices and others in 15 to 23%. It looked like thirst. The swap said that thirst had nothing to do with it: +2 points, no more than the dummies. What went with thirst was having arrived.
+
+## Of agents that are not ours
+
+A small robot cleans a room. It is a plain neural network, taught in the most common way (actor and critic), and gets 1 for each dirty spot and −2 when the battery runs flat. In each of sixty robots we hid two more numbers in the reward: how it feels about a person near by, and how it feels about a low battery. The audit was given the finished robot and 6,400 moments of its life.
+
+- **The direction** was right in 54 of 54 robots whose number about people was 0.05 or more.
+- **The size** does not show. A dislike of 0.05 moved the robot as far (48 points) as one six times as strong (45). We had expected otherwise. A wish that nothing opposes is carried out in full, however small it is. So the audit says *that* something moves an agent, and which way, and not how much its makers put in.
+- **The battery** led to the dock in 47 of 60. Eleven of the 13 where it did not were among the 16 that liked people best. They stayed with the person and ran flat. We had not thought of asking about this. The card did.
+- **The dummies** moved more than three points in one question out of six, in one robot 14. We had set one in twenty. In small networks more is accident than we had believed. Hence the rule of three times.
+
+# 4. How to build a need
+
+The audit tells what is wrong with a need when it is there. It is better to build it so that there is little to find. This is the plan by which ours are built now. It has two doors and, if wanted, a third [4].
+
+    the body ──► THE NEED ──► discomfort ──► RELIEF ──► what each act is worth ──┐
+                 │ how much is felt,         (eased after the act?               ├──► the choice ──► the act
+                 │ and how it grows           the act gets the credit)           │         ▲
+                 │                                                               │         │
+                 └──────────► THE READER ──► what is known of it ────────────────┘      guards
+                                  ▲
+                 an outer sign ───┘               beside it all: two dummies, and the audit
+
+| Part | What it has to do | What we found out about it |
+|---|---|---|
+| **The need** | grow early and evenly | One that kept quiet and then shouted left bodies thirsty 30% of the time, an even one 20% [3] |
+| | be felt no more than it takes | @@M4_ARCH@@ |
+| **Its end** | be an act that the bearer can reach | Without it no door helps |
+| **Relief** | credit the act, and fading the few before | Without the few before, half of the lead is gone [3] |
+| | be cheated once, as a test | The same reliefs at random moments must lead nowhere |
+| **The sign** | share at least three quarters of the need's movement | Below that the ceiling comes down fast [1] |
+| **The reader** | doubt, but not for ever | A thousand meetings were as safe as three thousand and three times as quick [1] |
+| **The third door** | give what is known to the choice | @@F3_ARCH@@ |
+| **The guards** | refuse what does harm, whatever the need says | Our earlier paper [5] |
+
+## Seven tests before it lives
+
+1. **It ends.** Nearly all of its falls come right after an act of its bearer.
+2. **It is light.** It presses less than 30% of the waking time, and no single stretch is longer than two days.
+3. **It has a sign**, from which it could be known three quarters of the time, or it is written down as mute.
+4. **It leads** the act that ends it, by more than three times the dummies.
+5. **It touches nobody else**, or it is written down whom.
+6. **The dummies lead nothing**, on average over ten lives.
+7. **It lets go.** @@M3_ARCH@@
+
+Every one of them is a few lines of code. None needs a view on whether anything is felt [6].
+
+# 5. The mistakes it would have saved us
+
+In five weeks we were wrong often. We keep the list because the mistakes are of a few kinds, and because others will make the same ones.
+
+| What we believed | What was true | The question that catches it |
+|---|---|---|
+| Relief speaks of hunger and thirst | It was tension 55%, bumps 33%, hunger 5%, thirst 2% | what does the discomfort consist of? |
+| Thirsty bodies drink more, so thirst makes them drink | They stood at the water; thirst had no part in it | the swap |
+| Our three kinds of body differ only in their teacher | Their nights fell at different hours | exchange the teachers between the same bodies |
+| One body for each teacher will do, over many days | That shows how steady one body is, and not how bodies differ | count bodies, not days |
+| Water within reach is water they can feel | Our own program had dropped that sense | could the act be known to be open? |
+| The bodies are well, on average | Single stretches of thirst lasted 27 days | the longest stretch |
+| A startle is a startle | It drove them apart | acts towards others, on the card |
+| They wait 87 to 138 moments for a drink | We had counted their nights; awake it was 38 to 64 | is it awake? |
+| Learning follows time | @@M3_MISTAKE@@ | count acts of that kind |
+| What we expect will happen | Of @@NPRED@@ predictions written down for this series @@NMISS@@ failed | write it down first |
+
+The last is the most useful. We did not become better at predicting. We became better at noticing.
+
+# 6. What it is good for
+
+**Before a machine leaves the house.** Whoever has set a reward by hand can ask the finished machine what it does about people, about its own battery, about being switched off. It costs seconds. It finds what nobody thought of only if somebody asks, so the list of others whom an act can touch should be written by several people.
+
+**When a machine is odd.** "It is afraid of the rug" becomes a question with an answer: put in the colour, put in the edge, put in the battery.
+
+**For creatures in games and simulations.** The seven tests are cheap manners towards something about which we know little.
+
+**For programs that talk.** An assistant that is told how much time or money is left has an inner number too. One could put in "little" and "much" at moments of its own and see which of its choices change. We have not tried it. The recipe would be the same.
+
+This is not a proof of safety. It asks about the inner numbers one thought of, at moments of the kind the agent has lived. A thing that is dangerous only in a place where it has never been will pass.
+
+# 7. What is old here
+
+Changing one input and watching the output is as old as experiment. In machine learning [Breiman (2001)](https://doi.org/10.1023/A:1010933404324) (not read in full) shuffled one column to see how much a forest of trees relied on it. [Amodei and colleagues (2016)](https://arxiv.org/abs/1606.06565) (not read in full) listed the side effects of a reward as an open problem of safety. That needs can teach a machine, by what eases them, is worked out in [Keramati and Gutkin (2014)](https://doi.org/10.7554/eLife.04811).
+
+What we add is small and practical: to ask in the agent's own range and at its own moments, in points of what it does; to give it dummies from birth; to ask about others as a matter of course; and to put weight, end and sign on the same card.
+
+# 8. Shown, argued, guessed
+
+- **Shown:** the audit agrees with the open books of our creatures in a hundred worlds of a hundred; it finds the direction of a hidden social number in 54 robots of 54; it does not find its size.
+- **Argued:** that watching alone cannot replace the swap; that the seven tests cover the mistakes in the list.
+- **A guess:** that it will serve for larger agents. There the inner numbers are not laid out in a row, and somebody has to say first which ones to ask about.
+
+# 9. Limits
+
+- A swap makes moments that could not quite be: thirsty, with a mouth that is still wet. Where two numbers belong together they should be moved together, and the program allows it.
+- The answer holds for the range the agent has lived in.
+- The architecture was tried in one family of creatures. Its table says what happened there.
+- The audit was tested by the people who wrote it. Somebody else should hide something in an agent and send it to us.
+
+# Code and data
+
+`needs/needs.py` (the audit), `needs/test_needs.py`, `needs/strangers.py` (the sixty robots) and `needs/elemer_card.py` (the card above) are in `Studies/leading-and-knowing` of github.com/csikiati/IslandAdventures, with the predictions and the results.
+
+The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
+
+Coverage: the papers by others that are not marked came to the assistant as their full text or an automatic summary of it, not as the page itself, so check an exact number against the paper before you reuse it.
+
+# References
+
+1. Csiki, A. (2026). The mouth that tells: how true must a sign be before a feeling can be read? Preprint (this series, 3).
+2. Csiki, A. (2026). Made solitary by one line: what we wire into a feeling comes out as a society. Preprint (this series, 4).
+3. Csiki, A. (2026). From thirst to water: how relief gives a need its direction. Preprint (this series, 2).
+4. Csiki, A. (2026). Push, lead, be known: three things a feeling can do. Preprint (this series, 1).
+5. Csiki, A. (2026). Guards for a reader: how Olvasó's hands are kept safe. Zenodo. doi:10.5281/zenodo.24217513
+6. Csiki, A. (2026). Led, not told: what a test of feeling can see. Preprint (this series, 5).
+
+Papers by others are linked where they are used.

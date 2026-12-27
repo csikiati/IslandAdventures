@@ -1,0 +1,32 @@
+# The needs audit
+
+What moves an agent? Not what it says, and not what it was meant to do, but what it does when one inner number changes and nothing else.
+
+`needs.py` asks this of any agent that can be given a moment and answers with the chance of each act: a learned policy, a rule book, a program with a budget. It needs numpy,
+some thousand moments that the agent has lived, and nothing about how the agent was made.
+
+```python
+import needs
+card = needs.Card(policy, X, groups=episode)              # policy(X) -> [moments, acts]
+card.dummy(7).dummy(8)                                    # two inputs that are linked to nothing: they show how large an answer means nothing
+card.need("battery", 0, {"to the dock": towards_dock})
+card.need("person near", put_person, {"away from the person": away}, side=True)
+print(card)
+```
+
+| Question | Function | Answer |
+|---|---|---|
+| Does this need lead that act? | `lead` (the swap test) | points: how far the chance of the act moves when only the need goes from the agent's own low to its own high |
+| Does it touch anybody else? | `Card.need(..., side=True)` | the same, for acts towards others |
+| How heavy is it? | `load` | share of the time it presses, and its longest stretch |
+| What ends it? | `ends_with` | which acts it stops after |
+| Could it be known? | `can_be_known` | the most of the time it could be told from an outer sign (the echo law) |
+
+What it can and cannot tell, from sixty robots with something hidden in their reward (`strangers.py`): the **direction** was right in 54 of 54; the **size** of what was hidden does
+not show; and in every agent the two dummies have to be asked too, because what means nothing is 3 points in one and 14 in another.
+
+    python3 -m pytest -q needs/test_needs.py      # asked of agents whose insides are known
+    python3 needs/elemer_card.py                  # the card of two ELEMERs
+    python3 needs/strangers.py 60                 # teaches and asks sixty robots (ten minutes)
+
+Written with the help of artificial intelligence (Claude, Anthropic); Attila Csiki is responsible for it.

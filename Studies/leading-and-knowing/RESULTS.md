@@ -60,3 +60,15 @@ Read, all waking moments: r^2 0.98: 99%, 0.92: 98%, 0.83: 92%, 0.73: 83%, 0.68: 
 2. Battery: Spearman 0.47, **met**.
 3. Numbers linked to nothing under 3 points: 82% of the questions, 95% was set, **missed** (largest 14.5; the largest of a robot's: median 2.7). So what means nothing has to be measured for each agent.
 Found, not set before: in 13 robots the battery does not lead to the dock; 11 of them have a liking for people of 0.16 and more. They stay with the person and run flat.
+
+## M5. What is written into a feeling comes out as a society (100 worlds each) - 2 met, 1 missed just
+| wired-in number | within two cells of another, % of the time: relief | relief at random |
+|---|---|---|
+| -0.6 calm | 10.71 [9.87, 11.56] | 3.02 [2.76, 3.30] |
+| -0.3 | 2.59 [2.34, 2.87] | 1.62 [1.43, 1.82] |
+| 0 | 1.13 [0.99, 1.30] | 1.06 [0.93, 1.19] |
+| 0.3 | 0.76 [0.69, 0.85] | 1.02 [0.89, 1.18] |
+| 0.6 (M1) | 0.61 [0.53, 0.73] | 0.84 [0.75, 0.93] |
+
+1. With relief it falls steadily as the number rises, **met**. At random its range is under a fifth of that with relief: **missed just** (22%). They have no use for the number; they are visited by the others.
+2. At 0 within 15%: **met** (7%).
