@@ -158,9 +158,9 @@ And it has a way out, which is not to make the need louder. When the same faint 
 
 ## The law of the empty hand
 
-*A need that is felt mostly when nothing is there to ease it teaches that reaching is no use.* Where water was rare our bodies saw some at 94% of their choices when they were least thirsty, and at 20% when they were most thirsty. In those hours they reached for water that was not there, and nothing answered. What they learned was true on average: when I am thirsty, going to water does nothing. And they still acted on it when there was water before their eyes. With half of the water thirst led them less than half as far as with all of it.
+*A need that is felt mostly when nothing is there to ease it gets the blame for reaching in vain, unless one can see plainly that nothing was there.* Where water was rare our bodies saw some at 94% of their choices when they were least thirsty, and at 20% when they were most thirsty. In those hours they reached for water that was not there, and nothing answered. What they learned was true on average: when I am thirsty, going to water does nothing. And they still acted on it when there was water before their eyes. With half of the water thirst led them less than half as far as with all of it.
 
-Then we let a hand reach only for what was in sight. Nothing else was changed. With the same half of the water thirst now led four times as far (18 points instead of 4), and the bodies were thirsty for 29% of their time instead of 41% [4].
+Then we let a hand reach only for what was in sight. Nothing else was changed. With the same half of the water thirst now led four times as far (18 points instead of 4), and the bodies were thirsty for 29% of their time instead of 41%. It was nearly enough to tell them the reason. With one more number to see, *is there water in sight, yes or no*, and all their vain reaching, thirst led them by 12 points [4].
 
 So there are three ways in which a need can fail to lead: nothing eases it, or it is too faint beside the others, or it has learned, in the hours when nothing was there, that it is no use. The third does not look like the others from outside, for the water is there and the thirst is strong. In people whose arm was lamed by a stroke something very like it is known as learned nonuse, and there is a tested treatment for it [4].
 
@@ -183,7 +183,7 @@ Behind each door more than one thing can be wrong. These are the ones we have me
 | It does not go to what would ease it | nothing eases after the act, or too late | let it ease at once, and let the last few steps share in it |
 | It goes after other things instead | the need is too faint beside theirs | a little more of it, or something that stands in for it |
 | It waits until it is bad | the need keeps quiet and then shouts | let it press early and evenly |
-| It does not go even when the thing is there | in the hours of need it has learned that reaching is no use | no more reaching for what is not there |
+| It does not go even when the thing is there | in the hours of need it has learned that reaching is no use | no more reaching for what is not there, or a plain sign that nothing is there |
 | It is restless and cannot say why | nothing outside goes with the need | an honest sign beside it |
 | There is a sign, and still it cannot tell | too few meetings for so much doubt | more meetings, close together, or a little less doubt |
 | It never learns the sign | the feeling itself is blurred | no sign helps; somebody else has to tell |

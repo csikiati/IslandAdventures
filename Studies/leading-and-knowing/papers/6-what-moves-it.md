@@ -133,7 +133,7 @@ The audit tells what is wrong with a need when it is there. It is better to buil
 | **The need** | press early | One that kept quiet and then shouted left bodies thirsty 30% of the time, an even one 20%. An early one of at most 0.2 did as much as a late one of up to 1, with less than a quarter of the thirst [3] |
 | | be felt no more than it takes | At most 0.3 on a scale up to 1 taught nearly all that 1 did. At most 0.1 was neglected, and most by bodies that learn from relief [3] |
 | **Its end** | be an act that the bearer can reach | Without it no door helps |
-| **The hands** | be there only while there is something to reach for | Bodies that could reach for water they did not see learned, by thirst, that it is no use. Spared this, thirst led them four times as far, and they were thirsty 29% of the time instead of 41% [3] |
+| **The hands** | be there only while there is something to reach for | Bodies that could reach for water they did not see learned, by thirst, that it is no use. Spared this, thirst led them four times as far, and they were thirsty 29% of the time instead of 41%. One plain number that says whether there is anything did nearly as much [3] |
 | **Relief** | credit the act, and fading the few before | Without the few before, half of the lead is gone. With three times as many, bodies were worse off than with relief at random [3] |
 | | measure each easing against this body's usual ones | Then a small need teaches as well as a loud one. In a fixed unit it did not: relief's word for the way was five times as strong at 1 as at 0.4 [3] |
 | | be cheated once, as a test | The same reliefs at random moments must lead nowhere |

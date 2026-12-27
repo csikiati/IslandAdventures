@@ -232,3 +232,15 @@ the time in pressing need.
 1. Each named in at least 80% where it was made: **met** (100, 100, 85%). 2. The first two in at most 10% of the others: **met** (none of 120 each); the third never where the hands cannot do it, and in at most 25% of the
 usual worlds: **met** (none; 0 to 15%). Relief at random is not named by any of the three: that a need's easing is credited to other acts does not show in a record of this kind.
 
+## M11. Is it the need that is blamed because the reason is not seen? (40 worlds) - 3 met
+Half of the water, relief; hands may reach for what is not there; one more number in view: is there water in sight, yes or no.
+
+| | lead over going: relief, random | the teacher of answers says for going: relief, random | relief's say | time thirsty: relief, random |
+|---|---|---|---|---|
+| without the number (M8) | 4.4, -2.5 | -0.24 [-0.27, -0.21], -0.22 | 0.40 | 0.408, 0.407 |
+| with it | 12.2 [11.4, 13.2], 0.6 | -0.01 [-0.04, 0.01], -0.07 | 0.55 | 0.311, 0.323 |
+| no reaching in vain (M10) | 18.2, 0.8 | 0.04, -0.09 | 0.82 | 0.286, 0.316 |
+
+1. The teacher of answers within 0.1 of zero: **met**. 2. The lead at least 1.5 times 4.4: **met** (2.8 times, larger in 40 worlds of 40). 3. Time thirsty between 0.286 and 0.408: **met** (0.311; -0.097 [-0.117, -0.078]).
+So thirst gets the blame for reaching in vain because nothing else in plain view stands for the reason. That there is no water is spread over eight directions, and no sum over them says it.
+
