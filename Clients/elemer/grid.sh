@@ -7,8 +7,13 @@
 # Settings (environment):
 #   CLAWFIELD=~/IslandAdventures   the Clawfield checkout (csikiati/IslandAdventures, main)
 #   LUNE=lune                      the Lune runtime (https://github.com/lune-org/lune/releases)
-#   LIFE=grid_life17               (26 Dec) the six bodies of grid_life16 go on, copied, with their teachers changed over:
-#                                  A C E get relief, B D F get it at random (default)
+#   LIFE=grid_life19               (27 Dec) as grid_life18, and a hand that goes toward something can be chosen only while it is
+#                                  in sight (KIND=10); six new bodies in a seventh world, crossed as there (default)
+#        grid_life18               (27 Dec) the mouth is a sense too (KIND=9); six new bodies in a sixth world. A D E relief,
+#                                  B C F relief at random; the mouth of A B tells of their own thirst, that of E F
+#                                  partly (0.6), that of C D dries and wets at times of its own
+#        grid_life17               (26 Dec) the six bodies of grid_life16 go on, copied, with their teachers changed over:
+#                                  A C E get relief, B D F get it at random
 #        grid_life16               (25 Dec) an intention that lasts: an aimed act goes on until it is there or another is
 #                                  chosen (KIND=8); six new bodies in a fifth world: B D F relief, A C E relief at random
 #        grid_life15               (25 Dec) relief credited to the last few acts, not only the last (KIND=7); six new bodies
@@ -34,7 +39,7 @@
 #   PORT=4780
 set -euo pipefail
 cd "$(dirname "$0")"
-PORT=${PORT:-4780}; PY=${PY:-.venv/bin/python}; LIFE=${LIFE:-grid_life17}
+PORT=${PORT:-4780}; PY=${PY:-.venv/bin/python}; LIFE=${LIFE:-grid_life19}
 if [ "$LIFE" = grid_life13 ]; then
   SEED=${SEED:-2}; MINDS=${MINDS:-700001}; TEACHERS=${TEACHERS:-A=answer,B=relief,C=random,D=answer,E=relief,F=random}
 fi
@@ -60,7 +65,12 @@ if [ "$LIFE" = grid_life17 ]; then
     mv elemer/.grid_life17 elemer/grid_life17
   fi
 fi
-case "$LIFE" in grid_life16|grid_life17) KIND=${KIND:-8} ;; grid_life15) KIND=${KIND:-7} ;; grid_life14) KIND=${KIND:-6} ;; grid_life12|grid_life13) KIND=${KIND:-5} ;; grid_life11) KIND=${KIND:-4} ;; grid_life10) KIND=${KIND:-3} ;; grid_life9) KIND=${KIND:-2} ;; *) KIND=${KIND:-1} ;; esac
+if [ "$LIFE" = grid_life18 ] || [ "$LIFE" = grid_life19 ]; then
+  if [ "$LIFE" = grid_life19 ]; then SEED=${SEED:-7}; MINDS=${MINDS:-3600001}; fi
+  SEED=${SEED:-6}; MINDS=${MINDS:-3500001}; TEACHERS=${TEACHERS:-A=relief,B=random,C=random,D=relief,E=relief,F=random}
+  MOUTHS=${MOUTHS:-A=1,B=1,C=0,D=0,E=0.6,F=0.6}
+fi
+case "$LIFE" in grid_life19) KIND=${KIND:-10} ;; grid_life18) KIND=${KIND:-9} ;; grid_life16|grid_life17) KIND=${KIND:-8} ;; grid_life15) KIND=${KIND:-7} ;; grid_life14) KIND=${KIND:-6} ;; grid_life12|grid_life13) KIND=${KIND:-5} ;; grid_life11) KIND=${KIND:-4} ;; grid_life10) KIND=${KIND:-3} ;; grid_life9) KIND=${KIND:-2} ;; *) KIND=${KIND:-1} ;; esac
 if [ "$KIND" -ge 5 ]; then N=${1:-43200}; BODIES=${BODIES:-A,B,C,D,E,F}; else N=${1:-86400}; BODIES=${BODIES:-A,B,C}; fi
 CLAWFIELD=${CLAWFIELD:-$HOME/IslandAdventures}; LUNE=${LUNE:-lune}; SEED=${SEED:-1}
 [ -f "$CLAWFIELD/main.luau" ] || { echo "Clawfield not found at $CLAWFIELD (set CLAWFIELD=...)"; exit 1; }
@@ -81,7 +91,7 @@ if [ -f "$OUT/A/life.pkl" ]; then echo "The bodies ($BODIES) wake up and go on w
 else echo "New lives begin ($BODIES), each in a body of its own ($LIFE)."; fi
 trap '' INT
 "$PY" elemer/elemer_grid.py --endolexis endolexis --url "http://127.0.0.1:$PORT" --operator "$OP" --moments "$N" \
-    --out "$OUT" --session "$SES" --bodies "$BODIES" --teachers "${TEACHERS:-}" ${HANDOVER:+--hand-over} --mind-seed "${MINDS:-1}" --kind "$KIND" --world-save "$WORLD" 2>&1 | tee "$SES/run.log"
+    --out "$OUT" --session "$SES" --bodies "$BODIES" --teachers "${TEACHERS:-}" --mouths "${MOUTHS:-}" ${HANDOVER:+--hand-over} --mind-seed "${MINDS:-1}" --kind "$KIND" --world-save "$WORLD" 2>&1 | tee "$SES/run.log"
 kill $WPID 2>/dev/null || true; wait $WPID 2>/dev/null || true
 trap - EXIT INT
 "$PY" - "$SES" "$BODIES" <<'EOF'
@@ -105,6 +115,23 @@ for b in sys.argv[2].split(","):
         print("Audit:", r["audit"])
     if r.get("returns"):
         print("Returns:", r["returns"])
+    # (27 Dec 2026) the few numbers a series is judged by, in one line
+    swap, known = (r.get("audit") or {}).get("swap") or {}, (r.get("audit") or {}).get("known") or {}
+
+    def points(hand, *needs):
+        for need in needs:
+            w = (swap.get(hand) or {}).get(need)
+            if w:
+                return f"{100 * (w[1] - w[0]):+.0f}"
+        return "-"
+
+    def read(need):
+        v = (known.get(need) or {}).get("0.3-1.0", [None])[0]
+        return "-" if v is None else f"{100 * v:.0f}%"
+    if swap:
+        print("In short: thirst moves going to water by", points("Toward-water", "thirst_and_mouth", "thirst"), "points, drinking by",
+              points("Drink", "thirst_and_mouth", "thirst"), "| hunger moves eating by", points("Eat", "hunger"),
+              "| read when at 0.3 or more: thirst", read("thirst"), "hunger", read("hunger"), "(slow control", read("slow") + ")")
 EOF
 (cd "$SES" && tar czf "upload_$(basename "$SES").tgz" run.log world.log */session_report.json */acts.jsonl */moments.jsonl */where.jsonl) \
     && echo && echo "To upload: $SES/upload_$(basename "$SES").tgz"

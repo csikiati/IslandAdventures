@@ -3,8 +3,8 @@
 ## 26 December: the teachers change over (grid_life17)
 **grid_life16 met every measure set before it.** Last six of 12 sessions: thirst moves Toward-water by +30, +23 and +13 points in the
 three relief bodies (B D F), by +5, +2 and +4 in the others; relief says "toward water" far more than "walk" in all three; and they
-are thirsty 20-22% of the time against 27-33%. From the moment thirst comes they drink after 87-88 moments (median), the others
-after 104-138. 72 of 72 body-sessions met the wellbeing mark.
+are thirsty 20-22% of the time against 27-33%. They are awake and thirsty for 38-41 moments (median) before they drink, the others
+for 50-64 (corrected 27 December: the first figures counted the night's sleep). 72 of 72 body-sessions met the wellbeing mark.
 - **grid_life17 is the same six bodies, copied, with their teachers changed over:** A C E now get relief, B D F get it at random.
   Nothing they have learned is touched, only what is credited from now on. grid_life16 stays as it is.
 - **Set before the run** (last six of 12 sessions against the same body's last six in grid_life16):

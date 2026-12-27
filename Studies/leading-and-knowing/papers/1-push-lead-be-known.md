@@ -211,6 +211,7 @@ Little of this is new taken by itself, and it would be wrong to say otherwise.
 - A state read above the level of chance with no outside sign that moves with it.
 - A lead that appears after far fewer or far more acts than the law of credit allows, when nothing else is changed.
 - A sign that shares little of a feeling's movement and still gives it a name most of the time.
+- A creature that sees plainly that nothing was there, reaches for it in need all the same, and learns from it that reaching is no use.
 - A creature with no way from words to acts that passes the silent lesson.
 - A mind of another make in which giving the echo brings the lead, with no way from reading to acting.
 

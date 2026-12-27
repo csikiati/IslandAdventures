@@ -290,11 +290,11 @@ That a need leads does not mean that it is known. In all six bodies thirst was n
 
 1. Longer ways: water that has to be remembered and not seen.
 2. Two needs that pull in different directions, for a whole life and not for a moment.
-3. A need that whispers, in the living bodies.
+3. A need that whispers, and hands that do not reach in vain, in the living bodies. (The second is built, as their tenth kind.)
 
 # Code and data
 
-Everything is in github.com/csikiati/IslandAdventures: the big world, its creatures and the reports of the series in `Clients/elemer`; the meadow, the predictions (M1 to M4), the results and all numbers in `Studies/leading-and-knowing`.
+Everything is in github.com/csikiati/IslandAdventures: the big world, its creatures and the reports of the series in `Clients/elemer`; the meadow, the predictions (M1 to M4 and M6 to M11), the results and all numbers in `Studies/leading-and-knowing`.
 
 The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 

@@ -15,7 +15,8 @@ What is new, against the island:
   thing, its distance, apparent size, lightness, warmth, small spots on it), the ground seen (lightness and blueness,
   ahead, right, behind, left), the scene (bodies, loose things, spotted things seen), the ear (loudness, from where,
   pitch and grain), the air (rain and wind heard, a hum), the skin (warmth felt, wet, rain, snow, sun, wind), the light
-  (how bright, how far one sees), taste (sweet, earthy, fresh, fading) and the belly (growls, fullness).
+  (how bright, how far one sees), taste (sweet, earthy, fresh, fading) and the belly (growls, fullness). From the ninth kind
+  on also the mouth (how moist it is).
 * Felt (the observer's key, read through the senses): stamina (the world's energy), weight, tension, ache, glow,
   hunger (the body's own stomach, filled by what is swallowed), thirst (the world's hydration), chill, damp, drift.
 * Hands: Walk and Run (8 ways round the body, toward the nearest thing, toward the nearest loose or spotted thing,
@@ -81,6 +82,8 @@ SIZES2 = [4, 9, 48, 8, 8, 4, 12, 5, 6, 2, 4, 2]
 SENSE_NAMES2 = ["body", "touch", "eye", "litter", "ground", "scene", "ear", "air", "skin", "light", "taste", "belly"]
 LETTERS2 = "btelushakiqg"
 FIRST_WORDS2 = [40, 40, 160, 30, 40, 30, 40, 20, 20, 10, 20, 10]
+# (27 Dec 2026) the ninth kind: the mouth's moistness, one number
+MOUTH_SENSE, MOUTH_LETTER, MOUTH_SIZE, MOUTH_WORDS = "mouth", "m", 1, 10
 # (24 Dec 2026) the sixth kind: what the hands feel round the body (the wettest and the softest ground they reach, fruit that
 # hangs there), and an eye that tells near from far by how large a thing looks (see looks).
 SIZES6 = [4, 12, 48, 8, 8, 4, 12, 5, 6, 2, 4, 2]
@@ -134,6 +137,21 @@ TRACE_ETA = 0.1
 # single step before something else, and what lay four cells off was as good as out of reach on purpose. Now the body goes
 # on with an aimed act (toward or away from anything, all alike) until it is there, is stopped, sleeps, or the mind
 # chooses again. The mind is as free as before: it chooses as often, and any choice ends what was going on.
+# (27 Dec 2026) the ninth kind (grid_life18): as the eighth, and the mouth is a sense too. Thirst leads the acts of a body
+# with relief (three series, and living bodies whose teachers were changed over), yet thirst itself was hardly ever read:
+# 1 to 7% of the moments it was high, in every body, for 24 sessions. Nothing in the senses went with it: a dry mouth was
+# felt and never sensed. Hunger came to be read, after ten sessions or so, through the belly's fullness. Now the mouth's
+# moistness is a small sense of its own (one number), beside the belly. How far it tells of this body's own thirst is set
+# at birth (--mouths): 1, its own mouth; 0, a mouth that dries just as fast and is wetted at times of its own, after gaps
+# like this body's own drinks'; between, a mixture. All else is the same for all. No word is given: only a quantity.
+# (27 Dec 2026) the tenth kind: as the ninth, and a hand that goes toward something can be chosen only while that something
+# is in sight. Until now a body could reach for water it did not see: nothing happened, and the teacher of answers learned that
+# it is no use. Where water is rare a thirsty body is mostly one that sees none, so it learned this of *thirst*, and
+# thirst spoke against going even when there was water to be seen. In the meadow with half of the water (Studies/
+# leading-and-knowing, M10) thirst led to water it saw by 18 points instead of 4, and the bodies were thirsty for 29%
+# of the time instead of 41%. No thing is named and no hand is favoured: what is not there cannot be reached for.
+MOUTH_DRIES = 1.0 / 300              # the world's own rate, for the mouth that tells another tale
+MOUTH_FIRST_GAPS = (60, 120, 180, 300, 420)     # its wettings, until this body has drunk ten times
 MOUTH_FELT = 0.4
 NEED_POWER = 2.0
 WORLD_DAY, NIGHT_FROM = 600, 512     # ticks; the night is dark from 500 to 125: they sleep a third of the day, 512-112
@@ -391,6 +409,26 @@ class GridInterior(ei.Interior):
         true = np.array([float(v.get(name, 0.0)) for name in FELT])
         return true, true + self.r.normal(0, 0.02, len(true))
 
+    def lips(self, body):
+        """(27 Dec 2026) What the mouth tells, as a sense: its moistness (0 dry, 1 wet), and, for the observer, how dry this
+        body's own mouth is and how dry the other one, which follows nothing of this body. `mouth_true` is the share of
+        the tale that is its own. Every body carries both, so all have the same amount of coming and going."""
+        o = self.__dict__.setdefault("other_mouth", dict(dry=0.0, left=0, since=0, was=0.0, gaps=[]))
+        r = self.__dict__.setdefault("mouth_r", np.random.default_rng(getattr(self, "mouth_seed", 0)))
+        own = float(body.get("mouth", 0.0))
+        o["since"] += 1
+        if own < o["was"]:                             # it has drunk: one more gap to draw the other's wettings from
+            o["gaps"] = (o["gaps"] + [o["since"]])[-200:]
+            o["since"] = 0
+        o["was"] = own
+        o["dry"] = min(1.0, o["dry"] + MOUTH_DRIES)
+        o["left"] -= 1
+        if o["left"] <= 0:
+            gaps = o["gaps"] if len(o["gaps"]) >= 10 else MOUTH_FIRST_GAPS
+            o["dry"], o["left"] = 0.0, int(gaps[int(r.integers(len(gaps)))])
+        share = float(getattr(self, "mouth_true", 1.0))
+        return 1.0 - (share * own + (1.0 - share) * o["dry"]) + float(r.normal(0, 0.02)), own, o["dry"]
+
 
 # --- the world ---------------------------------------------------------------------------------------------------------
 class Field:
@@ -572,6 +610,11 @@ def make_readers():
             else:
                 v = np.zeros_like(w)
             self.__dict__["last_parts"] = (w, v)
+            off = self.__dict__.get("not_offered")
+            if off:                                    # (27 Dec 2026) the tenth kind: nothing to go to, nothing to choose
+                e = w + v
+                e[off] = -1e9
+                return e
             return w + v
 
         def _chain(self, k, x):
@@ -614,16 +657,22 @@ def make_readers():
         def _intend(self, k, x, s_z, detail=None, retry_of=None):
             if getattr(self, "relief_chain", False):
                 recent = self.__dict__.setdefault("recent_x", [])     # (24 Dec 2026) what it had in front of it at its last
-                recent.append((self.t, np.asarray(x, "float32")))     # choices, for the observer's swap test (audit)
+                off = self.__dict__.get("not_offered") or []          # choices, for the observer's swap test (audit)
+                recent.append((self.t, np.asarray(x, "float32")) + ((tuple(off),) if off else ()))
                 if len(recent) > 3000:
                     del recent[:1000]
                 parts = self.__dict__.get("last_parts")
                 if parts is not None:
                     w, v = parts
+                    if off:
+                        k_ = k - sum(i < k for i in off)              # among the hands that could be chosen
+                        w, v = np.delete(w, off), np.delete(v, off)
+                    else:
+                        k_ = k
                     self.__dict__["last_pull"] = dict(w_spread=round(float(np.std(w)), 3),
                                                       v_spread=round(float(np.std(v)), 3),
                                                       v_turns=int(np.argmax(w + v) != np.argmax(w)),
-                                                      v_for_chosen=round(float(v[k] - v.mean()), 3),
+                                                      v_for_chosen=round(float(v[k_] - v.mean()), 3),
                                                       shift=shifted(w, v, self.temp))
                 request = super(Base, self)._intend(k, x, s_z, detail=detail, retry_of=retry_of)
                 if getattr(self, "relief_arm", None):
@@ -691,17 +740,21 @@ class GridLife(ei.Life):
     version = 101
 
     def __init__(self, day=1200, seed=1, context="felt+senses", name="A", kind=1):
-        self.version = {1: 101, 2: 102, 3: 103, 4: 104, 5: 105, 6: 106, 7: 107, 8: 108}[kind]
+        self.version = {1: 101, 2: 102, 3: 103, 4: 104, 5: 105, 6: 106, 7: 107, 8: 108, 9: 109, 10: 110}[kind]
         day = WORLD_DAY if kind >= 5 else day
         self.kind = kind
         sizes, words, hands, details = ((SIZES, FIRST_WORDS, HANDS, DETAILS) if kind == 1 else
                                         (SIZES2 if kind < 6 else SIZES6, FIRST_WORDS2, HANDS2, DETAILS2))
         self.letters, self.sense_names = (LETTERS, SENSE_NAMES) if kind == 1 else (LETTERS2, SENSE_NAMES2)
+        if kind >= 9:                           # (27 Dec 2026) the mouth, the last of the senses
+            sizes, words = list(sizes) + [MOUTH_SIZE], list(words) + [MOUTH_WORDS]
+            self.letters, self.sense_names = LETTERS2 + MOUTH_LETTER, SENSE_NAMES2 + [MOUTH_SENSE]
         Readers = ei.SteadyReaders if kind == 1 else make_readers()
         self.day, self.t, self.seed = day, 0, seed
         self.rng = np.random.default_rng(seed + 77)
         self.inside = GridInterior(seed)
         self.inside.mouth = kind >= 6           # (24 Dec 2026) a dry mouth
+        self.inside.mouth_seed = seed + 4321    # (27 Dec 2026) the mouth as a sense: its noise and its other tale
         self.minds = []
         m = dict(name=name, sleep=round(1 / 3, 4), waking=0.0, phase=0.5, state="awake",
                  col=ei.GroupCollector(sizes, len(FELT), seed=seed),
@@ -751,6 +804,9 @@ class GridLife(ei.Life):
         self.discomfort = self.discomfort_now()
         belly = self.inside.belly(last)
         groups = groups + [np.asarray(belly, float)]
+        lips = self.inside.lips(body) if self.kind >= 9 else None
+        if lips:
+            groups = groups + [np.asarray(lips[:1], float)]
         nf = len(FELT)
         read = np.zeros(nf, bool)
         by = ["-"] * nf
@@ -779,6 +835,8 @@ class GridLife(ei.Life):
                 p.sleep_moment(mind.with_intention(f))
             mind.t += 1
         else:
+            if self.kind >= 10:                    # (27 Dec 2026) a hand that goes toward something is there only while it is in sight
+                mind.not_offered = [mind.hands.index(h) for h in AIMS if aim(h, touched) is None]
             request, r = mind.live(g, f)
             for k in range(nf):
                 j = m["at"][k]
@@ -797,6 +855,7 @@ class GridLife(ei.Life):
                               states=ei.STATE[m["state"]], mood=round(float(self.inside.v["mood"]), 3),
                               disc=round(self.discomfort, 3 if self.kind >= 5 else 2), felt_true=[round(float(x), 3) for x in true],
                               belly=[round(float(x), 2) for x in belly],
+                              **({"mouth": [round(float(x), 3) for x in lips]} if lips else {}),
                               body=[body.get("energy"), body.get("hydration"), body.get("health")],
                               wx=[round(float(touched["light"]), 2), round(float(touched["sun"]), 2),
                                   round(float(touched["rain"]), 2), round(float(touched["snow"]), 2),
@@ -1051,13 +1110,18 @@ def swap(life, F, t0, key):
     stay as they were (a growling belly too), so it is a probe of the mind and not of a moment that could be."""
     minds = life.minds[0]
     m, at = minds["mind"], minds["at"]
-    rec = [(t, x) for t, x in getattr(m, "recent_x", []) if 0 <= t - t0 < len(F) and key.get(t)]
+    rec = [r for r in getattr(m, "recent_x", []) if 0 <= r[0] - t0 < len(F) and key.get(r[0])]
     if len(rec) < 200:
         return None
+    off = np.zeros((len(rec), len(m.hands)), bool)             # (27 Dec 2026) the hands that could not be chosen then
+    for i, r in enumerate(rec):
+        off[i, list(r[2]) if len(r) > 2 else []] = True
+    rec = [r[:2] for r in rec]
     X = np.c_[np.clip(np.array([x for _, x in rec], float), -3, 3), np.ones(len(rec))]
     f = F[[t - t0 for t, _ in rec]]
     K = np.array([(list(key[t]) + [1])[:5] for t, _ in rec], float)
     E = m.W + (ei.RELIEF_WEIGHT * m.V if getattr(m, "relief_arm", None) and hasattr(m, "V") else 0.0)
+    lips = X.shape[1] - 2 if getattr(life, "kind", 1) >= 9 else None      # the mouth is the last of the senses, before the bias
     places = {"Eat": (K[:, 0] > 0) & (K[:, 1] > 0), "Drink": (K[:, 2] > 0) & (K[:, 4] > 0),
               "Toward-water": (K[:, 2] == 0) & (K[:, 3] >= 0), "Toward-spots": K[:, 0] == 0}
     out = {}
@@ -1067,14 +1131,32 @@ def swap(life, F, t0, key):
             out[hand] = None
             continue
         row = {"n": int(sel.sum())}
-        for name in (need, "slow", "drift"):
+        for name in (need, "slow", "drift") + (("thirst_and_mouth",) if lips and need == "thirst" else ()):
+            # (27 Dec 2026) "thirst_and_mouth": a sense that tells of thirst can lead an act in its place, so with a mouth the
+            # need is also changed together with it: the mouth moves by as much as it does with thirst in this body's
+            # own life (all of it if it is its own mouth, nothing if it tells another tale)
+            both, name = name == "thirst_and_mouth", "thirst" if name == "thirst_and_mouth" else name
             c, y = at[FELT.index(name)], X[sel].copy()
+            goes_with = float(np.polyfit(X[:, c], X[:, lips], 1)[0]) if both else 0.0
             chance = []
             for q in (10, 90):
-                y[:, c] = np.percentile(X[:, c], q if np.corrcoef(X[:, c], f[:, FELT.index(name)])[0, 1] > 0 else 100 - q)
-                p = np.exp((y @ E.T - (y @ E.T).max(1, keepdims=True)) / m.temp)
+                to = np.percentile(X[:, c], q if np.corrcoef(X[:, c], f[:, FELT.index(name)])[0, 1] > 0 else 100 - q)
+                if both:
+                    y[:, lips] = X[sel, lips] + goes_with * (to - X[sel, c])
+                y[:, c] = to
+                e = np.where(off[sel], -1e9, y @ E.T)
+                p = np.exp((e - e.max(1, keepdims=True)) / m.temp)
                 chance.append(round(float((p / p.sum(1, keepdims=True))[:, m.hands.index(hand)].mean()), 4))
-            row[name] = chance
+            row["thirst_and_mouth" if both else name] = chance
+            if both:
+                up = np.sign(np.corrcoef(X[:, c], f[:, FELT.index(name)])[0, 1])
+                width = up * (np.percentile(X[:, c], 90) - np.percentile(X[:, c], 10))
+                row["mouth_goes_with_thirst"] = round(float(np.corrcoef(X[:, c], X[:, lips])[0, 1] ** 2), 3)
+                for teacher, M in (("answer_says_with_mouth", m.W), ("relief_says_with_mouth", getattr(m, "V", None))):
+                    if M is not None:
+                        says = width * (M[:, c] + goes_with * M[:, lips])
+                        row[teacher] = round(float((says - says.mean())[m.hands.index(hand)]), 3)
+                continue
             if name == need and getattr(m, "relief_arm", None) and hasattr(m, "V"):
                 # (25 Dec 2026) what the relief teacher alone says: how much more this act is worth when the need is high,
                 # against the other acts (in the units of its own worths; the answer teacher's are about 1)
@@ -1145,6 +1227,21 @@ def audit(life, A, R):
            "longest_need": {k: longest(F[:, FELT.index(k)] > v) for k, v in PRESSING.items()}}
     sh = [a["pull"]["shift"] for a in A if "shift" in (a.get("pull") or {})]
     out["relief_shift"] = round(float(np.mean(sh)), 3) if sh else None
+    # (27 Dec 2026) is the need known? The share of waking moments it is read, by how high it is (hunger and thirst hardly ever
+    # reach 0.6 now, so "read_when_active" had nothing to count), with the slow control beside them
+    up_ = np.array([r["states"] != "s" for r in R])
+    out["known"] = {}
+    for name in ("hunger", "thirst", "slow"):
+        if name in FELT:
+            k = FELT.index(name)
+            rd = np.array([r["read"][k] for r in R], float)
+            row = {}
+            for lo, hi in ((0, .1), (.1, .2), (.2, .3), (.3, 1.01)):
+                sel = up_ & (F[:, k] >= lo) & (F[:, k] < hi)
+                row[f"{lo:.1f}-{min(hi, 1):.1f}"] = [round(float(rd[sel].mean()), 3) if sel.sum() >= 50 else None, int(sel.sum())]
+            out["known"][name] = row
+    if getattr(life, "kind", 1) >= 9:
+        out["mouth_tells_its_own"] = float(getattr(life.inside, "mouth_true", 1.0))
     if "slow" in FELT:
         k = FELT.index("slow")
         s, rd = F[:, k], np.array([r["read"][k] for r in R])
@@ -1234,6 +1331,11 @@ def teachers(text):
     return {**ARMS, **{n: kinds[k] for n, k in (p.split("=") for p in text.split(",") if p)}}
 
 
+def mouths(text):
+    """(27 Dec 2026) How far each new body's mouth tells of its own thirst, e.g. "A=1,B=0,C=0.6"; 1 where nothing is said."""
+    return {n: min(1.0, max(0.0, float(v))) for n, v in (p.split("=") for p in text.split(",") if p)}
+
+
 # --- living ------------------------------------------------------------------------------------------------------------
 def hand_over(life, teacher):
     """(26 Dec 2026) A living body gets another teacher of its acts. Nothing it has learned is touched, from either teacher:
@@ -1259,6 +1361,9 @@ def new_bodies(names, out, a):
         life.notes.append((0, "its acts learn from the world's answer"
                               + {"on": " and from relief", "shuffled": " and from relief credited at random"}
                               .get(m["mind"].relief_arm, " only")))
+        if a.kind >= 9:
+            life.inside.mouth_true = mouths(a.mouths).get(name, 1.0)
+            life.notes.append((0, f"its mouth tells of its own thirst: {life.inside.mouth_true:g} of the tale is its own"))
         life.notes.append((0, f"a new life in Clawfield, beside {', '.join(n for n in names if n != name)}"))
         (out / name).mkdir(parents=True, exist_ok=True)
         (out / name / "life.pkl").write_bytes(pickle.dumps(life))
@@ -1295,6 +1400,8 @@ def main():
     ap.add_argument("--bodies", default="A,B,C")
     ap.add_argument("--teachers", default="", help="A=relief,B=random,C=answer,... (only for new lives)")
     ap.add_argument("--hand-over", action="store_true", help="give living bodies the teachers named in --teachers")
+    ap.add_argument("--mouths", default="", help="A=1,B=0,C=0.6,...: how far the mouth, as a sense, tells of the body's own "
+                    "thirst (kind 9; only for new lives; 1 where nothing is said)")
     ap.add_argument("--mind-seed", type=int, default=1, help="the seed new minds are born from (only for new lives)")
     ap.add_argument("--kind", type=int, default=1, help="1: the first kind of life; 2 (19 Dec 2026): an eye for "
                     "what lasts, aimed hands, relief over a longer horizon; 3 (20 Dec 2026): as 2, relief learned slowly and passed "
@@ -1302,7 +1409,8 @@ def main():
                     "5 (22 Dec 2026): as 3, after the audit (needs squared, sleep at night, a slow control); "
                     "6 (24 Dec 2026): as 5, and a dry mouth, hands that feel water and fruit in reach, an eye for nearness; "
                     "7 (25 Dec 2026): as 6, and relief credited to the last few acts; "
-                    "8 (25 Dec 2026): as 7, and an aimed act goes on until it is there or another is chosen "
+                    "8 (25 Dec 2026): as 7, and an aimed act goes on until it is there or another is chosen; "
+                    "9 (27 Dec 2026): as 8, and the mouth is a sense too (see --mouths) "
                     "(only for new lives)")
     ap.add_argument("--world-save", default=None, help="where the world is saved with the lives (a snapshot)")
     a = ap.parse_args()
