@@ -1,0 +1,244 @@
+"""Holds results/ against PREDICTIONS.md, mark by mark.
+
+    python3 judge.py            # prints every mark, met or missed, with the numbers"""
+import numpy as np
+
+import experiments as E
+import laws as L
+
+MARKS = []
+WATER, FRUIT, FLOWER, SECRET, THIRST, HUNGER, MOOD = range(7)      # the columns in use, in this order
+
+
+def mark(name, ok, text):
+    MARKS.append((name, bool(ok), text))
+
+
+def col(rows, key):
+    return np.array([np.array(r[key], float) for r in rows])
+
+
+def f(a, n=2):
+    a = np.asarray(a, float)
+    return f"{a:.{n}f}" if a.ndim == 0 else " ".join(f"{x:.{n}f}" for x in a.ravel())
+
+
+def W1():
+    r = E.load("W1_W2")
+    ears = r["ears"]
+    agree = col(ears, "agree")[:, 300:].mean((0, 1))
+    und, common = col(ears, "understood").mean(0), np.array([[np.nan if v is None else v for v in x["common"]] for x in ears])
+    mark("1a", agree[:3].min() >= .95, f"same word for water, fruit, flower: {f(agree[:3])} of the pairs")
+    mark("1b", agree[4:6].min() >= .9, f"same word for thirst, hunger: {f(agree[4:6])}")
+    mark("1c", agree[[3, 6]].max() <= .05, f"for the secret thing, the mood: {f(agree[[3, 6]])}")
+    mark("1d", und[:3].min() >= .75, f"told rightly of water, fruit, flower that it does not see: {f(und[:3])}")
+    mark("1e", und[4:6].max() <= .02, f"believes the words for thirst, hunger: {f(und[4:6])}")
+    mark("1f", abs(und[2] - und[0]) <= .05, f"flower against water: {f(und[2])} {f(und[0])}")
+    med = np.nanmedian(common, 0)
+    mark("1g", med[0] <= 15000 and med[1] <= 15000 and med[2] <= 20000 and not np.isnan(common).any(), f"all have the word after {f(med, 0)} moments (median), never in {np.isnan(common).sum(0)} of {len(ears)}")
+
+
+def W2():
+    r = E.load("W1_W2")
+    D = {k: col(v, "discomfort") for k, v in r.items()}
+    free = {k: col(v, "free").mean() for k, v in r.items()}
+    gain, given = D["deaf"] - D["ears"], D["deaf"] - D["given"]
+    mark("2a", gain.mean() >= .4 * D["deaf"].mean() and (gain > 0).sum() >= 58, f"discomfort {f(D['ears'].mean(), 3)} with ears, {f(D['deaf'].mean(), 3)} without; lower in {(gain > 0).sum()} of {len(gain)}")
+    mark("2b", abs(D["scrambled"].mean() - D["deaf"].mean()) <= .01, f"with scrambled words {f(D['scrambled'].mean(), 3)}")
+    mark("2c", gain.mean() >= .9 * given.mean(), f"gain {f(gain.mean(), 3)}, with a given language {f(given.mean(), 3)}")
+    n = col(r["ears"], "by_need").sum(0)
+    p = n[..., 0] / n[..., 1]
+    mark("2d", p[0, 0] >= .75 and p[1, 1] >= .75 and max(p[0, 1], p[0, 2], p[1, 0], p[1, 2]) <= .3, f"told of water: thirsty {f(p[0, 0])}, hungry {f(p[0, 1])}, neither {f(p[0, 2])}; of fruit {f(p[1])}")
+    mark("2e", p[2].max() <= .3, f"told of a flower: {f(p[2])}")
+    mark("2f", free["ears"] - free["deaf"] >= .12, f"time with no need pressing {f(free['ears'], 3)} and {f(free['deaf'], 3)}")
+
+
+def W3():
+    r = E.load("W3")
+    D = {k: col(v, "discomfort") for k, v in r.items()}
+    ag = {k: col(v, "agree")[:, -5:].mean((0, 1)) for k, v in r.items()}
+    un = {k: col(v, "understood").mean(0) for k, v in r.items()}
+    usual = (D["deaf"] - D["usual"]).mean()
+
+    def gain(a, deaf="deaf"):
+        return (D[deaf] - D[a]).mean() / usual
+    a = "nobody_looks"
+    mark("3a", ag[a][:3].max() <= .1 and abs(D[a].mean() - D["deaf"].mean()) <= .03, f"nobody looks: shared {f(ag[a][:3])}, discomfort {f(D[a].mean(), 3)} (deaf {f(D['deaf'].mean(), 3)})")
+    a = "nobody_looks_near_teaches"
+    mark("3b", ag[a][:2].min() >= .9 and gain(a) >= .8, f"nobody looks, near voices teach more: shared {f(ag[a][:3])}, {f(gain(a))} of the usual gain")
+    mark("3c", gain("told_as_a_number") >= .9, f"told as a bare number: {f(gain('told_as_a_number'))} of the usual gain")
+    a = "relief_at_random"
+    mark("3d", un[a][:2].min() >= .7 and gain(a, "relief_at_random_deaf") < .25, f"relief at random: understood {f(un[a][:3])}, {f(gain(a, 'relief_at_random_deaf'))} of the usual gain")
+    a = "own_voice_teaches"
+    mark("3e", ag[a][4:6].max() <= .5 and ag[a][0] >= .9, f"own voice teaches: thirst, hunger shared {f(ag[a][4:6])}, water {f(ag[a][0])}")
+    a = "hearsay"
+    mark("3f", ag[a][0] >= .9 and un[a][:3].max() <= .4 and gain(a) <= .5, f"hearsay: shared {f(ag[a][:3])}, understood {f(un[a][:3])}, {f(gain(a))} of the usual gain")
+    a = "speaking_is_an_act"
+    mark("3g", ag[a][:2].min() >= .9 and gain(a, "speaking_is_an_act_deaf") >= .8, f"speaking is an act: shared {f(ag[a][:3])}, {f(gain(a, 'speaking_is_an_act_deaf'))} of the usual gain")
+    a = "not_strict"
+    mark("3h", un[a][4:6].min() >= .6 and abs(gain(a) - 1) <= .1, f"not strict: thirst, hunger believed {f(un[a][4:6])}, {f(gain(a))} of the usual gain")
+    a = "eight_syllables"
+    mark("3i", ag[a][:2].min() >= .9 and ag[a][2] < .5, f"eight syllables: shared {f(ag[a][:3])}")
+    few = {b: (D[b + "_deaf"] - D[b] > 0).sum() for b in ("two", "three", "sixteen")}
+    mark("3j", min(ag[b][0] for b in few) >= .9 and min(few.values()) >= 27, f"two, three, sixteen bodies: water shared {f([ag[b][0] for b in few])}, better off in {list(few.values())} of {len(D['two'])}")
+    d, e = D["given"] - D["usual"], (D["given_never_misheard"] - D["never_misheard"]).mean()
+    mark("3k", (d > 0).sum() >= 24 and e <= .6 * d.mean(), f"a given language is worse than their own in {(d > 0).sum()} of {len(d)}, by {f(d.mean(), 3)}; where nothing is misheard by {f(e, 3)}")
+    print("   gains, of the usual:", {k: round(float(gain(k)), 2) for k in ("nobody_looks", "never_misheard", "eight_syllables", "own_voice_teaches")}, "usual gain", round(float(usual), 3))
+
+
+def cells(rows, keys):
+    """The mean over the villages of each setting."""
+    out = {}
+    for x in rows:
+        out.setdefault(tuple(x[k] for k in keys), []).append(x)
+    return [dict(zip(keys, k), villages=len(v), **{n: float(np.nanmean([np.nan if x[n] is None else x[n] for x in v])) for n in v[0] if n not in keys and not isinstance(v[0][n], (dict, list))}) for k, v in out.items()]
+
+
+def steps(c, sure, spread, name, tolerance):
+    """Where the law sees a word used it should be shared, where it sees it believed it should be believed, and elsewhere not."""
+    wrong = sum(x["agree"] < .8 for x, s in zip(c, sure) if s >= x["margin"] + .15) + sum(x["agree"] > .3 for x, s in zip(c, sure) if s <= x["margin"] - .1)
+    asked = sum(s >= x["margin"] + .15 or s <= x["margin"] - .1 for x, s in zip(c, sure))
+    mark(name + "c", wrong <= tolerance, f"shared or not as the law says in {asked - wrong} of {asked} settings")
+    wrong = sum(x["believed"] < .9 for x, v in zip(c, spread) if v <= .75 * x["alike"]) + sum(x["believed"] > .1 for x, v in zip(c, spread) if v >= 1.3 * x["alike"])
+    asked = sum(v <= .75 * x["alike"] or v >= 1.3 * x["alike"] for x, v in zip(c, spread))
+    mark(name + "d", wrong <= tolerance, f"believed or not as the law says in {asked - wrong} of {asked} settings")
+
+
+def W4():
+    c = cells(E.load("W4"), ("eye", "alike", "margin", "public"))
+    law = [L.thing(x["public"], x["usual"]) for x in c]
+    a = np.array([abs(x["sure"] - s) for x, (s, _) in zip(c, law)])
+    b = np.array([abs(x["sure"] - L.thing(x["company"], x["usual"])[0]) for x in c])
+    mark("4a", (a <= .1).sum() >= 20, f"how surely the word says it, against the law from the plan alone: within 0.10 in {(a <= .1).sum()} of {len(c)}, off by {f(np.nanmean(a), 3)} on average")
+    mark("4b", (b <= .05).sum() >= 20, f"against the law from the company it had: within 0.05 in {(b <= .05).sum()} of {len(c)}, off by {f(np.nanmean(b), 3)}")
+    steps(c, [s for s, _ in law], [v for _, v in law], "4", 1)
+    return c, law
+
+
+def W5():
+    c = cells(E.load("W5"), ("stands_out", "alike", "shared"))
+    for x in c:
+        x["margin"] = E.U["margin"]
+    law = [L.feeling(x["shared"], stands_out=x["stands_out"], urge=E.U["urge"], breath=E.U["breath"]) for x in c]
+    a = np.array([abs(x["sure"] - s) for x, (s, _) in zip(c, law)])
+    mark("5a", (a <= .06).sum() >= 20, f"how surely the word says the mood, against the law: within 0.06 in {(a <= .06).sum()} of {len(c)}, off by {f(np.nanmean(a), 3)} on average")
+    steps(c, [s for s, _ in law], [v for _, v in law], "5", 1)
+    return c, law
+
+
+def W6():
+    rows = [dict(eye=x["eye"], faint=x["faint"], teach=x["teach"], word=w, **x[w]) for x in E.load("W6") for w in E.WORDS]
+    c = cells(rows, ("eye", "faint", "teach", "word"))
+    m, k = E.U["margin"], E.U["alike"]
+    a, shared, believed = [], [0, 0], [0, 0]
+    for x in c:
+        x["law"] = float(L.sure(x["company"], x["usual"]))
+        x["news"] = (1 - x["company"]) / x["company"]
+        x["used"], x["trusted"] = L.news_for_a_lesson(x["usual"], margin=m, alike=k)
+        if x["sure"] == x["sure"]:
+            a.append(abs(x["sure"] - x["law"]))
+        if x["news"] <= .5 * x["used"] or x["news"] >= 1.5 * x["used"]:
+            shared[0] += (x["agree"] >= .8) if x["news"] <= .5 * x["used"] else (x["agree"] <= .2)
+            shared[1] += 1
+        if x["news"] <= .7 * x["trusted"] or x["news"] >= 1.5 * x["trusted"]:
+            believed[0] += (x["understood"] >= .5) if x["news"] <= .7 * x["trusted"] else (x["understood"] <= .1)
+            believed[1] += 1
+    a = np.array(a)
+    mark("6a", (a <= .06).mean() >= .8, f"how surely the word says it, against the law from the company it had: within 0.06 in {(a <= .06).sum()} of {len(a)}, off by {f(a.mean(), 3)}")
+    mark("6b", shared[1] - shared[0] <= 3, f"shared or not as the bearable news says in {shared[0]} of {shared[1]}")
+    mark("6c", believed[1] - believed[0] <= 3, f"believed or not as the bearable news says in {believed[0]} of {believed[1]}")
+    return c
+
+
+def W7():
+    rows = []
+    for x in E.load("W7"):
+        for w in E.WORDS:
+            rows.append(dict(bodies=x["bodies"], wake=x["wake"], life=x["life"], word=w, a=x["life"] / x["learning"][w], has=x[w + " has"], stays=x[w + " stays"]) if w + " has" in x else None)
+    c = cells([r for r in rows if r], ("bodies", "wake", "word", "life"))
+    for x in c:
+        x["law"] = L.has_word(x["a"], 1)
+    quiet, alive = [x for x in c if x["wake"] == -1], [x for x in c if x["wake"] == 1]
+    a = np.array([abs(x["has"] - x["law"]) for x in quiet])
+    mark("7a", (a <= .12).mean() >= .8, f"the word's part of the bodies, against the law from one number: within 0.12 in {(a <= .12).sum()} of {len(a)}, off by {f(a.mean(), 3)}")
+    ask = [x for x in quiet if x["a"] >= 6 or x["a"] <= 2.2]
+    good = sum(x["stays"] >= .9 if x["a"] >= 6 else x["stays"] <= .3 for x in ask)
+    mark("7b", len(ask) - good <= 2, f"the word stays or is lost over generations as the law says in {good} of {len(ask)}")
+    a = np.array([abs(x["has"] - x["law"]) for x in alive])
+    mark("7c", (a <= .15).mean() >= .75, f"the same where words reach the hands: within 0.15 in {(a <= .15).sum()} of {len(a)}, off by {f(a.mean(), 3)}")
+    return c
+
+
+def W8():
+    r = E.load("W8")
+    les, near = {k: col(v, "lessons").mean(0) for k, v in r.items()}, {k: col(v, "near").mean() for k, v in r.items()}
+    mark("8a", les["1"][0] >= 3 * les["-1"][0], f"lessons about water in 1000 moments: {f(les['1'][0], 1)} where words reach the hands, {f(les['-1'][0], 1)} where not")
+    mark("8b", les["1"][2] >= 2 * les["-1"][2], f"about flowers: {f(les['1'][2], 1)} and {f(les['-1'][2], 1)}")
+    mark("8c", near["1"] >= 1.5 * near["-1"], f"another body in sight: {f(near['1'], 3)} and {f(near['-1'], 3)} of the time")
+
+
+def W9():
+    r = E.load("W9")
+    w = {k: col(v, "ways").sum(0) for k, v in r.items()}
+    first = {k: a[0, 0] / a[0, 1] for k, a in w.items()}
+    sight = {k: a[0, 2] / a[0, 3] for k, a in w.items()}
+    mark("9a", first["wakes"] >= .8 and abs(first["wakes"] - sight["wakes"]) <= .1, f"the first five times that it is told of what it needs, it goes in {f(first['wakes'])} of its choices (in sight: {f(sight['wakes'])})")
+    mark("9b", first["number"] >= .8, f"told as a bare number: {f(first['number'])}")
+    return w
+
+
+def W10():
+    r = E.load("W10")
+    a, b = (np.array([[np.nan if v is None else v for v in x["early"]] for x in r[k]]) for k in ("ears", "deaf"))
+    x, y = np.nanmean(a[:, 1:4], 1), np.nanmean(b[:, 1:4], 1)
+    mark("10a", (x < y).sum() >= 18, f"discomfort from its 2,500th to its 20,000th moment: {f(x.mean(), 3)} among bodies that speak, {f(y.mean(), 3)} among deaf ones; less in {(x < y).sum()} of {len(x)}")
+    t = np.concatenate([v["water"][0] for v in r["time"]])
+    mark("10b", t.mean() <= 3000, f"a newcomer has the word for water after {f(t.mean(), 0)} moments (median {f(np.median(t), 0)}, {len(t)} newcomers)")
+    return a, b, t
+
+
+def W11():
+    r = E.load("W11")
+    w, a = {int(k): col(v, "within").mean(0) for k, v in r.items()}, {int(k): col(v, "across").mean(0) for k, v in r.items()}
+    mark("11a", w[0].min() >= .95 and a[0].max() <= .1, f"no ferry: the same word on the same bank {f(w[0])}, on the other {f(a[0])}")
+    mark("11b", min(a[25_000].min(), a[10_000].min()) >= .9, f"a ferry every 25,000 moments: across {f(a[25_000])}; every 10,000: {f(a[10_000])}")
+    s = [a[k].mean() for k in (0, 200_000, 100_000, 50_000, 25_000)]
+    mark("11c", all(np.diff(s) > -.02) and .1 < s[2] < .95, f"across, the more often it goes: {f(s)}")
+
+
+def W12():
+    r = E.load("W12")
+    g = {}
+    for x in r:
+        g.setdefault((x["ear"], x["shared"]), []).append(x)
+    m = {k: np.mean([x["high"] for x in v]) for k, v in g.items()}
+    mark("12a", max(m["word", 0.], m["word", .5]) <= .05, f"a strong mood is read by the village's word in {f(m['word', 0.])} and {f(m['word', .5])} of its moments when moods share 0 and one half of their movement")
+    mark("12b", min(m["word", .9], m["word", 1.]) >= .4, f"in {f(m['word', .8])}, {f(m['word', .9])} and {f(m['word', 1.])} when they share 0.8, 0.9 and all of it")
+    hi = [x for x in r if x["ear"] == "word" and x["shared"] >= .8]
+    d = np.array([abs(x["high"] - x["law"]) for x in hi])
+    mark("12c", (d <= .15).mean() >= .8, f"within 0.15 of the law of the echo in {(d <= .15).sum()} of {len(d)}, off by {f(d.mean(), 3)}")
+    mark("12d", m["elsewhere", 1.] <= .02, f"by another village's word: {f(m['elsewhere', 1.], 3)}")
+
+
+def W13():
+    r = E.load("W13")
+    g = {}
+    for x in r:
+        g.setdefault((x["number"], x["times"]), {0: [], 1: []})[x["deaf"]].append(x)
+    share = {k: np.mean([np.array(x["agree"], float)[:2].min() for x in v[0]]) for k, v in g.items()}
+    gain = {k: np.mean([x["discomfort"] for x in v[1]]) - np.mean([x["discomfort"] for x in v[0]]) for k, v in g.items()}
+    mark("13a", sum(v >= .9 for v in share.values()) >= 32, f"words for water and fruit shared after {sum(v >= .9 for v in share.values())} of {len(share)} changes; not: " + ", ".join(f"{k[0]} x{k[1]} ({v:.2f})" for k, v in share.items() if v < .9))
+    mark("13b", sum(v > 0 for v in gain.values()) >= 32, f"life easier with words after {sum(v > 0 for v in gain.values())} of {len(gain)}; not: " + ", ".join(f"{k[0]} x{k[1]} ({v:.3f})" for k, v in gain.items() if v <= 0))
+    return share, gain
+
+
+ALL = (W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13)
+if __name__ == "__main__":
+    for w in ALL:
+        try:
+            w()
+        except FileNotFoundError:
+            print(w.__name__, "has not been run")
+    for name, ok, text in MARKS:
+        print(f"{name:4s} {'met   ' if ok else 'MISSED'} {text}")
+    print(sum(ok for _, ok, _ in MARKS), "of", len(MARKS), "marks met")

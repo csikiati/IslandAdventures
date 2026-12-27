@@ -1,0 +1,131 @@
+# What we expect of the village, written down before its runs
+
+27 December 2026. The village was built and tried out first (seeds up to 1000: "the trial runs"). Everything below is asked of villages that nobody has seen (seeds 1001 and up), and this file is public before the first of them has lived. `judge.py` holds the results against each mark, and we keep every miss.
+
+Two kinds of marks stand here, and they are worth different things.
+
+- **Repeated** (R): we have seen it in trial runs, and say that it will come again. Such a mark can only show that we did not fool ourselves with a few villages.
+- **From a law** (L): worked out beforehand from the reader's own rules, or from one number measured elsewhere, for villages with settings that we have never tried. Such a mark can show the law wrong.
+
+## The question
+
+Nobody in the village is paid for talking, nobody tries to tell anybody anything, and no word means anything beforehand. Do words come about? For what, and for what not? What are they worth, and to whom? And can we say beforehand, with numbers, where words end?
+
+## The laws
+
+A word means what went with it. Of all the moments in which a hearer hears a word and writes down what goes with it, let the hearer have the thing itself in the part *q* of them. We call *q* the **company** of the word. Let *p* be how often it has the thing anyway. Then the word says the thing with the strength (q − p) / (1 − p), and
+
+    it is used       from   q = p + m (1 − p)                            m: the least that a word must say (0.2)
+    it is believed   from   q = 1/2 + sqrt( 1/4 − c p (1 − p) )          c: how alike the things that went with it must be (0.35)
+
+Three things keep the company under 1, and each gives a law.
+
+1. **The common world.** A thing that only the part *P* of the village can see has the company *P*.
+2. **Lessons and news.** Where the hearer has the thing too, a hearing is a lesson. Where only the caller has it, it is news. If nobody looks to where the voice comes from, both are written down, and the company is the part of the lessons. So a word that is believed can carry hardly any news: with *p* = 0.2 one piece for 16 lessons.
+3. **The shared feeling.** A feeling without any outer sign, of which two bodies have the part *r* in common (its correlation), and which is voiced when it stands out by more than *b* spreads: at those moments it has the mean *M* and the variance *v* (counted from *b* and the voice's own habits), and in the hearer the mean *rM* and the variance 1 − r²(1 − v). So a mood of the village's make is used from r = 3m/M and believed from r = sqrt((1 − c)/(1 − v)).
+
+A fourth law is about the word and its speakers.
+
+4. **A word and its speakers.** If a newcomer takes *t* moments on average to get a word from bodies that all have it, and each body stays *T* moments, then the part *x* of the bodies that has the word solves x = 1 − (1 − exp(−ax))/(ax), with a = T/t. For *a* under 2 only x = 0 does: the word dies out.
+
+The laws are in `laws.py`. A simpler form of the fourth (1 − 1/R, from lessons counted instead of the time timed) failed in the trial runs, 0.90 expected and 0.41 found, and was given up before these runs.
+
+## The marks
+
+**W1. Words come about** (60 villages of 8 bodies, 400,000 moments; R)
+
+- 1a. In the last quarter at least 95% of all pairs of bodies have the same word for water, for fruit, and for the flower that nobody needs.
+- 1b. For thirst and for hunger at least 90%.
+- 1c. For the secret thing, which each place shows to one body only, and for the mood that nobody shares, at most 5%.
+- 1d. When a voice names water, fruit or a flower that the hearer does not see, the hearer takes it for the right thing in at least 75% (about a fifth of the voices from far away are misheard).
+- 1e. The words for thirst and hunger are used by all and believed by nobody: at most 2%.
+- 1f. The useless flower is understood as often as water, within 5 points.
+- 1g. All eight have the same word after at most 15,000 moments for water and for fruit, 20,000 for the flower (medians), and there is no village without.
+
+**W2. What the words are worth** (the same 60 villages with ears, deaf, with every syllable swapped by chance, and with a language that we gave them; R)
+
+- 2a. With ears the discomfort is at least 40% lower than among the deaf, and lower in at least 58 of 60 villages.
+- 2b. With swapped syllables it is the same as among the deaf, within 0.01.
+- 2c. Their own language brings at least 90% of what the given one brings.
+- 2d. Told of water that it does not see, a thirsty body sets out for it in at least 75% of its choices, a hungry one and one that needs nothing in at most 30%. The same the other way round for fruit.
+- 2e. Told of a flower, at most 30%, whatever it needs.
+- 2f. The time in which no need presses is longer by at least 12 points.
+
+**W3. What it takes** (one thing changed at a time, 30 villages each; R)
+
+- 3a. Nobody looks to where the voice comes from, and every hearing weighs the same: no common words (at most 10%), and no use (within 0.03 of the deaf).
+- 3b. Nobody looks, but near voices teach more than far ones: words for water and fruit (at least 90%) and at least 80% of the usual gain.
+- 3c. The word reaches the hands as a bare number instead of waking the sight: at least 90% of the usual gain.
+- 3d. Relief credited at random: words understood as usual (at least 70%), and under a quarter of the usual gain.
+- 3e. A body's own voice teaches it as much as that of others: words for water as usual (90%), and no common words for thirst and hunger (at most 50% of the pairs).
+- 3f. What was only told is passed on as if it were seen: words shared (90%) and hardly understood (at most 40%), at most half of the usual gain.
+- 3g. Speaking is an act like others, chosen by the hands: words for water and fruit (90%), at least 80% of the usual gain, although relief has nothing to say for it.
+- 3h. Every word is believed, however unlike the things that went with it: thirst and hunger are understood too (at least 60%), and it is worth nothing (within a tenth of the usual gain).
+- 3i. Eight syllables in place of 32: words for water and fruit (90%) and not for the flower (under 50%).
+- 3j. Two, three and sixteen bodies: a word for water (90%), and an easier life in at least 27 of 30 villages.
+- 3k. The language that we gave them serves them worse than their own, in at least 24 of 30 villages, and where nothing is misheard the difference shrinks to 60% of it or less. (In theirs most syllables mean nothing. So a misheard word is mostly no word, and in ours it is always a wrong one.)
+
+**W4. The common world** (24 settings never tried: three kinds of village, eight parts of the village that can see the thing, 8 villages each; L)
+
+- 4a. How surely the word says the thing: within 0.10 of the law, worked out from the plan alone, in at least 20 of 24.
+- 4b. Within 0.05 of the law worked out from the company that the word really had, in at least 20 of 24. (The two differ, because those who can see a thing meet at it.)
+- 4c. The word is shared by at least 80% of the pairs wherever the law puts it 0.15 above what is needed for use, and by at most 30% wherever it puts it 0.10 below. One exception allowed.
+- 4d. At least 90% have a word that they can believe wherever the law puts its spread at three quarters of the limit or less, at most 10% wherever it puts it 1.3 times above. One exception allowed.
+
+**W5. The shared feeling** (24 settings never tried: three kinds of voice and strictness, eight degrees of sharing, 8 villages each; L)
+
+- 5a. How surely the word says the mood: within 0.06 of the law in at least 20 of 24.
+- 5c, 5d. As 4c and 4d.
+
+**W6. Lessons and news** (nobody looks; 16 settings never tried, 8 villages each, three words; L)
+
+- 6a. How surely the word says the thing: within 0.06 of the law, worked out from its company, in at least 80% of the cases.
+- 6b. Shared by at least 80% where it carries at most half of the news that the law allows for use, by at most 20% where it carries 1.5 times as much or more. Three exceptions allowed.
+- 6c. Believed (at least half of the time) where it carries at most 0.7 of the news that the law allows for belief, and not (at most 10%) where it carries 1.5 times as much or more. Three exceptions allowed.
+
+**W7. A word and its speakers** (two kinds of village, one of them never tried, seven speeds of coming and going, 8 villages each, three words. The time a newcomer takes is measured in calm villages, everything else follows; L)
+
+- 7a. Where words do not reach the hands: the part of the bodies that has the word is within 0.12 of the law in at least 80% of the cases.
+- 7b. The village's word stays the same one from one report to the next (at least 90%) wherever a life is at least 6 times as long as a newcomer takes, and does not (at most 30%) where it is at most 2.2 times as long. Two exceptions allowed.
+- 7c. Where words reach the hands: within 0.15 in at least three quarters of the cases.
+
+**W8. Words bring together those who teach them** (30 villages in which words reach the hands, and the same 30 in which they do not; R)
+
+- 8a. At least three times as many lessons about water.
+- 8b. At least twice as many about flowers.
+- 8c. Another body is in sight at least one and a half times as often.
+
+**W9. The first time** (30 villages that were deaf for 200,000 moments, so that their hands are skilled and have never been told anything; R)
+
+- 9a. In the first five choices in which a body needs what it is told of and does not see it, it sets out in at least 80%, and within 10 points of how often it does so for a place in sight.
+- 9b. Also where the word is a bare number that the hands have never met: at least 80%. (We had expected the opposite, and were wrong in the trial runs.)
+
+**W10. Those who come** (20 villages that speak and the same 20 deaf; newcomers whose hands know nothing; R)
+
+- 10a. From its 2,500th to its 20,000th moment a newcomer has less discomfort among bodies that speak, in at least 18 of 20.
+- 10b. It has the word for water after at most 3,000 moments on average. The first village took about 8,500 to find it.
+
+**W11. A river** (12 villages for each ferry; R)
+
+- 11a. Without a ferry: the same words on the same bank (95%), other words on the other (at most 10% the same).
+- 11b. With a ferry that changes two bodies every 25,000 or every 10,000 moments, one language (90% across).
+- 11c. In between, the oftener the ferry the more they share.
+
+**W12. The first reader listens** (Olvasó as it was built, not the village's simpler one; its only sense is how lately somebody else said the village's word for a mood; 8 villages for each degree of sharing; L)
+
+- 12a. It reads its own strong mood in at most 5% of its moments where moods share nothing or half of their movement.
+- 12b. In at least 40% where they share nine tenths or all of it.
+- 12c. Within 0.15 of the law of the echo (paper 3), worked out from the record, in at least 80% of the villages with 0.8 or more.
+- 12d. By the word of another village: at most 2%.
+
+**W13. The numbers that we chose** (18 numbers of the village, each halved and doubled, 6 villages each with ears and without; never tried)
+
+- 13a. Words for water and fruit are shared (90%) after at least 32 of the 36 changes.
+- 13b. Life is easier with words after at least 32 of the 36.
+
+## What would show us wrong
+
+- Words that come about where the law says that they cannot: for a thing with less company than is needed for use, or for a feeling that is not shared.
+- A word that is believed although it carries more news than lessons, with nobody looking.
+- A word that goes on through many generations whose lives are shorter than twice the time it takes to learn it.
+- A gain from words in a village whose syllables were swapped by chance.

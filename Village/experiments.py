@@ -56,7 +56,7 @@ TAKEN = dict(
     hearsay=dict(hearsay=1),
     speaking_is_an_act=dict(chosen=1), speaking_is_an_act_deaf=dict(chosen=1, deaf=1),
     not_strict=dict(alike=99.),
-    never_misheard=dict(mishear=0),
+    given=dict(voice=3), never_misheard=dict(mishear=0), given_never_misheard=dict(voice=3, mishear=0),
     eight_syllables=dict(syllables=8),
     two=dict(bodies=2), two_deaf=dict(bodies=2, deaf=1), three=dict(bodies=3), three_deaf=dict(bodies=3, deaf=1), sixteen=dict(bodies=16), sixteen_deaf=dict(bodies=16, deaf=1))
 
@@ -176,7 +176,7 @@ def W13():
         for f in (.5, 2):
             w = [x * f for x in v] if isinstance(v, list) else type(v)(v * f)
             for deaf in (0, 1):
-                for x in V.run(U, range(2101, 2107), keep=A.summary, deaf=deaf, **{name: w}):
+                for x in V.run({**U, "deaf": deaf, name: w}, range(2101, 2107), keep=A.summary):
                     rows.append(dict(number=name, times=f, deaf=deaf, agree=x["agree"][-5:].mean(0), understood=x["understood"], discomfort=x["discomfort"]))
     save("W13", rows)
 

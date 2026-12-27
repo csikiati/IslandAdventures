@@ -70,7 +70,7 @@ def handed_on(x):
     """A word in a village whose bodies come and go: what part of them has it, how often it is still the same one a period later, and how many lessons in it a body gets in a moment."""
     d, h = x.params, second_half(x)
     out = {}
-    for name, c in (("water", V.WATER), ("flower", V.FLOWER)):
+    for name, c in (("water", V.WATER), ("fruit", V.FRUIT), ("flower", V.FLOWER)):
         w = common(x, c)
         out[f"{name} has"] = w[h, 1].mean()
         out[f"{name} stays"] = ((w[h][1:, 0] == w[h][:-1, 0]) & (w[h][1:, 0] >= 0)).mean()
