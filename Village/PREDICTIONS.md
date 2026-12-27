@@ -138,6 +138,14 @@ Two of the marks of W3 were missed in a way that says something. The given langu
 - 15b. Where nothing is misheard, the given language is worse than their own by at least 0.01, and as good, within 0.01, once it has no word for the grey things.
 - 15c. With words for water and fruit alone, theirs and ours are worth the same, within 0.01.
 
+**W16. The rare word** (added after W5 had been seen, and before these runs; L)
+
+All three marks of W5 were missed. The law had been worked out, and tried out, for ears that never mishear, and W5 was run with the usual ones. We had thought that it would make no difference. But a mood is voiced seldom. Other words are voiced often, and those that are misheard fall on all syllables alike, the word for the mood among them. The rarer a word, the larger the part of what is written under it that belongs elsewhere. This part *n* can be counted from the voices, without looking at any dictionary, and the law has a place for it. So, in the 24 settings of W5, in new villages:
+
+- 16a. With nothing misheard the word says the mood within 0.06 of the law in at least 21 of 24.
+- 16b. With mishearing as usual, and *n* counted in, also in at least 21 of 24.
+- 16c, 16d. It is believed or not as the law says, by the rule of 4d, in each of the two. One exception allowed.
+
 ## What would show us wrong
 
 - Words that come about where the law says that they cannot: for a thing with less company than is needed for use, or for a feeling that is not shared.

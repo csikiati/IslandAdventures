@@ -182,6 +182,17 @@ def W14():
     save("W14", rows)
 
 
+def W16():
+    """The settings of W5 again, in new villages: once with nothing misheard, and once as usual, with the misheard words counted."""
+    rows = []
+    for mishear in (0, 1):
+        for s in FEELING:
+            for q in SHARED:
+                for w in V.run(U, range(2401, 2409), keep=A.mood_word, mood_shared=q, mishear=mishear, **s):
+                    rows.append(dict(s, shared=q, mishear=mishear, **w))
+    save("W16", rows)
+
+
 FLOWERS, GREY = 1 << V.FLOWER, 1 << V.SECRET
 
 
@@ -209,7 +220,7 @@ def W13():
 
 
 if __name__ == "__main__":
-    every = dict(W1=W1_W2, W3=W3, W4=W4, W5=W5, W6=W6, W7=W7, W8=W8, W9=W9, W10=W10, W11=W11, W12=W12, W13=W13, W14=W14, W15=W15)
+    every = dict(W1=W1_W2, W3=W3, W4=W4, W5=W5, W6=W6, W7=W7, W8=W8, W9=W9, W10=W10, W11=W11, W12=W12, W13=W13, W14=W14, W15=W15, W16=W16)
     for name in sys.argv[1:] or every:
         t = time.time()
         every[name]()

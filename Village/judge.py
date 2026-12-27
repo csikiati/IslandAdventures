@@ -257,7 +257,21 @@ def W15():
     mark("15c", abs(a - b) <= .01, f"with words for water and fruit alone: their own {f(a, 3)}, the given one {f(b, 3)}")
 
 
-ALL = (W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15)
+def W16():
+    c = cells(E.load("W16"), ("mishear", "stands_out", "alike", "shared"))
+    out = {}
+    for m, name in ((0, "16a"), (1, "16b")):
+        g = [x for x in c if x["mishear"] == m]
+        law = [L.feeling(x["shared"], noise=x["noise"], stands_out=x["stands_out"], urge=E.U["urge"], breath=E.U["breath"]) for x in g]
+        a = np.array([abs(x["sure"] - s) for x, (s, _) in zip(g, law)])
+        mark(name, (a <= .06).sum() >= 21, f"{'misheard words counted in' if m else 'nothing misheard'}: within 0.06 of the law in {(a <= .06).sum()} of {len(g)}, off by {f(np.nanmean(a), 3)} on average")
+        right = [(x["believed"] >= .9) if v <= .75 * x["alike"] else (x["believed"] <= .1) for x, (_, v) in zip(g, law) if v <= .75 * x["alike"] or v >= 1.3 * x["alike"]]
+        mark(name.replace("a", "c").replace("b", "d"), len(right) - sum(right) <= 1, f"{'misheard words counted in' if m else 'nothing misheard'}: believed or not as the law says in {sum(right)} of {len(right)}")
+        out[m] = (g, law)
+    return out
+
+
+ALL = (W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15, W16)
 if __name__ == "__main__":
     for w in ALL:
         try:

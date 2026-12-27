@@ -72,6 +72,7 @@ typedef struct {                                  /* one body, one period: sums 
     double moments, need[VK], pressing[VK], free_, discomfort, near_other, in_sight[VK];
     double takes[VK], seen_go[VK], told_go[VK], told_found[VK], told_vain[VK], chosen;
     double voiced[VC], babbled[VC], heard, heard_seen, evoked;
+    double misheard;                              /* hearings that were written down under another syllable than was said */
     double lessons[VC], written[VC], company[VC]; /* hearings that were written down, by what the caller named: how many, with how much weight, and how much of what was named the hearer had itself */
 } Stats;
 

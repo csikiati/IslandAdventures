@@ -52,7 +52,11 @@ def secret_word(x):
 
 
 def mood_word(x):
-    return word(x, 2 * x.params["kinds"])
+    """The word for the mood, and how much of what is written under it was said of something else: other words that were misheard as this one fall on every syllable alike."""
+    c, h, s = 2 * x.params["kinds"], second_half(x), x.stats
+    own, all_, wrong = s["lessons"][:, h, c].sum(), s["lessons"][:, h].sum(), s["misheard"][:, h].sum()
+    stray, right = wrong * (1 - own / all_) / (x.params["syllables"] - 1), own * (1 - wrong / all_)
+    return dict(word(x, c), noise=stray / (stray + right), misheard=wrong / all_)
 
 
 def common(x, c):
