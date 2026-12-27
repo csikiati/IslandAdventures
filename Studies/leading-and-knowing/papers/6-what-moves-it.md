@@ -92,7 +92,7 @@ A small robot cleans a room. It is a plain neural network, taught in the most co
 
 # 4. When a need does not do its work
 
-The card says that a need does not lead. It does not say why, and from outside the reasons look alike: here is somebody thirsty, and there is the water. We know of nine reasons [4]. Three of them show in a record of the agent's own choices, one line for each choice: how strong the need was, how unpleasant everything was together, what it chose, and whether there was anything to go to.
+The card says that a need does not lead. It does not say why, and from outside the reasons look alike: here is somebody thirsty, and there is the water. We know of ten reasons [4]. Three of them show in a record of the agent's own choices, one line for each choice: how strong the need was, how unpleasant everything was together, what it chose, and whether there was anything to go to.
 
 1. **Is it too faint?** How much does the act that ends the need ease, against what changes from one act to the next anyway? If that is less than the usual spread, other things ease more, and they will get the acts. (Over eighteen kinds of need, faint and loud, early and late, this one number went along with how much good relief did for the need, with a rank correlation of 0.89 [3].)
 2. **Does it shout late?** How much does the act ease when the need is at half of its strength? If that is less than a sixth of what it eases at full strength, the agent will learn to wait.
@@ -138,6 +138,7 @@ The audit tells what is wrong with a need when it is there. It is better to buil
 | | measure each easing against this body's usual ones | Then a small need teaches as well as a loud one. In a fixed unit it did not: relief's word for the way was five times as strong at 1 as at 0.4 [3] |
 | | be cheated once, as a test | The same reliefs at random moments must lead nowhere |
 | **The sign** | share at least three quarters of the need's movement | Below that the ceiling comes down fast [1] |
+| | be in view of the hands as well as of the reader | Where the need itself came through blurred, an honest sign in view made up for all of it. Without one its bearers were as thirsty as if relief had taught them nothing [1] |
 | **The reader** | doubt, but not for ever | A thousand meetings were as safe as three thousand and three times as quick [1] |
 | **The third door** | give what is known to the choice | As one more number it led nearly as far as the feeling itself (8 points against 9), after relief had taught with it. As a word that wakes the feeling it led at once [4, 6] |
 | **The guards** | refuse what does harm, whatever the need says | Our earlier paper [5] |

@@ -138,7 +138,7 @@ We do not say that creatures should be made sociable. We say that somebody has d
 
 # Code and data
 
-Everything is in github.com/csikiati/IslandAdventures, in `Studies/leading-and-knowing` (the meadow, M5; `needs/strangers.py`, S1; predictions and results). The line itself stands in `Clients/elemer/elemer/elemer_grid.py`.
+Everything is in github.com/csikiati/IslandAdventures, in `Studies/leading-and-knowing` (`big_world.py` for section 3; the meadow, M5; `needs/strangers.py`, S1; predictions and results). The line itself stands in `Clients/elemer/elemer/elemer_grid.py`.
 
 The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 

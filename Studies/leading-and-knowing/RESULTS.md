@@ -272,7 +272,7 @@ Found, not set before: with gamma = 0 the act alone is credited, neither the ste
 1. Read at least 75%, 20 to 75%, at most 5%: **met**; relief makes at most 10 points of difference at 1 and at 0: **met** (-2.0, 0.0). 2. Thirst leads more with relief whatever the mouth tells: **met** (40 worlds of 40, three
 times); without relief the mouth changes the lead by less than 3 points: **met** (0.6). 3. All four kinds of life exist: **met**. 4. Without relief a true mouth gives thirst more lead over drinking than a false one: **met**
 (+2.3 [0.9, 3.6], counted with what goes with it in the mouth). The slow state linked to nothing is read in 0.1 to 0.2% of its moments in all.
-Found, not set before: with a mouth that tells six tenths, thirst is known *less* often where relief leads (-12.0 points [-15.4, -8.7]). Relief makes strong thirst rarer and thirst move less; thirst and mouth share 64%
+Found, not set before: with a mouth that tells six tenths, thirst is known *less* often where relief leads (-12.0 points [-15.4, -8.7]). Going to the water gives way to hunger by 6.2 points [5.6, 6.6] with a true mouth and by 6.5 [6.0, 6.9] with a false one (relief). Relief makes strong thirst rarer and thirst move less; thirst and mouth share 64%
 of their movement there against 66%, on the steep part of the law of the echo. And bodies that know and are not led are thirsty for as long as those that neither know nor are led (0.274, 0.276).
 
 ## B1. The empty hand in Clawfield itself (twelve bodies, 32,400 moments each, each against itself as the ninth kind) - 3 missed

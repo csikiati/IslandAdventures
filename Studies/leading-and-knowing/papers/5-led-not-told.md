@@ -112,7 +112,7 @@ This has been done with rats. In one half of the animals sugar came only on days
 
 Then we gave it to our own creatures, who had no word for thirst, and they passed (section 4). The reason is plain once one has seen it. Relief looks at what was there when the act was chosen, thirst included, and at whether something eased. It does not ask *what* eased. So a need can come to stand for anything that pays, as long as it pays. That is still the first door.
 
-It is worse than one wrong test. Every test in which the act that is watched has ever been followed by an easing, or by sugar, can be passed through the first door. That holds for the whole list in section 3, and for any report that an animal has been trained to give.
+It is worse than one wrong test. Every test in which the act that is watched has ever been followed by an easing, or by sugar, can be passed through the first door. That holds for the whole list in section 3, and for any report that an animal has been trained to give. (Forty small networks that had learned to report rightly on themselves got nothing from their own words when these came from outside [7].)
 
 ## The silent lesson
 
@@ -201,7 +201,7 @@ What we learned from this went into seven rules. They are meant for anybody who 
 1. **An end within reach.** No need without something that ends it, and that the one who has the need can get to by itself. And no reaching for what is not there. Where our bodies could reach for water that they did not see, thirst itself learned that reaching is no use, and kept to it when there was water before them. If a vain try cannot be spared, let it at least be seen plainly that nothing was there. That did nearly as much [3].
 2. **No more than leads, and no less.** In our bodies a thirst of at most 0.3, on a scale from 0 to 1, taught nearly all that a thirst of 1 did, and spared them the quarter of their lives that the loud one filled with pressing need. (They measure each easing against the ones they are used to. Without that a louder need goes on teaching more, so this yardstick should be built in.) But a thirst of at most 0.1 was neglected: bodies that learned from relief drank a sixth less than those that did not [3]. There is a right size, and it can be found by trying.
 3. **Early and softly, not late and loudly.** A need that grew evenly from the start left our bodies thirsty for less time than one that kept quiet and then shouted (20% of the time against 30%). With the shouting kind, bodies that learned from relief were even worse off than bodies that learned nothing from it. And an early need of at most 0.2 did as much for its bearer as a late one of up to 1, with less than a quarter of the thirst [3].
-4. **A sign for every need.** Then the one who has it may come to know it, and those who made it can see it.
+4. **A sign for every need.** Then the one who has it may come to know it, and those who made it can see it. And where the need itself comes through blurred, an honest sign in view does its work [8].
 5. **Look at whom else it touches.** One number of ours, meant as a startle, made bodies avoid each other for life [4].
 6. **Count the worst hours, not the average.** The averages had looked well in the worst weeks.
 7. **Mend or stop.** Say beforehand what a life must be like to go on, look, and act on what you see.
@@ -254,5 +254,7 @@ Coverage: the papers by others that are not marked came to the assistant as thei
 4. Csiki, A. (2026). Made solitary by one line: what we wire into a feeling comes out as a society. Preprint (this series, 4).
 5. Csiki, A. (2026). What moves it? An audit for needs. Preprint (this series, 6).
 6. Csiki, A. (2026). Push, lead, be known: three things a feeling can do. Preprint (this series, 1).
+7. Csiki, A. (2026). What does a thirst say? Order, news and unrest. Preprint (this series, 8).
+8. Csiki, A. (2026). The mouth that tells: how true must a sign be before a feeling can be read? Preprint (this series, 3).
 
 Papers by others are linked where they are used.

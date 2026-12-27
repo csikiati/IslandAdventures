@@ -77,15 +77,15 @@ With these repairs six new bodies lived twelve sessions, three with relief and t
 
 | Last six sessions, before → after | A given | C given | E given | B taken | D taken | F taken |
 |---|---|---|---|---|---|---|
-| Relief's say for going to water, by thirst | 0.07 → 0.85 | −0.04 → 0.62 | 0.02 → 0.72 | 1.02 → −0.12 | 0.70 → −0.06 | 0.58 → −0.02 |
-| Going to water, by thirst, points | 5 → 16 | 2 → 19 | 4 → 12 | 30 → 2 | 23 → 4 | 13 → 5 |
-| Time spent thirsty | 33 → 22% | 27 → 25% | 27 → 22% | 20 → 27% | 22 → 29% | 20 → 25% |
+| Relief's say for going to water, by thirst | 0.07 → 0.85 | −0.04 → 0.62 | 0.02 → 0.72 | 1.02 → −0.12 | 0.70 → −0.06 | 0.58 → −0.01 |
+| Going to water, by thirst, points | 5 → 16 | 2 → 19 | 4 → 12 | 30 → 1 | 23 → 4 | 13 → 5 |
+| Time spent thirsty | 33 → 22% | 27 → 25% | 27 → 22% | 19 → 27% | 22 → 29% | 20 → 25% |
 
 Each of the three had been set beforehand, and each came out in all six. By chance alone that happens once in 64 for one of them. Differences between bodies or places cannot explain it, because these are the same bodies in the same place.
 
 They also got to the water sooner. Awake and thirsty, the three with relief waited 39, 46 and 44 moments for their drink instead of 64, 50 and 58; the three without waited 53, 49 and 51 instead of 38, 41 and 40. (This we saw afterwards.)
 
-The two states linked to nothing moved going to water by less than 2.5 points, but one in one body, by 6. In the second twelve sessions no body was in pressing need at any time.
+The two states linked to nothing moved going to water by less than 2.5 points, with two exceptions, one in D before the exchange (5 points) and one in C after it (6). In the second twelve sessions no body was in pressing need at any time.
 
 Eating is different. Hunger led to eating just as far without relief as with it. Fruit is where the body stands or it is not. For an act that has its end in itself the answer is teacher enough. It is the way there that needs relief.
 
@@ -316,7 +316,7 @@ That a need leads does not mean that it is known. In all six bodies thirst was n
 
 # Code and data
 
-Everything is in github.com/csikiati/IslandAdventures: the big world, its creatures and the reports of the series in `Clients/elemer`; the meadow, the predictions (M1 to M4, M6 to M11, S4 and B1), the results and all numbers in `Studies/leading-and-knowing`.
+Everything is in github.com/csikiati/IslandAdventures: the big world, its creatures and the reports of the series in `Clients/elemer`; the meadow, the predictions (M1 to M4, M6 to M11, S4 and B1), the results and all numbers in `Studies/leading-and-knowing` (section 4: `big_world.py`).
 
 The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 
