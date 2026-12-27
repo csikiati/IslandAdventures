@@ -495,7 +495,7 @@ def W30():
 
 def W31():
     r = E.load("W31")
-    g = {k: {n: np.nanmean([x[n] for x in v], 0) for n in ("asks", "told", "says", "same")} for k, v in r.items()}
+    g = {k: {n: np.nanmean([np.array(x[n], float) for x in v], 0) for n in ("asks", "told", "says", "same")} for k, v in r.items()}
     a, D = g["faces_and_words"], {k: float(col(v, "discomfort").mean()) for k, v in r.items()}
     mark("31a", a["same"][2:].min() >= .5, f"both have the same word for thirst, for hunger: {f(a['same'][2:])}")
     mark("31b", a["asks"][0] <= 1.15 * g["deaf"]["asks"][0], f"in need, alone, and knowing of no place, it says so in {f(a['asks'][0], 3)} of the choices, a deaf one in {f(g['deaf']['asks'][0], 3)}")
@@ -513,7 +513,7 @@ def well(rows):
 def W32():
     r = E.load("W32")
     w, b = {k: well(v) for k, v in r.items()}, {k: float(col(v, "before").mean()) for k, v in r.items()}
-    p, g = {k: np.nanmean([x["at_place"] for x in v], 0) for k, v in r.items()}, {k: np.nanmean([x["goes"] for x in v], 0) for k, v in r.items()}
+    p, g = {k: np.nanmean([np.array(x["at_place"], float) for x in v], 0) for k, v in r.items()}, {k: np.nanmean([np.array(x["goes"], float) for x in v], 0) for k, v in r.items()}
     mark("32a", max(b["strangers"], b["deaf"]) <= .25, f"need before the wells are heavy: hearing {f(b['strangers'])}, deaf {f(b['deaf'])}")
     mark("32b", w["strangers"] >= .8 and w["deaf"] <= .1, f"live well afterwards: hearing {f(w['strangers'])}, deaf {f(w['deaf'])}")
     mark("32c", w["sharing"] >= .6, f"live well afterwards, of those who share: {f(w['sharing'])}")
@@ -526,7 +526,7 @@ def price_table(life):
     """{price: (chance of a word at each tenth of thirst, what the law makes of the lives without a price)}, and the choices behind them."""
     free = life["0.0"]
     n = np.sum([x["words"] for x in free], 0)
-    chance, thirst = n[:, 0] / n[:, 1], np.nansum([np.array(x["thirst"]) * np.array(x["words"])[:, 1] for x in free], 0) / n[:, 1]
+    chance, thirst = n[:, 0] / n[:, 1], np.nansum([np.array(x["thirst"], float) * np.array(x["words"])[:, 1] for x in free], 0) / n[:, 1]
     spread, out = float(col(free, "spread").mean()), {}
     for p, rows in life.items():
         m = np.sum([x["words"] for x in rows], 0)
@@ -561,7 +561,7 @@ def W33():
 
 def W34():
     r = E.load("W34")
-    w, say = {k: well(v) for k, v in r.items()}, {k: float(np.nanmean([x["at_place"][1][0] for x in v])) for k, v in r.items()}
+    w, say = {k: well(v) for k, v in r.items()}, {k: float(np.nanmean([np.array(x["at_place"], float)[1, 0] for x in v])) for k, v in r.items()}
     once, later = [f"{p} at once" for p in (.004, .015, .04)], [f"{p} later" for p in (.004, .015, .04)]
     mark("34a", w["none"] >= .8 and w[once[0]] >= .6 and w[once[1]] <= .6 and w[once[2]] <= .2, f"live well at the end, without a price {f(w['none'])}; at 0.004, 0.015, 0.04 at once {f([w[k] for k in once])}")
     mark("34b", min(w[k] for k in later) >= .9, f"the same water taken from the next drink: {f([w[k] for k in later])}")
