@@ -172,9 +172,9 @@ We say "seems". A yes in the silent lesson says something: that the creature has
 
 ## For bees
 
-We looked for the same question put to insects and did not find it, which may be our fault. The parts are all there. Bees learn that two smells belong together though nothing was ever paid for either ([Müller et al. 2000](https://doi.org/10.1242/jeb.203.8.1351)). The effect is small, but it is there: 44 of 301 bees answered to the smell that had gone along, and 25 to a new one. So bees can learn from company alone, about two things outside. Can they about one outside and one inside?
+We looked for the same question put to insects and did not find it, which may be our fault. The parts are all there. Bees learn that two smells belong together though nothing was ever paid for either ([Müller et al. 2000](https://doi.org/10.1242/jeb.203.8.1351)). The effect is small, but it is there: of 301 bees 44 answered only to the smell that had gone along, and 25 only to a new one. So bees can learn from company alone, about two things outside. Can they about one outside and one inside?
 
-One would hold bees in a harness, as is done every day. One smell comes only in their hungry hours, another only in their fed ones (which is which is drawn by lot for each bee), and neither ever near food. Some days later, when all are fed alike, one smell or the other is in the air, and one asks how weak a sugar solution they still put out their tongue for. If the hungry smell makes them take the weaker one, then for a bee something outside can stand for being hungry.
+One would hold bees in a harness, as is done every day. One smell comes only in their hungry hours, another only in their fed ones (which is which is drawn by lot for each bee), and neither ever near food. Some days later, when all are fed alike, one smell or the other is in the air, and one asks how weak a sugar solution they still put out their tongue for. If the hungry smell makes them take the weaker one, then for a bee something outside can stand for being hungry. Should the effect be no larger than the one with two smells, it would take about 450 bees to see it four times in five.
 
 It would not show that anything is lived. It would show which of the two doors is open, and today we only see one.
 

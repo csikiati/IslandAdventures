@@ -171,3 +171,9 @@ fill in what is covered (a tank or the sign), as many networks are taught today.
 their tests seen (this need: 0, 1, 1 points, covered). The world is now simpler: two tanks, a tap for each that is open three moments in ten, and four acts (fill A, fill B, work, nothing); the pay is
 relief, the fall in discomfort. It was chosen by looking only at how well the machines live (discomfort 0.10; a low tank A raises filling it by 99 points in six of six). "Steps towards A" is now
 "fills A, both taps open". The sign in the test tells of a tank that is filled at random times. The marks 1 to 4 stay as they are.
+
+### M7. Is the way worth learning where water is far? (40 worlds each; added 27 December, 03:50, after M2 was read; one world of six sessions had been run to see that nobody is in need for long)
+In M2 bodies that credit only their last act were led half as far to water and were thirsty for less time (0.229 against 0.252). Our reading: with water a few steps away nearly everywhere, a better
+drinker beats a better finder. If so, it should turn round where water is far. A quarter of the water (15 springs and 6 ponds instead of 60 and 25), bodies with relief:
+1. those that also credit the steps before are thirsty for less time than those that credit only the last act, by at least 0.01;
+2. credit to the last act only still gives 30 to 70% of the lead over going.

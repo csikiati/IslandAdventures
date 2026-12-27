@@ -153,6 +153,8 @@ The last is the most useful. We did not become better at predicting. We became b
 
 **For creatures in games and simulations.** The seven tests are cheap manners towards something about which we know little.
 
+**To find out what a machine knows of itself.** The audit says what a need does. It does not say whether anything stands for it. For that there is another question, the silent lesson of paper 5 [6]. A sign goes along with the need while the machine can do nothing, and later it comes back alone. Of 120 ordinary networks those passed that had been taught to guess what is covered from what stands beside it.
+
 **For programs that talk.** An assistant that is told how much time or money is left has an inner number too. One could put in "little" and "much" at moments of its own and see which of its choices change. We have not tried it. The recipe would be the same.
 
 This is not a proof of safety. It asks about the inner numbers one thought of, at moments of the kind the agent has lived. A thing that is dangerous only in a place where it has never been will pass.

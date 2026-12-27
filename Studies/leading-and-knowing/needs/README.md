@@ -29,4 +29,12 @@ not show; and in every agent the two dummies have to be asked too, because what 
     python3 needs/elemer_card.py                  # the card of two ELEMERs
     python3 needs/strangers.py 60                 # teaches and asks sixty robots (ten minutes)
 
+## Does it know what a sign stands for?
+
+The audit asks what a need *does*. `silent_lesson.py` asks whether something outside *stands for* it: a sign goes along with a need while nothing can be done, and comes back later, alone. Of 120 ordinary networks
+those passed that had learned something from what was there together (a critic in part, filling in what is covered clearly), and those that learned only from what their acts brought did not. Single networks stray by up to
+150 points by accident, so in one agent ask beside it for a second sign that told of somebody else. (Paper 5, section 6.)
+
+    python3 needs/silent_lesson.py 20             # twenty networks for each make and lesson (ten minutes)
+
 Written with the help of artificial intelligence (Claude, Anthropic); Attila Csiki is responsible for it.

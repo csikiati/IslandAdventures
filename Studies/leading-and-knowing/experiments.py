@@ -177,6 +177,13 @@ def M6():
                 two_arms(FORTY, f"M6_power{power}_cap{cap}", need_power=power, mouth_felt=cap)
 
 
+def M7():
+    """A quarter of the water: is it worth crediting the steps before?"""
+    for name, trace in (("trace", .8), ("last_act", 0.)):
+        if not have(f"M7_{name}"):
+            two_arms(FORTY, f"M7_{name}", trace=trace, water_springs=15, water_ponds=6)
+
+
 if __name__ == "__main__":
     import sys
     import time

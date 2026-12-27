@@ -53,7 +53,7 @@ For this work the reader was written again in C, to live a life in seconds. Over
 
 ## Told before, and judged after
 
-Every question below was written down with the numbers we expected, and published in the project's code, before its run. What we got wrong is in section 6.
+Every question below was written down with the numbers we expected, and published in the project's code, before its run. What we got wrong is in section 8.
 
 # 3. The law
 
@@ -161,9 +161,25 @@ Doubt is counted in meetings, not in days. So a rare feeling pays for it most. T
 
 # 6. Results: what knowing is good for
 
-@@F3_BODY@@
+Until here reading changed nothing that a body did. Its words went into speech and nowhere else. So we opened a way from the reader to the hands. What is read of thirst, the settled meaning of the word that fits, became one more number from which an act is chosen, and nought when nothing is read. Then we cut the direct way. In some bodies thirst itself no longer reached the hands. All they had was what they knew of it. (Forty small worlds of six bodies for each row; as always half of the bodies learn from relief and half get their relief at random [7].)
 
-# 7. What we got wrong
+| What reaches the hands | Strong thirst is read | Thirst leads to water it sees, points | Time thirsty |
+|---|---|---|---|
+| Thirst, felt | 87% | 9.2 (8.2 to 10.2) | 25.8% |
+| Only what is known of it; the mouth tells the truth | 86% | 8.1 (7.3 to 8.9) | 26.5% |
+| Only what is known of it; the mouth tells another's tale | 0% | 1.3 (1.0 to 1.6) | 28.5% |
+@@F3_NEITHER@@
+@@F3_BOTH@@
+
+A body that only knew its thirst went to the water nearly as well as one that felt it, and learned it as fast. Relief did the teaching in both. In bodies that got their relief at random neither the felt nor the known thirst led anywhere (0.1 points each). Knowing gave relief something to teach with. It did not teach.
+
+@@F3_BOTH_TEXT@@
+
+# 7. Results: when the feeling fades and the words remain
+
+@@F4_BODY@@
+
+# 8. What we got wrong
 
 - **The law came too early.** We had set that it would hold within 12 points in three quarters of the recorded cases after twelve sessions. It held in 65%. Only later, over 24 sessions, was it right everywhere. The law says what can be known, and we had judged it before doubt was done.
 - **There is no step.** The one-line law says: nothing below 0.65. The reader begins to climb at 0.3. We had tested words one at a time in our heads, and it listens to sixty.
@@ -172,7 +188,7 @@ Doubt is counted in meetings, not in days. So a rare feeling pays for it most. T
 - **A blurred feeling fades a little later than we had said.** At 0.55 it was still read 20% of the time; we had set less than 10%.
 @@WRONG_F@@
 
-# 8. What this may mean for people
+# 9. What this may mean for people
 
 We have shown nothing about people. But others have, and it fits.
 
@@ -187,13 +203,13 @@ Three pieces of advice follow from the law, for anyone who has to teach a person
 2. **Prefer the honest sign to the strong one.** What counts is how much of the feeling's movement the sign shares, not how loud it is.
 3. **Arrange meetings.** Knowing is counted in meetings with the state. A rare state needs occasions, close together, with the sign beside it.
 
-# 9. Shown, argued, guessed
+# 10. Shown, argued, guessed
 
 - **Shown** in this reader: the law for the ceiling, on made-up feelings and on thirst in six lives; that the wait follows doubt; that a blurred feeling is not read; that a lying sign is not believed; @@F3_SHOWN@@.
 - **Argued:** that the law holds for any reader that trusts a sign only when what came with it was alike. It is arithmetic, but other minds may read in other ways.
 - **A guess:** that people's readings of themselves follow anything of the kind. The trials above fit it. They were not made to test it.
 
-# 10. Limits
+# 11. Limits
 
 - Six lives, one world, one need made readable by one made-up mouth. The mouth is ours: in these replays it could not change how the body lived.
 - The law for the recorded lives was fitted to nothing, but it was judged at 24 sessions after it had missed its mark at 12. That order matters, and we say it.
