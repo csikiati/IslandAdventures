@@ -179,7 +179,7 @@ If that is so, one small change should help. A hand that goes towards something 
 | for what is not there, too | 4.4, −2.5 | −0.24 | 41%, 41% |
 | only for what is in sight | **18.2**, 0.8 | +0.04 | **29%**, 32% |
 
-Thirst now led four times as far. With half of the water these bodies were thirsty for hardly more of their time than the old ones with all of it (25%). @@M10_USUAL@@ No other change in this paper helped as much, and it gave the bodies nothing and taught them nothing. It only spared them reaching for what was not there.
+Thirst now led four times as far, and further than before in 40 worlds of 40. With half of the water these bodies were thirsty for hardly more of their time than the old ones with all of it (25%). In the usual world it helped as well (13.5 points instead of 9.7, thirsty for 20% of the time instead of 25%), for there, too, a third of the thirstiest moments pass out of sight of water. No other change in this paper helped as much, and it gave the bodies nothing and taught them nothing. It only spared them reaching for what was not there.
 
 This looks like what is called learned helplessness, and it is something else. There, nothing that one does changes what hurts; and those who discovered it now hold that the passivity is not learned at all, and that what is learned is control ([Maier and Seligman 2016](https://doi.org/10.1037/rev0000033) (not read in full)). Our bodies had control. They only had none in the hours in which they needed it.
 

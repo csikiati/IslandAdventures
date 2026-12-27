@@ -184,3 +184,18 @@ than a third: **missed** (38% less).
 So it is not the reach of the credit that keeps relief from teaching the way where water is far. Found, not set before: (a) **credit that reaches far back leaves a body worse off than relief at random**
 (thirsty 0.086 [0.067, 0.106] more of the time in the usual world). What is given to the steps before is taken from the drink. With M2 there are now three reaches in the usual world: the last act only, about
 four acts, about thirteen; time thirsty 0.229, 0.252, 0.401; lead over going 4.5, 9.7, 6.0. (b) Where water is rare the *other* teacher speaks against going (-0.24, and -0.31 with a quarter, against -0.06).
+
+## M10. What stands in the way where water is far? (40 worlds each) - 3 met, 1 missed
+| | lead over going: relief, random | the teacher of answers says for going: relief, random | relief's say | time thirsty: relief, random | pressing need |
+|---|---|---|---|---|---|
+| half of the water, hands as before (M8) | 4.4, -2.5 | -0.24, -0.22 | 0.40 | 0.408, 0.407 | 2% |
+| half of the water, only toward what is in sight | 18.2 [17.4, 19.0], 0.8 [0.3, 1.4] | 0.04, -0.09 | 0.82 | 0.286, 0.316 | under 1% |
+| usual world, hands as before (M2) | 9.7, -0.1 | -0.06, -0.11 | 0.51 | 0.252, 0.272 | under 1% |
+| usual world, only toward what is in sight | 13.5 [12.6, 14.4], 1.1 | 0.02, -0.06 | 0.67 | 0.195, 0.230 | under 1% |
+
+1. The teacher of answers no longer speaks against going: **met**. 2. At least 1.5 times the lead: **met** (4.1 times, in 40 worlds of 40); at random within 1.5 of zero: **met**. 3. Thirsty for less time by at
+least 0.03: **met** (-0.123 [-0.139, -0.107], in 39 of 40; at random -0.091). 4. In the usual world less than a third of a change: **missed** (39% more): there, too, a third of the thirstiest moments are out of sight of water.
+With half of the water these bodies are thirsty for hardly more of their time than the old ones with all of it.
+The premise, in eight other worlds (`diag_far_water.py`), water in sight at a body's least and most thirsty choices: 98, 67% (usual), 96, 44% (half), 94, 20% (a quarter); answer to going with water in sight and without:
+2.0-2.2 and 0.4-0.5.
+
