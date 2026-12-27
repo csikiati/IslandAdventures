@@ -232,7 +232,22 @@ def W13():
     return share, gain
 
 
-ALL = (W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13)
+def W14():
+    c = cells([dict(lot=x["lot"], life=x["life"], word=w, a=x["life"] / x["learning"][w], has=x[w + " has"], stays=x[w + " stays"]) for x in E.load("W14") for w in E.WORDS], ("lot", "word", "life"))
+    for x in c:
+        x["law"] = L.has_word_by_lot(x["a"], 1) if x["lot"] else L.has_word(x["a"], 1)
+    d = np.array([abs(x["has"] - x["law"]) for x in c])
+    mark("14a", (d <= .12).mean() >= .8, f"the word's part of the bodies, each against its own law: within 0.12 in {(d <= .12).sum()} of {len(d)}, off by {f(d.mean(), 3)}")
+    two = {}
+    for x in c:
+        two.setdefault((x["word"], x["life"]), {})[x["lot"]] = x
+    ask = [v for v in two.values() if v[1]["law"] - v[0]["law"] > .15]
+    good = sum(v[1]["has"] > v[0]["has"] for v in ask)
+    mark("14b", good >= .8 * len(ask), f"where the laws lie 0.15 apart, more of those have the word who leave by lot: in {good} of {len(ask)}")
+    return c
+
+
+ALL = (W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14)
 if __name__ == "__main__":
     for w in ALL:
         try:

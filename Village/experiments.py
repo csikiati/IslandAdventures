@@ -165,6 +165,23 @@ def W12():
     save("W12", A.pool(A.first_reader_hears, jobs))
 
 
+STAYS = (1.2, 1.7, 2.3, 3., 4.5, 8.)
+
+
+def W14():
+    """Who goes? Either the one that has been there longest, so that all stay equally long, or one drawn by lot, so that some stay long and many only a short while. The same average stay in both."""
+    calm = {**U, "wake": -1, "new_hands": 0, "periods": 8000, "newcomers": 5000}
+    slow = V.run(calm, range(2201, 2209), keep=A.getting_words)
+    learning = {c: float(np.concatenate([x[c][0] for x in slow]).mean()) for c in WORDS}
+    rows = []
+    for a in STAYS:
+        every = int(round(a * learning["water"] / U["bodies"]))
+        for lot in (0, 1):
+            for x in V.run({**calm, "periods": 20, "newcomers": every, "leaves": lot}, range(2211, 2223), keep=A.handed_on):
+                rows.append(dict(lot=lot, learning=learning, life=every * U["bodies"], **x))
+    save("W14", rows)
+
+
 ONE_AT_A_TIME = dict(place_life=[1200] * 4 + [0], rise=[400, 400, 0, 0, 0], field=48, eye=5., damp=8., faint=5e-4, urge=.15, stands_out=1.5, breath=12, doubt=5., margin=.2, alike=.35,
                      enough=8., memory=300., keep=60, eta=.1, temp=.5, stroll=4)
 
@@ -182,7 +199,7 @@ def W13():
 
 
 if __name__ == "__main__":
-    every = dict(W1=W1_W2, W3=W3, W4=W4, W5=W5, W6=W6, W7=W7, W8=W8, W9=W9, W10=W10, W11=W11, W12=W12, W13=W13)
+    every = dict(W1=W1_W2, W3=W3, W4=W4, W5=W5, W6=W6, W7=W7, W8=W8, W9=W9, W10=W10, W11=W11, W12=W12, W13=W13, W14=W14)
     for name in sys.argv[1:] or every:
         t = time.time()
         every[name]()

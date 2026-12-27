@@ -123,6 +123,13 @@ The laws are in `laws.py`. A simpler form of the fourth (1 − 1/R, from lessons
 - 13a. Words for water and fruit are shared (90%) after at least 32 of the 36 changes.
 - 13b. Life is easier with words after at least 32 of the 36.
 
+**W14. Who goes** (added later on the same day, before any run with bodies that leave by lot, trial runs included; L)
+
+The fourth law holds for stays of any length. A word lives on if the average time that those who are there have been there is longer than the time it takes to learn it. If all stay equally long, that average is half of a stay, and so *T* must be more than 2*t*. If one is drawn by lot to go, some stay long and many a short while, the average is a whole mean stay, and *T* need only be more than *t*: then x = 1 − 1/a. (This is the law of [Nowak 2000](https://doi.org/10.1006/jtbi.2000.1085).) So with the same average stay a word should do better where chance decides who goes. Six speeds, 12 villages each, words that do not reach the hands.
+
+- 14a. The part of the bodies that has the word is within 0.12 of its own law in at least 80% of the 36 cases.
+- 14b. Where the two laws lie more than 0.15 apart, more bodies have the word where they leave by lot, in at least 80% of the cases.
+
 ## What would show us wrong
 
 - Words that come about where the law says that they cannot: for a thing with less company than is needed for use, or for a feeling that is not shared.

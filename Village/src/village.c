@@ -326,7 +326,7 @@ void v_step(World *w) {
     w->nnow = 0; w->period = (int)(w->t * p->periods / p->moments); if (w->period >= p->periods) w->period = p->periods - 1;
     /* who comes and goes */
     if (p->newcomers > 0 && w->t > 0 && w->t % p->newcomers == 0) {
-        int o = 0; for (int i = 1; i < N; i++) if (w->b[i].born < w->b[o].born) o = i;
+        int o = p->leaves ? ri(&w->r, N) : 0; if (!p->leaves) for (int i = 1; i < N; i++) if (w->b[i].born < w->b[o].born) o = i;
         w->who[w->b[o].y][w->b[o].x] = -1; born(w, o, p->new_hands);
     }
     if (p->river && p->ferry > 0 && w->t > 0 && w->t % p->ferry == 0) ferry(w);

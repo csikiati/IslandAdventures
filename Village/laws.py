@@ -86,3 +86,8 @@ def has_word(life, learning):
     One who has it teaches it, one who has not cannot. The part p solves p = 1 - (1 - exp(-a p)) / (a p) with a = life / learning; for a <= 2 only p = 0 does."""
     a = life / learning
     return 0. if a <= 2 else brentq(lambda p: p - 1 - np.expm1(-a * p) / (a * p), 3 * (a / 2 - 1) / a ** 2, 1)
+
+
+def has_word_by_lot(life, learning):
+    """The same where who goes is drawn by lot, so that stays are of every length and `life` is only their mean: x = 1 - 1/a, and a word dies out for a <= 1. (Nowak's law of a word, 2000.)"""
+    return max(0., 1 - learning / life)
