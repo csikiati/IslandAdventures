@@ -58,7 +58,7 @@ Our creatures also have voices. We had given them these and then hardly looked. 
 
 So we tried what it takes. Being answered was enough to make a cry. Where somebody brought water when they called, they called when they were thirsty. Where the same water came whether they called or not, or nobody came, their calls said nothing of their thirst. In a house where nobody answers, silence is no sign that all is well.
 
-To come when called turned out to be much harder. A voice stood at the water every time, and none of them learned to follow it. A call is one deed. To come is a journey, and our creatures changed their minds every three steps. When going lasted until they were there, they learned it.
+To come when called turned out to be much harder. A voice stood at the water every time, and none of them learned to follow it. A call is one deed. To come is a journey, and our creatures changed their minds every few steps. When going lasted until they were there, they learned it.
 
 And telling? Two of them, each troubled by the other's thirst, could have helped each other by calling from the water. They did not. It would have eased them both, but too late for either to see what had done it. With a longer memory for what they had done they began to, a little. Those that did not share each other's thirst never did. It is the smallest finding in these papers, and we asked 120 new pairs before we believed it. *(Paper 9)*
 
