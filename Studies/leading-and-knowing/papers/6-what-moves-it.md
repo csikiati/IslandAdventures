@@ -108,6 +108,7 @@ The audit tells what is wrong with a need when it is there. It is better to buil
 | **Its end** | be an act that the bearer can reach | Without it no door helps |
 | **The hands** | be there only while there is something to reach for | Bodies that could reach for water they did not see learned, by thirst, that it is no use. Spared this, thirst led them four times as far, and they were thirsty 29% of the time instead of 41% [3] |
 | **Relief** | credit the act, and fading the few before | Without the few before, half of the lead is gone. With three times as many, bodies were worse off than with relief at random [3] |
+| | measure each easing against this body's usual ones | Then a small need teaches as well as a loud one. In a fixed unit it did not: relief's word for the way was five times as strong at 1 as at 0.4 [3] |
 | | be cheated once, as a test | The same reliefs at random moments must lead nowhere |
 | **The sign** | share at least three quarters of the need's movement | Below that the ceiling comes down fast [1] |
 | **The reader** | doubt, but not for ever | A thousand meetings were as safe as three thousand and three times as quick [1] |

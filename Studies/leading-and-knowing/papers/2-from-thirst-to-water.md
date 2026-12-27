@@ -140,6 +140,15 @@ Two things can be read from it. Above 0.3 the teacher has said nearly all that i
 
 And below 0.3 something happens that we had not expected. Bodies that learn from relief then drink *less* than bodies that do not, and at the faintest thirst they were the thirstier ones in 40 worlds of 40. They have learned what eases, and thirst hardly does. So hunger and the rest get the acts. A creature that lives by relief neglects what it hardly feels.
 
+Is the first of these a law about needs? We asked that late, and it is not. It is a law about a yardstick. Our bodies measure every relief against those that they are used to, and cut it off at three times the usual spread. A louder need makes the usual louder, too. So we paid relief in a fixed unit instead, chosen so that little should change at 0.4.
+
+| Relief measured | Relief's say at 0.1 | at 0.2 | at 0.4 | at 1.0 | Drinks gained by relief at 0.1 | at 1.0 |
+|---|---|---|---|---|---|---|
+| against this body's usual | 0.05 | 0.19 | 0.51 | 0.45 | −35 | +58 |
+| in a fixed unit | 0.05 | 0.23 | 1.13 | 6.31 | −42 | +82 |
+
+Now the louder need did teach more, and there was no end to it. The faint need was neglected all the same. So whoever measures relief by what he is used to does not have to suffer in order to learn. That can be built in, and nature seems to have built it in. In monkeys the cells that answer to a reward answer to how it compares with what was to be expected, on a scale that stretches with how much the rewards vary ([Tobler, Fiorillo and Schultz 2005](https://doi.org/10.1126/science.1105370) (not read in full)).
+
 **The shape matters more than the size.** A need can press evenly from the start, or keep quiet for long and then shout. In the bodies so far it was in between: twice the thirst counted as four times the discomfort. We tried one on either side.
 
 | Twice the thirst counts as | Going to water by thirst | Waiting for the drink | Time thirsty, relief | Relief at random |

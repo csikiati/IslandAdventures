@@ -148,6 +148,8 @@ It does not matter who is at fault. A blurred feeling with an honest sign is as 
 
 *A need has to be felt to lead, but it does not have to hurt.* We let a dry mouth be felt by at most 0.05, then 0.1, and so on up to 1, which is all the discomfort there is. Up to 0.1 thirst led nowhere. At 0.3 relief spoke for going to water almost as clearly as it ever would, and thirst never got near what we call pressing. Above 0.4 relief's word for it did not rise any further, it fell a little. More need only weighs more [4].
 
+This holds for a creature that measures each easing against the ones it is used to, as ours do. With a fixed yardstick a louder need did go on teaching more. So the yardstick is worth having: with it a small need teaches as well as a large one, and nobody has to suffer in order to learn [4].
+
 The law has a second half, which we had not expected. *A need that is too faint is worse off with a creature that learns from relief than with one that does not.* With the faintest thirst such bodies drank 174 times a session, and those that got their relief at random 212 times. They were the thirstier ones in 40 worlds of 40. What hardly eases is hardly worth an act, as long as other things ease more.
 
 ## The law of the empty hand
@@ -235,7 +237,7 @@ What none of this tells is whether anything is lived in any of the four lives. O
 
 At moment *t* a body has felt states *z*, sees outer signs *e*, and chooses an act *a* from everything it has in view, *x* (in ELEMER all felt states and all senses, each measured against this body's own usual). Its discomfort *D* is the sum of its needs, each to a power (2 in ELEMER).
 
-    choice          P(a | x)  ∝  exp( (W_a + V_a) · x / T )
+    choice          P(a | x)  ∝  exp( (W_a + V_a) · x / T )                W: the teacher of answers, V: relief
 
     first door      r  =  D before the act  −  D at the next choice          (in this body's own units)
                     d  =  r + g · V_a'(x')  −  V_a(x)
@@ -248,11 +250,13 @@ At moment *t* a body has felt states *z*, sees outer signs *e*, and chooses an a
     lead of z over a    =  mean of  P(a | x with z at this body's high) − P(a | x with z at its low)
     known               =  share of the moments with z high at which z is read
 
-Three things follow at once, and the experiments only check that nothing else in the program undoes them.
+Five things follow at once, and the experiments only check that nothing else in the program undoes them.
 
 1. *V* depends on *x*, *a* and *D*. *m* and *s²* depend on *e* and *z*. So as long as neither a sign nor what is read by it enters *x* or *D*, a body's whole life is the same whatever that sign tells. (Paper 5: the same life twice.)
 2. A sign that was not in *x* at any act that was credited has the weight nought in *V*. So it can only move an act if something leads from the word to *x*, or back to *z*. (The silent lesson.)
 3. With as many independent numbers in *x* as there are here (107 on average for |x|²), one credited act moves the weight of any one of them by *h* / |x|² of what is still missing. So a lead comes, and goes, with a time constant of |x|² / *h* acts of that kind. (The law of credit.)
+4. *r* is the fall in *D* divided by the spread of the falls this body is used to. If one need makes up most of *D*, a louder need stretches both, and *r* stays as it was. So past a certain size more need teaches no more. In a fixed unit *r* grows with the need, and so does the lead. (The law of enough.)
+5. Let *p(z)* be how often there is something to go to when the need is *z*, and let going be answered by *a* when there is and by *b* when there is not. The teacher of answers, which sees *z* and not the reason, learns *b + (a − b) p(z)*. If the need is strongest where nothing is there, this falls as the need grows, by *(a − b)* times the fall in *p*. (The law of the empty hand. With half of the water: 1.64 times 0.52 is 0.85; the answers that they got fell by 0.82.)
 
 The law of the echo, which gives how much can be known from *e* and *z* alone, stands in paper 3.
 
