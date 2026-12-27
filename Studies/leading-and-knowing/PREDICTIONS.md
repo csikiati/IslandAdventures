@@ -229,3 +229,12 @@ may reach for what is not there), and one more number in view: is there water in
 1. The teacher of answers no longer speaks against going by thirst: within 0.1 of zero with relief (without it: -0.24).
 2. Thirst's lead over going with relief is at least 1.5 times the 4.4 without it.
 3. The bodies with relief are thirsty for less time than without it (0.408), but not for as little as when they cannot reach in vain (0.286): between the two.
+
+### S4. The empty hand asked of strangers: whose law is it? (added 27 December, 05:27, after M11 had been read; one learner of each kind, seed 900, had been seen)
+The machine with two tanks of S3, without a lesson. A tap is open three moments in ten, in short spells or in long ones (then a tank runs low mostly while its tap is shut). Whether it is open is shown
+plainly, or as a riddle that no sum over the lights can tell. Ten learners whose worths are sums (relief and answers, as in ELEMER), five networks with two hidden layers (relief). Asked with both taps open:
+how much more often is tank A filled when it is low than when it is full?
+1. Sums: when the tap is shown as a riddle the lead is at most two thirds of what it is when shown plainly, in short spells and in long ones.
+2. That the failing goes along with the need adds little here: in the riddle the lead in long spells is within a quarter of the lead in short ones. So "the need gets the blame" is not found in this learner.
+3. Hands that can fill only while the tap is open bring the lead back to at least 90% of the plain one.
+4. Networks: at least 90 points with a plain light, and with the riddle in short spells; with the riddle in long spells at least 20 points less.
