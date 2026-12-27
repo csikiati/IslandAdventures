@@ -206,3 +206,10 @@ chosen only while that something is in sight. Half of the water, usual reach of 
 2. thirst's lead over going with relief is at least 1.5 times 4.4; with relief at random within 1.5 points of zero;
 3. bodies with relief are thirsty for less time than those without this change, by at least 0.03.
 4. In the usual world the same change moves the lead over going (9.7) by less than a third.
+
+### W1. Can the audit say *why* a need fails? (`needs.why`; added 27 December, 04:40; its limits were set on worlds 101-104, seven bodies in each)
+From a record of a body's own choices (need, discomfort, act, and whether there was water to go to) three failures should be told apart that look alike from outside. Seven kinds of life, twenty new
+worlds each (1-20), one body a world, the second half of twelve sessions: nothing wrong; relief at random; thirst felt 0.05 at most (too faint); power 3 (it shouts late); half of the water (reaching in
+vain); half of the water with hands that reach only for what is in sight; power 1.
+1. Each of the three is named in at least 80% of the bodies in which it was made.
+2. "Too faint" and "it shouts late" are named in at most 10% of the others. Reaching in vain is never named where the hands cannot do it, and in at most 25% of the bodies of the usual world.
