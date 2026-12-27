@@ -40,7 +40,7 @@ We did not set out to confirm this. We wanted to know when a feeling in a small 
 **The two teachers.** What a hand promises is learned from two teachers. Both see the same: eleven felt numbers and 115 sensed ones, each measured against what is usual for this body.
 
 - **Answer** learns whether something followed when the hand was used. It knows nothing of needs.
-- **Relief** learns how much the discomfort in the body fell. The discomfort is the sum of the pressing needs. The fall is credited to the last act and, fading by about a quarter with each step back, to the ones before.
+- **Relief** learns how much the discomfort in the body fell. The discomfort is the sum of the pressing needs. The fall is credited to the last act and, fading by about a quarter with each step back, to the ones before. It also looks ahead by one act: some of what an act is worth is what the next one is worth.
 
 **The comparison.** Half of the bodies have a relief teacher that is cheated: it gets the same reliefs, dealt out at random moments. Whatever such a body does is not owed to relief.
 
@@ -144,7 +144,7 @@ What is lost goes as the law says, within an eighth. What is learned comes a lit
 
 This has a plain meaning. What is done often is learned soon, and what is done rarely is learned late, however many days go by. And whoever has less before his eyes when he acts will learn sooner what it was that helped.
 
-**What stays.** When relief was taken away, its word for going to water did not stop at nothing. It went past it. Twelve sessions later thirst spoke *against* going, about a third as strongly as it had spoken for it. We had expected it to end within a tenth of nothing. The word for *drinking* kept 32% of its strength, inside what we had set. @@M3_GAMMA@@
+**What stays.** When relief was taken away, its word for going to water did not stop at nothing. It went past it. Twelve sessions later thirst spoke *against* going, about a third as strongly as it had spoken for it. We had expected it to end within a tenth of nothing. The word for *drinking* kept 31% of its strength, inside what we had set, and still had it twelve sessions after that. We believed that we knew why: a teacher that looks ahead learns not only what an act is worth but also how things stand, and that would fade much more slowly. So we took the look ahead away. Then the rest did fade, but slowly, and after twelve sessions there was as much of it as before (36%, where we had set less than 5). So we do not know why it stays. What we can say is what it is. An act that has once been eased keeps something of it for a long time, and the way to it keeps nothing.
 
 # 8. How much need, and of what shape
 
@@ -206,13 +206,14 @@ In all this water was never far. With half of it gone, thirst led our bodies les
 
 | Credit reaches back | Going to water by thirst | Relief's word for drinking | Time thirsty: relief, at random |
 |---|---|---|---|
-| to the last act only | 4.5 | 1.21 | 23%, 27% |
+| to the act that eased alone, with no look ahead | −5.2 | 1.31 | 26%, 27% |
+| to the last act, with a look ahead | 4.5 | 1.21 | 23%, 27% |
 | about four acts (ours) | 9.7 | 1.10 | 25%, 27% |
 | about thirteen acts | 6.0 | 0.39 | 40%, 32% |
 
 *The usual world; 40 worlds each.*
 
-It taught less, where water was near and where it was far (with half of the water 2.5 points instead of 4.4). And bodies taught in this way were thirstier than those that got their relief at random. What is given to the steps before is taken from the drink. A credit spread over everything one did lately no longer says what to do. It only says how one is.
+The long reach taught less, where water was near and where it was far (with half of the water 2.5 points instead of 4.4). And bodies taught in this way were thirstier than those that got their relief at random. What is given to the steps before is taken from the drink. A credit spread over everything one did lately no longer says what to do. It only says how one is.
 
 This also answers the question we had left open in section 6. The body that credits only its last act goes to water less on purpose, but once it is there it drinks best, and where water is never far that is worth more. (We had also believed that this would turn round where water is far. It did not. With a quarter of the water neither kind was led there.)
 
@@ -251,7 +252,7 @@ Before each run we wrote down what we expected, with numbers. @@N2@@ These misse
 - **Why a louder need teaches no more.** We had written that down as something about needs. It is something about the yardstick (section 8).
 - **Why nobody is led where water is far.** Twice we blamed the credit, and it was the other teacher (section 9).
 - **What the small change to the hands does where water is near.** We had set less than a third. It was 39% more.
-- **What is left when relief is gone.** We had expected nothing. For a long time thirst spoke against going to water (section 7).@@M3_WRONG2@@
+- **What is left when relief is gone.** We had expected nothing. For a long time thirst spoke against going to water (section 7). And we do not know why something stays of the word for drinking.
 
 The first draft of this paper advised to let the steps before share in the easing. Then we asked how many steps, and the advice had to be changed.
 
@@ -263,7 +264,7 @@ The first draft of this paper advised to let the steps before share in the easin
 
 For anyone who wants to teach by easing, a child, an animal, a machine or oneself, four things follow that are worth trying.
 
-1. **Let it ease soon, and let the last few steps share in it, not all.** With no share for the steps, half of the seeking is lost. With a share for everything, the act that eases loses its own credit, and the pupil learns how he is and not what to do.
+1. **Let it ease soon, and let the last few steps share in it, not all.** With no share for the steps, the seeking is lost. With a share for everything, the act that eases loses its own credit, and the pupil learns how he is and not what to do.
 2. **Begin early and softly.** What is eased when it is still small teaches to act early. What is eased only when it is bad teaches to wait.
 3. **Count occasions, not weeks.**
 4. **Do not let anybody reach for what is not there.** What fails in the hour of need is learned as useless, and is still held to be useless when it would work. In a nursing home about which there had been complaints, 201 calls for help were timed around the meals. An answer took nine minutes on average, longest before dinner, and at one call in ten the answer was to wait ([Ali and Li 2020](https://doi.org/10.2196/16252)). When everybody needs something at once, the hands are fewest. What do those who ring learn from that? We did not find anybody who had asked. If it cannot be helped, it may help to say so at once and plainly: nobody is free now, in ten minutes somebody will be.

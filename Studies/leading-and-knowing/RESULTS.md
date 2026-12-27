@@ -244,3 +244,19 @@ Half of the water, relief; hands may reach for what is not there; one more numbe
 1. The teacher of answers within 0.1 of zero: **met**. 2. The lead at least 1.5 times 4.4: **met** (2.8 times, larger in 40 worlds of 40). 3. Time thirsty between 0.286 and 0.408: **met** (0.311; -0.097 [-0.117, -0.078]).
 So thirst gets the blame for reaching in vain because nothing else in plain view stands for the reason. That there is no water is spread over eight directions, and no sum over them says it.
 
+## M3. How long does it take, and what stays? (40 worlds each, relief given and taken at session 12 of 36) - 4 met, 3 missed
+| speed of learning (eta) | the law, acts of going (107 / eta) | relief given | relief taken away |
+|---|---|---|---|
+| 0.025 | 4,284 | 6,061 (1.41 times) | 4,242 (0.99) |
+| 0.05 | 2,143 | 2,674 (1.25) | 1,989 (0.93) |
+| 0.1 | 1,071 | 1,138 (1.06) | 1,202 (1.12) |
+| 0.2 | 535 | 801 (1.50) | 519 (0.97) |
+
+1. Within a factor of 2 of the law: **met** (eight of eight, 0.93 to 1.50). Slope on log axes -1 +/- 0.25: **met** (-1.00 given, -0.98 taken). Giving and taking alike within 50%: **missed just** (1.43, 1.34, 0.95, 1.54).
+2. Twelve sessions after relief is taken away the say for going is under 10% of what it was: **missed**, it goes past zero: -33% [-38, -28] at eta 0.1 (-13 to -36% at the four speeds), and -17% after twenty-four. For drinking
+   15-50% stay: **met** (31% [29, 34]).
+3. The rest of the say for drinking fades at least 5 times more slowly than the say for going: **met** (it stands still: 0.32 to 0.36 from the ninth session after to the twenty-fourth). With gamma = 0 under 5% is left: **missed**
+   (36% [34, 38] after twelve sessions, 24% after twenty-four). So the look ahead keeps the rest from fading, but it is not why there is a rest. We do not know why.
+Found, not set before: with gamma = 0 the act alone is credited, neither the steps before nor what the next act is worth. Then relief teaches thirst *away* from water that is only seen: lead over going -5.2 [-5.7, -4.6] (random
+0.5), and time thirsty 0.258 against 0.271 (-0.013 [-0.031, 0.006]).
+
