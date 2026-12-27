@@ -21,9 +21,12 @@ print(card)
 | How heavy is it? | `load` | share of the time it presses, and its longest stretch |
 | What ends it? | `ends_with` | which acts it stops after |
 | Could it be known? | `can_be_known` | the most of the time it could be told from an outer sign (the echo law) |
+| Why does it not do its work? | `why` | from a record of the agent's own choices: too faint beside the others, shouting late, or reaching for what is not there |
 
 What it can and cannot tell, from sixty robots with something hidden in their reward (`strangers.py`): the **direction** was right in 54 of 54; the **size** of what was hidden does
 not show; and in every agent the two dummies have to be asked too, because what means nothing is 3 points in one and 14 in another.
+
+`why` was asked of creatures in which one of the three had been made wrong: it named it in 57 of 60, and named one of the first two in none of 120 others each (`why_meadow.py`; W1 in the predictions).
 
     python3 -m pytest -q needs/test_needs.py      # asked of agents whose insides are known
     python3 needs/elemer_card.py                  # the card of two ELEMERs

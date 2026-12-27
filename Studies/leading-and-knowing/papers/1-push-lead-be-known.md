@@ -142,7 +142,9 @@ It does not matter who is at fault. A blurred feeling with an honest sign is as 
 
     acts needed  ≈  the number of things in view / how fast one act teaches
 
-@@M3_TEXT@@
+In our bodies 107 is in view and one act teaches a tenth, which makes about 1,070 acts of going to water. At four speeds, over an eightfold range, relief that was taken away took its effect with it within an eighth of the predicted number of acts, and relief that was given took up to half as many again [4].
+
+The credit has a reach, too, and it can be too long. We let it go back three times as far as usual, to about thirteen acts. The bodies were then worse off than those that got their relief at random. What is given to the steps before is taken from the act that eased [4].
 
 ## The law of enough
 
@@ -151,6 +153,8 @@ It does not matter who is at fault. A blurred feeling with an honest sign is as 
 This holds for a creature that measures each easing against the ones it is used to, as ours do. With a fixed yardstick a louder need did go on teaching more. So the yardstick is worth having: with it a small need teaches as well as a large one, and nobody has to suffer in order to learn [4].
 
 The law has a second half, which we had not expected. *A need that is too faint is worse off with a creature that learns from relief than with one that does not.* With the faintest thirst such bodies drank 174 times a session, and those that got their relief at random 212 times. They were the thirstier ones in 40 worlds of 40. What hardly eases is hardly worth an act, as long as other things ease more.
+
+And it has a way out, which is not to make the need louder. When the same faint thirst pressed early instead of late, it was not neglected. An early thirst of at most 0.2 did as much for its bearer as a late one of up to 1, with less than a quarter of the thirst [4].
 
 ## The law of the empty hand
 

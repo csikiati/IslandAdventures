@@ -15,8 +15,9 @@ Six small creatures live in a simulated world with water, fruit, weather and nig
 - **Relief does it.** When the easing of the discomfort is credited to the act before it and, fading, to the few acts before that, thirst comes to lead the body towards water that it only sees. When the same reliefs come at random moments, it does not.
 - **The same six bodies.** After twelve sessions we took relief from the three that had it and gave it to the three that had not. The seeking changed sides with it, in all six.
 - **A hundred small worlds.** In a plainer, faster world the same happened in a hundred worlds of a hundred. Of ten marks set beforehand, nine were met.
-- **How long it takes** is counted in acts and not in time. @@M3_ABS@@
-- **The strongest lead is not the best life.** A need that grew early and evenly led its body less and left it thirsty for less time than one that kept quiet and then shouted.
+- **How long it takes** is counted in acts and not in time. A choice that rests on much is learned slowly, one that rests on little fast. The law has no free number, and it held within half over an eightfold range of speeds.
+- **Early rather than loud.** A need that kept quiet and then shouted led its body well and left it worse off. One that pressed early did as much for its bearer at a fifth of the size, with less than a quarter of the thirst.
+- **The empty hand.** Where water was rare thirst led nowhere. In the hours of need nothing was there, the bodies reached all the same, and thirst itself learned that reaching is no use. When a hand could reach only for what was in sight, thirst led four times as far.
 
 We were wrong about much on the way, and list it: @@NWRONG2@@
 
@@ -120,7 +121,30 @@ The most surprising line is the third. A body that credits only its last act is 
 
 # 7. How long it takes, and what stays
 
-@@M3_TEXT@@
+Whoever teaches would like to know how long it takes. In days we could not say. In acts we can.
+
+Each time a body goes to water, relief corrects what it holds of going by a fixed part of what is still missing. The teacher cannot know which of the things in view had to do with it, so the correction is spread over all of them. The more there is in view, the less falls to any one feeling. From this follows how many acts it takes:
+
+    acts  ≈  how much is in view / how fast one act teaches
+
+Our bodies choose by 126 numbers, each measured against its own usual, and that comes to 107 in all. At their speed of 0.1 it makes 1,071 acts of going to water. (That is the time constant: after so many acts 63% of the change is done.) We tried it at four speeds, forty worlds each. After twelve sessions three bodies in each world got relief and three others lost it.
+
+| Speed of learning | The law, acts | Relief given | Relief taken away |
+|---|---|---|---|
+| 0.025 | 4,284 | 6,061 | 4,242 |
+| 0.05 | 2,143 | 2,674 | 1,989 |
+| 0.1 (ours) | 1,071 | 1,138 | 1,202 |
+| 0.2 | 535 | 801 | 519 |
+
+![Four speeds of learning, and one curve when acts are counted](figures/credit_time.png)
+
+*By the clock there are four courses (left). Counted in acts of going to water, in units of the law's own count, they are one (right). Nothing was fitted to the curve in black. Means of forty worlds.*
+
+What is lost goes as the law says, within an eighth. What is learned comes a little more slowly than it says, by up to a half. Over an eightfold range of speeds the time goes as one over the speed (slopes of −1.00 and −0.98 where the law says −1).
+
+This has a plain meaning. What is done often is learned soon, and what is done rarely is learned late, however many days go by. And whoever has less before his eyes when he acts will learn sooner what it was that helped.
+
+**What stays.** When relief was taken away, its word for going to water did not stop at nothing. It went past it. Twelve sessions later thirst spoke *against* going, about a third as strongly as it had spoken for it. We had expected it to end within a tenth of nothing. The word for *drinking* kept 32% of its strength, inside what we had set. @@M3_GAMMA@@
 
 # 8. How much need, and of what shape
 
@@ -158,6 +182,19 @@ Now the louder need did teach more, and as far as we tried there was no end to i
 | eight times (late and loud) | 9.1 | 39 | **30%** | 27% |
 
 (The wait is the middle one of forty worlds.) The need that whispers early leads less far, because the bodies drink before they are very thirsty. For that very reason they are thirsty for less of their lives. The need that shouts late leads its bodies well and leaves them worse off than those that learned nothing from it. They have learned to wait until it is bad, for only then is anything gained.
+
+Then we crossed the shape with the size.
+
+| A dry mouth is felt by at most | early (twice the thirst counts 1.4 times) | even (twice) | as in ELEMER (four times) |
+|---|---|---|---|
+| 0.1 | | +26 (0.06) | −35 (0.07) |
+| 0.2 | +54 (0.08) | +42 (0.09) | −17 (0.11) |
+| 0.4 | +55 (0.16) | +51 (0.17) | +10 (0.18) |
+| 1.0 | | | +58 (0.38) |
+
+*Drinks in a session gained by relief, and in brackets how much thirst is felt on average; 40 worlds each.*
+
+A need that presses early is not neglected, however faint it is. An early thirst of at most 0.2 made its bearers drink as often as a late one of up to 1: 272 and 273 times in a session. They did it with less than a quarter of the thirst, and without the quarter of their time in pressing need. If we had one wish for how a need is built, it would be this one: early rather than loud.
 
 So a strong lead is not the same as a good life. We had been proud of our leads. When we looked for the creature that was best off, it was one that was hardly led at all, because it was never let get far.
 
@@ -208,7 +245,7 @@ Before each run we wrote down what we expected, with numbers. @@N2@@ These misse
 - **Why a louder need teaches no more.** We had written that down as something about needs. It is something about the yardstick (section 8).
 - **Why nobody is led where water is far.** Twice we blamed the credit, and it was the other teacher (section 9).
 - **What the small change to the hands does where water is near.** We had set less than a third. It was 39% more.
-@@M3_WRONG@@
+- **What is left when relief is gone.** We had expected nothing. For a long time thirst spoke against going to water (section 7).@@M3_WRONG2@@
 
 The first draft of this paper advised to let the steps before share in the easing. Then we asked how many steps, and the advice had to be changed.
 
@@ -227,7 +264,7 @@ For anyone who wants to teach by easing, a child, an animal, a machine or onesel
 
 # 12. Shown, argued, guessed
 
-- **Shown**, in these creatures: that relief is the cause of thirst leading to water, by exchange in six bodies and by comparison in a hundred worlds; what each part contributes; that credit which reaches back too far harms; that thirst learns to give up where water is rare, and that sparing it the empty reaching mends this; that an early, even need leaves its bearer less thirsty. @@M3_SHOWN@@
+- **Shown**, in these creatures: that relief is the cause of thirst leading to water, by exchange in six bodies and by comparison in a hundred worlds; what each part contributes; that credit which reaches back too far harms; that thirst learns to give up where water is rare, and that sparing it the empty reaching mends this; that an early, even need leaves its bearer less thirsty. And that the time it takes is counted in acts and can be worked out beforehand.
 - **Argued:** that an act which is its own end needs no relief to be led by its need, and the way to it does.
 - **A guess:** that this is how the dryness in *your* mouth learned the way to the tap. It fits the mice. It has not been tested on you.
 
