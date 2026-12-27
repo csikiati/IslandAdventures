@@ -48,6 +48,7 @@ typedef struct {
     int chosen;                                   /* 1: it does not sound by itself; speaking is an act like others, taught by relief, and says what stands out most just then. 2: every word is an act of its own, and can be
                                                      done when what it names is so: a place within reach, a need or a mood above its usual. 3: the same, and any word can be said at any time */
     long free_from;                               /* chosen 2: from this moment on any word can be said at any time (0: never) */
+    int word_takes;                               /* how many moments the act of speaking takes. The voice sounds in the first. (A stroll takes `stroll`) */
     double price;                                 /* a voice dries the mouth: every word raises the thirst of the one that says it by so much */
     int unsaid;                                   /* the kinds of places that nobody ever voices (one bit for each kind; 0: none) */
     double urge, stands_out; int breath;          /* what is `stands_out` of its own spreads above its usual is voiced, with the chance urge x the rest in a moment; then silence for `breath` moments */

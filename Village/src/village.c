@@ -276,8 +276,8 @@ static void answers(World *w, int i) {
 /* What has been begun goes on until it is done: a stroll its few steps, a way until it is there or there is nothing to go to. 1: it goes on */
 static int goes_on(World *w, int i) {
     Body *b = &w->b[i]; Stats *S = stats(w, i); const int k = b->act - TOWARD;
-    if (b->act < 0 || b->act == SPEAK || k >= w->K) return 0;                    /* a look, too, is over at once */
-    if (b->act == REST) return --b->left > 0;
+    if (b->act == REST || b->act == SPEAK || b->act >= w->say) return --b->left > 0;
+    if (b->act < 0 || k >= w->K) return 0;                                       /* a look is over at once */
     if (b->act == STROLL) {
         if (--b->left <= 0) return 0;
         const double u = uf(&b->r); if (u < .15) b->way++; else if (u < .3) b->way += 7;
@@ -370,6 +370,7 @@ static void act(World *w, int i) {
     else if (a == REST || a == FROM_BODY) b->left = p->stroll;
     else if (a == TO_BODY) b->left = 2 * p->stroll;
     else if (a == look) glance(w, i);
+    else if (a == SPEAK || a >= w->say) b->left = p->word_takes;
     else if (a >= TOWARD && a < TOWARD + K) {
         const int k = a - TOWARD, sees = b->near[k] >= 0; const Kept *q = &b->kept[k]; b->left = 2 * p->field; b->aim_told = !sees && q->told;
         if (S) { if (b->aim_told) S->told_go[k]++; else S->seen_go[k]++; }
@@ -422,7 +423,7 @@ void v_step(World *w) {
         sense(w, i); usual(w, b);
     }
     /* voices, all at once */
-    for (int q = 0; q < N; q++) { const int i = (q + turn) % N; speak(w, i, 0); if (w->b[i].act == SPEAK) speak(w, i, 1); else if (w->b[i].act >= w->say) speak(w, i, 2 + w->b[i].act - w->say); }
+    for (int q = 0; q < N; q++) { const int i = (q + turn) % N; speak(w, i, 0); if (w->b[i].left == p->word_takes) { if (w->b[i].act == SPEAK) speak(w, i, 1); else if (w->b[i].act >= w->say) speak(w, i, 2 + w->b[i].act - w->say); } }
     for (int v = 0; v < w->nnow; v++) for (int i = 0; i < N; i++) hear(w, &w->now[v], i);
     if (p->answers > 0) for (int i = 0; i < N; i++) answers(w, i);
     if (w->out) for (int i = 0; i < N; i++) {

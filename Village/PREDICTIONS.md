@@ -239,6 +239,24 @@ What holds a word to its thing here is the body: it can say "water" only at wate
 
 - 27. First they have the same word (80% of the pairs, water and fruit), then they believe it (80% of the bodies), then they mean it (a lead of at least 3). Each comes at a later one of the steps 10, 20, 40, 80, 160, 320 and 640 thousand moments than the one before, or at the same step for the first two.
 
+**W28. Words that take their time** (added after W24 had been seen, and before these runs; seeds 3701 to 3752; R for two and four, never tried for eight)
+
+W24 came out as we had said, and did not mean what we had thought. Four who shared nothing lived as badly as the deaf. But two and eight who shared nothing did gain from their words. When we looked at the lives over time, we saw that among the four some bodies get caught in talk: for a while nine in ten of their acts are words, and they go thirsty. The reason lies in our own making. A word was over in one moment and a stroll takes four. Hands that count by choices, as ours do, take a word for cheap when needs press, for little time passes in it and the need grows little. So now the act of speaking takes four moments too. The voice sounds in the first. Now and then a village still breaks down, with words or without: one body can no longer drink or find its way, and its need stands at the highest there is. In small villages one such case moves the mean of twenty, so discomfort is asked of the middle village here.
+
+- 28a. The call is meant as before. Two and four who share: a chance of at least 0.6 and 0.5 if needed, and a lead of at least 5 in both.
+- 28b. Idle words are rarer: "flower" in at most 12% of the choices at a flower.
+- 28c. With words that are acts those who share live as well as with a voice that sounds by itself: at most 0.6 times the discomfort of deaf ones, and at most 15% more than where the voice sounds by itself.
+- 28d. Those who share nothing gain by hearing as well (at most three quarters of the discomfort of deaf ones), but have at least 1.25 times the discomfort of those who share.
+- 28e. In the village of eight: a lead of at least 3, at most 0.6 times the discomfort of deaf ones for those who share, and for those who share nothing at least 1.15 times that of those who share.
+
+**W29. Seen from outside** (added with W28; 30 pairs for each; R)
+
+Until here we asked the hands. This time we only watch. One body stands at the water and needs none. The other, thirsty, drinks somewhere. How often does the first say "water" before and after? (The same with "fruit", and with "flower" at a flower.) Asked of the middle pair.
+
+- 29a. With the share "water" and "fruit" are said in at least 75% of the choices in the 15 moments before the other drinks or eats, and in at most 35% from 5 to 20 moments after.
+- 29b. "Flower" changes by at most 20 points around the other's drink.
+- 29c. Where nothing is shared "water" and "fruit" are said in at most 65% before.
+
 ## What would show us wrong
 
 - Words that come about where the law says that they cannot: for a thing with less company than is needed for use, or for a feeling that is not shared.

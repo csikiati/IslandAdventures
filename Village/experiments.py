@@ -308,6 +308,18 @@ def W27():
     save("W27", {str(t): V.run(PAIR, range(3601, 3621), keep=A.called, share=1., **until(t)) for t in (10_000, 20_000, 40_000, 80_000, 160_000, 320_000, 640_000)})
 
 
+def W28():
+    """Words that take as long as a stroll. What are they worth, and to whom?"""
+    each = dict(share=dict(share=1.), nothing_shared={}, share_deaf=dict(share=1., deaf=1), nothing_shared_deaf=dict(deaf=1), share_by_itself=dict(share=1., chosen=0), nothing_shared_by_itself=dict(chosen=0),
+                by_itself_deaf=dict(chosen=0, deaf=1))
+    save("W28", {size: {name: V.run(d, range(a, a + n), keep=A.called, word_takes=4, **over) for name, over in each.items()} for size, d, a, n in (("two", PAIR, 3701, 20), ("four", FOUR, 3721, 20), ("eight", EIGHT, 3741, 12))})
+
+
+def W29():
+    """Seen from outside: what one of a pair says before and after the other has drunk (eaten)."""
+    save("W29", {name: V.run(PAIR, range(3801, 3831), keep=A.until_it_has_drunk, log_from=380_000, **over) for name, over in dict(share=dict(share=1.), nothing_shared={}).items()})
+
+
 def AFTER():
     """Not predicted and not judged: looked at afterwards, to understand what W4 and W8 had shown. Where are they when they are together? And the two settings of W4 in which fewer pairs had the same word
     than we had asked: how many words live there side by side?"""
@@ -320,7 +332,7 @@ def AFTER():
 
 if __name__ == "__main__":
     every = dict(W1=W1_W2, W3=W3, W4=W4, W5=W5, W6=W6, W7=W7, W8=W8, W9=W9, W10=W10, W11=W11, W12=W12, W13=W13, W14=W14, W15=W15, W16=W16, W17=W17, W18=W18, W19=W19, W20=W20, W21=W21, W22=W22, W23=W23, W24=W24, W25=W25,
-                 W26=W26, W27=W27, AFTER=AFTER)
+                 W26=W26, W27=W27, W28=W28, W29=W29, AFTER=AFTER)
     for name in sys.argv[1:] or every:
         t = time.time()
         every[name]()

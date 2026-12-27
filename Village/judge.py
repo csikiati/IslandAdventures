@@ -441,7 +441,41 @@ def W27():
     return rows
 
 
-ALL = (W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15, W16, W17, W18, W19, W20, W21, W22, W23, W24, W25, W26, W27)
+def W28():
+    r = E.load("W28")
+    D = {n: {k: np.median(col(v, "discomfort")) for k, v in x.items()} for n, x in r.items()}          # the middle village: now and then one breaks down
+    p, t = {n: chances(x["share"]) for n, x in r.items()}, {n: times(x["share"]) for n, x in r.items()}
+    small = ("two", "four")
+    mark("28a", p["two"][0] >= .6 and p["four"][0] >= .5 and min(t[n] for n in small) >= 5, "words that take their time, two and four who share: " + "; ".join(f"{f(p[n])}, lead {f(t[n], 1)}" for n in small))
+    a = [of(r[n]["share"], "said")[2, 2] for n in small]
+    mark("28b", max(a) <= .12, f"'flower' at a flower in {f(a)}")
+    a, b = [D[n]["share"] / D[n]["share_deaf"] for n in small], [D[n]["share"] / D[n]["share_by_itself"] for n in small]
+    mark("28c", max(a) <= .6 and max(b) <= 1.15, "discomfort of the middle village of those who share, deaf, and with voices that sound by themselves: " + "; ".join(f"{f(D[n]['share'], 3)}, {f(D[n]['share_deaf'], 3)}, {f(D[n]['share_by_itself'], 3)}" for n in small))
+    a, b = [D[n]["nothing_shared"] / D[n]["share"] for n in small], [D[n]["nothing_shared"] / D[n]["nothing_shared_deaf"] for n in small]
+    mark("28d", min(a) >= 1.25 and max(b) <= .75, "of those who share nothing, and deaf: " + "; ".join(f"{f(D[n]['nothing_shared'], 3)}, {f(D[n]['nothing_shared_deaf'], 3)}" for n in small))
+    d = D["eight"]
+    mark("28e", t["eight"] >= 3 and d["share"] <= .6 * d["share_deaf"] and d["nothing_shared"] >= 1.15 * d["share"],
+         f"eight: {f(p['eight'])}, lead {f(t['eight'], 1)}; discomfort sharing {f(d['share'], 3)}, deaf {f(d['share_deaf'], 3)}, by itself {f(d['share_by_itself'], 3)}; sharing nothing {f(d['nothing_shared'], 3)}, deaf {f(d['nothing_shared_deaf'], 3)}")
+    return D, p, t
+
+
+def around_the_drink(rows, bins=slice(None)):
+    """[pair, word][5 moments at a time, from 60 before the other's drink to 60 after]: how often it is said."""
+    a = np.array(rows, float)[:, :, bins]
+    return a[..., 0] / np.where(a[..., 1] > 0, a[..., 1], np.nan)
+
+
+def W29():
+    r = {k: around_the_drink(v) for k, v in E.load("W29").items()}
+    before, after = ({k: np.nanmedian(np.nanmean(v[:, :, s], 2), 0) for k, v in r.items()} for s in (slice(9, 12), slice(13, 16)))       # the middle pair, in the 15 moments before, and from 5 to 20 moments after
+    s, n = "share", "nothing_shared"
+    mark("29a", before[s][:2].min() >= .75 and after[s][:2].max() <= .35, f"'water', 'fruit' in the 15 moments before the other drinks, eats: {f(before[s][:2])}; from 5 to 20 moments after: {f(after[s][:2])}")
+    mark("29b", abs(before[s][2] - after[s][2]) <= .2, f"'flower' before and after the other's drink: {f([before[s][2], after[s][2]])}")
+    mark("29c", before[n][:2].max() <= .65, f"where nothing is shared: before {f(before[n][:2])}, after {f(after[n][:2])}")
+    return r
+
+
+ALL = (W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15, W16, W17, W18, W19, W20, W21, W22, W23, W24, W25, W26, W27, W28, W29)
 if __name__ == "__main__":
     for w in ALL:
         try:

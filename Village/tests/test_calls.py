@@ -106,3 +106,18 @@ def test_the_other_teacher_knows_nothing_of_needs():
     """Hands that only the teacher of answers has taught live like hands whose relief comes at random, and not like hands taught by relief."""
     D = {n: V.life(V.params(moments=100_000, periods=2, deaf=1, **o)).stats["discomfort"][:, 1].sum() for n, o in dict(relief={}, answers=dict(relief=0, answers=1.), random=dict(relief=2)).items()}
     assert D["relief"] < .7 * D["answers"] and D["answers"] > .8 * D["random"]
+
+
+def test_a_word_can_take_its_time():
+    """With words that take four moments the voice sounds once, and the next choice comes four moments later."""
+    d = V.params(**PAIR, chosen=2, word_takes=4, log_choices=100_000, log_voices=100_000)
+    x = V.life(d)
+    c, n = x.choices, 0
+    for i in range(2):
+        m = c[c["who"] == i]
+        spoke = np.flatnonzero(m["act"][:-1] >= A.say(d, 0))
+        assert (np.diff(m["t"])[spoke] == 4).all()
+        v = x.voices["t"][x.voices["who"] == i]
+        assert (v == m["t"][spoke] + 1).all() if len(v) == len(spoke) else len(v) == len(spoke) + 1
+        n += len(spoke)
+    assert n > 500

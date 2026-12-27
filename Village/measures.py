@@ -442,6 +442,25 @@ def called(x):
     return out
 
 
+def until_it_has_drunk(x, reach=60, step=5):
+    """What was seen, not asked of the hands. One of a pair stands at the water and needs none; the other, thirsty, drinks somewhere at the moment 0 (for "fruit": hungry, and eats). How often the first says the word in the
+    moments before and after. [word][bin of `step` moments from -reach to reach] = (said, choices); and beside it, in the same way, "flower" at a flower around the other's drink."""
+    d, c, K = x.params, x.choices, x.params["kinds"]
+    n = 2 * reach // step
+    out = np.zeros((3, n, 2))
+    for i in range(2):
+        mine, other = c[c["who"] == i], c[c["who"] != i]
+        for w, k, need in ((0, V.WATER, V.WATER), (1, V.FRUIT, V.FRUIT), (2, V.FLOWER, V.WATER)):
+            at = mine[(mine["x"][:, 5 * k + 3] > 0) & ((mine["x"][:, 5 * k] < 0) | (k == V.FLOWER))]
+            when = other["t"][(other["act"] == V.TOWARD + K + need) & (other["x"][:, 5 * need] > .5)]
+            for t in when:
+                m = at[(at["t"] >= t - reach) & (at["t"] < t + reach)]
+                b = (m["t"] - t + reach) // step
+                out[w, :, 0] += np.bincount(b, m["act"] == say(d, k), n)
+                out[w, :, 1] += np.bincount(b, minlength=n)
+    return out
+
+
 def pool(f, jobs):
     import os
     from multiprocessing import get_context
