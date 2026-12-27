@@ -15,7 +15,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 LIB = HERE / "src" / "libmeadow.so"
-MB, MS = 6, 24
+MB = 6
 
 
 def build(force=False):

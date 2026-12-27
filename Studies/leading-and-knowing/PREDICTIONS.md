@@ -83,3 +83,8 @@ drinking; (4) as 3 but not unpleasant; (5) lit at the times another body's lamp 
 1. Time really thirsty (0.3 and more), last six sessions: 3 is at least 30% below 0. 1, 5 and 2 are within 10% of 0.
 2. In 2 the body learns to press: at least three times as often as the others press.
 3. In 4 the gain is less than half of that in 3; with relief at random the gain of 3 is less than half.
+
+## Added before the runs of M2-M5, F1, F2 and A1 (27 December, 02:20; M1 had been run and read by then)
+- A1, settled now: a pressed lamp stays dark for 150 moments (a real alarm that is dismissed also comes back). The clock lamp is lit 40 of every 150 moments. Lamp 5 is lit by
+  the next body's need and goes out when that one drinks. "None" (0) is a lamp that is never lit, so that all six kinds of body have the same senses and hands.
+- M5 at 0.6 is M1 itself (the same 100 worlds).
