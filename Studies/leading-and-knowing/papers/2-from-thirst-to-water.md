@@ -39,7 +39,7 @@ We did not set out to confirm this. We wanted to know when a feeling in a small 
 **The two teachers.** What a hand promises is learned from two teachers. Both see the same: eleven felt numbers and 115 sensed ones, each measured against what is usual for this body.
 
 - **Answer** learns whether something followed when the hand was used. It knows nothing of needs.
-- **Relief** learns how much the discomfort in the body fell. The discomfort is the sum of the pressing needs. The fall is credited to the last act and, fading by a fifth at each step, to the ones before.
+- **Relief** learns how much the discomfort in the body fell. The discomfort is the sum of the pressing needs. The fall is credited to the last act and, fading by about a quarter with each step back, to the ones before.
 
 **The comparison.** Half of the bodies have a relief teacher that is cheated: it gets the same reliefs, dealt out at random moments. Whatever such a body does is not owed to relief.
 
@@ -152,31 +152,63 @@ And below 0.3 something happens that we had not expected. Bodies that learn from
 
 So a strong lead is not the same as a good life. We had been proud of our leads. When we looked for the creature that was best off, it was one that was hardly led at all, because it was never let get far.
 
-# 9. What we got wrong
+# 9. Where water is far
+
+In all this water was never far. With half of it gone, thirst led our bodies less than half as far as before (4.4 points instead of 9.7). With three quarters gone it did not lead them at all. We had two explanations, and the first was wrong.
+
+**The first: the credit does not reach.** The easing of a drink is credited to about four acts before it. If the way is longer, its beginning gets nothing. So we let the credit reach back about thirteen acts.
+
+| Credit reaches back | Going to water by thirst | Relief's word for drinking | Time thirsty: relief, at random |
+|---|---|---|---|
+| to the last act only | 4.5 | 1.21 | 23%, 27% |
+| about four acts (ours) | 9.7 | 1.10 | 25%, 27% |
+| about thirteen acts | 6.0 | 0.39 | 40%, 32% |
+
+*The usual world; 40 worlds each.*
+
+It taught less, where water was near and where it was far (with half of the water 2.5 points instead of 4.4). And bodies taught in this way were thirstier than those that got their relief at random. What is given to the steps before is taken from the drink. A credit spread over everything one did lately no longer says what to do. It only says how one is.
+
+This also answers the question we had left open in section 6. The body that credits only its last act goes to water less on purpose, but once it is there it drinks best, and where water is never far that is worth more. (We had also believed that this would turn round where water is far. It did not. With a quarter of the water neither kind was led there.)
+
+**The second: thirst had learned that it is no use.** There are two teachers, and it was the other one that stood in the way. Where water is rare, a thirsty body is mostly a body that sees none. With a quarter of the water there was some in sight at 94% of the choices when a body was least thirsty, and at 20% when it was most thirsty. It reached for water all the same, for water that was not there, and nothing answered. So the teacher of answers learned that going to water is no use when one is thirsty. On average it was right. But it says the same on the rare occasion when there is water to be seen.
+
+If that is so, one small change should help. A hand that goes towards something could now be chosen only while that something was in sight. Nothing else was changed. With half of the water:
+
+| A hand may reach | Going to water by thirst: relief, at random | What the teacher of answers says for it | Time thirsty: relief, at random |
+|---|---|---|---|
+| for what is not there, too | 4.4, −2.5 | −0.24 | 41%, 41% |
+| only for what is in sight | **18.2**, 0.8 | +0.04 | **29%**, 32% |
+
+Thirst now led four times as far. With half of the water these bodies were thirsty for hardly more of their time than the old ones with all of it (25%). @@M10_USUAL@@ No other change in this paper helped as much, and it gave the bodies nothing and taught them nothing. It only spared them reaching for what was not there.
+
+This looks like what is called learned helplessness, and it is something else. There, nothing that one does changes what hurts; and those who discovered it now hold that the passivity is not learned at all, and that what is learned is control ([Maier and Seligman 2016](https://doi.org/10.1037/rev0000033) (not read in full)). Our bodies had control. They only had none in the hours in which they needed it.
+
+# 10. What we got wrong
 
 @@WRONG2@@
 
-# 10. In animals and people
+# 11. In animals and people
 
 **In mice thirst teaches in this way.** Cells in the front of the brain that are active in thirst can be switched on by light. Mice learn to press a lever that switches them off, though they get no water for it ([Leib et al. 2017](https://doi.org/10.1016/j.neuron.2017.11.041)). They press the more, the stronger the light, and the activity falls when they drink and not when they merely press for water that does not come ([Allen et al. 2017](https://doi.org/10.1126/science.aan6747)). What is learned there is the easing.
 
 **And when the easing is taken out of an act, the act goes.** Drivers in whose vans a small unpleasantness ended with the click of the belt used it in most trips, and hardly at all once the device was switched off ([Van Houten et al. 2005](https://doi.org/10.1901/jaba.2005.48-04)). Another paper of this series starts from there [2].
 
-For anyone who wants to teach by easing, a child, an animal, a machine or oneself, three things follow that are worth trying.
+For anyone who wants to teach by easing, a child, an animal, a machine or oneself, four things follow that are worth trying.
 
-1. **Let it ease soon, and let the steps before share in it.** What is only rewarded at the end teaches only the end.
+1. **Let it ease soon, and let the last few steps share in it, not all.** With no share for the steps, half of the seeking is lost. With a share for everything, the act that eases loses its own credit, and the pupil learns how he is and not what to do.
 2. **Begin early and softly.** What is eased when it is still small teaches to act early. What is eased only when it is bad teaches to wait.
 3. **Count occasions, not weeks.**
+4. **Do not let anybody reach for what is not there.** What fails in the hour of need is learned as useless, and is still held to be useless when it would work. In a nursing home about which there had been complaints, 201 calls for help were timed around the meals. An answer took nine minutes on average, longest before dinner, and at one call in ten the answer was to wait ([Ali and Li 2020](https://doi.org/10.2196/16252)). When everybody needs something at once, the hands are fewest. What do those who ring learn from that? We did not find anybody who had asked.
 
-# 11. Shown, argued, guessed
+# 12. Shown, argued, guessed
 
-- **Shown**, in these creatures: that relief is the cause of thirst leading to water, by exchange in six bodies and by comparison in a hundred worlds; what each part contributes; that an early, even need leaves its bearer less thirsty. @@M3_SHOWN@@
+- **Shown**, in these creatures: that relief is the cause of thirst leading to water, by exchange in six bodies and by comparison in a hundred worlds; what each part contributes; that credit which reaches back too far harms; that thirst learns to give up where water is rare, and that sparing it the empty reaching mends this; that an early, even need leaves its bearer less thirsty. @@M3_SHOWN@@
 - **Argued:** that an act which is its own end needs no relief to be led by its need, and the way to it does.
 - **A guess:** that this is how the dryness in *your* mouth learned the way to the tap. It fits the mice. It has not been tested on you.
 
 That a need leads does not mean that it is known. In all six bodies thirst was never read by their minds more often than a state linked to nothing [1]. They went to the water, and nothing in them could have said why.
 
-# 12. Limits
+# 13. Limits
 
 - Six bodies, two worlds, one maker. The meadow gives numbers, but it is the same family.
 - "Toward water" is one hand among sixteen that we gave them. They did not invent it. What they learned is when to use it.

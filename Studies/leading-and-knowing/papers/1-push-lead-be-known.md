@@ -20,7 +20,7 @@ Relief and echo are two separate doors. Relief looks at the state, the act, and 
 
 There is also a third door, from knowing to acting. It can be opened in two ways: what is known becomes one more number to choose by, or the word wakes the feeling. In bodies that were cut off from their own thirst and got only what was read of it, the known thirst led to water nearly as far as the felt one, once relief had taught with it. A word that wakes the feeling needs no such teaching. It leads at once.
 
-From this follow seven laws, given here with what we found for and against each. They say how true a sign must be, how long knowing and leading take, how much need is enough, why whatever we wire into a feeling comes out as a way of living, and how one could find out from outside which door is open.
+From this follow eight laws, given here with what we found for and against each. They say how true a sign must be, how long knowing and leading take, how much need is enough, why need can teach that reaching is no use, why whatever we wire into a feeling comes out as a way of living, and how one could find out from outside which door is open.
 
 # 1. Introduction: three people in a kitchen
 
@@ -122,7 +122,7 @@ What was only known led nearly as far as what was felt, and as soon. With a mout
 
 The difference matters at the old man's table. The doctor's number is for him the first kind of knowledge. It is one more number, and nothing has ever eased by it. To move him it would have to be learned like everything else, one drink after another, each with some easing at its end. Or it would have to wake a thirst. As long as it does neither, he can be told as often as one likes.
 
-# 6. Seven laws
+# 6. Eight laws
 
 We call them laws because each says how much, not only which way. Each comes with its reason, what we found, and where it failed.
 
@@ -149,6 +149,14 @@ It does not matter who is at fault. A blurred feeling with an honest sign is as 
 *A need has to be felt to lead, but it does not have to hurt.* We let a dry mouth be felt by at most 0.05, then 0.1, and so on up to 1, which is all the discomfort there is. Up to 0.1 thirst led nowhere. At 0.3 relief spoke for going to water almost as clearly as it ever would, and thirst never got near what we call pressing. Above 0.4 relief's word for it did not rise any further, it fell a little. More need only weighs more [4].
 
 The law has a second half, which we had not expected. *A need that is too faint is worse off with a creature that learns from relief than with one that does not.* With the faintest thirst such bodies drank 174 times a session, and those that got their relief at random 212 times. They were the thirstier ones in 40 worlds of 40. What hardly eases is hardly worth an act, as long as other things ease more.
+
+## The law of the empty hand
+
+*A need that is felt mostly when nothing is there to ease it teaches that reaching is no use.* Where water was rare our bodies saw some at 94% of their choices when they were least thirsty, and at 20% when they were most thirsty. In those hours they reached for water that was not there, and nothing answered. What they learned was true on average: when I am thirsty, going to water does nothing. And they still acted on it when there was water before their eyes. With half of the water thirst led them less than half as far as with all of it.
+
+Then we let a hand reach only for what was in sight. Nothing else was changed. With the same half of the water thirst now led four times as far (18 points instead of 4), and the bodies were thirsty for 29% of their time instead of 41% [4].
+
+So there are three ways in which a need can fail to lead: nothing eases it, or it is too faint beside the others, or it has learned, in the hours when nothing was there, that it is no use. The third does not look like the others from outside, for the water is there and the thirst is strong.
 
 ## The law of the wiring
 

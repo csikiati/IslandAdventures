@@ -68,7 +68,7 @@ Before almost every experiment we wrote down what we expected and published it, 
 
 # The papers
 
-1. **Push, lead, be known.** The theory: three jobs, two doors and a third, seven laws, and what would show us wrong.
+1. **Push, lead, be known.** The theory: three jobs, two doors and a third, eight laws, and what would show us wrong.
 2. **From thirst to water.** How relief gives a need its direction, how much need is enough, and why it should come early and softly.
 3. **The mouth that tells.** How true a sign must be before a feeling can be read, and how long it takes.
 4. **Made solitary by one line.** What we wire into a feeling comes out as a society.
