@@ -247,7 +247,17 @@ def W14():
     return c
 
 
-ALL = (W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14)
+def W15():
+    D = {k: col(v, "discomfort") for k, v in E.load("W15").items()}
+    d = D["usual"] - D["flowers_unsaid"]
+    mark("15a", (d > 0).sum() >= 24 and d.mean() >= .02, f"flowers that nobody voices: discomfort {f(D['flowers_unsaid'].mean(), 3)} in place of {f(D['usual'].mean(), 3)}, lower in {(d > 0).sum()} of {len(d)}")
+    a, b, c = (D[k].mean() for k in ("clear", "given_clear", "given_clear_grey_unsaid"))
+    mark("15b", b - a >= .01 and abs(c - a) <= .01, f"nothing misheard: their own language {f(a, 3)}, the given one {f(b, 3)}, the given one without its word for the grey things {f(c, 3)}")
+    a, b = D["clear_flowers_unsaid"].mean(), D["given_clear_useful_only"].mean()
+    mark("15c", abs(a - b) <= .01, f"with words for water and fruit alone: their own {f(a, 3)}, the given one {f(b, 3)}")
+
+
+ALL = (W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15)
 if __name__ == "__main__":
     for w in ALL:
         try:

@@ -130,6 +130,14 @@ The fourth law holds for stays of any length. A word lives on if the average tim
 - 14a. The part of the bodies that has the word is within 0.12 of its own law in at least 80% of the 36 cases.
 - 14b. Where the two laws lie more than 0.15 apart, more bodies have the word where they leave by lot, in at least 80% of the cases.
 
+**W15. The price of a word** (added after W3 had been seen, and before any run in which something goes unsaid, trial runs included; 30 villages each)
+
+Two of the marks of W3 were missed in a way that says something. The given language was worse than their own also where nothing was misheard (3k). And two villages in which nobody believed the word for the flower had less discomfort than the usual one (0.23 and 0.24 against 0.28). Both could have one reason: a word for something useless sends its hearers on ways that ease nothing. The given language has such a word also for the grey things, which nobody finds who is told of them.
+
+- 15a. If nobody ever voices the flowers, and all else is as usual, there is less discomfort in at least 24 of 30 villages, by at least 0.02 on average.
+- 15b. Where nothing is misheard, the given language is worse than their own by at least 0.01, and as good, within 0.01, once it has no word for the grey things.
+- 15c. With words for water and fruit alone, theirs and ours are worth the same, within 0.01.
+
 ## What would show us wrong
 
 - Words that come about where the law says that they cannot: for a thing with less company than is needed for use, or for a feeling that is not shared.

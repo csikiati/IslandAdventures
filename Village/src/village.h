@@ -41,6 +41,7 @@ typedef struct {
        calls, and where, stays). 3: a given language: the syllable is the number of what is named, and everybody knows it. */
     int voice, deaf; long ears_from;              /* deaf: voices are made and nobody hears them; before the moment ears_from nobody does either */
     int chosen;                                   /* 1: it does not sound by itself; speaking is an act like others, taught by relief, and says what stands out most just then */
+    int unsaid;                                   /* the kinds of places that nobody ever voices (one bit for each kind; 0: none) */
     double urge, stands_out; int breath;          /* what is `stands_out` of its own spreads above its usual is voiced, with the chance urge x the rest in a moment; then silence for `breath` moments */
 
     /* The dictionary (Olvaso's rules: what went with a word, how alike that was, and whether it can be trusted). */

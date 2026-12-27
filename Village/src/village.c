@@ -159,7 +159,7 @@ static void speak(World *w, int i, int asked) {                  /* asked: it ha
     if (!p->voice || asked != p->chosen) return;
     for (int k = 0; k < K; k++) {                                /* a place that it stands at (or, with hearsay, that it was told of) */
         const Kept *q = &b->kept[k]; const double here = b->reach[k] >= 0 ? 1 : p->hearsay && b->near[k] < 0 && q->left > 0 && q->told ? q->g : 0;
-        const double e = (here - b->rm[k]) / (sqrt(b->rm[k] * (1 - b->rm[k])) + 1e-3); if (here > 0 && e > z) { z = e; c = k; }
+        const double e = (here - b->rm[k]) / (sqrt(b->rm[k] * (1 - b->rm[k])) + 1e-3); if (here > 0 && e > z && !(p->unsaid >> k & 1)) { z = e; c = k; }
     }
     for (int k = K; k < w->nc; k++) {                            /* a need, or the mood */
         if (k < 2 * K ? p->rise[k - K] <= 0 : p->mood_slow <= 0) continue;

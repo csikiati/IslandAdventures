@@ -182,6 +182,16 @@ def W14():
     save("W14", rows)
 
 
+FLOWERS, GREY = 1 << V.FLOWER, 1 << V.SECRET
+
+
+def W15():
+    """What does a word for something useless cost? The same villages with flowers that nobody ever voices, and the language that we gave them without its word for the grey things."""
+    save("W15", {name: V.run(U, range(2301, 2331), keep=A.summary, **over) for name, over in dict(
+        usual={}, flowers_unsaid=dict(unsaid=FLOWERS), clear=dict(mishear=0), clear_flowers_unsaid=dict(mishear=0, unsaid=FLOWERS),
+        given_clear=dict(voice=3, mishear=0), given_clear_grey_unsaid=dict(voice=3, mishear=0, unsaid=GREY), given_clear_useful_only=dict(voice=3, mishear=0, unsaid=GREY | FLOWERS)).items()})
+
+
 ONE_AT_A_TIME = dict(place_life=[1200] * 4 + [0], rise=[400, 400, 0, 0, 0], field=48, eye=5., damp=8., faint=5e-4, urge=.15, stands_out=1.5, breath=12, doubt=5., margin=.2, alike=.35,
                      enough=8., memory=300., keep=60, eta=.1, temp=.5, stroll=4)
 
@@ -199,7 +209,7 @@ def W13():
 
 
 if __name__ == "__main__":
-    every = dict(W1=W1_W2, W3=W3, W4=W4, W5=W5, W6=W6, W7=W7, W8=W8, W9=W9, W10=W10, W11=W11, W12=W12, W13=W13, W14=W14)
+    every = dict(W1=W1_W2, W3=W3, W4=W4, W5=W5, W6=W6, W7=W7, W8=W8, W9=W9, W10=W10, W11=W11, W12=W12, W13=W13, W14=W14, W15=W15)
     for name in sys.argv[1:] or every:
         t = time.time()
         every[name]()
