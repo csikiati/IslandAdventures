@@ -1,5 +1,5 @@
 ---
-title: "What a thirst can do: nine papers in plain words"
+title: "What a thirst can do: ten papers in plain words"
 ---
 
 December 27, 2026 · Attila Csiki
@@ -62,6 +62,20 @@ To come when called turned out to be much harder. A voice stood at the water eve
 
 And telling? Two of them, each troubled by the other's thirst, could have helped each other by calling from the water. They did not. It would have eased them both, but too late for either to see what had done it. With a longer memory for what they had done they began to, a little. Those that did not share each other's thirst never did. It is the smallest finding in these papers, and we asked 120 new pairs before we believed it. *(Paper 9)*
 
+# A village finds its words
+
+So we built a small world in which a voice could come to say something. Eight creatures live in a field. Springs and fruit trees come and go, each time somewhere else. They see a short way and hear a long way. When something stands out for one of them a sound comes out of it, as a yelp comes out of a dog. No sound means anything beforehand, and nobody gets anything for calling.
+
+But whoever hears a voice looks to where it comes from, and remembers what was there. That was enough. In sixty villages of sixty all eight came to one word for water, one for fruit, and one for a flower that nobody needs. The words took away half of their discomfort. When we swapped every sound for another by chance, they were worth nothing. Without the looking no word ever came about.
+
+Then we asked how much has to be shared before a sound can mean something, and found that one can work it out. A word means what goes with it. If the thing was there a little more often than one time in three when the word was heard, everybody uses the word. To be believed it must have been there nineteen times in twenty. In between lies something that one knows from alarms that go off too often: a word that everybody uses and nobody believes.
+
+What hardly anybody else can see got no name. A mood that shows nowhere got one all the same, if they had it together, as if it came with the weather. And our first reader, with nothing to go by but the others' word for a mood, learned to read its own by it.
+
+A word outlives those who have it if they stay long enough to hand it on. Newcomers learned in a day, so to speak, what the village had taken a week to find. And where two villages with words of their own met, they soon understood each other, and went on for a long time saying each its own.
+
+Nobody in the village means to tell anybody anything. That is what comes next. *(Paper 10)*
+
 # What follows for animals and machines
 
 When we ask whether a crab feels pain, we look at what it does about it. Does it give something up to get away? Does it learn from its easing? Our creatures pass such tests, and they have no word for what moves them. That does not mean that crabs feel nothing. It means that these tests look at the first door only. We propose one that looks at the second. Rats have been given something very like it for seventy years, under another name, with mixed results. Bees could be asked tomorrow. *(Paper 5)*
@@ -86,7 +100,7 @@ Such lights exist already. What has never been asked is which part of them does 
 
 Everything about people in these papers is either somebody else's finding or a guess of ours, and we say each time which. What we have shown, we have shown in creatures that we made ourselves.
 
-Before almost every experiment we wrote down what we expected and published it, so that we could not be wise afterwards. That makes 152 marks. 83 were met, nine by half, and 60 were missed. We have left all of them standing. Several of the best things here came out of being wrong. The most important: in the first draft of paper 5 there was a test for the second door that we were proud of. We gave it to a creature that had no word for its thirst, and it passed.
+Before almost every experiment we wrote down what we expected and published it, so that we could not be wise afterwards. That makes 218 marks. 138 were met, nine by half, and 71 were missed. We have left all of them standing. Several of the best things here came out of being wrong. The most important: in the first draft of paper 5 there was a test for the second door that we were proud of. We gave it to a creature that had no word for its thirst, and it passed.
 
 # The papers
 
@@ -99,7 +113,10 @@ Before almost every experiment we wrote down what we expected and published it, 
 7. **A lamp that goes out when you drink.** What could stand in for a thirst that is no longer felt.
 8. **What does a thirst say?** Descartes' question, put to small creatures: order, news and unrest.
 9. **To call is one deed, to come is a journey.** What it takes for a voice to say something: the cry, the sign, and a beginning of telling.
+10. **A village finds its words.** How much must be shared before a sound can mean something, what words are worth, and when they outlive those who have them.
 
-All code, all predictions with their dates and all results are in github.com/csikiati/IslandAdventures, in `Studies/leading-and-knowing`.
+**The formulas.** The formal part of all ten by itself, to be used elsewhere: what each formula asks for, how well it held, and where it did not.
+
+All code, all predictions with their dates and all results are in github.com/csikiati/IslandAdventures, in `Studies/leading-and-knowing`, `Village` and `Formulas`.
 
 *The code, the experiments and these papers were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.*

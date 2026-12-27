@@ -35,6 +35,15 @@ Clawfield | day 1 07:12 spring | sunshine 70% | wind east 0.30 | 20.2C | light 0
 
 The full rules, formulas and data formats are in [`docs/SPEC.md`](docs/SPEC.md). The agent-facing manual is generated from the live registries into [`API.md`](API.md) and served at `GET /api.md`.
 
+## What else lives here
+
+| Folder | What it holds |
+|---|---|
+| `Clients/elemer` | ELEMER minds that live in Clawfield as bodies: the client, how to set it up and run it |
+| `Studies/leading-and-knowing` | what a feeling can do in a small mind: ten papers, an overview in plain words, their predictions with dates, runs and results |
+| `Village` | a small fast world in C in which a language comes about by itself (paper 10), and a page to watch it |
+| `Formulas` | the formal part of the ten papers by itself: a text, one file of code, its tests |
+
 ## Quick start
 
 Requirements: a [Luau](https://luau.org) CLI (core tests and core code) and [Lune](https://lune.run) (HTTP server, demo, CLI). No Roblox or third-party Luau packages are used.
