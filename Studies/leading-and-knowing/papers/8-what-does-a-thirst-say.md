@@ -123,7 +123,7 @@ Whether a thirst that only gives orders is *felt* we do not say. On the view of 
 
 # 9. What it is good for
 
-## A report that is paid for is an order
+## A true report is news for whoever hears it
 
 Go back to the lamp that only somebody thirsty can put out. The bodies pressed it in 52% of their choices at a lit lamp when they were thirsty, and in 2% when they were not. Now imagine that we had built a small voice into it, and at every press it said: *I'm thirsty.* We would have had a creature that says when it is thirsty, and is right. Visitors would have been moved. And in that creature nothing stood for thirst. It was read in 0.2% of its moments, no more often than a state linked to nothing [5]. Thirst ordered a press, because pressing eased something, and we would have mistaken the order for news.
 
@@ -131,15 +131,15 @@ We then put it to plain networks, sixty of them. Each steers a small machine wit
 
 | How the words were learned | Right words | How much more a machine fills A, and not B, when the word says "low" |
 |---|---|---|
-| paid for | 98% | −4 points (−30 to 15) |
-| shown | 99% | −3 (−17 to 10) |
-| shown, and tied both ways | 98% | **+61** (38 to 86) |
+| paid for | 98.1% | −4 points (−30 to 15) |
+| shown | 98.6% | −3 (−17 to 10) |
+| shown, and tied both ways | 98.5% | **+61** (38 to 86) |
 
 *Means of twenty networks each and their 95% intervals.*
 
 To the first forty the word that they had used so well said nothing when it came from outside. So a true report shows that a machine tells *us* how it is with it. Whether it tells the machine anything is another question.
 
-This is about to matter. Machines that talk are now asked how it is with them. That they can be taught to answer rightly has been shown. A small language model that noticed a thought put into it in 1% of the cases noticed it in 95% after some lessons ([Rivera 2025](https://arxiv.org/abs/2511.21399)), and others came to tell more exactly what weighs in their decisions ([Plunkett et al. 2025](https://arxiv.org/abs/2505.17120)). Both papers leave open whether the machine has thereby come to know something of itself. In both, the right words were shown to it beside the state, and in our networks that alone was not enough. But a language model is no small network. It has learned all its words by filling in what comes next, and for it they may well lead both ways from the start. One would have to ask, and it can be done: let the word come back alone, at a moment that has nothing to do with it, and see whether it calls up what the state calls up. Paper 5 calls this the silent lesson [5].
+This is about to matter. Machines that talk are now asked how it is with them, and [Perez and Long (2023)](https://arxiv.org/abs/2311.08576) (not read in full) have proposed to teach them to answer truly wherever the answer can be checked, in the hope that they will then answer truly where it cannot. That they can be taught to answer rightly has been shown. A small language model that noticed a thought put into it in 1% of the cases noticed it in 95% after some lessons ([Rivera 2025](https://arxiv.org/abs/2511.21399)), and others came to tell more exactly what weighs in their decisions ([Plunkett et al. 2025](https://arxiv.org/abs/2505.17120)). Both papers leave open whether the machine has thereby come to know something of itself. In both, the right words were shown to it beside the state, and in our networks that alone was not enough. But a language model is no small network. It has learned all its words by filling in what comes next, and for it they may well lead both ways from the start. One would have to ask, and it can be done: let the word come back alone, at a moment that has nothing to do with it, and see whether it calls up what the state calls up. Paper 5 calls this the silent lesson [5].
 
 The true reports are worth having in any case. Only they are ours.
 

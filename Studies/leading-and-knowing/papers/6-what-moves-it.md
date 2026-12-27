@@ -183,7 +183,7 @@ The last is the most useful. We did not become better at predicting. We became b
 
 **For creatures in games and simulations.** The eight tests are cheap manners towards something about which we know little.
 
-**To find out what a machine knows of itself.** The audit says what a need does. It does not say whether anything stands for it. For that there is another question, the silent lesson of paper 5 [6]. A sign goes along with the need while the machine can do nothing, and later it comes back alone. Of 120 ordinary networks those passed that had been taught to guess what is covered from what stands beside it.
+**To find out what a machine knows of itself.** The audit says what a need does. It does not say whether anything stands for it. For that there is another question, the silent lesson of paper 5 [6]. A sign goes along with the need while the machine can do nothing, and later it comes back alone. Of 120 ordinary networks those passed that had been taught to guess what is covered from what stands beside it. And a machine that reports rightly on itself has not shown it either: of sixty networks all of which were right about their own tank 98 times in a hundred, two thirds had words that told them nothing when they came from outside [7].
 
 **For programs that talk.** An assistant that is told how much time or money is left has an inner number too. One could put in "little" and "much" at moments of its own and see which of its choices change. We have not tried it. The recipe would be the same.
 
@@ -224,5 +224,6 @@ Coverage: the papers by others that are not marked came to the assistant as thei
 4. Csiki, A. (2026). Push, lead, be known: three things a feeling can do. Preprint (this series, 1).
 5. Csiki, A. (2026). Guards for a reader: how Olvasó's hands are kept safe. Zenodo. doi:10.5281/zenodo.24217513
 6. Csiki, A. (2026). Led, not told: what a test of feeling can see. Preprint (this series, 5).
+7. Csiki, A. (2026). What does a thirst say? Order, news and unrest. Preprint (this series, 8).
 
 Papers by others are linked where they are used.
