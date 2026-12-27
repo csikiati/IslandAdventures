@@ -220,3 +220,12 @@ as the ninth kind had there: twelve bodies, 32,400 moments each (54 of their day
 1. The teacher of answers speaks less against going to water by thirst, or more for it: in at least 10 of 12 bodies.
 2. The share of time thirsty (0.3 and more), over the last two thirds, is lower in at least 9 of 12.
 3. In the six bodies with relief thirst (with what goes with it in the mouth) leads going to water further in at least 5.
+
+### M11. Is it the need that is blamed because the reason is not seen? (40 worlds; added 27 December, 05:15, after M10 had been read)
+A first try of the empty hand in another learner (the machine with two tanks of S3, taught by relief and by answers, worths that are sums; one learner of each kind) did not show it: there the tap's
+state is one light, on or off, and the learner put the failing down to the tap and not to its need. ELEMER has no such light. Water in sight is spread over eight directions and distances, which no sum
+turns into "is there any?", and thirst stands in for the reason. If that is so, telling it the reason plainly should do as much as taking the vain reaching away. Half of the water, hands as in M8 (they
+may reach for what is not there), and one more number in view: is there water in sight, yes or no.
+1. The teacher of answers no longer speaks against going by thirst: within 0.1 of zero with relief (without it: -0.24).
+2. Thirst's lead over going with relief is at least 1.5 times the 4.4 without it.
+3. The bodies with relief are thirsty for less time than without it (0.408), but not for as little as when they cannot reach in vain (0.286): between the two.

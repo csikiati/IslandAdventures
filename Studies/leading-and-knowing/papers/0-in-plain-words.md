@@ -28,7 +28,9 @@ For weeks our creatures got thirsty and did nothing about it. They drank when th
 
 What was missing was credit. When a drink eased the thirst, the easing had to be credited to the act that brought it, and also, a little less, to the steps before. Then thirst began to take them to water that they only saw. To be sure, we took this away from three of them and gave it to three others. The seeking changed sides with it, in all six. In a hundred small worlds it was the same in a hundred. *(Paper 2)*
 
-Two things surprised us. A feeling does not have to hurt in order to lead: a third of all the discomfort there is taught nearly as much as all of it. And a feeling that is too faint is worse than useless to somebody who lives by what eases. Such a one goes after whatever eases more, and forgets to drink.
+Two things surprised us. A feeling does not have to hurt in order to lead, if one measures by what one is used to: a third of all the discomfort there is taught nearly as much as all of it. And a feeling that is too faint is worse than useless to somebody who lives by what eases. Such a one goes after whatever eases more, and forgets to drink.
+
+And there is a third way to fail, which we had not thought of. Where water was rare, thirst led our creatures hardly at all. It turned out that a thirsty creature there is mostly one that sees no water. It had reached all the same, for nothing, hour after hour, and had learned from it that when one is thirsty going to water is no use. It still held to that when there was water before its eyes. We changed one thing: a hand could now reach only for what was in sight. Then thirst led four times as far, and with half of the water they were nearly as well off as the others with all of it. *(Paper 2)*
 
 # How a feeling comes to be known
 

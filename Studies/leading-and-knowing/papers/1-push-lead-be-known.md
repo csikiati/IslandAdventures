@@ -158,7 +158,7 @@ The law has a second half, which we had not expected. *A need that is too faint 
 
 Then we let a hand reach only for what was in sight. Nothing else was changed. With the same half of the water thirst now led four times as far (18 points instead of 4), and the bodies were thirsty for 29% of their time instead of 41% [4].
 
-So there are three ways in which a need can fail to lead: nothing eases it, or it is too faint beside the others, or it has learned, in the hours when nothing was there, that it is no use. The third does not look like the others from outside, for the water is there and the thirst is strong.
+So there are three ways in which a need can fail to lead: nothing eases it, or it is too faint beside the others, or it has learned, in the hours when nothing was there, that it is no use. The third does not look like the others from outside, for the water is there and the thirst is strong. In people whose arm was lamed by a stroke something very like it is known as learned nonuse, and there is a tested treatment for it [4].
 
 ## The law of the wiring
 

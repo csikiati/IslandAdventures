@@ -199,3 +199,36 @@ With half of the water these bodies are thirsty for hardly more of their time th
 The premise, in eight other worlds (`diag_far_water.py`), water in sight at a body's least and most thirsty choices: 98, 67% (usual), 96, 44% (half), 94, 20% (a quarter); answer to going with water in sight and without:
 2.0-2.2 and 0.4-0.5.
 
+## M6. The shape of a need against its size (40 worlds each) - 3 met
+| twice the thirst counts as | a dry mouth is felt at most | drinks a session: relief, random | gained | mean thirst felt | mouth long dry (225 moments and more) | pressing need |
+|---|---|---|---|---|---|---|
+| 1.4 times the discomfort (power 0.5: early) | 0.2 | 272, 218 | +54 [47, 61] | 0.084 | 19.1% | 1% |
+| | 0.4 | 274, 220 | +55 [51, 58] | 0.160 | 19.2% | 1% |
+| twice (power 1: even) | 0.1 | 243, 216 | +26 [19, 33] | 0.055 | 24.0% | under 1% |
+| | 0.2 | 259, 217 | +42 [36, 48] | 0.090 | 21.0% | 1% |
+| | 0.3 | 266, 215 | +51 [46, 56] | 0.124 | 20.0% | 1% |
+| | 0.4 | 268, 217 | +51 [45, 56] | 0.167 | 20.3% | 1% |
+| four times (power 2: as in ELEMER) | 0.1 | 176, 211 | -35 [-39, -30] | 0.073 | 37.6% | 1% |
+| | 0.2 | 195, 212 | -17 [-23, -12] | 0.108 | 32.3% | under 1% |
+| | 0.4 | 227, 217 | +10 [5, 15] | 0.183 | 25.2% | under 1% |
+| | 1.0 | 273, 215 | +58 [53, 62] | 0.382 | 17.4% | 25% |
+
+1. An even need of 0.1 and 0.2 is not neglected: **met**. 2. Even at 0.2 drinks at least as often as power 2 at 0.4, with a mean felt thirst of 0.12 at most: **met** (259 against 227; 0.090). 3. Early at 0.4 drinks
+more often than even at 0.4: **met** (+6.3 [1.4, 11.1]), its hunger within 10%: **met** (6% more).
+Found, not set before: an early need of at most 0.2 makes its bearer drink as often as a late one of up to 1 (272, 273), with less than a quarter of the thirst (0.084 against 0.382) and without the quarter of
+the time in pressing need.
+
+## W1. Can the audit say why a need fails? (seven kinds of life, twenty new worlds each) - 2 met
+| | too faint | it shouts late | in need it reaches for what is not there | eases, in spreads | at half, of the whole | in vain, of the tries in need |
+|---|---|---|---|---|---|---|
+| nothing wrong | 0 of 20 | 0 | 3 | 2.46 | 0.22 | 0.30 |
+| relief at random | 0 | 0 | 0 | 2.38 | 0.24 | 0.14 |
+| felt 0.05 at most | **20** | 0 | 1 | 0.41 | 0.17 | 0.34 |
+| late and loud (power 3) | 0 | **20** | 3 | 1.32 | 0.10 | 0.28 |
+| half of the water | 0 | 0 | **17** | 2.49 | 0.22 | 0.56 |
+| half of the water, no reaching in vain | 0 | 0 | 0 | 2.52 | 0.22 | 0 |
+| even (power 1) | 0 | 0 | 2 | 3.54 | 0.46 | 0.21 |
+
+1. Each named in at least 80% where it was made: **met** (100, 100, 85%). 2. The first two in at most 10% of the others: **met** (none of 120 each); the third never where the hands cannot do it, and in at most 25% of the
+usual worlds: **met** (none; 0 to 15%). Relief at random is not named by any of the three: that a need's easing is credited to other acts does not show in a record of this kind.
+

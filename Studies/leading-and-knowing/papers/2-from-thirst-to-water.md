@@ -147,7 +147,7 @@ Is the first of these a law about needs? We asked that late, and it is not. It i
 | against this body's usual | 0.05 | 0.19 | 0.51 | 0.45 | −35 | +58 |
 | in a fixed unit | 0.05 | 0.23 | 1.13 | 6.31 | −42 | +82 |
 
-Now the louder need did teach more, and there was no end to it. The faint need was neglected all the same. So whoever measures relief by what he is used to does not have to suffer in order to learn. That can be built in, and nature seems to have built it in. In monkeys the cells that answer to a reward answer to how it compares with what was to be expected, on a scale that stretches with how much the rewards vary ([Tobler, Fiorillo and Schultz 2005](https://doi.org/10.1126/science.1105370) (not read in full)).
+Now the louder need did teach more, and as far as we tried there was no end to it. The faint need was neglected all the same. So whoever measures relief by what he is used to does not have to suffer in order to learn. That can be built in, and nature seems to have built it in. In monkeys the cells that answer to a reward answer to how it compares with what was to be expected, on a scale that stretches with how much the rewards vary ([Tobler, Fiorillo and Schultz 2005](https://doi.org/10.1126/science.1105370) (not read in full)).
 
 **The shape matters more than the size.** A need can press evenly from the start, or keep quiet for long and then shout. In the bodies so far it was in between: twice the thirst counted as four times the discomfort. We tried one on either side.
 
@@ -188,13 +188,29 @@ If that is so, one small change should help. A hand that goes towards something 
 | for what is not there, too | 4.4, −2.5 | −0.24 | 41%, 41% |
 | only for what is in sight | **18.2**, 0.8 | +0.04 | **29%**, 32% |
 
-Thirst now led four times as far, and further than before in 40 worlds of 40. With half of the water these bodies were thirsty for hardly more of their time than the old ones with all of it (25%). In the usual world it helped as well (13.5 points instead of 9.7, thirsty for 20% of the time instead of 25%), for there, too, a third of the thirstiest moments pass out of sight of water. No other change in this paper helped as much, and it gave the bodies nothing and taught them nothing. It only spared them reaching for what was not there.
+![In need, nothing is there; and what happens when a hand can reach only for what is in sight](figures/empty_hand.png)
+
+*Where water is rare the thirsty see none (left). A hand that cannot reach for what is not there does not learn that reaching is no use (middle: how far thirst leads to water that is seen; right: how much of the time is spent thirsty). Each small mark is one of forty worlds; black, means and 95% intervals.*
+
+Thirst now led four times as far, and further than before in 40 worlds of 40. With half of the water these bodies were thirsty for only a little more of their time than the old ones with all of it (25%). In the usual world it helped as well (13.5 points instead of 9.7, thirsty for 20% of the time instead of 25%), for there, too, a third of the thirstiest moments pass out of sight of water. No other change in this paper helped as much, and it gave the bodies nothing and taught them nothing. It only spared them reaching for what was not there.
 
 This looks like what is called learned helplessness, and it is something else. There, nothing that one does changes what hurts; and those who discovered it now hold that the passivity is not learned at all, and that what is learned is control ([Maier and Seligman 2016](https://doi.org/10.1037/rev0000033) (not read in full)). Our bodies had control. They only had none in the hours in which they needed it.
 
+It is nearer to something that is known from people after a stroke. Monkeys that had lost all feeling in one arm never used that arm again, though they still could. When the good arm was bound for about a week, or the lame one patiently trained, they did ([Taub, Uswatte and Mark 2014](https://doi.org/10.3389/fnhum.2014.00396)). Taub called it learned nonuse. At first the arm can do nothing, it is tried in vain, and it is given up; later it could, and nobody tries ([Taub et al. 2006](https://pubmed.ncbi.nlm.nih.gov/17039223/) (not read in full)). The treatment that he built on this has been tested. In a trial with 222 people some wore a mitten on the good hand for two weeks and practised with the lame one. A year later they used the lame arm more in their daily lives, 2.1 on a scale from 0 to 5, where they had begun at 1.2. The others had got from 1.2 to 1.7 ([Wolf et al. 2006](https://doi.org/10.1001/jama.296.17.2095) (not read in full)). How it works is still poorly understood, and binding the good hand alone does not do it: it takes practice in which the lame one succeeds ([Kwakkel et al. 2015](https://doi.org/10.1016/S1474-4422%2814%2970160-7)). That much the two repairs have in common. One arranges that a try is not in vain.
+
 # 10. What we got wrong
 
-@@WRONG2@@
+Before each run we wrote down what we expected, with numbers. @@N2@@ These misses taught us something.
+
+- **The gain in comfort.** We had set at least 3 points less of the time spent thirsty. It was 2.3. It is easier to make a need lead than to make a life better.
+- **The lasting aim.** We had given it half of the effect. It has a sixth (section 6).
+- **How a need presses.** We had thought that only its growing matters. An even need teaches less than half as clearly, and leaves its bearer better off (section 8).
+- **Why a louder need teaches no more.** We had written that down as something about needs. It is something about the yardstick (section 8).
+- **Why nobody is led where water is far.** Twice we blamed the credit, and it was the other teacher (section 9).
+- **What the small change to the hands does where water is near.** We had set less than a third. It was 39% more.
+@@M3_WRONG@@
+
+The first draft of this paper advised to let the steps before share in the easing. Then we asked how many steps, and the advice had to be changed.
 
 # 11. In animals and people
 
