@@ -12,11 +12,11 @@ What came out is told in paper 10 (`../Studies/leading-and-knowing/papers/10-a-v
 | `laws.py` | what should come out, worked out beforehand from the readers' own rules |
 | `measures.py` | what is asked of a life |
 | `PREDICTIONS.md` | what we expected, written down and made public before each run |
-| `experiments.py`, `results/` | the runs W1 to W16 and what came out, one line for each village |
-| `judge.py`, `RESULTS.md` | the one held against the other: 62 marks, 52 met, 10 missed |
+| `experiments.py`, `results/` | the runs W1 to W17 and what came out, one line for each village |
+| `judge.py`, `RESULTS.md` | the one held against the other: 66 marks, 55 met, 11 missed |
 | `figures.py` | the figures of the paper |
 | `tests/` | the C code against its rules written again in plain Python, and what must follow from them |
-| `page/` | the same C code in the browser, to watch a village find its words (`village.html` is ready to open) |
+| `page/` | the same C code in the browser, to watch a village find its words (`village.html` is ready to open; also at https://claude.ai/artifact/9iM7g3umVPKtx25WUiyQd8, once it is shared) |
 
 ```python
 import village as V, measures as A
@@ -27,7 +27,7 @@ S["discomfort"].mean()
 ```
 
     python3 -m pytest -q tests               # about a minute
-    python3 experiments.py W1                # or W3 ... W16, or all of them (an hour on two cores)
+    python3 experiments.py W1                # or W3 ... W17, or all of them (an hour on two cores)
     python3 judge.py
 
 It needs gcc, numpy and scipy. A life of 400,000 moments for eight bodies takes about two seconds on one core.

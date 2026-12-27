@@ -153,7 +153,34 @@ def first_reader():
     return fig, "first_reader.png"
 
 
-ALL = (words_and_worth, company, speakers, first_reader)
+def late_ferry():
+    r = E.load("W17")
+    same = {k: 100 * J.col(v, "across")[:, :, :2].mean(2) for k, v in r.items()}                                       # [village, period]: pairs across the river with the same word, water and fruit
+    got = 100 * J.col(r["late"], "understood")[:, :, :2].mean(2)
+    t = (np.arange(30) + .5) * 20
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.05, 2.7), layout="constrained")
+    for y, name, colour, dash in ((got, "understood", WATER, "-"), (same["late"], "the same word", FRUIT, "--")):
+        m, lo, hi = A.ci(y)
+        a.fill_between(t, lo, hi, color=colour, alpha=.16, lw=0)
+        a.plot(t, m, dash, color=colour, lw=1.7, label=name)
+    for y, name, colour, dash in ((same["first_day"], "ferry from the first day", INK, "-"), (same["late_short_memory"], "late, memory of 30 hearings", FLOWER, "-."), (same["late"], "late, 300", FRUIT, "--"),
+                                  (same["late_long_memory"], "late, 1,000", GREY, ":")):
+        b.plot(t, y.mean(0), dash, color=colour, lw=1.7, label=name)
+    for ax in (a, b):
+        ax.axvline(100, color=GREY, lw=.8)
+        ax.set(xlim=(0, 600), ylim=(-3, 104), xlabel="thousand moments", yticks=[0, 25, 50, 75, 100], xticks=[0, 100, 200, 300, 400, 500, 600])
+    a.set_ylabel("% of what is told, and of pairs")
+    b.set_ylabel("pairs with the same word, %")
+    a.set_title("A late ferry: understood first")
+    b.set_title("What holds the old word is memory")
+    a.legend(loc="lower right", bbox_to_anchor=(1.0, .1), handlelength=2.3)
+    fig.legend(*b.get_legend_handles_labels(), loc="outside lower center", ncols=4, handlelength=2.3, columnspacing=1.4)
+    letter(a, "a")
+    letter(b, "b")
+    return fig, "late_ferry.png"
+
+
+ALL = (words_and_worth, company, speakers, late_ferry, first_reader)
 if __name__ == "__main__":
     plt.rcParams.update({"font.size": BASE, "axes.titlesize": BASE, "axes.labelsize": BASE, "xtick.labelsize": SMALL, "ytick.labelsize": SMALL, "legend.fontsize": SMALL, "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False,
                          "savefig.dpi": 300, "savefig.bbox": "tight"})

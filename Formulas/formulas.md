@@ -173,6 +173,13 @@ A is also the time that those who are there have on average still before them. T
 
 Only one number has to be measured, in a calm group: the time that a newcomer takes.
 
+**Follows 7. A second word for the same thing.** Let two words have the same company, and let nothing hold them against each other. Whoever has heard one of them oftener finds it a little stronger, and says it. So the second word is
+
+    understood   after n0 hearings                                      n0: what any new word needs to be believed
+    said         after as many hearings as memory holds of the old one, at the earliest
+
+Those who meet another language understand it long before they speak it. And two words for one thing can live side by side for a long time without doing any harm.
+
 # 8. How well each held
 
 | Law | Asked of | What came out |
@@ -189,9 +196,10 @@ Only one number has to be measured, in a calm group: the time that a newcomer ta
 | Company: the common world | 24 settings that had never been tried | how strong the word is: within 0.03 on average, worked out from the plan alone. Shared or not, believed or not: as the law says in 38 of 42 clear cases |
 | Company: lessons and news | 16 settings that had never been tried, three words | within 0.04 on average; 31 of 31 and 46 of 46 clear cases |
 | Company: the shared feeling | 24 settings that had never been tried | within 0.02 on average and 38 of 38 clear cases, once the misheard words were counted in. Without them it had failed |
+| The second word | two languages that meet, twelve villages for each of three memories | 75% was understood again when only 24% of the pairs said the same. With a memory of 30, 300 and 1,000 hearings: 77, 26 and 16% of the pairs in the same stretch of time |
 | The word and those who have it | two kinds of village, seven speeds of coming and going; bodies that leave by lot | the part who have it: within 5 in 100 on average. Kept or lost over generations: 30 of 30 clear cases. Where who goes is drawn by lot, tried for the first time: within 12 in 100 in 33 of 36 cases |
 
-*The first nine rows are from papers 1 to 6 [1 to 6], the last four from paper 10 [10]. All of it is one family of small creatures and a few hundred small networks. Nothing here was measured in an animal or a person.*
+*The first nine rows are from papers 1 to 6 [1 to 6], the last five from paper 10 [10]. All of it is one family of small creatures and a few hundred small networks. Nothing here was measured in an animal or a person.*
 
 # 9. To use it elsewhere
 

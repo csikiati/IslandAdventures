@@ -1,0 +1,332 @@
+[
+ {
+  "mark": "1a",
+  "met": true,
+  "found": "same word for water, fruit, flower: 1.00 1.00 1.00 of the pairs"
+ },
+ {
+  "mark": "1b",
+  "met": true,
+  "found": "same word for thirst, hunger: 1.00 0.99"
+ },
+ {
+  "mark": "1c",
+  "met": true,
+  "found": "for the secret thing, the mood: 0.00 0.00"
+ },
+ {
+  "mark": "1d",
+  "met": true,
+  "found": "told rightly of water, fruit, flower that it does not see: 0.80 0.80 0.78"
+ },
+ {
+  "mark": "1e",
+  "met": true,
+  "found": "believes the words for thirst, hunger: 0.00 0.00"
+ },
+ {
+  "mark": "1f",
+  "met": true,
+  "found": "flower against water: 0.78 0.80"
+ },
+ {
+  "mark": "1g",
+  "met": true,
+  "found": "all have the word after 7000 6500 11000 moments (median), never in [0 0 0] of 60"
+ },
+ {
+  "mark": "2a",
+  "met": true,
+  "found": "discomfort 0.276 with ears, 0.552 without; lower in 60 of 60"
+ },
+ {
+  "mark": "2b",
+  "met": true,
+  "found": "with scrambled words 0.552"
+ },
+ {
+  "mark": "2c",
+  "met": true,
+  "found": "gain 0.276, with a given language 0.244"
+ },
+ {
+  "mark": "2d",
+  "met": true,
+  "found": "told of water: thirsty 0.86, hungry 0.16, neither 0.18; of fruit 0.16 0.87 0.18"
+ },
+ {
+  "mark": "2e",
+  "met": true,
+  "found": "told of a flower: 0.17 0.18 0.18"
+ },
+ {
+  "mark": "2f",
+  "met": true,
+  "found": "time with no need pressing 0.819 and 0.627"
+ },
+ {
+  "mark": "3a",
+  "met": true,
+  "found": "nobody looks: shared 0.00 0.00 0.00, discomfort 0.550 (deaf 0.551)"
+ },
+ {
+  "mark": "3b",
+  "met": true,
+  "found": "nobody looks, near voices teach more: shared 1.00 1.00 1.00, 1.16 of the usual gain"
+ },
+ {
+  "mark": "3c",
+  "met": true,
+  "found": "told as a bare number: 1.02 of the usual gain"
+ },
+ {
+  "mark": "3d",
+  "met": false,
+  "found": "relief at random: understood 0.79 0.80 0.80, 1.24 of the usual gain"
+ },
+ {
+  "mark": "3e",
+  "met": true,
+  "found": "own voice teaches: thirst, hunger shared 0.13 0.15, water 1.00"
+ },
+ {
+  "mark": "3f",
+  "met": true,
+  "found": "hearsay: shared 1.00 1.00 1.00, understood 0.17 0.17 0.07, 0.26 of the usual gain"
+ },
+ {
+  "mark": "3g",
+  "met": true,
+  "found": "speaking is an act: shared 1.00 1.00 0.70, 1.11 of the usual gain"
+ },
+ {
+  "mark": "3h",
+  "met": true,
+  "found": "not strict: thirst, hunger believed 0.81 0.81, 1.01 of the usual gain"
+ },
+ {
+  "mark": "3i",
+  "met": false,
+  "found": "eight syllables: shared 1.00 1.00 1.00"
+ },
+ {
+  "mark": "3j",
+  "met": true,
+  "found": "two, three, sixteen bodies: water shared 1.00 1.00 1.00, better off in [30, 30, 30] of 30"
+ },
+ {
+  "mark": "3k",
+  "met": false,
+  "found": "a given language is worse than their own in 25 of 30, by 0.025; where nothing is misheard by 0.020"
+ },
+ {
+  "mark": "4a",
+  "met": false,
+  "found": "how surely the word says it, against the law from the plan alone: within 0.10 in 19 of 24, off by 0.029 on average"
+ },
+ {
+  "mark": "4b",
+  "met": false,
+  "found": "against the law from the company it had: within 0.05 in 19 of 24, off by 0.023"
+ },
+ {
+  "mark": "4c",
+  "met": false,
+  "found": "shared or not as the law says in 18 of 20 settings"
+ },
+ {
+  "mark": "4d",
+  "met": false,
+  "found": "believed or not as the law says in 20 of 22 settings"
+ },
+ {
+  "mark": "5a",
+  "met": false,
+  "found": "how surely the word says the mood, against the law: within 0.06 in 17 of 24, off by 0.065 on average"
+ },
+ {
+  "mark": "5c",
+  "met": false,
+  "found": "shared or not as the law says in 16 of 18 settings"
+ },
+ {
+  "mark": "5d",
+  "met": false,
+  "found": "believed or not as the law says in 13 of 17 settings"
+ },
+ {
+  "mark": "6a",
+  "met": true,
+  "found": "how surely the word says it, against the law from the company it had: within 0.06 in 36 of 41, off by 0.037"
+ },
+ {
+  "mark": "6b",
+  "met": true,
+  "found": "shared or not as the bearable news says in 31 of 31"
+ },
+ {
+  "mark": "6c",
+  "met": true,
+  "found": "believed or not as the bearable news says in 46 of 46"
+ },
+ {
+  "mark": "7a",
+  "met": true,
+  "found": "the word's part of the bodies, against the law from one number: within 0.12 in 36 of 42, off by 0.045"
+ },
+ {
+  "mark": "7b",
+  "met": true,
+  "found": "the word stays or is lost over generations as the law says in 30 of 30"
+ },
+ {
+  "mark": "7c",
+  "met": true,
+  "found": "the same where words reach the hands: within 0.15 in 38 of 42, off by 0.055"
+ },
+ {
+  "mark": "8a",
+  "met": true,
+  "found": "lessons about water in 1000 moments: 21.8 where words reach the hands, 3.3 where not"
+ },
+ {
+  "mark": "8b",
+  "met": true,
+  "found": "about flowers: 16.7 and 1.3"
+ },
+ {
+  "mark": "8c",
+  "met": true,
+  "found": "another body in sight: 0.644 and 0.250 of the time"
+ },
+ {
+  "mark": "9a",
+  "met": true,
+  "found": "the first five times that it is told of what it needs, it goes in 0.94 of its choices (in sight: 0.95)"
+ },
+ {
+  "mark": "9b",
+  "met": true,
+  "found": "told as a bare number: 0.94"
+ },
+ {
+  "mark": "10a",
+  "met": true,
+  "found": "discomfort from its 2,500th to its 20,000th moment: 0.502 among bodies that speak, 0.772 among deaf ones; less in 20 of 20"
+ },
+ {
+  "mark": "10b",
+  "met": true,
+  "found": "a newcomer has the word for water after 1511 moments (median 875, 480 newcomers)"
+ },
+ {
+  "mark": "11a",
+  "met": true,
+  "found": "no ferry: the same word on the same bank 1.00 1.00 1.00, on the other 0.08 0.00 0.00"
+ },
+ {
+  "mark": "11b",
+  "met": true,
+  "found": "a ferry every 25,000 moments: across 0.95 0.99 0.95; every 10,000: 1.00 1.00 1.00"
+ },
+ {
+  "mark": "11c",
+  "met": true,
+  "found": "across, the more often it goes: 0.03 0.39 0.75 0.93 0.97"
+ },
+ {
+  "mark": "12a",
+  "met": true,
+  "found": "a strong mood is read by the village's word in 0.00 and 0.01 of its moments when moods share 0 and one half of their movement"
+ },
+ {
+  "mark": "12b",
+  "met": true,
+  "found": "in 0.49, 0.63 and 0.69 when they share 0.8, 0.9 and all of it"
+ },
+ {
+  "mark": "12c",
+  "met": true,
+  "found": "within 0.15 of the law of the echo in 23 of 24, off by 0.043"
+ },
+ {
+  "mark": "12d",
+  "met": true,
+  "found": "by another village's word: 0.000"
+ },
+ {
+  "mark": "13a",
+  "met": true,
+  "found": "words for water and fruit shared after 36 of 36 changes"
+ },
+ {
+  "mark": "13b",
+  "met": true,
+  "found": "life easier with words after 36 of 36"
+ },
+ {
+  "mark": "14a",
+  "met": true,
+  "found": "the word's part of the bodies, each against its own law: within 0.12 in 33 of 36, off by 0.054"
+ },
+ {
+  "mark": "14b",
+  "met": true,
+  "found": "where the laws lie 0.15 apart, more of those have the word who leave by lot: in 10 of 10"
+ },
+ {
+  "mark": "15a",
+  "met": true,
+  "found": "flowers that nobody voices: discomfort 0.233 in place of 0.275, lower in 30 of 30"
+ },
+ {
+  "mark": "15b",
+  "met": true,
+  "found": "nothing misheard: their own language 0.256, the given one 0.277, the given one without its word for the grey things 0.251"
+ },
+ {
+  "mark": "15c",
+  "met": true,
+  "found": "with words for water and fruit alone: their own 0.203, the given one 0.203"
+ },
+ {
+  "mark": "16a",
+  "met": true,
+  "found": "nothing misheard: within 0.06 of the law in 24 of 24, off by 0.017 on average"
+ },
+ {
+  "mark": "16c",
+  "met": true,
+  "found": "nothing misheard: believed or not as the law says in 17 of 17"
+ },
+ {
+  "mark": "16b",
+  "met": true,
+  "found": "misheard words counted in: within 0.06 of the law in 24 of 24, off by 0.017 on average"
+ },
+ {
+  "mark": "16d",
+  "met": true,
+  "found": "misheard words counted in: believed or not as the law says in 21 of 21"
+ },
+ {
+  "mark": "17a",
+  "met": false,
+  "found": "100,000 moments after a late ferry has begun, the same word for water, fruit across the river: 0.08 0.29 0.17; after 100,000 moments with a ferry from the first day: 0.75 0.77 0.90"
+ },
+ {
+  "mark": "17b",
+  "met": true,
+  "found": "500,000 moments after a late ferry has begun: 1.00 0.98 0.71"
+ },
+ {
+  "mark": "17c",
+  "met": true,
+  "found": "in between, told of water, fruit they understand 0.76 0.76 0.36, with 0.22 0.39 0.17 of the pairs across saying the same"
+ },
+ {
+  "mark": "17d",
+  "met": true,
+  "found": "the same word across, 100,000 to 200,000 moments after a late ferry has begun, with a memory of 30, 300 and 1,000 hearings: 0.77 0.26 0.16"
+ }
+]

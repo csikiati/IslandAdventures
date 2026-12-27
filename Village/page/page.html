@@ -73,7 +73,7 @@ h1{font-size:clamp(32px,4.4vw,52px)}header p{max-width:62ch}
 <div><h3>Take their ears</h3><p>Let them find their words first. Then deafen them, and see the discomfort climb to that of the village that was always deaf.</p><button data-do="deaf">Deafen them now</button></div>
 <div><h3>Swap every syllable</h3><p>They still hear that somebody calls, and from where. But what they hear is some syllable, drawn by lot. A voice without words is worth nothing here.</p><button data-do="swap">Swap the syllables now</button></div>
 <div><h3>Short lives</h3><p>One goes and a new one comes, with an empty dictionary. A word lives on if a life is longer than about twice the time that it takes to learn it. Here a life is hardly that long.</p><button data-do="short">Start a village of short lives</button></div>
-<div><h3>A river</h3><p>Nobody walks, sees or hears across. Two banks come to two languages. Then let a ferry take one from each side to the other every 5,000 moments.</p><button data-do="river">Start a village with a river</button></div>
+<div><h3>A river</h3><p>Nobody walks, sees or hears across. Two banks come to two languages. With a ferry that from the first day takes one from each side to the other, they come to one.</p><button data-do="river">Start a village with a river</button></div>
 <div><h3>As it was</h3><p>Ears that hear, eyes that look, no river, and nobody leaves.</p><button data-do="usual">Start the usual village</button></div>
 </div></div></section>
 
@@ -198,8 +198,8 @@ $("skip").onclick=()=>{for(let i=0;i<10;i++){run(500);see();note()}voices=[];ref
 $("speed").oninput=pace;$("fresh").onclick=()=>{begin({seed:1+Math.floor(Math.random()*1e6)});refresh()};
 const same={deaf:0,look:1,voice:1,newcomers:0,river:0,ferry:0,seen:1},buttons=document.querySelectorAll("[data-do]");
 const up=()=>{$("sheet").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});if(!playing)$("play").click()};
-const DO={look:()=>begin({...same,look:0}),deaf:()=>change({deaf:state.deaf?0:1}),swap:()=>change({voice:state.voice===2?1:2}),short:()=>begin({...same,newcomers:300}),river:()=>state.river?change({ferry:state.ferry?0:5000}):begin({...same,river:1}),usual:()=>begin(same)};
-function label(){const b=k=>document.querySelector(`[data-do=${k}]`);b("deaf").textContent=state.deaf?"Give them their ears back":"Deafen them now";b("swap").textContent=state.voice===2?"Let them hear what is said":"Swap the syllables now";b("river").textContent=!state.river?"Start a village with a river":state.ferry?"Stop the ferry":"Now start the ferry";
+const DO={look:()=>begin({...same,look:0}),deaf:()=>change({deaf:state.deaf?0:1}),swap:()=>change({voice:state.voice===2?1:2}),short:()=>begin({...same,newcomers:300}),river:()=>begin({...same,river:1,ferry:state.river&&!state.ferry?5000:0}),usual:()=>begin(same)};
+function label(){const b=k=>document.querySelector(`[data-do=${k}]`);b("deaf").textContent=state.deaf?"Give them their ears back":"Deafen them now";b("swap").textContent=state.voice===2?"Let them hear what is said":"Swap the syllables now";b("river").textContent=state.river&&!state.ferry?"Start one with a ferry":"Start a village with a river";
   for(const [k,on] of Object.entries({look:!state.look,deaf:state.deaf,swap:state.voice===2,short:state.newcomers,river:state.river}))b(k).setAttribute("aria-pressed",!!on)}
 buttons.forEach(b=>b.onclick=()=>{DO[b.dataset.do]();label();refresh();up()});
 const SAY=["No common word, by the law.","Too few for a common word, by the law.","On the edge of a common word, by the law.","A word that most of them use, by the law, and nobody believes.","A word that all of them use, by the law, and nobody believes.","A word that all of them use, by the law, and nobody believes.","A word that all of them use, by the law, and few believe.","A word that all use and believe, like the one for water."];

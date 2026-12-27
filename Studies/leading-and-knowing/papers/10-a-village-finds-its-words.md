@@ -14,7 +14,7 @@ Our creatures had voices and told each other nothing. The last paper ended with 
 - **They are worth half of the discomfort,** 0.28 against 0.55 in the same villages deaf, and nothing at all if every syllable is swapped by chance. A thirsty body that is told of water sets out in 86 of 100 choices, one that needs nothing in 18. The word names. The need decides.
 - **A short law says how much must be shared.** Count in how many of the hearings from which a word is learned the hearer had the thing itself. From about a third on the word is used, and only from about 19 in 20 on is it believed. In between lies something that we had not thought of: a word that everybody uses and nobody believes. In 40 settings that we had never tried the law said within a few hundredths how much a word would say.
 - **Learning a word and using it pull against each other.** It is learned where both see the thing, and it is of use where only one does. Hearers who cannot tell the two apart can believe a word only if it brings news in no more than one hearing of 17. Looking to where the voice comes from undoes this. Without it no word ever came about.
-- **A word outlives those who have it** if they have been there, on average, for longer than a newcomer takes to learn it. We measured this one time in calm villages. The law then gave the rest: how many have the word at every speed of coming and going, and where it dies.
+- **A word outlives those who have it** if they have been there, on average, for longer than a newcomer takes to learn it. We measured this one time in calm villages. The law then gave the rest: how many have the word at every speed of coming and going, and where it dies. Where two villages with words of their own met, they soon understood each other, and spoke alike only long after.
 - **Somebody else's voice can be the echo of a feeling.** The first of our readers, given nothing to hear but the others' word for a mood, came to read its own strong mood by it in 63 to 69% of its moments when moods were nine tenths shared or more, and never by the word of another village.
 
 Nobody in the village means to tell anybody anything. That much we did not find, and do not claim.
@@ -52,9 +52,9 @@ The dictionary keeps the rules of Olvasó, our first reader, in a plainer form [
 
 **It is fast.** World and readers are written in C. A life of 400,000 moments for eight bodies takes about two seconds. Their big world would need nearly three hours for it. So a question can be put to thirty villages in half a minute.
 
-**Told before, and judged after.** We tried the village out first. Then we wrote down what we expected, made it public in the project's code, and asked villages that nobody had seen. That was done in thirteen experiments. Three more were added on the way, two of them because of what we had seen, and each again before its own runs. Of the 62 marks that we had set 52 were met. The misses are in section 9.
+**Told before, and judged after.** We tried the village out first. Then we wrote down what we expected, made it public in the project's code, and asked villages that nobody had seen. That was done in thirteen experiments. Four more were added on the way, three of them because of what we had seen, and each again before its own runs. Of the 66 marks that we had set 55 were met. The misses are in section 9.
 
-One can watch a village find its words in a browser. The page runs the same C code ([a village finds its words](«PAGE»)).
+One can watch a village find its words in a browser. The page runs the same C code ([a village finds its words](https://claude.ai/artifact/9iM7g3umVPKtx25WUiyQd8)).
 
 # 3. Words come about
 
@@ -189,6 +189,16 @@ It was off by 4.5 bodies in 100 on average. And in all 30 cases that were clear,
 
 **A river.** Where a river ran through the village that nobody could cross, see across or hear across, both banks came to words, and the words were not the same (8 pairs in 100 for water, none for fruit or the flower). A ferry that changed two bodies every 25,000 moments was enough to make one language of it. With one every 100,000 the two banks shared three words in four, with one every 200,000 two in five.
 
+**Understood first, spoken alike much later.** That ferry went from the first day. We had the impression that a late one does nothing at all, and asked. Now both banks had had their words for 100,000 moments before the first crossing.
+
+![Two languages that meet](figures/late_ferry.png)
+
+*Words for water and fruit, means of 12 villages for each line; bands are 95% intervals. The ferry goes every 10,000 moments, from the thin upright line on. Left: how much of what is told and not seen the hearers understand, and how many pairs from the two banks say the same word. Right: the same pairs, with other ferries and other memories.*
+
+At first they did not understand each other. Of what was told the hearers now got 36 in 100, where it had been 79. About 130,000 moments after the ferry had begun they were back at 75, and still only 24 pairs in 100 said the same word. Each had learned the others' words, and went on saying its own. It took as long again until 80 pairs in 100 said the same. A young village comes to a word in 7,000 moments.
+
+The reason lies in the dictionary. Nothing in it holds two words for one thing against each other. A body says the one that it has heard oftener, and the new one has to catch up with all that memory holds of the old. So we expected that a longer memory would keep the languages apart for longer, and it did: between 100,000 and 200,000 moments after the ferry had begun, 77 pairs in 100 said the same with a memory of 30 hearings, 26 with the usual 300, and 16 with 1,000 (all three words together).
+
 # 8. The first reader listens
 
 Until here the dictionary was a plain one that we had made for the village. What about Olvasó itself? It is the reader of our earlier papers, and it knows nothing of syllables. It looks for patterns that come back in what it senses, and reads a feeling if a pattern has gone along with it.
@@ -205,19 +215,20 @@ A mouth that goes dry is a sign of one's own body. Here the sign was another's v
 
 # 9. What we got wrong
 
-Ten of the 62 marks were missed. Seven of them belong to the law of company.
+Eleven of the 66 marks were missed. Seven of them belong to the law of company.
 
-- **The common world** (four marks). The law was right within 0.03 on average, and still we missed each of the four by a single case. In five of the 24 settings nobody had any word, just as the law says, and so there was nothing to measure. We had asked for 20 good ones out of 24, had not thought of this, and got 19 out of 19. In two of 20 clear cases 74 and 72 pairs in 100 had the same word, where we had asked for 80. When we looked, two words for the thing lived on side by side in five villages of eight, each time. In two of 22 a word was believed by 14 bodies in 100 where we had allowed 10, and by 87 where we had asked for 90.
+- **The common world** (four marks). The law was right within 0.03 on average, and still we missed each of the four by a single case. In five of the 24 settings nobody had any word, just as the law says, and so there was nothing to measure. We had asked for 20 good ones out of 24, had not thought of this, and got 19 out of 19. In two of 20 clear cases 74 and 72 pairs in 100 had the same word, where we had asked for 80. When we looked, two words for the thing lived on side by side in five villages of eight, each time. (Nothing in the dictionary holds them against each other. See section 7.) In two of 22 a word was believed by 14 bodies in 100 where we had allowed 10, and by 87 where we had asked for 90.
 - **The shared feeling** (three marks), for the reason told in section 6. We had left out the misheard words.
 - **Relief at random.** We had thought that words are of no use to hands that have learned nothing from their needs. Such bodies were badly off in any case (1.09), and words took more off their discomfort than off that of the others (to 0.75). A word opens a way, and even one who picks his way blindly sometimes picks it.
 - **Eight syllables.** We had said that the flower would then go without a name. It had one in all 30 villages, though hardly anybody believed it.
 - **Our language against theirs.** This is told in section 4.
+- **The late ferry.** We had said that 100,000 moments after its first crossing at most 15 pairs in 100 would say the same. For water it was 8, for fruit 29.
 
 In the trial runs we were wrong more often. Our first law for a word and its speakers counted the lessons in a life instead of timing the newcomers. It promised a word to 90 bodies in 100 where 41 had it, and we gave it up before the runs reported here.
 
 # 10. What is old here, and what is new
 
-**That a village can find its words** has been shown many times since the nineties, in games in which two agents meet and one names a thing for the other ([Steels 1995](https://doi.org/10.1162/artl.1995.2.319) (not read in full); [Baronchelli et al. 2006](https://doi.org/10.1088/1742-5468/2006/06/P06014) (not read in full)). [Oliphant (1999)](https://doi.org/10.1177/105971239900700309) (not read in full) saw that the learning is the easy part, and that the difficulty lies in finding out what somebody means. When agents in such a game were told the topic, all came to the same words. When they only knew that it was one of five things before them, two agents agreed in 83 of 100 cases, six in 11 and twenty in 2 ([Vogt and Coumans 2003](https://www.jasss.org/6/1/4.html)). That is our *nobody looks*, and the thing meant was at least always among the five. [Spike et al. (2017)](https://doi.org/10.1111/cogs.12351) went through these models and found three things that all of them need: a way to know what is meant, a dislike of words with two meanings, and some forgetting. Our village has all three.
+**That a village can find its words** has been shown many times since the nineties, in games in which two agents meet and one names a thing for the other ([Steels 1995](https://doi.org/10.1162/artl.1995.2.319) (not read in full); [Baronchelli et al. 2006](https://doi.org/10.1088/1742-5468/2006/06/P06014) (not read in full)). [Oliphant (1999)](https://doi.org/10.1177/105971239900700309) (not read in full) saw that the learning is the easy part, and that the difficulty lies in finding out what somebody means. When agents in such a game were told the topic, all came to the same words. When they only knew that it was one of five things before them, two agents agreed in 83 of 100 cases, six in 11 and twenty in 2 ([Vogt and Coumans 2003](https://www.jasss.org/6/1/4.html)). That is our *nobody looks*, and the thing meant was at least always among the five. [Spike et al. (2017)](https://doi.org/10.1111/cogs.12351) went through these models and found three things that all of them need: a way to know what is meant, a dislike of words with two meanings, and some forgetting. Our village has all three. What the forgetting does one can see at the river.
 
 **That it needs no reward** is not new either. The models of this kind that learn by watching have none, and [Blythe and Fisch (2025)](https://arxiv.org/abs/2504.05211) have worked out when a language can begin with no sign of success at all. They too find a threshold: the two must expect to some degree the same topic. [Taniguchi, Hashimoto and Ishikawa (2026)](https://arxiv.org/abs/2611.30788) (read in part) take joint attention for the common cause that ties two private worlds together. Most of the work with learning machines rewards both sides when the message helps, and there one has to look twice to see whether anything is told: [Lowe et al. (2019)](https://arxiv.org/abs/1903.05168) found messages that went well with what the sender did and that changed nothing in the other. Hence our swapped syllables.
 
@@ -241,7 +252,7 @@ All of this is a guess for people. None of it was measured in any.
 
 # 12. Shown, argued, guessed
 
-- **Shown**, in these small minds: that common words come about without any gain for the speaker and without anybody meaning to tell; that they are worth half of the discomfort, by what they say and not by being heard; that what hardly anybody else can see, and what nobody else feels, gets no word; that looking to the caller, or giving near voices more weight, is what it takes; that a law with nothing fitted to a village says how strong a word will be, whether it is used, and whether it is believed; that a word outlives its speakers as one measured time says; that the first reader reads its own mood by another's voice.
+- **Shown**, in these small minds: that common words come about without any gain for the speaker and without anybody meaning to tell; that they are worth half of the discomfort, by what they say and not by being heard; that what hardly anybody else can see, and what nobody else feels, gets no word; that looking to the caller, or giving near voices more weight, is what it takes; that a law with nothing fitted to a village says how strong a word will be, whether it is used, and whether it is believed; that a word outlives its speakers as one measured time says; that those who meet another language understand it long before they speak it; that the first reader reads its own mood by another's voice.
 - **Argued:** that learning a word and using it pull against each other for any hearer who cannot tell a lesson from news.
 - **Not shown:** that anybody here means anything. The voice sounds by itself. None of them knows that the other does not see the water.
 - **A guess:** everything about people.
@@ -252,7 +263,7 @@ All of this is a guess for people. None of it was measured in any.
 - That they look to the caller is wired in. So is the voice that sounds by itself, and that a believed word stands for something at the place where the voice was. We have shown what these make possible, and not where they come from.
 - A word here is a single sound for a single kind of thing. Nothing is said about sentences.
 - Their needs are two, and mild ones at that. Where words are worth little, all this may be different.
-- We knew from the trial runs what to expect of much of it. The marks that could have shown us wrong are the 23 that come from a law and were asked in settings that we had not tried. Of these 16 were met.
+- We knew from the trial runs what to expect of much of it. The marks that could have shown us wrong are the 25 that come from a law. Of these 18 were met.
 - Whether anything is felt in these creatures we do not know, and nothing here depends on it.
 
 # Next steps
@@ -263,7 +274,7 @@ All of this is a guess for people. None of it was measured in any.
 
 # Code and data
 
-Everything is in the folder `Village` of github.com/csikiati/IslandAdventures: the village in C (`src`), its use from Python, the laws (`laws.py`), the predictions with their dates (`PREDICTIONS.md`), the runs W1 to W16 (`experiments.py`, `results`), the judge that holds one against the other (`judge.py`), the figures, the tests, and the page in the browser (`page`). The formulas of all ten papers stand by themselves in the folder `Formulas` [4].
+Everything is in the folder `Village` of github.com/csikiati/IslandAdventures: the village in C (`src`), its use from Python, the laws (`laws.py`), the predictions with their dates (`PREDICTIONS.md`), the runs W1 to W17 (`experiments.py`, `results`), the judge that holds one against the other (`judge.py`), the figures, the tests, and the page in the browser (`page`). The formulas of all ten papers stand by themselves in the folder `Formulas` [4].
 
 The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 

@@ -1,6 +1,6 @@
 # What came out
 
-27 December 2026. What we expected stands in `PREDICTIONS.md`, and each part of it was public before its runs. 62 marks were set, **52 were met and 10 missed**. Of the 23 marks that came from a law and were asked in settings never tried, 16 were met. What it means is told in paper 10. Here are the numbers.
+27 December 2026. What we expected stands in `PREDICTIONS.md`, and each part of it was public before its runs. 66 marks were set, **55 were met and 11 missed**. Of the 25 marks that came from a law 18 were met. What it means is told in paper 10. Here are the numbers.
 
 <!-- marks -->
 | Mark | | What came out |
@@ -67,6 +67,10 @@
 | 16c | met | Nothing misheard: believed or not as the law says in 17 of 17 |
 | 16b | met | Misheard words counted in: within 0.06 of the law in 24 of 24, off by 0.017 on average |
 | 16d | met | Misheard words counted in: believed or not as the law says in 21 of 21 |
+| 17a | **missed** | 100,000 moments after a late ferry has begun, the same word for water, fruit across the river: 0.08 0.29 0.17; after 100,000 moments with a ferry from the first day: 0.75 0.77 0.90 |
+| 17b | met | 500,000 moments after a late ferry has begun: 1.00 0.98 0.71 |
+| 17c | met | In between, told of water, fruit they understand 0.76 0.76 0.36, with 0.22 0.39 0.17 of the pairs across saying the same |
+| 17d | met | The same word across, 100,000 to 200,000 moments after a late ferry has begun, with a memory of 30, 300 and 1,000 hearings: 0.77 0.26 0.16 |
 <!-- end -->
 
 *Shares and strengths run from 0 to 1. Discomfort is the mean of the squared needs in the second half of a life; 0.55 is what the usual village has when it is deaf.*
@@ -79,6 +83,8 @@
 - **4a, 4b. 19 good settings where 20 were asked.** In the other five nobody had a word for the thing, as the law says, so there was no strength to measure. When we set the marks we did not think of this. In all 19 that could be measured the law was within the bounds.
 - **4c, 4d. Two exceptions where one was allowed.** In two settings 74 and 72 pairs of 100 shared the word (80 asked). Two words for the thing lived on side by side there, in five villages of eight each time (`AFTER.json`). In two others 14 bodies in 100 believed it (at most 10 asked), and 87 (at least 90 asked).
 - **5a, 5c, 5d. The shared feeling.** The law had been worked out for ears that never mishear, and the villages had the usual ones. A rare word is hurt most by mishearing. W16 asked again in new villages, once with nothing misheard and once with the misheard words counted: 48 of 48 settings within 0.06, 38 of 38 clear cases right.
+
+- **17a. A late ferry.** 100,000 moments after it had begun at most 15% of the pairs across the river were to have the same word for water and for fruit. For water it was 8%, for fruit 29%.
 
 A word on 4a to 4d: they count as missed, although we think that the law held. The marks were ours, and so was the oversight.
 
@@ -96,4 +102,4 @@ These were not predicted, and count for nothing in the marks. They only help to 
 ## Not in the marks, and said in the paper
 
 - The trial runs (seeds up to 1000) were not kept. What we learned from them is said in `PREDICTIONS.md`: among other things that a first law for a word and its speakers failed (0.90 expected, 0.41 found), and that a bare number need not be learned first.
-- `W1_W2.json` to `W16.json` hold one line for each village. Every number of the paper can be worked out from them.
+- `W1_W2.json` to `W17.json` hold one line for each village. Every number of the paper can be worked out from them.
