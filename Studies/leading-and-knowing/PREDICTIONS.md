@@ -238,3 +238,14 @@ how much more often is tank A filled when it is low than when it is full?
 2. That the failing goes along with the need adds little here: in the riddle the lead in long spells is within a quarter of the lead in short ones. So "the need gets the blame" is not found in this learner.
 3. Hands that can fill only while the tap is open bring the lead back to at least 90% of the plain one.
 4. Networks: at least 90 points with a plain light, and with the riddle in short spells; with the riddle in long spells at least 20 points less.
+
+### F5. A fourth door: can a need be known by one's own deeds? (40 worlds each; added 27 December, 06:20, before its code was written; F1 had been read)
+Our claim is that being led does not open the way to being known. But whoever notices what his own hands do has one more sign outside: *I keep going to the water, so I must be thirsty*
+(the woman who looks at the biscuit in her hand). If thirst leads, going goes with thirst. So relief could open the second door from behind. Each body gets two more vocabularies that hear nothing
+but its own hands: one hears how much of what it did lately was going to water, the other how much was drinking (each as three fading counts: over about 5, 20 and 60 acts; tries count, whether
+answered or not). What they read reaches nothing. No mouth. Bodies with relief and with relief at random; choices made as always (temperature 0.5), more decidedly (0.25), nearly always the best
+(0.125); and hands as in M10 (only toward what is in sight). R^2: how much of thirst's movement the three counts share (a straight line fitted to them, last six sessions).
+1. As always: going shares less than 0.15 of thirst's movement with relief and less than 0.05 without, and strong thirst (0.3 and more) is read from it in less than 5% of its moments. So the doors stay apart.
+2. The more decided the hands, the more going tells, and only where relief leads: at 0.125 its R^2 with relief is at least twice that at 0.5 and at least 0.2; with relief at random it stays under 0.1.
+3. Drinking tells more than going, led or not: R^2 at least 0.3 in both kinds of body at 0.5. The deed that ends a need tells of it, the deed that seeks its end hardly.
+4. The state linked to nothing is read by either in less than 2% of its moments.
