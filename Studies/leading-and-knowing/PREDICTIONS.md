@@ -306,7 +306,7 @@ V1 came as expected. V2 did not: relief teaches nobody to follow a voice, though
 goes toward a voice was chosen with no voice in the ear, it came to nothing, and the thirst that was there got the blame. So V2 and V4 are run again, and V3 from the start, with hands that can be chosen only while there is something
 to go to (`offered`, the tenth kind of ELEMER). Every prediction above stands for these runs as it is, with the same numbers. What V2 and V4 gave with the old hands stays judged as it came.
 
-### V1c to V4c. The seldom hand, and one ground for all hands (added 27 December, 15:52, before its runs; V1, V2, V2b, V4 and the first pair of V4b had been read; the rest of V4b and V3 were not run)
+### V1c to V4c. The seldom hand, and one ground for all hands (added 27 December, 15:51, before its runs; V1, V2, V2b, V4 and the first pair of V4b had been read; the rest of V4b and V3 were not run)
 Hands that do not reach in vain did not help. Thirst now leads *away* from a voice that always stands at the water (-7.9 points with relief, nothing without), and no pair with shared thirst tells (1.01). Looked into six of those lives:
 all common acts carry the same growing weight with thirst (0.35 to 0.49), for the thirstier a body is, the more relief is still to come, whatever it does. Every hand has to learn this by itself, and by our credit-time law that takes some
 1,050 acts *of that hand*. Going after a voice was chosen 802 times in a whole life and stood at 0.12, as did the two other seldom hands (toward and away from a body). So a hand that is seldom used is led away from by every strong need:
@@ -328,11 +328,15 @@ changed (`journey`): whoever has set out toward a voice goes on until it is ther
   3. The water's own syllable is followed at least 1.5 times as often as the other one; with syllables by chance 0.9 to 1.1.
 - **V4d** (60 worlds, 24 sessions): the four predictions of V4 as they stand. **V3d** (40 worlds): the four predictions of V3 as they stand. V3c is not run.
 
-### V2e. Is each of the three needed? (added 27 December, 16:28, before its runs; V2d and V4d had been read)
+### V2e. Is each of the three needed? (added 27 December, 16:26, before its runs; V2d and V4d had been read)
 Relief now teaches to come when called (15.6 points; 3.3 without relief), after three changes made one after the other. That does not show that each is needed. So each is taken away alone, all else as in V2d, the voice always at the water
 (40 worlds, 24 sessions): going lasts but the hands may reach in vain; going lasts but there is no ground; and going lasts with neither. (Without the lasting aim: V2c, 4.9.)
 1. Without the ground the lead is at least a quarter lower. 2. With hands that may reach in vain it is at least a quarter lower. 3. With neither it is at least half lower.
 
-### V4long, the check (added 27 December, 16:43, before its run; all the others had been read)
+### V4long, the check (added 27 December, 16:41, before its run; all the others had been read)
 With a longer memory of their own deeds the pairs that share thirst call from the water 1.29 times as often as deaf ones, against calls elsewhere (1.11 to 1.51): short of the 1.5 that was said, but more than nothing. Is it the shared thirst that does it,
 or only the longer memory? The same with nothing shared (60 worlds): expected 0.9 to 1.1.
+
+### V4more. Is there a beginning of telling? (added 27 December, 16:49, before its runs)
+The check gave 1.05 [0.85, 1.31] with nothing shared, against 1.29 [1.11, 1.51] with shared thirst. The two together: 1.23 [0.97, 1.58], which decides nothing. So the same four batches again in 120 new worlds (61 to 180), and these alone are judged.
+1. Shared thirst, ears against deaf: more than 1, with its whole interval. 2. Shared against nothing shared, each ears against deaf: more than 1, with its whole interval. If 1 or 2 fails, we say that nobody tells.

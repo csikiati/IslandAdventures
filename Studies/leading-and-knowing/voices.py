@@ -211,7 +211,8 @@ def last_kind(S, h, t, within=25):
 
 def count(cache, names, sessions=12, seed=0):
     """Everything that is told of the calls in the big world. Intervals: whole sessions resampled within each series."""
-    L = {g: [session(cache, g, i) for i in range(sessions)] for g in names}
+    keep = ("acts", "felt", "asleep", "seen", "water", "food", "x", "y")                                  # the rest is not needed and fills the memory
+    L = {g: [{b: {k: v for k, v in s.items() if k in keep} for b, s in session(cache, g, i).items()} for i in range(sessions)] for g in names}
     keys, r = [(g, i) for g in names for i in range(sessions)], np.random.default_rng(seed)
     draws = [[(g, i) for g in names for i in r.integers(sessions, size=sessions)] for _ in range(1000)]
 
@@ -230,7 +231,8 @@ def count(cache, names, sessions=12, seed=0):
                 near, both = near + (w & (np.hypot(S[a]["x"] - S[b]["x"], S[a]["y"] - S[b]["y"]) <= REACH)).sum(), both + w.sum()
     out["share of waking time two bodies are within earshot"] = round(float(near / both), 4)
     T = {(g, b): tells(L[g], b) for g in names for b in BODIES}
-    out["what a syllable tells of its caller (0.5: nothing)"] = {n: dict(mean=round(float(np.nanmean([t[n] for t in T.values()])), 3), lives_above_055=int(sum(t[n] > .55 for t in T.values())), lives=len(T)) for n in ABOUT}
+    out["what a syllable tells of its caller (0.5: nothing)"] = {n: dict(mean=round(float(np.nanmean([t[n] for t in T.values()])), 3), lives_above_055=int(sum(t[n] > .55 for t in T.values())), lives=len(T),
+                                                                            each=[None if np.isnan(t[n]) else round(t[n], 3) for t in T.values()]) for n in ABOUT}
     R = {t: {k: around(L[k[0]][k[1]], t) for k in keys} for t in TRIGGERS}
 
     def change(q, trigger, rings, what=1):                                                               # points, after less before

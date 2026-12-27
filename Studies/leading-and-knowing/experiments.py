@@ -331,6 +331,13 @@ def V3long():
         bodies(f"V3long_{'deaf' if deaf else 'ears'}", SIXTY, **PAIR, **JOURNEY, relief=1, sessions=24, deaf=deaf, trace=.95, gamma=.97)
 
 
+def V4more():
+    """The two of the longer memory again, in new worlds."""
+    for name, share in (("V4more_shared", 1.), ("V4more_nothing", 0.)):
+        for deaf in (0, 1):
+            bodies(f"{name}_{'deaf' if deaf else 'ears'}", range(61, 181), **PAIR, **JOURNEY, relief=1, sessions=24, deaf=deaf, trace=.95, gamma=.97, share=share)
+
+
 def pooled(A, f, last=6, n=2000, seed=0):
     """A number made of sums over the worlds, with its 95% interval (worlds resampled). f gets a function (arm, column) -> sum over the last sessions and the worlds; arm may be a list."""
     S, r = A[:, :, -last:].sum(2), np.random.default_rng(seed)
@@ -368,7 +375,7 @@ def tables_of_voices():
                     word = t(pooled(A, lambda g: g(i, "follow_true") / g(i, "n_true") / (g(i, "follow_false") / g(i, "n_false")))) if k.startswith("half") else "-"
                     print(f"V2{tag} {k:14s} {who:6s}: thirst leads following {t(arm(A, i, 'follow*'))} (slow {arm(A, i, 'follow_slow*')[0]:.2f}) | follows, of a hundred: thirsty {t(share(A, i, 'follow_dry', 'n_kept_dry'), 1)}, not "
                           f"{t(share(A, i, 'follow_wet', 'n_kept_wet'), 1)} | from the water against not {word} | time thirsty {t(arm(A, i, 'thirsty'))} | relief's word {t(arm(A, i, 'says_follow'))}")
-    for name in [f"V3d_company{x}" for x in (-.6, 0., .6)] + ["V3long"] + [f"V4{x}_{y}" for x in ("", "b", "c", "d", "long") for y in ("everywhere", "sight")]:
+    for name in [f"V3d_company{x}" for x in (-.6, 0., .6)] + ["V3long", "V4more_shared", "V4more_nothing"] + [f"V4{x}_{y}" for x in ("", "b", "c", "d", "long") for y in ("everywhere", "sight")]:
         if have(name + "_ears") and have(name + "_deaf"):
             A = side_by_side(name + "_ears", name + "_deaf")
             for who, i in (("ears", [0, 1]), ("deaf", [2, 3])):
