@@ -305,13 +305,13 @@ class Olvaso:
             self.last_born = 0
             if getattr(self, "cand_c", None) is not None:
                 ripe = np.nonzero(self.cand_used & (self.cand_occ >= self.recur))[0]
-                ripe = ripe[np.argsort(-self.cand_occ[ripe])][:int(np.ceil(room * self.max_words))]
+                ripe = ripe[np.argsort(-self.cand_occ[ripe], kind="stable")][:int(np.ceil(room * self.max_words))]
                 free = (self.max_words - n) + int((~self.alive[:n]).sum())
                 k = len(ripe) - free
                 if k > 0:
                     keep = self._meaningful(n)
                     cand = np.nonzero(self.alive[:n] & ~keep & (self.t - self.word_last_seen[:n] > retire_after))[0]
-                    cand = cand[np.argsort(self.word_last_seen[cand])][:k]
+                    cand = cand[np.argsort(self.word_last_seen[cand], kind="stable")][:k]
                     for w in cand:
                         self._clear(int(w))
                     retired = np.r_[retired, cand].astype(int)
@@ -337,7 +337,7 @@ class Olvaso:
             k = min(target - free, self.last_crowded)
             if k > 0:
                 cand = np.nonzero(self.alive[:n] & (self.t - self.word_last_seen[:n] > retire_after))[0]
-                cand = cand[np.argsort(self.word_last_seen[cand])][:k]
+                cand = cand[np.argsort(self.word_last_seen[cand], kind="stable")][:k]
                 for w in cand:
                     self._clear(int(w))
                 retired = np.r_[retired, cand].astype(int)

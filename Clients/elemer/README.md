@@ -11,6 +11,8 @@ minutes) and in the recorded lives up to grid_life17. Nothing has to be run here
   could not have been met: such a change takes about a thousand acts of going to be learned, and they had 440 to 760. It takes twelve sessions.
 - **If you want to know:** `./grid.sh` lives grid_life18 (kind 9); `LIFE=grid_life19 ./grid.sh` the same world and minds as the tenth kind. Twelve sessions each.
   Expected: thirsty for less of the time as the tenth kind in at least 5 of 6 bodies; the teacher of answers no longer speaks against Toward-water by thirst (within 0.1 of zero or above).
+- **Same seeds, same life, on another machine too** (as far as rounding allows): where two words are equally old the engine now lets go the one with the smaller number, instead of leaving it to the sorting
+  program of the processor (`endolexis-patches/`, three lines of `olvaso.py`). Found when the same life went another way after this work had moved to another processor.
 
 ## 27 December: the mouth is a sense too (grid_life18)
 **grid_life17 met every measure set before it, in all six bodies.** The teachers changed over, and the bodies with them. Where relief
