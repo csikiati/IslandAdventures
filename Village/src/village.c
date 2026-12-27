@@ -200,7 +200,8 @@ static void hear(World *w, const Voice *v, int i) {
         for (int q = 0; q < w->npl; q++) { const Place *a = &w->pl[q]; if (a->seen >> i & 1 && abs(a->x - v->x) <= 1 && abs(a->y - v->y) <= 1) val[a->kind] = 1; }
     } else for (int k = 0; k < K; k++) val[k] = b->near[k] >= 0;
     for (int c = K; c < w->nc; c++) val[c] = column(w, b, c);
-    write(w, b, u, (self ? p->own : 1) * (p->teach == 0 ? 1 : pow(L, p->teach)), val); if (S && !self) S->lessons[v->column]++;
+    const double weight = (self ? p->own : 1) * (p->teach == 0 ? 1 : pow(L, p->teach)); write(w, b, u, weight, val);
+    if (S && !self) { S->lessons[v->column]++; S->written[v->column] += weight; S->company[v->column] += weight * val[v->column]; }
 }
 
 /* --- the hands -------------------------------------------------------------------------------------------------------------- */

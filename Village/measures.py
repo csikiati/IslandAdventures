@@ -119,3 +119,162 @@ def hearings(d, seed, every=1):
                             out.append((loud, (np.hypot(places["x"][w] - before[0][i], places["y"][w] - before[1][i]) <= d["eye"]).any()))
         before = b["x"].astype(int).copy(), b["y"].astype(int).copy()
     return np.array(out, float)
+
+
+def getting_words(x, least=.75):
+    """A village whose bodies come and go slowly, reported in many short periods. How long does a newcomer take until it has the word that the others have? For water, fruit and flower:
+    the moments until it has it for the first time (as long as it lived, if it never did), whether it got it, and the part of the bodies that has the common word."""
+    d, W = x.params, x.words
+    step, P = d["moments"] / d["periods"], d["periods"]
+    out = {}
+    for name, c in (("water", V.WATER), ("fruit", V.FRUIT), ("flower", V.FLOWER)):
+        n, ident = W["name"][:, :, c], W["id"]
+        waits, got = [], []
+        for i in range(d["bodies"]):
+            for q0 in np.flatnonzero(np.diff(ident[i], prepend=-1) != 0):
+                if q0 < P // 4 or W["born"][i, q0] == 0:
+                    continue
+                q1 = q0 + np.argmax(np.append(ident[i, q0:], -1) != ident[i, q0])          # until it goes
+                others = np.delete(n, i, 0)[:, q0:q1]
+                u = np.array([np.bincount(o[o >= 0]).argmax() if (o >= 0).any() else -2 for o in others.T])
+                has = np.flatnonzero(n[i, q0:q1] == u)
+                waits.append((has[0] + 1 if len(has) else q1 - q0) * step - step / 2)
+                got.append(len(has) > 0)
+        out[name] = (np.array(waits), np.array(got))
+    return out
+
+
+def overheard(d, seed, body=0, fade=20.):
+    """What one body hears and feels: [moment, syllable], a trace of every syllable that reaches it (1 when it comes, then fading); [moment], its mood; and [moment], the same trace of
+    all voices with which somebody else names a mood, whatever the syllable."""
+    d = {**d, "seed": seed, "mind_seed": seed + 5_000_000}
+    n, S, mood = d["moments"], d["syllables"], 2 * d["kinds"]
+    X, F, M, trace, named, before = np.zeros((n, S), np.float32), np.zeros(n, np.float32), np.zeros(n, np.float32), np.zeros(S), 0., None
+    for t, b, places, read in V.watch(d):
+        trace *= np.exp(-1 / fade)
+        named *= np.exp(-1 / fade)
+        if before is not None:
+            for j in np.flatnonzero(b["saying"] >= 0):
+                if j != body:
+                    far = np.hypot(before[0][body] - before[0][j], before[1][body] - before[1][j])
+                    if np.exp(-far / d["damp"]) / max(1, far ** 2) >= d["faint"]:
+                        trace[b["saying"][j]] = 1.
+                        named = 1. if b["what"][j] == mood else named
+        X[t], F[t], M[t] = trace, b["mood"][body], named
+        before = b["x"].astype(int).copy(), b["y"].astype(int).copy()
+    return X, F, M
+
+
+def first_reader_hears(job):
+    """The first reader (Olvaso as it was built, Studies/leading-and-knowing/src/reader.c) with nothing to sense but the voices of others. Does it come to read its own mood by them?
+    It sleeps a third of the time, as it was made to: it is then that it makes room for new words.
+    job: the village, its seed, and what it hears: "all" every syllable, each as a sense of its own; "word" only when somebody says the village's word for a mood; "elsewhere" the same from another village."""
+    import sys
+    sys.path.insert(0, str(V.HERE.parent / "Studies" / "leading-and-knowing"))
+    from known import record_law, slow
+    from readers import read_life
+    d, seed, ear = job
+    X, F, M = overheard(d, seed)
+    n = len(F)
+    if ear == "elsewhere":
+        M = overheard(d, seed + 1_000_000)[2]
+    other = np.clip(.5 + slow(n, d["mood_slow"], np.random.default_rng(seed + 77)) / 6, 0, 1)         # a mood of the same make that nobody shares
+    awake = np.arange(n) % 600 < 400
+    read, have = read_life(X if ear == "all" else M, np.stack([F, other], 1), awake)
+    late = awake & (np.arange(n) >= n // 2)
+    z, o = (F - F[late].mean()) / F[late].std(), (other - other[late].mean()) / other[late].std()
+    high = late & (z > 1.5)
+    return dict(shared=d["mood_shared"], seed=seed, ear=ear, words=have, read=read[late, 0].mean(), high=read[high, 0].mean(), told=(M[high] > np.exp(-3)).mean(),
+                law=record_law(F, M + 1e-6 * np.arange(n) / n, awake, high), other=read[late, 1].mean(), other_high=read[late & (o > 1.5), 1].mean())
+
+
+def speaking(x):
+    """When speaking is an act that is chosen: how often it is chosen in each period, how it depends on need, and whether there is a language."""
+    d, c = x.params, x.choices
+    v = x.stats["voiced"].sum(2) / x.stats["moments"]
+    out = dict(voices=1000 * v.mean(0), **{k: s for k, s in summary(x).items() if k in ("agree", "understood", "discomfort")})
+    if len(c):
+        ok = (c["open"] >> V.SPEAK & 1) > 0
+        low, high = np.quantile(c["discomfort"][ok], [.25, .75])
+        for name, m in (("calm", c["discomfort"] <= low), ("pressed", c["discomfort"] >= high)):
+            out[f"speaks when {name}"] = (c["act"][ok & m] == V.SPEAK).mean()
+    return out
+
+
+def banks(x):
+    """A river with half of the village on either side: how many pairs share the word for water within a bank and across it (by where they were settled; without a ferry nobody changes sides)."""
+    n = x.words["name"][:, -max(1, x.params["periods"] // 4):, :]
+    B = len(n)
+    i, j = np.triu_indices(B, 1)
+    same = ((n[i] == n[j]) & (n[i] >= 0)).mean(1)
+    home = (i < B // 2) == (j < B // 2)
+    return dict(within=same[home][:, :3].mean(0), across=same[~home][:, :3].mean(0), discomfort=summary(x)["discomfort"])
+
+
+def when_common(x, least=1.):
+    """[water, fruit, flower]: the first moment from which this part of the bodies has the same word (nan: never)."""
+    out = []
+    for c in (V.WATER, V.FRUIT, V.FLOWER):
+        w = np.flatnonzero(common(x, c)[:, 1] >= least)
+        out.append((w[0] + 1) * x.params["moments"] / x.params["periods"] if len(w) else np.nan)
+    return np.array(out)
+
+
+def company(x):
+    """[column]: in the second half of a life, of the hearings that a body wrote down when somebody named this: how much of it the hearer had itself."""
+    h = second_half(x)
+    return x.stats["company"][:, h].sum((0, 1)) / np.maximum(x.stats["written"][:, h].sum((0, 1)), 1e-9)
+
+
+def by_need(x):
+    """What a body does that is told of a thing it does not see, by what it needs just then: [told of water, fruit, flower][thirsty, hungry, neither] = (it sets out there, asked). Needs in the body's own spreads:
+    more than half a spread above its usual, against more than half a spread below."""
+    c, k = x.choices, x.params["kinds"]
+    out = np.zeros((3, 3, 2))
+    thirst, hunger = c["x"][:, 0], c["x"][:, 5]
+    states = (thirst > .5) & (hunger < -.5), (hunger > .5) & (thirst < -.5), (thirst < -.5) & (hunger < -.5)
+    for a in (V.WATER, V.FRUIT, V.FLOWER):
+        told = ((c["told"] >> a & 1) > 0) & ((c["open"] >> (V.TOWARD + a) & 1) > 0)
+        for b, s in enumerate(states):
+            out[a, b] = (c["act"][told & s] == V.TOWARD + a).sum(), (told & s).sum()
+    return out
+
+
+def whole(x):
+    """The summary, when each word was common, and what is done by need."""
+    return dict(summary(x), common=when_common(x), by_need=by_need(x), company=company(x))
+
+
+def early_life(x, ages=(0, 2500, 5000, 10000, 20000, 40000, 80000, 160000)):
+    """Newcomers whose hands know nothing: the discomfort in their first moments, by age, and the moments until each has the common word for water."""
+    d, W, s = x.params, x.words, x.stats
+    step = d["moments"] / d["periods"]
+    t = (np.arange(d["periods"]) + .5) * step
+    age = t[None] - W["born"]
+    ok = (W["born"] > 0)
+    D = s["discomfort"] / np.maximum(s["moments"], 1)
+    b = np.digitize(age, ages) - 1
+    return dict(early=np.array([D[ok & (b == i)].mean() if (ok & (b == i)).any() else np.nan for i in range(len(ages) - 1)]))
+
+
+def secret_word_and_company(x):
+    return dict(word(x, V.SECRET), company=company(x)[V.SECRET])
+
+
+def words_and_company(x):
+    """The words for water, fruit and flower, how much company they had, and how often they were believed by those who did not see the thing."""
+    c = company(x)
+    told, _ = V.understood(x)
+    return {n: dict(word(x, k), company=c[k], understood=told[k, k]) for n, k in (("water", V.WATER), ("fruit", V.FRUIT), ("flower", V.FLOWER))}
+
+
+def gathering(x):
+    h, m = second_half(x), x.stats["moments"][:, second_half(x)].sum()
+    return dict(lessons=1000 * x.stats["lessons"][:, h].sum((0, 1))[:3] / m, near=x.stats["near_other"][:, h].sum() / m, agree=V.agree(x)[-5:, :3].mean(0))
+
+
+def pool(f, jobs):
+    import os
+    from multiprocessing import get_context
+    with get_context("fork").Pool(os.cpu_count()) as p:
+        return p.map(f, jobs, chunksize=1)

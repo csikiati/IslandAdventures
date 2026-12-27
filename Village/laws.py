@@ -18,65 +18,71 @@ def credit(numbers_in_view, eta):
     return numbers_in_view / eta
 
 
-# --- two bodies ----------------------------------------------------------------------------------------------------------------------
-def sure(m, usual, weight=np.inf, doubt=4.):
-    """How surely a word says a column, 0 (no more than usual) to 1, when `m` of it went with the word over so much weight of hearings."""
-    m = usual + (m - usual) * (1 if np.isinf(weight) else weight / (weight + doubt))
-    return (m - usual) / (1 - usual)
+# --- one word between two bodies ------------------------------------------------------------------------------------------------------
+# A word means what went with it. Of the moments in which a hearer hears it and writes, let the hearer itself have the thing in the part q of them ("company"); let `usual` be how often it has it anyway.
+# Three things keep q under 1: not everybody can see the thing (law of the common world), the feeling is not the same in two bodies (law of the shared feeling), and the word is mostly heard where the
+# thing is not (law of lessons and news). They are one law.
+def sure(q, usual, weight=np.inf, doubt=5.):
+    """How surely a word says a thing, 0 (no more than usual) to 1, when it went with the word in the part `q` of so much weight of hearings."""
+    q = usual + (q - usual) * (1 if np.isinf(weight) else weight / (weight + doubt))
+    return (q - usual) / (1 - usual)
 
 
+def company(usual, margin=.2, alike=.35):
+    """How much company a word needs: the least q with which it is used, and the least with which it is believed."""
+    used, room = usual + margin * (1 - usual), alike * usual * (1 - usual)
+    return used, max(used, .5 + np.sqrt(.25 - room)) if room < .25 else used
+
+
+def lessons_needed(margin=.2, doubt=5.):
+    """How many clear hearings until a word is used at all: the least whole number of them that lifts it over the margin."""
+    return int(np.ceil(doubt * margin / (1 - margin) - 1e-9))
+
+
+# the common world
 def thing(public, usual, noise=0., chance=0.):
     """A thing that this part of the bodies can see, as the word for it is written by a hearer who sees the caller stand at it.
     `noise`: the part of the word's hearings that came from elsewhere, `chance`: how often the thing is there then. Returns (sure, spread in the usual one)."""
-    m = (1 - noise) * public + noise * chance
-    return sure(m, usual), m * (1 - m) / (usual * (1 - usual))
+    q = (1 - noise) * public + noise * chance
+    return sure(q, usual), q * (1 - q) / (usual * (1 - usual))
 
 
+# lessons and news
+def news_for_a_lesson(usual, near_weight=1., far_weight=1., margin=.2, alike=.35):
+    """A hearing is a lesson when the hearer has the thing too, and news when it has not. If both are written, how many pieces of news can a word carry for every lesson before nobody uses it any more,
+    and before nobody believes it?"""
+    return tuple(near_weight / far_weight * (1 - q) / q for q in company(usual, margin, alike))
+
+
+# the shared feeling
 def at_the_voice(stands_out=1.5, urge=.15, breath=12):
     """The mean and the variance of a plain state (0, 1) in the moments when it is voiced: it is voiced the more the further it stands out, and with a pause after each voice."""
     z = np.linspace(stands_out, stands_out + 6, 20001)
-    q = np.minimum(1, urge * (z - stands_out))
-    w = np.exp(-z * z / 2) * q / (1 + q * breath)
+    p = np.minimum(1, urge * (z - stands_out))
+    w = np.exp(-z * z / 2) * p / (1 + p * breath)
     m = (w * z).sum() / w.sum()
     return m, (w * (z - m) ** 2).sum() / w.sum()
 
 
 def feeling(shared, noise=0., **voice):
-    """A feeling with no sign outside, of which two bodies have this part in common (their correlation), written by a hearer when another voices it. `shared` as in the village's
-    mood: usual 0.5, one spread a sixth. Returns (sure, spread in the usual one)."""
+    """A plain feeling with no sign outside, whose movement in two bodies goes together so far (their correlation, `shared`), written by a hearer when another voices it. In the village's mood the usual is 0.5
+    and one spread a sixth. Returns (sure, spread in the usual one)."""
     m, v = at_the_voice(**voice)
     mean, var = shared * m, 1 - shared ** 2 * (1 - v)
     mix = (1 - noise) * mean, (1 - noise) * var + noise + noise * (1 - noise) * mean ** 2
     return sure(.5 + mix[0] / 6, .5), mix[1]
 
 
-def _falls_below(f, level, lo, hi):
-    """Where f, which falls from lo to hi, gets under a level: lo if it is under it already, not a number if it never is."""
-    return lo if f(lo) < level else np.nan if f(hi) >= level else brentq(lambda x: f(x) - level, lo, hi)
+def shared_enough(margin=.2, alike=.35, **voice):
+    """How far a feeling must be shared to get a common word (a mood of the village's make), and to have that word believed, in closed form."""
+    m, v = at_the_voice(**voice)
+    used = 3 * margin / m
+    return used, max(used, np.sqrt((1 - alike) / (1 - v)))
 
 
-def word_for_a_thing(usual, margin=.2, alike=.35, noise=0., chance=0.):
-    """How public a thing must be to get a common word, and to have that word believed."""
-    used = _falls_below(lambda q: -thing(q, usual, noise, chance)[0], -margin, 0, 1)
-    return used, _falls_below(lambda q: thing(q, usual, noise, chance)[1], alike, max(.5, used), 1)          # from one half on: a coin's toss is as unlike as things can be
-
-
-def word_for_a_feeling(margin=.2, alike=.35, noise=0., **voice):
-    """How far a feeling must be shared to get a common word, and to have that word believed."""
-    used = _falls_below(lambda s: -feeling(s, noise, **voice)[0], -margin, 0, 1)
-    return used, _falls_below(lambda s: feeling(s, noise, **voice)[1], alike, used, 1)
-
-
-def news_for_a_lesson(usual, near_weight, far_weight, margin=.2, alike=.35):
-    """A word is a lesson when the hearer sees the thing too, and news when it does not. If hearings of both kinds are written, how many pieces of news can a word carry for
-    every lesson before nobody uses it any more, and before nobody believes it?"""
-    used = usual + margin * (1 - usual)
-    believed = .5 + np.sqrt(.25 - alike * usual * (1 - usual)) if alike * usual * (1 - usual) < .25 else used
-    return tuple(near_weight / far_weight * (1 - q) / q for q in (used, max(used, believed)))
-
-
-def spread_of_a_word(lessons, lifetime, needed):
-    """A word in a village where bodies come and go: `lessons` in it that a body gets in a moment when everybody knows it, `lifetime` in moments, `needed`: lessons until it is used.
-    Returns how many newcomers one who knows it teaches in its life, and the part of the bodies that should know it."""
-    r = lessons * lifetime / needed
-    return r, max(0., 1 - 1 / r)
+# --- a word and its speakers -------------------------------------------------------------------------------------------------------------
+def has_word(life, learning):
+    """In a village whose bodies come and go, each staying `life` moments: what part of them has a word, if a newcomer among bodies that all have it takes `learning` moments on average to get it?
+    One who has it teaches it, one who has not cannot. The part p solves p = 1 - (1 - exp(-a p)) / (a p) with a = life / learning; for a <= 2 only p = 0 does."""
+    a = life / learning
+    return 0. if a <= 2 else brentq(lambda p: p - 1 - np.expm1(-a * p) / (a * p), 3 * (a / 2 - 1) / a ** 2, 1)

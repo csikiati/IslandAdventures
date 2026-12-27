@@ -177,3 +177,37 @@ def test_a_given_language_is_understood_from_the_first_day():
 
 def test_the_library_reads_the_header():
     assert V.VC == 11 and len(V.params()) == len(V.Params._fields_)
+
+
+def test_company_is_how_often_the_hearer_has_it_too():
+    pub = V.life(V.params(moments=60000))
+    s = pub.stats
+    assert (s["company"][:, :, 0] == s["written"][:, :, 0]).all() and s["written"][:, :, 0].sum() > 500        # it looks at the caller, who stands at a spring that all can see
+    half = V.life(V.params(moments=60000, seen_by=[.5, 1, 1, .125, 1]))
+    assert .45 < half.stats["company"][:, :, 0].sum() / half.stats["written"][:, :, 0].sum() < .8                # about one half, and more, because those who can see it are the ones who are there
+    near = V.life(V.params(moments=60000, look=0, mishear=0, faint=.03))                                       # it writes what it sees anywhere, and hears little further than it sees
+    late = slice(10, 20)
+    assert near.stats["babbled"][:, late, 0].sum() == 0
+    news = (near.stats["written"] - near.stats["company"])[:, late, 0].sum()
+    assert news > 0 and news == near.told[late, 0].sum()                                                       # what is not company is news
+
+
+def test_the_laws_in_closed_form():
+    import laws as L
+    from math import erf, sqrt
+    assert L.lessons_needed() == 2 and np.allclose(L.company(.2), (.36, .5 + sqrt(.25 - .35 * .16)))
+    z = np.random.default_rng(0).normal(size=(2, 2_000_000))
+    m, v = L.at_the_voice()
+    own, other = z[0], .8 * z[0] + .6 * z[1]
+    p = np.clip(.15 * (own - 1.5), 0, 1)
+    w = p / (1 + 12 * p)
+    assert abs((w * own).sum() / w.sum() - m) < .01
+    mean = (w * other).sum() / w.sum()
+    sure, spread = L.feeling(.8)
+    assert abs(mean / 6 / .5 - sure) < .01 and abs((w * (other - mean) ** 2).sum() / w.sum() - spread) < .01
+    for a in (2.5, 4, 12):                                                                                      # a village on paper: the word's part among bodies of every age
+        p, age = 1., (np.arange(4000) + .5) / 4000
+        for _ in range(400):
+            p = (1 - np.exp(-a * p * age)).mean()
+        assert abs(p - L.has_word(a, 1)) < .01
+    assert L.has_word(2, 1) == 0 and abs(L.echo(.8) - erf(sqrt(.35 / .4))) < 1e-12

@@ -69,7 +69,8 @@ typedef struct {
 typedef struct {                                  /* one body, one period: sums over the moments */
     double moments, need[VK], pressing[VK], free_, discomfort, near_other, in_sight[VK];
     double takes[VK], seen_go[VK], told_go[VK], told_found[VK], told_vain[VK], chosen;
-    double voiced[VC], babbled[VC], heard, heard_seen, evoked, lessons[VC];       /* lessons: hearings that were written down, by what the caller named */
+    double voiced[VC], babbled[VC], heard, heard_seen, evoked;
+    double lessons[VC], written[VC], company[VC]; /* hearings that were written down, by what the caller named: how many, with how much weight, and how much of what was named the hearer had itself */
 } Stats;
 
 typedef struct {                                  /* the dictionaries at the end of a period, one body */
