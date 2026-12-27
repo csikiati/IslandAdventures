@@ -52,7 +52,9 @@ It can **lead**. For this the need must ease after an act, soon, and the act mus
 
 It can **be known**. For this something must go with it that can be noticed.
 
-For the lady with the glass thirst does neither. What do we do about it? We tell her. That is a third thing. It gives her knowledge without a feeling, and knowledge of this kind did not lead anybody anywhere in our creatures as long as there was no way from knowing to acting.
+For the lady with the glass thirst does neither. It may be worse than that. In our creatures a thirst that had become very faint did not just lead a little less. Those that lived by what eases then drank *less* than others that did not, because everything else eased more [5].
+
+What do we do about it? We tell her. That is a third thing. It gives her knowledge without a feeling, and knowledge of this kind did not lead anybody anywhere in our creatures as long as there was no way from knowing to acting.
 
 One can try to open the second door: put a sign beside the state, and she may learn to read it. For blood sugar this has been done, and it works [3]. But a sign only gets a meaning from the feeling that goes with it, and here the feeling is what is missing. So we think the first door is the one to try. Do not explain the thirst. Give her a very small one, from outside, that behaves as the old one did. It comes when water is wanted. It is slight. It ends with the sip.
 
@@ -185,5 +187,6 @@ Coverage: the papers by others that are not marked came to the assistant as thei
 2. Csiki, A. (2026). Push, lead, be known: three things a feeling can do. Preprint (this series, 1).
 3. Csiki, A. (2026). The mouth that tells: how true must a sign be before a feeling can be read? Preprint (this series, 3).
 4. Csiki, A. (2026). Led, not told: what a test of feeling can see. Preprint (this series, 5).
+5. Csiki, A. (2026). From thirst to water: how relief gives a need its direction. Preprint (this series, 2).
 
 Papers by others are linked where they are used.

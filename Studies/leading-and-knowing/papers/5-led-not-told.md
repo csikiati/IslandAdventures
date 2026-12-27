@@ -14,13 +14,13 @@ This paper reports on small creatures that pass tests of this kind, and whose in
 
 - **What follows is not that they do not feel.** That cannot be seen from outside either.
 - **What follows is that such tests look at one door and are blind to the other.** @@F1_BLIND_ABS@@
-- **We thought we had a test for the other door, and it was the wrong one.** Our creatures passed it without a word for their thirst. The mistake shows what a right one needs: a lesson in which nothing can be done and nothing is eased. We call it the *silent lesson*. In it an outer sign goes along with a need. Later the sign comes back alone, and one sees whether it calls for what the need calls for. Of creatures that were alike by every other test, those who had been able to learn it went to the water at the bare sign, and the others did not.
+- **We thought we had a test for the other door, and it was the wrong one.** Our creatures passed it without a word for their thirst. The mistake shows what a right one needs: a lesson in which nothing can be done, so that nothing is ever eased by doing. We call it the *silent lesson*. In it an outer sign goes along with a need. Later the sign comes back alone, and one sees whether it calls for what the need calls for. Two makes of our creatures lived the same life, to the last step and the last gulp. Then the sign came back and said *dry*. One make set out for water more often and drank nearly twice as often as when it said *wet*. The other did nothing different.
 - **Rats have been asked this for decades**, under another name. For hunger they mostly said no; for thirst the answers disagree. Bees, as far as we could find, have not been asked.
 - **How to treat needs that we have made does not have to wait for an answer.** We give seven rules. Each can be checked by somebody else, and none needs to know whether anything is lived.
 
 # 1. Introduction: the crab in the shell
 
-A hermit crab lives in a borrowed shell. Give it a small shock inside the shell and it may leave. If the shell is of the kind it likes best, it takes a stronger shock to drive it out ([Elwood and Appel 2009](https://doi.org/10.1016/j.anbehav.2009.01.028) (not read in full)). So it is no mere reflex. The crab weighs one thing against another.
+A hermit crab lives in a borrowed shell. Give it a small shock inside the shell and it may leave. If the shell is of a kind that it likes, it takes a stronger shock to drive it out ([Appel and Elwood 2009](https://doi.org/10.1016/j.applanim.2009.03.013) (not read in full), one of a series reviewed in [Elwood 2019](https://doi.org/10.1098/rstb.2019.0368)). So it is no mere reflex. The crab weighs one thing against another.
 
 Bumblebees do it with heat and sugar. They avoid a hot feeder less when the sugar there is better, and they go by the memory of a colour, not by the heat itself ([Gibbons et al. 2022](https://doi.org/10.1073/pnas.2205821119); a later [correction](https://doi.org/10.1073/pnas.2522767122) changed one number and not the finding). The authors say what most in this field say: this fits a capacity for pain, and it is no proof.
 
@@ -58,9 +58,9 @@ The authors do not claim more than is there: no single point is a "smoking gun",
 
 ## They pass
 
-**They learn from relief.** In a hundred small worlds thirst came to lead the bodies towards water that they only saw, in all hundred, wherever its easing was credited to their acts, and in none where the same reliefs came at random moments [3]. In the big world the two teachers were exchanged between six living bodies. The seeking changed sides with them, in all six.
+**They learn from relief.** In a hundred small worlds thirst came to lead the bodies towards water that they only saw if its easing was credited to their acts. Bodies in the same worlds that got the same reliefs at random moments were led nowhere (10 points against 0, and more with relief in all hundred) [3]. In the big world the two teachers were exchanged between six living bodies. The seeking changed sides with them, in all six.
 
-**They weigh one need against another.** @@T1_TEXT@@
+**They weigh one need against another.** When they were thirsty and saw water, they set out for it in 30% of their choices as long as they were not hungry, and in 23% when they were. When they were hungry and had fruit in reach, they ate in 27% as long as they were not thirsty, and in 22% when they were. Each need gives way a little to the other, in 40 worlds of 40 for the way to the water and in 38 for eating. In bodies that got their relief at random eating did not give way to thirst at all.
 
 **They work to end what is unpleasant.** @@A1_WORK@@
 
@@ -138,13 +138,35 @@ The first row and the third deserve a second look. They are the same bodies in t
 
 The last row shows why the lesson has to be silent. There the sign stayed in view while the bodies lived and relief taught them. In the end it moved them just as far, and no word had any part in it. Relief had taught the sign itself.
 
+## Asked of strangers
+
+Is this a test for creatures built like ours, and for nobody else? We gave it to 120 plain neural networks. Each steered a small machine with two tanks, A and B, that drain alike. It could fill A, fill B, do some work or do nothing, and was paid by relief. In the lesson it was held, the tanks were filled at random times, and a sign told how full its tank A was, or another machine's. In the end the tanks were covered and the sign came back. Did *low* make it fill A, and not B? All of them lived equally well, and all filled a tank that they saw was low. They differed only in how they had been taught.
+
+| Taught | Lesson about its own tank A | Lesson about another's |
+|---|---|---|
+| by reward only | 0 (−7 to 7) | −7 (−14 to 0) |
+| by reward, and its critic, which learns how bad things are, learned in the lesson too | **60** (34 to 86) | −3 (−12 to 3) |
+| by reward, and it practised filling in what was covered | **142** (118 to 164) | 8 (−21 to 38) |
+
+*Points for filling A, less points for filling B; means of twenty networks and their 95% intervals.*
+
+![120 ordinary networks and the bare sign](figures/strangers_lesson.png)
+
+*Every mark is one network. Those that had learned from what was there together (middle and right, circles) do what tank A calls for when the bare sign says "low". Single networks can stray far by accident.*
+
+A network that learns only from what its acts bring gets nothing from the lesson. One that also learns to guess a covered number from what stands beside it, as many networks are taught today, passes clearly.
+
+Two things we had expected otherwise. We had thought that a critic would hardly pass, since all it learns is how bad things are. It got nearly half as far. While it learned it had the tank and the sign before it together, and whatever is learned from two things together ties them. So the line does not run between reward and knowledge. It runs between learning from what *follows one's own acts* and learning from what *is there together*. That is what the two doors come to when one takes the names away.
+
+And single networks stray. After a lesson about somebody else's tank one was moved by 150 points and another by −125, for no reason but accident. So in a single creature a yes counts only beside a second sign that told of somebody else.
+
 ## It has been asked before
 
 In the 1950s psychologists wanted to know whether hunger can be called up by a sign. For 24 days rats sat in a striped box for half an hour a day, some of them when they were very hungry, some when they had just eaten. Afterwards all were let into the box equally hungry, and those who had been very hungry there ate more ([Calvin, Bicknell and Sperling 1953](https://doi.org/10.1037/h0060708) (not read in full)). Two repetitions did not find it, and a recent review calls the evidence that a need can be conditioned in this way weak ([Kendig and Corbit 2024](https://doi.org/10.1016/j.nlm.2024.107984)). [Mineka (1975)](https://doi.org/10.1037/0097-7403.1.2.134) (not read in full) got it a few times with tastes and called the results elusive and transitory. With thirst the answers disagree. One study found nothing ([Novin and Miller 1962](https://doi.org/10.1037/h0048737) (not read in full)). Another found twice that rats without any need of water drank more in the place in which they had been kept thirsty for two weeks ([Swanson and Richmond 1969](https://doi.org/10.2466/pr0.1969.24.1.331) (not read in full)).
 
 That is the silent lesson, or nearly, and it was given to rats long before we thought of it. They were asked whether a need can be conditioned. We would say: whether it can be known by a sign.
 
-Beside it stands a finding that has held. If the sign goes along with *food*, sated rats eat when it comes back ([Weingarten 1983](https://doi.org/10.1126/science.6836286) (not read in full)). On our reading the two belong together. Food eases, and hunger alone does not. The sign that came with food was taught by relief, through the first door. The sign that came with hunger alone had only the second, and for hunger that door seems to be narrow in rats.
+Beside it stands a finding that has held. If the sign goes along with *food*, sated rats eat when it comes back ([Weingarten 1983](https://doi.org/10.1126/science.6836286) (not read in full)). On our reading the two belong together. The sign that came with food was there when eating eased, and for that the first door is enough. The sign that came with hunger alone had only the second, and for hunger that door seems to be narrow in rats.
 
 We say "seems". A yes in the silent lesson says something: that the creature has a dictionary, in which this sign stands beside that need. (Reading is using the same dictionary from the other side, from the need to the word.) A no says little. The creature may have learned nothing. It may also know and not be moved, like the old man with the full glass in another paper of this series [6].
 
@@ -152,7 +174,7 @@ We say "seems". A yes in the silent lesson says something: that the creature has
 
 We looked for the same question put to insects and did not find it, which may be our fault. The parts are all there. Bees learn that two smells belong together though nothing was ever paid for either ([Müller et al. 2000](https://doi.org/10.1242/jeb.203.8.1351)). The effect is small, but it is there: 44 of 301 bees answered to the smell that had gone along, and 25 to a new one. So bees can learn from company alone, about two things outside. Can they about one outside and one inside?
 
-One would hold bees in a harness, as is done every day. One smell comes only in their hungry hours, another only in their fed ones, and neither ever near food. Some days later, when all are fed alike, one smell or the other is in the air, and one asks how weak a sugar solution they still put out their tongue for. If the hungry smell makes them take the weaker one, then for a bee something outside can stand for being hungry.
+One would hold bees in a harness, as is done every day. One smell comes only in their hungry hours, another only in their fed ones (which is which is drawn by lot for each bee), and neither ever near food. Some days later, when all are fed alike, one smell or the other is in the air, and one asks how weak a sugar solution they still put out their tongue for. If the hungry smell makes them take the weaker one, then for a bee something outside can stand for being hungry.
 
 It would not show that anything is lived. It would show which of the two doors is open, and today we only see one.
 
@@ -189,6 +211,7 @@ There is a second trap, on the other side. If the reading is the experience, the
 # 9. Shown, argued, guessed
 
 - **Shown:** that creatures can pass tests of this kind with a state that is demonstrably not read; @@F1_SHOWN5@@
+- **Shown**, in ordinary networks: that those which learn from what is there together pass the silent lesson, and those which learn only from what their acts bring do not.
 - **Argued:** that every test in which the watched act has ever paid can be passed by being led; that a lesson without acts and without easing cannot; that the old failures to condition hunger were a test of the second door; that the rules of care can do without knowing which door counts.
 - **A guess:** that animals differ from each other in the second door. Nobody knows. That is the point of asking.
 
@@ -207,7 +230,7 @@ There is a second trap, on the other side. If the reading is the experience, the
 
 # Code and data
 
-Everything is in github.com/csikiati/IslandAdventures: `Studies/leading-and-knowing` holds the predictions, the results and the experiments (F1, T1, A1, D1, S2, M4), `Clients/elemer` the bodies of the big world.
+Everything is in github.com/csikiati/IslandAdventures: `Studies/leading-and-knowing` holds the predictions, the results and the experiments (F1, T1, A1, D1, S2, S3, M4), `Clients/elemer` the bodies of the big world.
 
 The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 

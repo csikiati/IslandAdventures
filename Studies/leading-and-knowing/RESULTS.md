@@ -118,3 +118,31 @@ A lamp is lit half of the time and unpleasant. Chance to press it at a lit lamp,
 1. At least 5 points up in (6), down in (7): **met**, in 40 worlds of 40 each. 2. The dummies under 3: **met**. 3. Thirst (0.3 and more) is read in 0.2% of its moments, the slow state in 0.2%: **met**.
 So a state for which there is no word serves as a sign for something that has nothing to do with easing it. It needs no relief teacher either; the teacher of answers learns when the lamp answers.
 Not set before: where pressing works only with thirst, thirst leads less to water (+4.4 points; relief at random -4.8): the lamp takes its acts.
+
+## T1. The trade-off test (the bodies of F3a, 40 worlds) - 2 met
+| relief, % of choices | the other need low | high | difference |
+|---|---|---|---|
+| going to water in sight, thirst high; hunger | 29.8 | 23.5 | -6.4 [-7.0, -5.8] (relief at random -6.1) |
+| eating, food in reach, hunger high; thirst | 26.6 | 22.4 | -4.2 [-5.0, -3.5] (relief at random -0.2 [-0.9, 0.5]) |
+
+Both by at least 2 points: **met**, in 40 and 38 worlds of 40.
+
+## S3. The silent lesson asked of strangers (120 networks, twenty each) - 1 met, 1 half met, 2 missed
+How much more often A is filled when the bare sign says "A is low" than when it says "full", less the same for B, points; both taps open.
+
+| taught | lesson told of | tanks covered | tanks in view |
+|---|---|---|---|
+| (1) by reward only | its own tank A | -0.1 [-6.6, 7.0] | -2.9 [-10.1, 6.1] |
+| | another's | -6.7 [-13.9, -0.2] | -4.3 [-13.2, 3.8] |
+| (2) and the critic learned in the lesson | its own | 59.5 [34.3, 85.9] | 14.7 [9.0, 21.5] |
+| | another's | -3.4 [-11.5, 3.3] | 0.2 [-3.9, 4.2] |
+| (3) and practised filling in what is covered | its own | 142.2 [118.2, 164.2] | 31.4 [24.0, 38.7] |
+| | another's | 7.7 [-20.9, 37.8] | 7.3 [-0.3, 15.0] |
+
+1. Reward only, within 2 points of zero everywhere: **missed** (one of four). Single networks stray by accident (-45 to 48), and twenty of them do not give a mean that sharp. No sign of a lesson learned.
+2. Filling in: at least 10 after a lesson about its own tank, **met** (20 of 20 above zero); within 3 of zero after another's, **missed** (7.7; single networks from -125 to 150); in view less than half,
+   **met** (31 of 142).
+3. The critic: less than a third of that: **missed** (42%; 19 of 20 above zero).
+4. A low tank A raises filling it by at least 20 points: **met** (99 to 100 in all; discomfort 0.10 in all).
+Found, not set before: (a) a critic learns from company too. It saw tank and sign together while it learned how bad things were, and that tied the two. The line does not run between reward and knowledge but between
+learning from what follows one's own acts and learning from what is there together. (b) In a single creature the answer means something only beside a second sign that told of somebody else.

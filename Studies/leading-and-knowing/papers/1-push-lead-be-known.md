@@ -75,7 +75,7 @@ Look at what each door has in front of it.
 
 Relief never looks at the outside sign. It will teach a body to go to water when it is dry whether or not anything in the world tells of dryness. Reading never looks at the act. It will give the dryness a name whether or not anything can be done about it.
 
-So neither can do the other's work. This is not a finding about our program. It follows from what each kind of learning is given to look at. What had to be found out is whether anything else in a living body ties them together after all.
+So neither can do the other's work. This is not a finding about our program. It follows from what each kind of learning is given to look at. Take the names away, and the first door is learning from what follows one's own acts, the second learning from what is there together. What had to be found out is whether anything else in a living body ties them together after all.
 
 One thing does, weakly. Relief makes strong need rarer, because the body goes and drinks. What is rarer is met less often, and what is met less often takes longer to be known. A body that is led well has less occasion to get to know what leads it.
 
@@ -150,7 +150,7 @@ The law has a second half, which we had not expected. *A need that is too faint 
 
 ## The law of the silent lesson
 
-*What a creature does at a sign that was never there when anything eased, it does from knowing.* Relief can teach any act, and it can teach by any state, but only where it was present. So to see from outside whether something stands for a need, one gives a lesson in which nothing can be done and nothing is eased by doing, and asks later. All tests of feeling that we know of ask the other door [6].
+*What a creature does at a sign that was never there when anything eased, it does from knowing.* Relief can teach any act, and it can teach by any state, but only where it was present. So to see from outside whether something stands for a need, one gives a lesson in which nothing can be done and nothing is eased by doing, and asks later. We gave it to our creatures and to 120 ordinary neural networks. Those that had learned from what was there together passed. Those that learn only from what follows their own acts did not. The tests of feeling that we know of ask the other door [6].
 
 ## The law of the two repairs
 
