@@ -442,6 +442,35 @@ def called(x):
     return out
 
 
+ACTS = "says what is here", "says something else", "rests", "strolls", "goes to the other", "goes away from it", "goes to some place", "takes"
+
+
+def every_act(x, high=1., low=-1., least=50):
+    """The same question as in told_for, for all acts and not only for the word: what does a body that stands at the water (at the fruit), and is in no need of it, do more often if the other needs just this, and if it needs
+    the other thing? [the need of what is here, the other need][high, low][ACTS]: the mean chance, water and fruit together."""
+    d, c, K = x.params, x.choices, x.params["kinds"]
+    c = c[c["t"] >= (d["log_from"] + d["moments"]) // 2]
+    o, n, out = 5 * K + 6, 0, np.zeros((2, 2, len(ACTS)))
+    for i in range(d["bodies"]):
+        for k in (V.WATER, V.FRUIT):
+            m = c[(c["who"] == i) & (c["x"][:, 5 * k + 3] > 0) & (c["x"][:, 5 * k] < 0)][-4000:]
+            if len(m) < least:
+                continue
+            n += 1
+            for j, v in enumerate((o + k, o + 1 - k)):
+                for q, y in enumerate((high, low)):
+                    e, first = would(x, i, m, **{f"n{v}": y}).mean(0), say(d, 0)
+                    here = e[first + k]
+                    out[j, q] += here, e[first:].sum() - here, e[V.REST], e[V.STROLL], e[V.TO_BODY], e[V.FROM_BODY], e[V.TOWARD:V.TOWARD + K].sum(), e[V.TOWARD + K:V.TOWARD + 2 * K].sum()
+    return dict(acts=out / max(1, n))
+
+
+def over_time(x):
+    """Period by period: the discomfort of each body, and how large a part of its acts are words."""
+    s = x.stats
+    return dict(discomfort=s["discomfort"] / s["moments"], words=s["calls"] / np.maximum(s["chosen"], 1))
+
+
 def until_it_has_drunk(x, reach=60, step=5):
     """What was seen, not asked of the hands. One of a pair stands at the water and needs none; the other, thirsty, drinks somewhere at the moment 0 (for "fruit": hungry, and eats). How often the first says the word in the
     moments before and after. [word][bin of `step` moments from -reach to reach] = (said, choices); and beside it, in the same way, "flower" at a flower around the other's drink."""

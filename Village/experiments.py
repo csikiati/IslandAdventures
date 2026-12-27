@@ -330,9 +330,21 @@ def AFTER():
     save("AFTER", out)
 
 
+def W30():
+    """The law of the share asked about the life of the one who shares: an ache that nothing eases makes the usual ups and downs twice and four times as large."""
+    save("W30", {str(ache): {str(s): V.run(PAIR, range(3831, 3851), keep=A.called, share=s, ache=ache) for s in (0., .1, .2, .4, .8, 3.)} for ache in (.2, .5)})
+
+
+def AFTER_CALLS():
+    """Not predicted and not judged: looked at afterwards. What else do bodies that share nothing do more often when the other is in need (the pairs of W19)? And how do the lives of W24 and W28 go, period by period?"""
+    save("AFTER_CALLS", dict(acts={name: V.run(PAIR, range(2701, 2731), keep=A.every_act, **over) for name, over in dict(share=dict(share=1.), nothing_shared={}, nothing_shared_deaf=dict(deaf=1)).items()},
+                             over_time={f"{name}, a word takes {n}": V.run(FOUR, range(a, a + 20), keep=A.over_time, word_takes=n, **over)
+                                        for n, a in ((1, 3201), (4, 3721)) for name, over in dict(share=dict(share=1.), nothing_shared={}, nothing_shared_deaf=dict(deaf=1)).items()}))
+
+
 if __name__ == "__main__":
     every = dict(W1=W1_W2, W3=W3, W4=W4, W5=W5, W6=W6, W7=W7, W8=W8, W9=W9, W10=W10, W11=W11, W12=W12, W13=W13, W14=W14, W15=W15, W16=W16, W17=W17, W18=W18, W19=W19, W20=W20, W21=W21, W22=W22, W23=W23, W24=W24, W25=W25,
-                 W26=W26, W27=W27, W28=W28, W29=W29, AFTER=AFTER)
+                 W26=W26, W27=W27, W28=W28, W29=W29, W30=W30, AFTER=AFTER, AFTER_CALLS=AFTER_CALLS)
     for name in sys.argv[1:] or every:
         t = time.time()
         every[name]()

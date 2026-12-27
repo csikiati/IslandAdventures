@@ -475,7 +475,25 @@ def W29():
     return r
 
 
-ALL = (W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15, W16, W17, W18, W19, W20, W21, W22, W23, W24, W25, W26, W27, W28, W29)
+def W30():
+    r, out, good, text = E.load("W30"), {}, 0, []
+    for ache, g in r.items():
+        g = {float(k): v for k, v in g.items()}
+        spread, rel = of(g[0.], "spread"), col(g[0.], "reliefs").ravel()
+        a = {s: lead(v).mean() for s, v in g.items()}
+        way = {s: (a[s] - a[0.]) / (a[3.] - a[0.]) for s in g if 0 < s < 3}
+        said = {s: L.part_felt(s, rel, spread) / L.part_felt(3., rel, spread) for s in way}
+        good += sum(abs(way[s] - said[s]) <= .2 for s in way)
+        out[ache] = way, said, a, spread, np.nanmean(rel)
+        text.append(f"ache {ache} (a relief is {f(np.nanmean(rel) / spread, 1)} spreads): part of the way at the shares {f(list(way))}: {f(list(way.values()))}, the law {f(list(said.values()))}")
+    mark("30a", good >= 6, "; ".join(text) + f": within 0.2 in {good} of 8")
+    mark("30b", out["0.5"][0][.2] <= .45, f"with the larger ache a share of a fifth goes {f(out['0.5'][0][.2])} of the way")
+    top = [np.exp(v[2][3.]) for v in out.values()]
+    mark("30c", min(top) >= 5, f"lead at a share of 3: {f(top, 1)}; where nothing is shared {f([np.exp(v[2][0.]) for v in out.values()], 1)}")
+    return out
+
+
+ALL = (W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15, W16, W17, W18, W19, W20, W21, W22, W23, W24, W25, W26, W27, W28, W29, W30)
 if __name__ == "__main__":
     for w in ALL:
         try:

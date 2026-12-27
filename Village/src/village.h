@@ -33,6 +33,9 @@ typedef struct {
     /* What the others need can press as well: beside its own discomfort a body has `share` times the mean discomfort of the others (share_sight 1: of those in its sight only).
        feel 1: how much they need of each kind is also among the numbers that it chooses by. hear_need 1: a word for a need, heard from another and used, is such a number for `keep` moments. */
     double share; int share_sight, feel, hear_need; long share_until;     /* share_until: from this moment on nothing is shared any more, though the numbers stay (0: never) */
+    /* An ache: a discomfort that comes and goes for no reason and that nothing eases, `ache` on average and half of that up and down, slower or faster (ache_slow, in moments), in each body for itself. It is a part of its
+       discomfort like its needs, and is shared like them. Nothing tells the hands of it. (0: none) */
+    double ache, ache_slow;
     /* A mood: a slow feeling with no sign outside. The part mood_shared of its movement is the same in all bodies, as the weather is. */
     double mood_shared, mood_slow;
 

@@ -1,4 +1,4 @@
-"""The figures of paper 10, from results/.      python3 figures.py  writes them to Studies/leading-and-knowing/papers/figures"""
+"""The figures of papers 10 and 11, from results/.      python3 figures.py  writes them to Studies/leading-and-knowing/papers/figures"""
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -194,54 +194,68 @@ def each_chance(rows):
 
 
 def for_whom():
-    r = E.load("W19")
-    rows = (("share", "share it, and hear"), (None, ""), ("nothing_shared", "share nothing"), (None, ""), ("deaf", "nobody hears"), ("chance_syllables", "syllables by chance"), ("reach_no_hands", "words move nobody"), (None, ""),
-            ("relief_at_random", "relief at random"), ("one_hand", "one hand for all words"), ("in_sight_only", "share what they see"))
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.05, 3.35), layout="constrained", width_ratios=[1.25, 1])
-    y, ticks, names = 0., [], []
-    for key, name in rows:
-        if key is None:
-            y += .45
-            continue
-        m = middle(each_chance(r[key]))
-        main = key == "share"
-        a.plot([m[0][1], m[0][0]], [y, y], color=WATER if main else GREY, lw=2.2 if main else 1.2, zorder=1)
-        for j, face in ((1, "white"), (0, WATER if main else INK)):
-            a.plot([m[1][j], m[2][j]], [y, y], color=WATER if main else INK, lw=.9, zorder=2)
-            a.plot(m[0][j], y, "o", ms=6.5 if main else 5, mfc=face, mec=WATER if main else INK, mew=1.3, zorder=3)
-        ticks.append(y)
-        names.append(name)
-        y += 1
-    m = middle(each_chance(r["share"]))[0]
-    a.annotate("if the other\nneeds it", (m[0], 0), xytext=(m[0], 1.15), ha="center", va="top", color=WATER)
-    a.annotate("if not", (m[1], 0), xytext=(m[1], .7), ha="center", va="top", color=WATER)
-    a.set(xlim=(0, 1), ylim=(y - .3, -.7), xlabel="chance that it says the word", xticks=[0, .25, .5, .75, 1], xticklabels=["0", "0.25", "0.5", "0.75", "1"])
-    a.set_yticks(ticks, names)
-    a.tick_params(axis="y", length=0)
-    a.set_title("A useful word, said for the one who needs it")
+    r, seen = E.load("W19"), J.around_the_drink(E.load("W29")["share"])
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.05, 2.95), layout="constrained", width_ratios=[1.15, 1])
+    t = np.arange(-60, 60, 5) + 2.5
+    for k, word, colour, dash in ((0, "\"water\"", WATER, "-"), (1, "\"fruit\"", FRUIT, "--"), (2, "\"flower\"", FLOWER, "-.")):
+        lo, mid, hi = np.nanpercentile(100 * seen[:, k], [25, 50, 75], 0)
+        a.fill_between(t, lo, hi, color=colour, alpha=.14, lw=0)
+        a.plot(t, mid, dash, color=colour, lw=1.8, label=word)
+    a.axvline(0, color=INK, lw=.9)
+    a.text(2, 101, "the other drinks (eats)", va="top", ha="left")
+    a.set(xlim=(-60, 60), ylim=(0, 104), xlabel="moments", ylabel="says it, % of its choices there", xticks=[-60, -40, -20, 0, 20, 40, 60], xticklabels=["\u221260", "\u221240", "\u221220", "0", "20", "40", "60"], yticks=[0, 25, 50, 75, 100])
+    a.legend(loc="center right", bbox_to_anchor=(1.0, .62), handlelength=2.2, borderaxespad=0)
+    a.set_title("It is said until the other has drunk")
     lead = J.col(r["share"], "lead")
-    for g, (k, word, colour) in enumerate(((0, "\"water\"", WATER), (1, "\"fruit\"", FRUIT), (2, "\"flower\"", FLOWER))):
+    for g, (k, colour) in enumerate(((0, WATER), (1, FRUIT), (2, FLOWER))):
         for q, (j, mark) in enumerate(((0, "o"), (1, "s"), (3, "^"))):
             mid, lo, hi = np.exp(middle(lead[:, k, j]))
             x = g + (q - 1) * .23
             b.plot([x, x], [lo, hi], color=colour, lw=1.2)
-            b.plot(x, mid, mark, color=colour, ms=6, mec="white", mew=.5, label=("thirst", "hunger", "a number that\nmeans nothing")[q] if g == 0 else None)
+            b.plot(x, mid, mark, color=colour, ms=6, mec="white", mew=.5)
     b.axhline(1, color=GREY, lw=.8, ls=":")
-    b.set(yscale="log", ylim=(.3, 26), xlim=(-.5, 2.5), ylabel="times as likely, high against low", yticks=[.5, 1, 2, 5, 10, 20], yticklabels=["0.5", "1", "2", "5", "10", "20"])
+    b.set(yscale="log", ylim=(.3, 30), xlim=(-.5, 2.5), ylabel="times as likely, high against low", yticks=[.5, 1, 2, 5, 10, 20], yticklabels=["0.5", "1", "2", "5", "10", "20"])
     b.minorticks_off()
     b.set_xticks(range(3), ["\"water\"", "\"fruit\"", "\"flower\""])
-    h, names = b.get_legend_handles_labels()
-    b.legend([plt.Line2D([], [], marker=q.get_marker(), ls="", color=INK, ms=6) for q in h], names, loc="upper right", bbox_to_anchor=(1.03, 1.02), title="the other's", alignment="left", handletextpad=.1, borderaxespad=0)
+    b.legend([plt.Line2D([], [], marker=q, ls="", color=INK, ms=6) for q in "os^"], ["thirst", "hunger", "a number that\nmeans nothing"], loc="upper right", bbox_to_anchor=(1.03, 1.02), title="the other's", alignment="left", handletextpad=.1, borderaxespad=0)
     b.set_title("Each word goes with its own need")
-    letter(a, "a", -.42)
+    letter(a, "a", -.17)
     letter(b, "b", -.2)
     return fig, "for_whom.png"
+
+
+def what_it_takes():
+    r = E.load("W19")
+    rows = (("share", "share it, and hear"), (None, ""), ("nothing_shared", "share nothing"), (None, ""), ("deaf", "share it, and nobody hears"), ("chance_syllables", "share it, syllables by chance"), ("reach_no_hands", "share it, words move nobody"), (None, ""),
+            ("one_hand", "share it, one hand for all words"), ("in_sight_only", "share only what they see"), ("relief_at_random", "relief at random"))
+    fig, a = plt.subplots(figsize=(7.05, 3.3), layout="constrained")
+    y, ticks, names = 0., [], []
+    for key, name in rows:
+        if key is None:
+            y += .4
+            continue
+        m = middle(each_chance(r[key]))
+        colour = WATER if key == "share" else INK
+        a.plot([m[0][1], m[0][0]], [y, y], color=colour, lw=2.4 if key == "share" else 1.1, alpha=.45, zorder=1)
+        for j, face in ((1, "white"), (0, colour)):
+            a.plot([m[1][j], m[2][j]], [y, y], color=colour, lw=1, zorder=2)
+            a.plot(m[0][j], y, "o", ms=6, mfc=face, mec=colour, mew=1.3, zorder=3)
+        ticks.append(y)
+        names.append(name)
+        y += 1
+    m = middle(each_chance(r["share"]))[0]
+    a.text(m[0], .42, "if the other needs it", ha="center", va="top", color=WATER)
+    a.text(m[1], .42, "if not", ha="center", va="top", color=WATER)
+    a.set(xlim=(0, 1), ylim=(y - .4, -.6), xlabel="chance that a useful word is said", xticks=[0, .25, .5, .75, 1], xticklabels=["0", "0.25", "0.5", "0.75", "1"])
+    a.set_yticks(ticks, names)
+    a.tick_params(axis="y", length=0)
+    return fig, "what_it_takes.png"
 
 
 def how_much_shared():
     r, x = E.load("W20"), J.W20()
     fig, (a, b) = plt.subplots(1, 2, figsize=(7.05, 2.95), layout="constrained", width_ratios=[1.35, 1])
-    s = np.geomspace(.01, 4, 200)
+    s = np.geomspace(.0185, 4.9, 200)
     rel, spread = np.array(J.col(r["slow"]["0.0"], "reliefs")).ravel(), J.of(r["slow"]["0.0"], "spread")
     zero = E.load("W19")["nothing_shared"]
     own = np.array(J.col(zero, "reliefs")).ravel(), J.of(zero, "spread")
@@ -251,7 +265,7 @@ def how_much_shared():
     a.plot(s, [100 * L.part_felt(q, rel, spread) / L.part_felt(2., rel, spread) for q in s], color=FRUIT, lw=1.4, ls="--")
     a.plot(list(x["slow"][0]), [100 * v for v in x["slow"][0].values()], "s", color=FRUIT, ms=5.5, mec="white", mew=.5, label="pairs with slower needs")
     e = np.array(J.col(r["eight"]["0.0"], "reliefs")).ravel(), J.of(r["eight"]["0.0"], "spread")
-    s8 = np.geomspace(.05, 7, 200)
+    s8 = np.geomspace(.05, 4.9, 200)
     a.plot(s8, [100 * L.part_felt(q, *e, others=7) / L.part_felt(7., *e, others=7) for q in s8], color=FLOWER, lw=1.4, ls="-.")
     a.plot(list(x["eight"][0]), [100 * v for v in x["eight"][0].values()], "^", color=FLOWER, ms=6, mec="white", mew=.5, label="villages of eight")
     a.set(xscale="log", xlim=(.018, 5), ylim=(-6, 128), xlabel="share in what the others need", ylabel="part of the way to the full lead, %", yticks=[0, 25, 50, 75, 100])
@@ -278,7 +292,7 @@ def how_much_shared():
 
 def comes_and_goes():
     r, w = {int(k): v for k, v in E.load("W27").items()}, E.load("W21")
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.05, 2.85), layout="constrained")
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.05, 3.15), layout="constrained")
     t = np.array(list(r)) / 1000
     for key, name, colour, dash in (("same", "have the same word", INK, "-"), ("believed", "believe it", GREY, "--")):
         a.plot(t, [100 * np.mean(J.of(v, key)[:2]) for v in r.values()], dash, marker="o", ms=4, color=colour, lw=1.5, label=name)
@@ -289,7 +303,7 @@ def comes_and_goes():
     a.set(xscale="log", ylim=(0, 104), xlabel="thousand moments", ylabel="%", yticks=[0, 25, 50, 75, 100])
     a.set_xticks([10, 20, 40, 80, 160, 320, 640], ["10", "20", "40", "80", "160", "320", "640"])
     a.minorticks_off()
-    a.legend(loc="upper left", bbox_to_anchor=(.0, .9), handlelength=2.2, borderaxespad=0, labelspacing=.35)
+    a.legend(loc="upper center", bbox_to_anchor=(.48, -.2), ncols=2, handlelength=2.2, borderaxespad=0, labelspacing=.35, columnspacing=1.4)
     a.set_title("First the word, then belief, then the call")
     x = np.arange(5)
     for key, name, colour, dash, mark in (("as_before", "all as before", INK, "-", "o"), ("nothing_shared", "nothing is shared any more", FRUIT, "--", "s"), ("nobody_hears", "nobody hears any more", WATER, "-", "^")):
@@ -298,7 +312,7 @@ def comes_and_goes():
         b.plot(x, m[:, 0], dash, marker=mark, ms=5, color=colour, lw=1.5, label=name)
     b.set(ylim=(0, 1), xlabel="thousand moments after the change", ylabel="says it if it is needed", yticks=[0, .25, .5, .75, 1], yticklabels=["0", "0.25", "0.5", "0.75", "1"])
     b.set_xticks(x, ["0", "2", "20", "100", "400"])
-    b.legend(loc="lower left", borderaxespad=.2, labelspacing=.35)
+    b.legend(loc="upper center", bbox_to_anchor=(.48, -.2), ncols=2, handlelength=2.2, borderaxespad=0, labelspacing=.35, columnspacing=1.4)
     b.set_title("It ends with what it was good for")
     letter(a, "a", -.14)
     letter(b, "b", -.2)
@@ -306,28 +320,33 @@ def comes_and_goes():
 
 
 def worth_to_whom():
-    r = E.load("W24")
-    fig, a = plt.subplots(figsize=(7.05, 2.8), layout="constrained")
+    r = E.load("W28")
+    fig, axes = plt.subplots(1, 3, figsize=(7.05, 2.9), layout="constrained", sharey=True)
     rng = np.random.default_rng(0)
-    groups = (("the voice sounds\nby itself", "nothing_shared_by_itself", "share_by_itself"), ("each word\nis an act", "nothing_shared", "share"), ("each word is an act,\nand nobody hears", "nothing_shared_deaf", "share_deaf"))
-    for g, (name, *keys) in enumerate(groups):
-        for q, (key, colour, label) in enumerate(zip(keys, (GREY, WATER), ("share nothing", "share what the others need"))):
-            d, x = J.col(r[key], "discomfort"), g + (q - .5) * .4
-            a.plot(x + rng.uniform(-.13, .13, len(d)), d, "os"[q], color=colour, ms=3.4, alpha=.5, mew=0)
-            a.plot([x - .17, x + .17], [np.median(d)] * 2, color=colour, lw=2.4, label=label if g == 0 else None, solid_capstyle="butt")
-            a.text(x, .015, ("nothing\nshared", "shared")[q], ha="center", va="bottom", color=colour if q else "#5c5c5c", fontsize=SMALL)
-    a.set(xlim=(-.5, 2.5), ylim=(0, .68), ylabel="discomfort", yticks=[0, .2, .4, .6])
-    a.set_xticks(range(3), [g[0] for g in groups])
+    groups = (("sounds by\nitself", "nothing_shared_by_itself", "share_by_itself"), ("is an\nact", "nothing_shared", "share"), ("is an act,\nunheard", "nothing_shared_deaf", "share_deaf"))
+    top = 1.2
+    for a, (size, name) in zip(axes, (("two", "Two bodies"), ("four", "Four"), ("eight", "Eight"))):
+        for g, (label, *keys) in enumerate(groups):
+            for q, (key, colour, mark) in enumerate(zip(keys, ("#8a5a00", WATER), "sD")):
+                d, x = J.col(r[size][key], "discomfort"), g + (q - .5) * .42
+                a.plot(x + rng.uniform(-.13, .13, len(d)), np.minimum(d, top), mark, color=colour, ms=3, alpha=.45, mew=0)
+                a.plot([x - .18, x + .18], [np.median(d)] * 2, color=colour, lw=2.4, solid_capstyle="butt")
+        a.set(xlim=(-.55, 2.55), ylim=(0, top + .04), yticks=[0, .25, .5, .75, 1])
+        a.set_xticks(range(3), [g[0] for g in groups])
+        a.set_title(name)
+    axes[0].set(ylabel="discomfort", yticklabels=["0", "0.25", "0.5", "0.75", "1"])
+    axes[1].set_xlabel("a word")
+    fig.legend([plt.Line2D([], [], marker=m, ls="", color=c, ms=5) for c, m in (("#8a5a00", "s"), (WATER, "D"))], ["share nothing", "share what the others need"], loc="outside lower center", ncols=2, handletextpad=.1)
     return fig, "worth_to_whom.png"
 
 
-ELEVEN = for_whom, how_much_shared, comes_and_goes, worth_to_whom
+ELEVEN = for_whom, what_it_takes, how_much_shared, comes_and_goes, worth_to_whom
 
 
 if __name__ == "__main__":
     plt.rcParams.update({"font.size": BASE, "axes.titlesize": BASE, "axes.labelsize": BASE, "xtick.labelsize": SMALL, "ytick.labelsize": SMALL, "legend.fontsize": SMALL, "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False,
                          "savefig.dpi": 300, "savefig.bbox": "tight"})
-    for draw in ALL:
+    for draw in ALL + ELEVEN:
         fig, name = draw()
         fig.savefig(OUT / name)
         plt.close(fig)

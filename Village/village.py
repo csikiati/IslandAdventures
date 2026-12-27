@@ -89,7 +89,7 @@ def params(**kw):
     Any argument may be given; one value for a list means the same for all."""
     d = dict(bodies=8, field=48, kinds=4, syllables=32, moments=1_000_000, periods=20, seed=1, mind_seed=1,
              places=[3, 3, 2, 16, 0], place_life=[1200, 1200, 1200, 1200, 0], stock=0, seen_by=[1, 1, 1, .125, 1],
-             rise=[400, 400, 0, 0, 0], eases=1., share=0., share_sight=0, feel=0, hear_need=0, share_until=0, mood_shared=0., mood_slow=300.,
+             rise=[400, 400, 0, 0, 0], eases=1., share=0., share_sight=0, feel=0, hear_need=0, share_until=0, ache=0., ache_slow=10., mood_shared=0., mood_slow=300.,
              eye=5., gaze=0., around=2., damp=8., faint=5e-4, mishear=1, voice=1, deaf=0, ears_from=0, ears_until=0, chosen=0, free_from=0, word_takes=1, price=0., unsaid=0, urge=.15, stands_out=1.5, breath=12,
              own=0., teach=0., look=1, echo=6, blank=0, doubt=5., margin=.2, heed_self=1, alike=.35, enough=8., memory=300.,
              wake=1, keep=60, keep_seen=0, hearsay=0, eta=.1, gamma=.9, trace=.8, temp=.5, stroll=4, relief=1, answers=0.,

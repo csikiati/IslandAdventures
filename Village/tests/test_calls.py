@@ -121,3 +121,13 @@ def test_a_word_can_take_its_time():
         assert (v == m["t"][spoke] + 1).all() if len(v) == len(spoke) else len(v) == len(spoke) + 1
         n += len(spoke)
     assert n > 500
+
+
+def test_an_ache_comes_and_goes_and_nothing_eases_it():
+    d = V.params(**PAIR, rise=0., ache=.3, log_choices=100_000)
+    c = V.life(d).choices
+    alone = c[c["who"] == 0]["discomfort"]
+    assert abs(alone.mean() - .3) < .02 and abs(alone.std() - .15) < .02          # nobody needs anything here, so that the ache is all there is
+    assert V.life(V.params(**PAIR, rise=0., log_choices=1000)).choices["discomfort"].max() == 0
+    c = V.life({**d, "share": 1., "chosen": 2, "feel": 1}).choices
+    assert abs(c["discomfort"].mean() - .6) < .03                                 # and it is shared

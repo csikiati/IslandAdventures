@@ -257,6 +257,14 @@ Until here we asked the hands. This time we only watch. One body stands at the w
 - 29b. "Flower" changes by at most 20 points around the other's drink.
 - 29c. Where nothing is shared "water" and "fruit" are said in at most 65% before.
 
+**W30. Rough lives** (added after all the others had been judged, and before these runs; 20 pairs for each, seeds 3831 to 3850; L, never tried)
+
+In all the runs so far a relief was about fifteen times as large as the usual spread of one's own ups and downs. So the law has been asked about the share, and never about the life of the one who shares. What it says there is the most surprising thing in it: whoever has a rough life needs a larger share to feel as much of another's relief. So we give them an ache, a discomfort that comes and goes for no reason, that nothing eases, and of which nothing tells the hands. It is shared like the needs. An ache of 0.2 makes the usual spread twice as large, one of 0.5 four times. (We looked for these two sizes in 16 old pairs that shared nothing, and at no call of theirs.)
+
+- 30a. For the shares 0.1, 0.2, 0.4 and 0.8 the part of the way that the lead has gone from share 0 to share 3 is within 0.2 of the law in at least 6 of 8. The law is worked out from the pairs there that share nothing. From the old pairs it comes to about 0.25, 0.49, 0.80 and 0.96 with the smaller ache, and to 0.14, 0.28, 0.53 and 0.83 with the larger.
+- 30b. A share of a fifth, which in a calm life goes nine tenths of the way (W20), goes at most 0.45 of it with the larger ache.
+- 30c. What is missing can be made up for by sharing more. With a share of 3 the lead is at least 5 with either ache.
+
 ## What would show us wrong
 
 - Words that come about where the law says that they cannot: for a thing with less company than is needed for use, or for a feeling that is not shared.

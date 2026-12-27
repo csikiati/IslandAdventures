@@ -29,7 +29,7 @@ typedef struct { int x, y, left, told; double g; } Kept;         /* a place kept
 #define SEEN (3 * VK + 3)                                        /* what is seen, for the teacher of answers: of each kind of place, and of the nearest other body, whether it is there, how near, and whether within reach */
 typedef struct {
     int x, y, face, gaze, id; long born;                          /* face: the way of its last step; gaze: where its eyes are turned (after a step, the same) */
-    double need[VK], mood, own_mood, drift;
+    double need[VK], mood, own_mood, drift, ail, hurts;          /* hurts: the ache of this moment */
     int near[VK], reach[VK], other; double dnear[VK], dother;    /* the nearest place of each kind in sight (-1: none), one within reach, the nearest other body in sight */
     double un, um[VC], us[VC], rm[VK];                           /* what is usual: every column of the dictionary, and having a place of each kind within reach */
     double n[VS], m[VS][VC], s[VS][VC];                          /* the dictionary: weight, mean and summed squares */
@@ -245,7 +245,7 @@ static void glance(World *w, int i) {                            /* it turns to 
     const double weight = p->teach == 0 ? 1 : pow(b->ear.loud, p->teach); write(w, b, b->ear.u, weight, val);
     if (S) { const int c = b->ear.column; S->misheard += b->ear.wrong; S->lessons[c]++; S->written[c] += weight; S->company[c] += weight * val[c]; }
 }
-static double discomfort(const World *w, const Body *b) { double D = 0; for (int k = 0; k < w->K; k++) D += b->need[k] * b->need[k]; return D; }
+static double discomfort(const World *w, const Body *b) { double D = b->hurts; for (int k = 0; k < w->K; k++) D += b->need[k] * b->need[k]; return D; }
 
 static double felt(const World *w, int i) {                      /* its own needs, and what it shares of the others' */
     const Params *p = &w->p; const Body *b = &w->b[i]; double o = 0;
@@ -420,6 +420,7 @@ void v_step(World *w) {
             b->own_mood += -a * b->own_mood + sqrt(2 * a) * nf(&b->r);
             b->mood = fmin(1, fmax(0, .5 + (sqrt(p->mood_shared) * w->common + sqrt(1 - p->mood_shared) * b->own_mood) / 6));
         }
+        if (p->ache > 0) { const double c = 1 / p->ache_slow; b->ail += -c * b->ail + sqrt(2 * c) * nf(&b->r); b->hurts = p->ache * fmax(0, 1 + b->ail / 2); }
         sense(w, i); usual(w, b);
     }
     /* voices, all at once */
