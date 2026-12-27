@@ -130,10 +130,10 @@ We changed one thing at a time, in thirty villages each.
 
 A word means what went with it. So take all the hearings from which a body has learned a word, and count in what part of them it had the thing itself. We call this part the word's *company*. The rest follows from two questions that the dictionary asks. Does the word say more than usual? And was what went with it alike?
 
-    used       from a company of   p + m (1 − p)                       p: how often one has the thing anyway
-    believed   from a company of   1/2 + √( 1/4 − c · p (1 − p) )       m, c: how strict the dictionary is
+    used       from a company of   p + m (1 − p)
+    believed   from a company of   1/2 + √( 1/4 − c · p (1 − p) )
 
-If the thing is there one time in five anyway, our bodies use a word from a company of 36 in 100, and believe it from 94 in 100. Nothing in this was fitted to a village. The two limits come from the dictionary's own strictness.
+Here *p* is how often one has the thing anyway, and *m* and *c* say how strict the dictionary is. If the thing is there one time in five anyway, our bodies use a word from a company of 36 in 100, and believe it from 94 in 100. Nothing in this was fitted to a village. The two limits come from the dictionary's own strictness.
 
 The law has an odd middle. Between 36 and 94 lies a word that everybody uses and nobody believes. That is what had become of *thirsty* and *hungry*.
 
@@ -209,7 +209,7 @@ We let it listen in the place of one of the bodies, and closed all its senses bu
 
 *Each point is one village. The line is the law of the echo from the third paper, worked out from the record of mood and voices alone.*
 
-It could. Where moods shared nothing, or half of their movement, it read its own strong mood in at most 1% of its moments. With eight tenths it was 49%, with nine tenths 63%, and with all of it 69%. (It cannot be more than about 70%, since nobody had said the word lately in the rest.) By the word of another village it never read it once. The law that we had found for a dry mouth and a thirst [3] was right within 15 points in 23 villages of 24.
+It could. Where moods shared nothing, or half of their movement, it read its own strong mood in at most 1% of its moments. With eight tenths it was 49%, with nine tenths 63%, and with all of it 69%. (It cannot be more than about 70%, since nobody had said the word lately in the rest.) By the word of another village it never read it once. The law that we had found for a dry mouth and a thirst [3] was right within 15 points in 23 of the 24 villages that shared eight tenths or more.
 
 A mouth that goes dry is a sign of one's own body. Here the sign was another's voice. For the reader it makes no difference. This is how [Gergely and Watson (1996)](https://pubmed.ncbi.nlm.nih.gov/9119582/) think that small children get to know what they feel: from somebody who gives it back to them. In our creatures we can say what it takes. Somebody has to feel nearly the same, nearly always, and say so.
 

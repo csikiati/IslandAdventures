@@ -18,71 +18,104 @@ Three kinds of sentences are kept apart.
 
 # 1. What there is at one moment
 
-    z     inner states (a thirst, a battery, a mood), each counted from its own usual, in its own usual spreads
-    e     outer signs
-    x     everything that a choice is made from. z and e may be in it, or not
-    a     the act that is chosen, with the chance P(a | x)
-    D     discomfort: a sum over the needs, each to some power (the square, in our creatures)
+| Symbol | What it stands for |
+|---|------------------|
+| *z* | inner states (a thirst, a battery, a mood), each counted from its own usual, in its own usual spreads |
+| *e* | outer signs |
+| *x* | everything that a choice is made from. *z* and *e* may be in it, or not |
+| *a* | the act that is chosen, with the chance *P*(*a* given *x*) |
+| *D* | discomfort: a sum over the needs, each to some power (the square, in our creatures) |
 
 "High" and "low" always mean the agent's own: what the state goes above, or below, one time in ten.
 
 # 2. Three things a state can do
 
-**Measure: lead.** Take moments that the agent has lived. At each put the state to its low, then to its high, and touch nothing else.
+**Measure: lead.** Take moments that the agent has lived. At each put the state to its low, then to its high, and touch nothing else. How much does the chance of the act change, in points?
 
-    lead(z → a)  =  mean over the moments of   P(a | x, z high)  −  P(a | x, z low)                  in points
+```math
+\mathrm{lead}(z \to a) \;=\; \operatorname*{mean}_{\text{moments}} \Big[\, P(a \mid x,\, z\text{ high}) \;-\; P(a \mid x,\, z\text{ low}) \,\Big]
+```
 
 **Measure: push.** The same for how often it acts at all.
 
-    push(z)  =  acts in a moment with z high  /  acts in a moment with z low
+```math
+\mathrm{push}(z) \;=\; \frac{\text{acts in a moment with } z \text{ high}}{\text{acts in a moment with } z \text{ low}}
+```
 
 **Measure: known.** In what part of the moments with a strong state does what the agent has for it (a word, a reading, a report) lie near it?
 
-    known(z)  =  share of the moments with z high at which   (said − z)²  <  f
+```math
+\mathrm{known}(z) \;=\; P\big(\, (\text{said} - z)^2 < f \;\big|\; z \text{ high} \,\big)
+```
 
 **The rule of the dummies.** Ask the same of two numbers that are linked to nothing. We say that a state leads an act when it moves it by more than three points and by more than three times as much as the larger of the two dummies. What means nothing was 3 points in one of our agents and 14 in another, so without the dummies no answer is worth anything.
 
 **Follows 1. What one act gains the others lose.** The leads of one state over all acts add up to nought, because the chances add up to one before and after.
 
-**Follows 2. No way, no lead.** As long as neither a sign nor anything that is read from it enters x or D, the whole life is the same, whatever the sign tells. (The same x gives the same act, the same act gives the same next x, and so on.) So one that knows and one that does not can live the same life, to the last step, and nobody who only watches can tell them apart.
+**Follows 2. No way, no lead.** As long as neither a sign nor anything that is read from it enters *x* or *D*, the whole life is the same, whatever the sign tells. (The same *x* gives the same act, the same act gives the same next *x*, and so on.) So one that knows and one that does not can live the same life, to the last step, and nobody who only watches can tell them apart.
 
-**Follows 3. The silent lesson.** Relief changes only the weights of what was in x at an act that it credits. A sign that was never there at such an act has the weight nought. If it moves an act later, something else ties it to the state. So whoever wants to know whether a sign stands for a state lets the two go together while nothing can be done and nothing is eased by doing, and asks later.
+**Follows 3. The silent lesson.** Relief changes only the weights of what was in *x* at an act that it credits. A sign that was never there at such an act has the weight nought. If it moves an act later, something else ties it to the state. So whoever wants to know whether a sign stands for a state lets the two go together while nothing can be done and nothing is eased by doing, and asks later.
 
 # 3. The first door: relief
 
-    r  =  D before the act  −  D at the next choice                    counted in the changes that this body is used to
-    V  ←  V  +  h · ( r + g · V'x'  −  V x ) · x / |x|²                for the act, and fading for the few acts before it
+```math
+\begin{aligned}
+r &\;=\; D_{\text{before the act}} - D_{\text{at the next choice}} \\
+V &\;\leftarrow\; V + h\,\big(\, r + g\,V'x' - V x \,\big)\,\frac{x}{|x|^2}
+\end{aligned}
+```
 
-**Law of credit.** A lead comes, and goes, by acts and not by the clock.
+The relief *r* is counted in the changes that this body is used to. *V* are the weights of the act, *V'x'* is the worth of the next one, *h* the speed of learning. The acts just before are credited as well, each a little less.
 
-    acts until 63% of it is there (or gone)   =   |x|² / h              |x|² is about the number of things in view
+**Law of credit.** A lead comes, and goes, by acts and not by the clock. The number of acts until 63% of it is there, or gone:
+
+```math
+n_{63\%} \;=\; \frac{|x|^2}{h}
+```
+
+|*x*|² is about the number of things in view.
 
 **Law of enough.** Count how far the discomfort falls at the act that ends the need, in the changes that are usual from one choice to the next.
 
-    E  =  fall of D at that act  /  usual spread of the falls           E < 1: the need is neglected.   E > 1: it leads
+```math
+E \;=\; \frac{\text{fall of } D \text{ at that act}}{\text{usual spread of the falls}}
+```
+
+*E* under 1: the need is neglected. Over 1: it leads.
 
 So a need does not have to be loud. It has to ease more than what usually happens. For a yardstick that stretches with what the body is used to, more need beyond that teaches nothing more.
 
-**Law of the empty hand.** Let there be something to reach for in the part p(z) of the moments with the need z. Let reaching be answered by a when there is and by b when there is not. A learner that cannot tell the two moments apart learns
+**Law of the empty hand.** Let there be something to reach for in the part *p*(*z*) of the moments with the need *z*. Let reaching be answered by *A* when there is and by *B* when there is not. A learner that cannot tell the two moments apart learns
 
-    worth of reaching at the need z   =   b + (a − b) · p(z)
+```math
+\text{worth of reaching at the need } z \;=\; B + (A - B)\; p(z)
+```
 
 If the need is highest when nothing is there, it seems to speak against reaching. It then does so also when something is there.
 
-**Law of the wiring.** Whatever is put into D about others, with the weight w, comes out as a lead towards them or away from them, with the sign of w. The size of the lead does not tell the size of w.
+**Law of the wiring.** Whatever is put into *D* about others, with some weight, comes out as a lead towards them or away from them, with the sign of that weight. The size of the lead does not tell the size of the weight.
 
 # 4. The second door: the echo
 
-For every word (a sign, a pattern in the signs) let m be the mean and s² the spread of the state in the moments in which the word came. The word is *believed* if s² < c. It *fits* now if (z − m)² < f.
+For every word (a sign, a pattern in the signs) let *μ* be the mean and *σ*² the variance of the state in the moments in which the word came. The word is *believed* if *σ*² < *c*. It *fits* now if (*z* − *μ*)² < *f*.
 
 **Law of the echo.** How much can be read of a state from a sign:
 
-    read  =  over all values of the sign, how often each comes  ×  (1 if s² < c, else 0)  ×  how often (z − m)² < f
+```math
+\mathrm{read} \;=\; \sum_{e} \; P(e) \;\cdot\; \big[\, \sigma_e^2 < c \,\big] \;\cdot\; P\big(\, (z - \mu_e)^2 < f \;\big|\; e \,\big)
+```
 
-For a state and a sign that wander plainly and share the part S of their movement (their correlation, squared):
+The sum runs over all values of the sign. The square bracket is 1 if what stands in it is so, and else 0.
 
-    read  =  0                              if  S < 1 − c
-    read  =  erf( √( f / (2 (1 − S)) ) )    otherwise
+For a state and a sign that wander plainly and share the part *S* of their movement (their correlation, squared):
+
+```math
+\mathrm{read} \;=\;
+\begin{cases}
+0 & \text{if } S < 1 - c \\[4pt]
+\operatorname{erf} \sqrt{\dfrac{f}{2\,(1 - S)}} & \text{otherwise}
+\end{cases}
+```
 
 It does not matter whose fault it is that they part ways. A blurred feeling with an honest sign is as unreadable as a clear feeling with a blurred one.
 
@@ -94,8 +127,10 @@ It does not matter whose fault it is that they part ways. A blurred feeling with
 
 # 5. From knowing to doing
 
-    one more number      x  ←  (x, what is read of z)       relief has to teach with it from the beginning
-    waking               z  ←  what the word means          it leads at once, by all that relief has taught before
+| The way | What is done | What it takes |
+|------|---------|-------------|
+| one more number | *x* ← (*x*, what is read of *z*) | relief has to teach with it from the beginning |
+| waking | *z* ← what the word means | it leads at once, by all that relief has taught before |
 
 What is known and goes neither way moves nobody (Follows 2). So there are two repairs, and neither does the other's work: what does not lead is mended by relief, what is not known by an echo.
 
@@ -104,86 +139,128 @@ What is known and goes neither way moves nobody (Follows 2). So there are two re
 **Measure: four voices.** Between a caller and a hearer there are two acts, the call and the coming, and each is taught by its own relief.
 
 | | The hearer gets nothing by coming | The hearer is eased by coming |
-|---|---|---|
+|----------|----------|----------|
 | **The caller gets nothing by calling** | noise | a sign, like smoke |
 | **The caller is eased by calling** | a cry | telling |
 
-**Measure: the told lead.** How far what stands out for one leads what the other does, by way of what is said. For every sound u:
+**Measure: the told lead.** How far what stands out for one leads what the other does, by way of what is said. For every sound *u*:
 
-    names(u)   =  P(caller says u | the thing stands out for it)  −  P(caller says u | it does not)
-    heeds(u)   =  P(hearer does a | it hears u and has not the thing)  −  P(hearer does a | it hears some other sound)
-    told lead  =  P(heard)  ×  sum over u of  names(u) · heeds(u)
+```math
+\begin{aligned}
+\mathrm{names}(u) &\;=\; P(u \text{ is said} \mid \text{it stands out for the caller}) \;-\; P(u \text{ is said} \mid \text{it does not}) \\
+\mathrm{heeds}(u) &\;=\; P(a \text{ is done} \mid u \text{ is heard}) \;-\; P(a \text{ is done} \mid \text{some other sound is heard}) \\
+\text{told lead} &\;=\; P(\text{heard}) \; \sum_u \; \mathrm{names}(u) \cdot \mathrm{heeds}(u)
+\end{aligned}
+```
 
-It is nought if either half is. Counting how often they come together, or how well the sounds fit the caller's state, measures one half only. The test is to swap every sound for another by chance and leave the rest: what is lost was told.
+The hearer is asked at moments at which it has not the thing itself.
 
-**Measure: company.** A word is learned from hearings. Let q be the part of them in which the hearer had the thing itself: the *company* of the word. Let p be how often it has the thing anyway.
+The told lead is nought if either half is. Counting how often they come together, or how well the sounds fit the caller's state, measures one half only. The test is to swap every sound for another by chance and leave the rest: what is lost was told.
 
-    strength of the word   =   (q − p) / (1 − p)                        0: no more than usual.   1: always
+**Measure: company.** A word is learned from hearings. Let *q* be the part of them in which the hearer had the thing itself: the *company* of the word. Let *p* be how often it has the thing anyway.
+
+```math
+\text{strength of the word} \;=\; \frac{q - p}{1 - p}
+```
+
+0 is no more than usual, and 1 is always.
 
 **Law of company.** A word is used by whoever finds it strong enough, and believed by whoever finds the things that went with it alike.
 
-    used       from   q  =  p + m (1 − p)                               m: the least strength that is of use
-    believed   from   q  =  1/2 + √( 1/4 − c · p (1 − p) )              c: as in section 4
+```math
+\begin{aligned}
+\text{used from} \quad q &\;=\; p + m\,(1 - p) \\
+\text{believed from} \quad q &\;=\; \tfrac12 + \sqrt{\tfrac14 - c\,p\,(1 - p)}
+\end{aligned}
+```
 
-With m = 0.2, c = 0.35 and p = 0.2 a word is used from q = 0.36 and believed from q = 0.94. Between the two lies a word that everybody uses and nobody believes. The rarer the thing, the more company it needs: believed from 0.90 at p = 0.5, 0.97 at p = 0.1, 0.997 at p = 0.01.
+Here *m* is the least strength that is of use, and *c* is the one of section 4. (Under the word the thing is there or it is not, so its variance is *q*(1 − *q*), and in general it is *p*(1 − *p*). The word is believed if the first is under *c* times the second.)
 
-Three things take company away.
+With *m* = 0.2, *c* = 0.35 and *p* = 0.2 a word is used from *q* = 0.36 and believed from *q* = 0.94. Between the two lies a word that everybody uses and nobody believes. The rarer the thing, the more company it needs: believed from 0.90 at *p* = 0.5, 0.97 at *p* = 0.1, 0.997 at *p* = 0.01.
 
-    not everybody can see the thing      q  =  the part of the hearers who can
-    the word is also news                q  =  lessons / (lessons + news)
-    the feeling is only partly shared    see below
+| What takes company away | The company |
+|---------|----------|
+| not everybody can see the thing | *q* = the part of the hearers who can |
+| the word is also news | *q* = lessons / (lessons + news) |
+| the feeling is only partly shared | see below |
 
 **Follows 5. Lessons and news.** A hearing is a *lesson* when the hearer has the thing before it too, and *news* when only the caller has. A word is learned from lessons and is of use only as news. For hearers who cannot tell the two apart
 
-    news for each lesson   ≤   (weight of a near voice / weight of a far one)  ×  (1 − q*) / q*
+```math
+\frac{\text{news}}{\text{lessons}} \;\le\; \frac{\text{weight of a near voice}}{\text{weight of a far one}} \cdot \frac{1 - q^*}{q^*}
+```
 
-where q* is the company that is needed. With the numbers above, a word that is believed can bring one piece of news in 17 hearings. Whoever looks to the caller escapes: where one sees what the caller has, it is a lesson and is written down; where one does not see the caller, it is news and is not.
+where *q*\* is the company that is needed. With the numbers above, a word that is believed can bring one piece of news in 17 hearings. Whoever looks to the caller escapes: where one sees what the caller has, it is a lesson and is written down; where one does not see the caller, it is news and is not.
 
-**A feeling without any outer sign.** Let two bodies' feelings go together with the correlation r. The caller speaks of it when it stands out, and at those moments it has the mean M and the variance v (in the feeling's own spreads). Then the hearer's has the mean rM and the variance 1 − r²(1 − v), and the word is
+**A feeling without any outer sign.** Let two bodies' feelings go together with the correlation *r*. The caller speaks of it when it stands out, and at those moments it has the mean *M* and the variance *v* (in the feeling's own spreads). Then the hearer's has the mean *rM* and the variance 1 − *r*²(1 − *v*), and the word is
 
-    used       from   r  =  u / M                                       u: by how many spreads it must lift the hearer
-    believed   from   r  =  √( (1 − c) / (1 − v) )
+```math
+\begin{aligned}
+\text{used from} \quad r &\;=\; \frac{k}{M} \\
+\text{believed from} \quad r &\;=\; \sqrt{\frac{1 - c}{1 - v}}
+\end{aligned}
+```
+
+where *k* says by how many spreads the word has to lift the hearer.
 
 This is the law of the echo with another's voice for a sign.
 
 **Measure: the worth of a word.** The discomfort of a group in which it is never said, less that of the same group in which it is. This can be less than nothing. A believed word opens a way, also where nothing eases at its end.
 
-**A rare word is hurt most by mishearing.** Let the other words be heard R times as often as this one, let the part ε of all words be misheard, and let there be S sounds. Then of what is written under this word about
+**A rare word is hurt most by mishearing.** Let the other words be heard *R* times as often as this one, let the part *ε* of all words be misheard, and let there be *K* sounds. Then of what is written under this word about the part
 
-    n  =  ε R / (S − 1)  /  ( ε R / (S − 1) + 1 − ε )
+```math
+n \;=\; \frac{\varepsilon R / (K - 1)}{\varepsilon R / (K - 1) \,+\, 1 - \varepsilon}
+```
 
-belongs elsewhere, and q shrinks towards p by that part.
+belongs elsewhere, and *q* shrinks towards *p* by that part.
 
 # 7. A word and those who have it
 
-People come to a group and leave it. Whoever comes has not the word (or the practice, the knack, the song). Whoever has it passes it on, whoever has not cannot. A newcomer among people who all have it takes the time t to get it, on average, and with the same chance at every moment. Nobody loses it or finds it anew.
+People come to a group and leave it. Whoever comes has not the word (or the practice, the knack, the song). Whoever has it passes it on, whoever has not cannot. A newcomer among people who all have it takes the time *t* to get it, on average, and with the same chance at every moment. Nobody loses it or finds it anew.
 
 **Follows 6. The word lives on if those who are there have on average been there for longer than it takes to learn it.**
 
-    A  =  mean of (stay²)  /  ( 2 · mean of stay )   >   t              stay: how long each one stays in all
+Let *T* be how long somebody stays in all, from coming to leaving. The time for which those who are there have been there is on average
 
-A is also the time that those who are there have on average still before them. The part of them who have the word is the largest x that solves
+```math
+\text{time there} \;=\; \frac{\operatorname{mean}(T^2)}{2\,\operatorname{mean}(T)} \qquad\text{and the word lives on if}\qquad \text{time there} \;>\; t
+```
 
-    x  =  1  −  mean over all ages s of those who are there of   exp( − x s / t )
+(It is also the time that they have on average still before them.) The part of them who have the word is the largest *y* that solves
 
-    all stay equally long, T          A = T / 2        x = 1 − (1 − exp(−xT/t)) / (xT/t)        lives on if T > 2t
-    who goes is drawn by lot          A = T            x = 1 − t / T                            lives on if T > t
+```math
+y \;=\; 1 \;-\; \operatorname*{mean}_{s} \; e^{-\,y\,s/t}
+```
 
-(In a steady group, of all who are there a part S(s)/T has the age s, where S is the part that stays longer than s. One of the age s has not met the word with the chance exp(−xs/t). For small x the right side is x·A/t, which must be more than x.) The second line is the law of [Nowak (2000)](https://doi.org/10.1006/jtbi.2000.1085) for a word, and that of an infection that lasts for life.
+where *s* runs over how long each of those who are there has been there.
+
+Two cases can be written out, with *T* for the average stay:
+
+```math
+\begin{aligned}
+\text{all stay equally long:} \qquad & y \;=\; 1 - \frac{1 - e^{-\,y\,T/t}}{y\,T/t} & \qquad \text{it lives on if } T > 2t \\[6pt]
+\text{who goes is drawn by lot:} \qquad & y \;=\; 1 - \frac{t}{T} & \qquad \text{it lives on if } T > t
+\end{aligned}
+```
+
+(One who has been there for the time *s* has not met the word with the chance exp(−*ys*/*t*). For small *y* the right side is *y* times the time there over *t*, and that must be more than *y*. If all stay equally long, those who are there have been there for *T*/2 on average, and if chance decides, for *T*.) The second case is the law of [Nowak (2000)](https://doi.org/10.1006/jtbi.2000.1085) for a word, and that of an infection that lasts for life.
 
 Only one number has to be measured, in a calm group: the time that a newcomer takes.
 
-**Follows 7. A second word for the same thing.** Let two words have the same company, and let nothing hold them against each other. Whoever has heard one of them oftener finds it a little stronger, and says it. So the second word is
+**Follows 7. A second word for the same thing.** Let two words have the same company, and let nothing hold them against each other. Whoever has heard one of them oftener finds it a little stronger, and says it.
 
-    understood   after n0 hearings                                      n0: what any new word needs to be believed
-    said         after as many hearings as memory holds of the old one, at the earliest
+| The second word is | when |
+|------|----------------|
+| understood | after the few hearings that any new word needs to be believed |
+| said | after as many hearings as memory holds of the old one, at the earliest |
 
-Those who meet another language understand it long before they speak it. And two words for one thing can live side by side for a long time without doing any harm.
+Those who meet another language understand it long before they speak it. And two words for one thing can live side by side for a long time. In our villages that did no harm.
 
 # 8. How well each held
 
 | Law | Asked of | What came out |
-|---|---|---|
+|-----|--------|-----------|
 | Lead, by the swap | 600 bodies in 100 worlds, whose teachers' books are open; 60 small networks with something hidden in their reward | right in 100 of 100 worlds; the direction right in 54 of 54, the size does not show |
 | No way, no lead | two makes of creature, one that can be moved by words and one that cannot; villages whose words do not reach the hands | the same life in each of 112 counts; the same life to the last step |
 | Silent lesson | two makes of creature, 240 bodies each; 120 networks | those with a dictionary were moved by the bare sign, by 4.7 points and by 60 to 142; the others by nothing that could be told from chance |
@@ -204,16 +281,16 @@ Those who meet another language understand it long before they speak it. And two
 # 9. To use it elsewhere
 
 | One asks | One records | One works out | In `formulas.py` |
-|---|---|---|---|
+|--------|--------|-------|-------|
 | What moves this agent, and which way? | some thousand of its moments; its chances when asked again | lead of every inner number over every act, and of two dummies | `lead`, `push` |
-| Why does this need not do its work? | need, discomfort, acts, and whether anything was there | E; p at low and at high need | `eases`, `vain` |
+| Why does this need not do its work? | need, discomfort, acts, and whether anything was there | *E*; *p* at low and at high need | `eases`, `vain` |
 | How long until a change shows? | what its choices are made from | the law of credit | `acts_until_led` |
 | Could this state be told from that sign? | both, side by side | the echo, and the ceiling | `can_be_known`, `echo` |
 | Is anything told here? | who says what when, who does what then | the two halves of the told lead | `told_lead` |
 | Will this signal be used? Believed? | how often the thing was there when the signal came, and how often it is there anyway | company, and what is needed | `strength`, `company_needed` |
-| Does this practice outlive those who have it? | how long people stay; how long a newcomer takes | A against t; the part who have it | `word_lives_on` |
+| Does this practice outlive those who have it? | how long people stay; how long a newcomer takes | the time there against *t*; the part who have it | `word_lives_on` |
 
-Four examples, to show what is meant. In all of them the limits m and c have to be measured first, since people are not our readers.
+Four examples, to show what is meant. In all of them the limits *m* and *c* have to be measured first, since people are not our readers.
 
 **An alarm** is a word with one meaning. Its company is the part of its calls in which the thing was there. If the thing is there one time in a hundred anyway, a hearer as strict as ours believes the alarm only if it is right 997 times in a thousand. It is used long before that. So an alarm that is mostly wrong is not simply ignored. It becomes a word that everybody uses and nobody believes. (With people who judged with the help of a machine, a review put the point below which the help is worse than none at a machine that is right 70 times in a hundred: [Wickens and Dixon 2007](https://doi.org/10.1080/14639220500370105) (not read in full).)
 

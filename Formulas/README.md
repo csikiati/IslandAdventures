@@ -5,6 +5,7 @@ Push, lead, be known, tell: the formal part of the ten papers in `../Studies/lea
 | | |
 |---|---|
 | `formulas.md` | the text: measures, what follows from them, laws; how well each held, and where not; how to use them on an agent, an animal, a person or a group |
+| `formulas.pdf` | the same text with its formulas set, for reading and for an archive (`make_pdf.py` makes it) |
 | `formulas.py` | the same as code. One file, needs numpy and nothing else |
 | `test_formulas.py` | each function against a small made-up world in which the answer can be counted |
 
