@@ -166,3 +166,8 @@ fill in what is covered (a tank or the sign), as many networks are taught today.
 2. 3: with the tanks covered at least +10 points if the lesson told of its own tank, within 3 of zero if it told of another's. With the tanks in view less than half of that.
 3. 2: less than a third of what 3 shows.
 4. In all of them a low tank A itself raises the steps towards A by at least 20 points at the end of life.
+
+**S3, changed 27 December, 03:35, before any result that counts.** The networks did not learn to steer in the first version of the world (a room with two places); three of them had been tried and
+their tests seen (this need: 0, 1, 1 points, covered). The world is now simpler: two tanks, a tap for each that is open three moments in ten, and four acts (fill A, fill B, work, nothing); the pay is
+relief, the fall in discomfort. It was chosen by looking only at how well the machines live (discomfort 0.10; a low tank A raises filling it by 99 points in six of six). "Steps towards A" is now
+"fills A, both taps open". The sign in the test tells of a tank that is filled at random times. The marks 1 to 4 stay as they are.
