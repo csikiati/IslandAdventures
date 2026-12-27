@@ -1,0 +1,201 @@
+---
+title: "Push, lead, be known: three things a feeling can do"
+---
+
+December 27, 2026 · Attila Csiki
+
+Cite as: Csiki, A. (2026). *Push, lead, be known: three things a feeling can do.* Preprint, to be archived on Zenodo.
+
+# Abstract
+
+We have one word for thirst, and thirst does three jobs. It makes us restless. It takes us to water. And we know that we are thirsty. In ordinary life the three come together, so nobody needed three words. In illness, in old age and in machines they come apart, and then one word is not enough.
+
+This paper sets out a theory of how a felt state comes to do each of the three, found in small minds whose whole inside can be opened and changed.
+
+- A state can **push**: it changes how often a body acts, and not which act it takes. For this it only has to be felt and not understood.
+- A state can **lead**: it changes which act is taken. For this the state must ease after the act, and the act must get the credit. We call this door *relief*.
+- A state can **be known**: some word stands for it. For this, something outside must change with it. We call this door *the echo*.
+
+Relief and echo are two separate doors. Relief looks at the state, the act, and the state afterwards, and never at the outside. Reading looks at the state and the outside, and never at the act. So opening one door does not open the other, and there must be four kinds of life: led and knowing, led and not knowing, knowing and not led, neither. @@F1_ABS@@
+
+There is also a third door, from knowing to acting. @@F3_ABS@@
+
+From this follow six laws, given here with what we found for and against each. They say how true a sign must be, how long knowing and leading take, how much need is enough, and why whatever we wire into a feeling comes out as a way of living.
+
+# 1. Introduction: three people in a kitchen
+
+A man walks into the kitchen, opens the fridge, looks, closes it, goes to the window, comes back, opens the fridge. Ask him what he wants. He doesn't know. Something *pushes* him.
+
+A woman is talking to you, and there is a biscuit in her hand. Ask her if she is hungry. She looks at the biscuit and laughs. Something *led* her there, and it did not tell her.
+
+An old man sits at the table with a full glass. His doctor has shown him the numbers. He *knows* he is dry, and he will tell you so. In the evening the glass is still full.
+
+We say of all three that they have a feeling, or that they lack one, and the word hides the difference. The three need three different kinds of help. It is no use to tell the old man once more that he is dry. He knows. It is no use to give the first man a reason to eat. He would only like to understand what it is.
+
+Endolexis, "reading inwards", has dealt until now with the first and the third: with reading, and with what happens when there is none. Its central finding was that a felt state which cannot be read becomes pressure, not knowledge [1, 2]. In the past weeks our small creatures got bodies, and needs, and a way to learn from the easing of a need. What came out does not fit into two boxes. It needs the third.
+
+# 2. The minds it was found in
+
+**Olvasó** (Hungarian for "reader") is a small program that learns to read its own inner states [2, 3]. It works in four lines.
+
+- **Words.** It notices short patterns that keep coming back in what it senses.
+- **Meanings.** For every word it remembers what it felt when the word came.
+- **Reading.** When a trusted word fits what it now feels, the feeling is read. Otherwise it stays unread.
+- **Pressure.** Unread feelings build up pressure, and at some point it acts.
+
+**ELEMER** is a body with such a mind. It lives in Clawfield, a small world with water, fruit trees, weather and nights. It gets hungry and thirsty, cold and wet, tired and startled. It has sixteen hands, among them "toward the water it sees", "drink", "eat", "walk", "away from the other body". What each hand is worth at this moment it learns from two teachers.
+
+- **Answer.** Did the world answer the act? This teacher knows nothing of needs.
+- **Relief.** Did the discomfort in the body fall after the act? The fall is credited to the act and, fading, to the few acts before it.
+
+Half of the bodies got a relief teacher that was cheated: the same reliefs, at random moments. They are the comparison throughout.
+
+**The meadow** is a second, plainer world, written for this work so that hundreds of lives can be lived in minutes. It has ELEMER's hands and teachers, tested to be equal to the originals, and no more of the rest than is needed. Where the big world gave us six bodies, the meadow gives six hundred. We say each time which world a number comes from.
+
+# 3. Three jobs, and how to tell them apart
+
+| Job | What it changes | How we ask | What it needs |
+|---|---|---|---|
+| Push | how often the body acts | does the state change *when*, but not *which*? | to be felt and not read |
+| Lead | which act it takes | the swap test | relief, credited to the act |
+| Be known | what the body could say of itself | does a trusted word fit the state now? | an echo outside |
+
+**The swap test** carries much of what follows. We take the last few thousand moments at which a body chose. At each of them we change one thing: we set one felt number, say thirst, to this body's own low and then to its own high, and leave everything else as it was. By how many points does the chance of an act change? That is how far the feeling leads the act. The same question is asked of two states that are linked to nothing. They tell us how large an answer means nothing.
+
+The swap asks the mind itself. Watching from outside is not enough, and we learned this the hard way. In an earlier series thirsty bodies drank three times as often as others when they stood by water. It looked like thirst at work. The swap test showed that thirst had nothing to do with it [4].
+
+# 4. Two doors
+
+## Why they are separate
+
+Look at what each door has in front of it.
+
+    Relief:   the state before  →  the act  →  the state after
+    Reading:  the state now     ↔  the outside now
+
+Relief never looks at the outside sign. It will teach a body to go to water when it is dry whether or not anything in the world tells of dryness. Reading never looks at the act. It will give the dryness a name whether or not anything can be done about it.
+
+So neither can do the other's work. This is not a finding about our program. It follows from what each kind of learning is given to look at. What had to be found out is whether anything else in a living body ties them together after all.
+
+One thing does, weakly. Relief makes strong need rarer, because the body goes and drinks. What is rarer is met less often, and what is met less often takes longer to be known. A body that is led well has less occasion to get to know what leads it.
+
+## Four lives
+
+If there are two doors, there are four kinds of life.
+
+|  | An echo | No echo |
+|---|---|---|
+| **Relief** | led and knowing: *I'm thirsty, I'm getting some water* | led and not knowing: *the biscuit in the hand* |
+| **No relief** | knowing and not led: *the old man's full glass* | neither: *the man at the fridge* |
+
+We built all four in the meadow by crossing the two doors.
+
+@@F1_TABLE@@
+
+@@F1_TEXT@@
+
+# 5. The third door
+
+Until now a thing that was read could change when Olvasó acts, by taking away pressure. It could not change which act it takes. The words went into speech and nowhere else. We had built it so, and noticed only later that by our own doing knowing could not steer.
+
+So we opened a door between the two. What is read of thirst, the settled meaning of the word that fits, became one more number a choice is made from. Then we closed the direct way: in some bodies thirst itself no longer reached the hands at all.
+
+@@F3_TABLE@@
+
+@@F3_TEXT@@
+
+# 6. Six laws
+
+We call them laws because each says how much, not only which way. Each comes with its reason, what we found, and where it failed.
+
+## The law of the echo
+
+*How much of a feeling can be known is set by how much of its movement the outer sign shares.* A word is worth something only if the feelings that came with it were alike. From this the ceiling can be counted from a record of feeling and sign alone, with nothing about words. Below about half of the feeling's movement a sign is worth little, above three quarters nearly everything. In 30 of 30 cases from six recorded lives the count was right within 12 points after 24 sessions; after 12 sessions, in 43 of 66 [5].
+
+It does not matter who is at fault. A blurred feeling with an honest sign is as unreadable as a clear feeling with a blurred one. So nobody can learn the name of a thing they have never felt clearly, from its signs alone.
+
+## The law of doubt
+
+*When a feeling comes to be known is set by how often it is met, against how much the reader doubts.* Hunger had an honest sign and was still read only after about 15 sessions; with a third of the doubt, after 5, and nothing untrue was believed more often. With hardly any doubt it was known within the first six, and so were things that were not so [5].
+
+## The law of credit
+
+*A need comes to lead an act after so many acts of that kind, not after so much time.* Each act moves its worth a fixed part of the way towards what it brought. That part is shared out among everything the body had in view when it chose. So the more a choice is made from, the more slowly any one feeling comes to lead it:
+
+    acts needed  ≈  the number of things in view / how fast one act teaches
+
+@@M3_TEXT@@
+
+## The law of enough
+
+*A need has to be felt to lead, but it does not have to hurt.* @@M4_TEXT@@
+
+## The law of the wiring
+
+*Whatever is wired into a feeling comes out as a way of living, once the feeling leads.* Weeks ago we wrote one line that made a body a little tense when another body stood near. It was meant as a startle. For as long as nothing led, it did nothing. As soon as relief led the acts, the bodies began to keep away from each other. @@M5_TEXT@@
+
+## The law of the two repairs
+
+*What is not led is repaired by relief, what is not known by an echo, and not the other way round.* This follows from the two doors, and it is the one with a use. Give the old man at the table more knowledge and nothing changes. Give the woman with the biscuit a better reason not to eat and she will still find it in her hand.
+
+# 7. What is old here, and what is new
+
+Little of this is new taken by itself, and it would be wrong to say otherwise.
+
+**That relief teaches** is Hull's drive reduction of 1943, and [Keramati and Gutkin (2014)](https://doi.org/10.7554/eLife.04811) gave it its modern form: a reward is a step back towards the body's balance. In mice the thirst cells work this way. A mouse whose thirst cells are switched on by light learns to press a lever that switches them off ([Leib et al. 2017](https://doi.org/10.1016/j.neuron.2017.11.041); [Allen et al. 2017](https://doi.org/10.1126/science.aan6747)). Our bodies are of this family.
+
+**That wanting can go without feeling** has been shown in people. Thirsty people who were shown happy faces too briefly to notice poured and drank more, and reported no change in how they felt ([Winkielman, Berridge and Wilbarger 2005](https://doi.org/10.1177/0146167204271309) (not read in full)). [Berridge and Robinson (2016)](https://doi.org/10.1037/amp0000059) keep wanting apart from liking. We keep leading apart from being known, which is another cut: it does not ask whether a thing is pleasant, but whether the one who is led could tell by what.
+
+**That we name our states from the outside** has a long line behind it: [Schachter and Singer (1962)](https://doi.org/10.1037/h0046234) (not read in full), [Barrett (2017)](https://doi.org/10.1093/scan/nsw154), [Seth and Tsakiris (2018)](https://doi.org/10.1016/j.tics.2018.08.008) (not read in full). Wittgenstein put it in one line: "An 'inner process' stands in need of outward criteria" (*Philosophical Investigations*, § 580). And that we often do not know what moved us, but explain it anyway, is the old finding of [Nisbett and Wilson (1977)](https://doi.org/10.1037/0033-295X.84.3.231) (not read in full).
+
+**What we think is new** is the whole: one small mind in which push, lead and knowledge can each be measured by a test of its own, given and taken away separately, and predicted by number. That makes it possible to say of a given need in a given creature which of the three it does, and to be wrong about it.
+
+# 8. What would show us wrong
+
+- A body without relief whose thirst leads it to water it only sees, more than a state linked to nothing does.
+- A state read above the level of chance with no outside sign that moves with it.
+- A lead that appears after far fewer or far more acts than the law of credit allows, when nothing else is changed.
+- A sign that shares little of a feeling's movement and still gives it a name most of the time.
+- A mind of another make in which giving the echo brings the lead, with no way from reading to acting.
+
+The last would be the most interesting, because it would say that our two doors are ours and not a mind's.
+
+# 9. Shown, argued, guessed
+
+- **Shown**, in these small minds: that relief is what makes thirst lead to water; that an echo is what makes it known; @@F1_SHOWN@@ @@F3_SHOWN@@
+- **Argued:** that the two doors must be separate in any mind that learns acts from relief and words from signs, because of what each is given to see.
+- **A guess:** that the same three jobs are three in animals and people, with the same two repairs. The three people in the kitchen are a picture, not data.
+
+What none of this tells is whether anything is lived in any of the four lives. On the theory of Endolexis experience is the reading [1], and so only two of the four would be a thirst for somebody. On other theories the being-led is itself the feeling. A further paper asks what follows if we cannot know [6].
+
+# 10. Limits
+
+- All of it is one family of minds, made by the same hands. A second family, of ordinary learning machines, is asked in paper 6 of this series only about leading.
+- The needs are few and simple: thirst, hunger, cold, wet, a bump.
+- The meadow is a stand-in. It met 9 of the 10 marks set for it against the big world and missed one: relief makes bodies less thirsty there too, but less so than we had said.
+- Push is taken here from the earlier papers [1, 2] and was not measured again.
+
+# Next steps
+
+1. Let a living body learn whom to trust: its feeling or its knowledge, where the two disagree.
+2. Several readers in one head: one for the self, one for what goes on, one for what matters. Do care and loss arise in how they work together?
+3. Take the two-door question to people: for a given failing need, is it that it does not lead, or that it is not known?
+
+# Code and data
+
+Everything is in github.com/csikiati/IslandAdventures: the big world and its bodies in `Clients/elemer`, the meadow, the predictions and the results in `Studies/leading-and-knowing`.
+
+The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
+
+Coverage: the papers by others that are not marked came to the assistant as their full text or an automatic summary of it, not as the page itself, so check an exact number against the paper before you reuse it.
+
+# References
+
+1. Csiki, A. (2026). Reading Ourselves: An External Dictionary for Internal States. Zenodo. doi:10.5281/zenodo.23857768
+2. Csiki, A. (2026). Olvasó: an entity that reads itself. Zenodo. doi:10.5281/zenodo.23857948
+3. Csiki, A. (2026). Endolexis v0: Olvasó in a toy world. Zenodo. doi:10.5281/zenodo.23858275
+4. Csiki, A. (2026). From thirst to water: how relief gives a need its direction. Preprint (this series, 2).
+5. Csiki, A. (2026). The mouth that tells: how true must a sign be before a feeling can be read? Preprint (this series, 3).
+6. Csiki, A. (2026). Led, not told: what a test of feeling can see. Preprint (this series, 5).
+
+Hull, C. L. (1943). *Principles of Behavior.* Appleton-Century. Wittgenstein, L. (1953). *Philosophical Investigations.* Blackwell. Other papers are linked where they are used.

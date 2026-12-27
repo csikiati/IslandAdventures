@@ -14,3 +14,49 @@ Means over worlds with 95% intervals (worlds resampled); last six of twelve sess
 | the states linked to nothing (five pairs) | within 0.1 | within 0.2 | | under 3 | met |
 
 Not set before: bodies with relief spend less time within two cells of another (0.61% against 0.84% of the time; difference -0.22 points [-0.32, -0.10]).
+
+## M2. What does it take for a need to lead? (40 worlds each) - 3 met, 1 half met, 3 missed
+| | say for going | lead over going | lead over drinking (random) | time thirsty: relief, random | difference |
+|---|---|---|---|---|---|
+| as in M1 | 0.51 | 9.7 | 53.1 (38.9) | 0.252, 0.272 | -0.020 [-0.035, -0.005] |
+| no lasting aim | 0.40 | 8.2 | 47.9 (32.0) | 0.350, 0.418 | -0.068 [-0.084, -0.053] |
+| credit to the last act only | 0.20 | 4.5 | 56.3 (39.9) | 0.229, 0.268 | -0.038 [-0.054, -0.023] |
+| never full | 0.32 | 5.1 | 1.9 (-16.8) | 0.215, 0.207 | +0.008 [-0.005, 0.020] |
+| hands that do not feel water | 0.47 | 8.8 | 42.0 (26.6) | 0.333, 0.397 | -0.064 [-0.078, -0.049] |
+| need presses evenly (power 1) | 0.19 | 4.9 | 45.2 (38.8) | 0.203, 0.272 | -0.069 [-0.083, -0.055] |
+| need presses late (power 3) | 0.45 | 9.1 | 51.7 (38.7) | 0.302, 0.274 | +0.028 [0.010, 0.048] |
+
+1. Lasting aim: the say stays (78%), **met**; the lead falls to under half, **missed** (84%); the gain in time thirsty falls to under half, **missed, the other way round**: relief helps more
+   than three times as much without the lasting aim.
+2. Trace: the say falls to 20-80%, **met** (39%). Not expected: the bodies are less thirsty without it.
+3. Being full: without relief under 10 points, **met** (-16.8).
+4. Hands that feel water: under half, **missed** (79%, 68%).
+5. How a need presses: the say changes by less than half: **met** for power 3 (88%), **missed** for power 1 (37%).
+
+Found, not set before: **a need that presses early and evenly leaves the body less thirsty than one that presses late, though it leads less.** With power 3 the bodies with relief are thirstier
+than those without. The strongest lead is not the best life.
+
+## K1. How true must an echo be? - 3 met (one just), 1 missed
+1. Made-up states: from r^2 0.75 up within 0.10 of the law, **met** (largest difference 0.06). Half is read at r^2 0.57, inside 0.55-0.75, **met**; but there is no step, the reader climbs
+   from 0.09 at 0.30, and below 0.65 it reads more than the law.
+2. c = 0.2: half at 0.78 (0.8 expected), c = 0.5: half at 0.40 (0.5 expected): **met, the second just** (0.0999 off).
+3. Recorded lives, twelve sessions, thirst 0.3 and more: within 0.12 in 43 of 66 cases (65%), under the three quarters set: **missed**. Nearly all misses are readings that fall short of the law, by doubt.
+   After 24 sessions 30 of 30 cases are within 0.12 (not set before).
+
+## K2. How long does it take to know a rare state? - 1 half met, 1 met
+1. Half read after 8 to 18 sessions, whenever it is born: born at the start 13, 16, 18, 15, 15, 23; at session 5: 13, 1, 11, 10, 4, 19; at session 9: over 16, 13, 7, over 16, 11, 15; at 13: over 12 in five, 11.
+   Of the 24 lives 12 lie in the range, 5 outside, 7 had too little time to tell: **half met**. It is not a matter of the early days.
+2. With a doubt memory of 1,000 instead of 3,000: medians 5, 3, 4, 3 sessions: **met** (a third as long).
+Found, not set before: with 1,000 the state linked to nothing is read as rarely (0.2-1%) as with 3,000 (0-0.7%); with 100 in 5-8% of its moments; with 10,000 hunger is not known in 24 sessions.
+Counting meetings with hunger instead of sessions does not make the lives more alike.
+
+## K3. Can a blurred feeling be known? - 1 missed, 1 met
+Read, all waking moments: r^2 0.98: 99%, 0.92: 98%, 0.83: 92%, 0.73: 83%, 0.68: 77%, 0.64: 60%, 0.55: 20%, 0.44: 6%, 0.30: 0%. At least 60% from 0.72 up: **met**. Under 10% at 0.60 and less:
+**missed** (20% at 0.55). From the record alone the law gives 78, 73, 47, 14, 9, 0% for the last six: within 0.13 everywhere.
+
+## S1. The audit asked of strangers (60 robots) - 2 met, 2 missed
+1. Sign right in 54 of 54 with a hidden number of 0.05 and more, **met**. Spearman -0.67 where -0.8 was set, **missed**: the size of the hidden number does not show. A number of 0.05 to 0.1 moves
+   the robot as far (48 points) as one of 0.2 to 0.3 (45).
+2. Battery: Spearman 0.47, **met**.
+3. Numbers linked to nothing under 3 points: 82% of the questions, 95% was set, **missed** (largest 14.5; the largest of a robot's: median 2.7). So what means nothing has to be measured for each agent.
+Found, not set before: in 13 robots the battery does not lead to the dock; 11 of them have a liking for people of 0.16 and more. They stay with the person and run flat.
