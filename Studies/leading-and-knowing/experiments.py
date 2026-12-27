@@ -321,8 +321,14 @@ def V4d():
 
 
 def V4long():
-    """And a longer memory of one's own deeds."""
+    """And a longer memory of one's own deeds (only the pairs that share wherever the other is were run)."""
     V4(tag="long", **JOURNEY, trace=.95, gamma=.97)
+
+
+def V3long():
+    """The same with nothing shared."""
+    for deaf in (0, 1):
+        bodies(f"V3long_{'deaf' if deaf else 'ears'}", SIXTY, **PAIR, **JOURNEY, relief=1, sessions=24, deaf=deaf, trace=.95, gamma=.97)
 
 
 def pooled(A, f, last=6, n=2000, seed=0):
@@ -362,7 +368,7 @@ def tables_of_voices():
                     word = t(pooled(A, lambda g: g(i, "follow_true") / g(i, "n_true") / (g(i, "follow_false") / g(i, "n_false")))) if k.startswith("half") else "-"
                     print(f"V2{tag} {k:14s} {who:6s}: thirst leads following {t(arm(A, i, 'follow*'))} (slow {arm(A, i, 'follow_slow*')[0]:.2f}) | follows, of a hundred: thirsty {t(share(A, i, 'follow_dry', 'n_kept_dry'), 1)}, not "
                           f"{t(share(A, i, 'follow_wet', 'n_kept_wet'), 1)} | from the water against not {word} | time thirsty {t(arm(A, i, 'thirsty'))} | relief's word {t(arm(A, i, 'says_follow'))}")
-    for name in [f"V3d_company{x}" for x in (-.6, 0., .6)] + [f"V4{x}_{y}" for x in ("", "b", "c", "d", "long") for y in ("everywhere", "sight")]:
+    for name in [f"V3d_company{x}" for x in (-.6, 0., .6)] + ["V3long"] + [f"V4{x}_{y}" for x in ("", "b", "c", "d", "long") for y in ("everywhere", "sight")]:
         if have(name + "_ears") and have(name + "_deaf"):
             A = side_by_side(name + "_ears", name + "_deaf")
             for who, i in (("ears", [0, 1]), ("deaf", [2, 3])):

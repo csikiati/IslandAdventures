@@ -332,3 +332,7 @@ changed (`journey`): whoever has set out toward a voice goes on until it is ther
 Relief now teaches to come when called (15.6 points; 3.3 without relief), after three changes made one after the other. That does not show that each is needed. So each is taken away alone, all else as in V2d, the voice always at the water
 (40 worlds, 24 sessions): going lasts but the hands may reach in vain; going lasts but there is no ground; and going lasts with neither. (Without the lasting aim: V2c, 4.9.)
 1. Without the ground the lead is at least a quarter lower. 2. With hands that may reach in vain it is at least a quarter lower. 3. With neither it is at least half lower.
+
+### V4long, the check (added 27 December, 16:43, before its run; all the others had been read)
+With a longer memory of their own deeds the pairs that share thirst call from the water 1.29 times as often as deaf ones, against calls elsewhere (1.11 to 1.51): short of the 1.5 that was said, but more than nothing. Is it the shared thirst that does it,
+or only the longer memory? The same with nothing shared (60 worlds): expected 0.9 to 1.1.
