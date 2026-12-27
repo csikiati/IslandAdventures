@@ -184,6 +184,14 @@ def M7():
             two_arms(FORTY, f"M7_{name}", trace=trace, water_springs=15, water_ponds=6)
 
 
+def M8():
+    """How long a way can relief teach? Half of the water, and credit that reaches further back."""
+    for name, kw in {"half_usual": dict(water_springs=30, water_ponds=12), "half_long": dict(water_springs=30, water_ponds=12, trace=.95, gamma=.97),
+                     "usual_long": dict(trace=.95, gamma=.97)}.items():
+        if not have(f"M8_{name}"):
+            two_arms(FORTY, f"M8_{name}", **kw)
+
+
 if __name__ == "__main__":
     import sys
     import time

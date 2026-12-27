@@ -146,3 +146,25 @@ How much more often A is filled when the bare sign says "A is low" than when it 
 4. A low tank A raises filling it by at least 20 points: **met** (99 to 100 in all; discomfort 0.10 in all).
 Found, not set before: (a) a critic learns from company too. It saw tank and sign together while it learned how bad things were, and that tied the two. The line does not run between reward and knowledge but between
 learning from what follows one's own acts and learning from what is there together. (b) In a single creature the answer means something only beside a second sign that told of somebody else.
+
+## F3. The third door: can a need lead by being known? (40 worlds each) - 4 met, 1 missed just (4 waits for e)
+| what reaches the hands | strong thirst read | lead over going: relief, random | time thirsty, relief |
+|---|---|---|---|
+| a thirst as felt | 87% | 9.2 [8.2, 10.2], 0.1 | 0.258 |
+| b only what is known of it, true mouth | 86% | 8.1 [7.3, 8.9], 0.1 | 0.265 |
+| c only what is known of it, another's mouth | 0.1% | 1.3 [1.0, 1.6], 0.4 | 0.285 |
+| d neither | 88% | 0 | 0.284 |
+
+1. b at least 5 points and half of a: **met** (88% of it); at random within 3: **met**. 2. c under 2: **met**.
+3. Time thirsty: b at least 0.02 below d: **missed just** (0.019 [0.008, 0.031]); b within 0.03 of a: **met** (0.007); c within 0.02 of d: **met** (0.001).
+
+## M7. Is the way worth learning where water is far? (40 worlds each) - both missed
+| a quarter of the water, relief | lead over going | relief's say | time thirsty | time in pressing need |
+|---|---|---|---|---|
+| credit also to the steps before | -0.5 [-1.1, 0.2] | 0.22 | 0.603 | 12% |
+| credit to the last act only | -2.0 [-2.4, -1.5] | 0.06 | 0.586 | 15% |
+
+1. The steps before are worth their credit there: **missed**, if anything the other way round (+0.017 [-0.008, 0.042]). 2. 30 to 70% of the lead: there is no lead to have a part of, **missed**.
+So our reading of M2 (a better drinker beats a better finder only where water is near) is not right, and we do not know why bodies with the narrow credit are less thirsty.
+What it shows instead: **where water is far, relief teaches no way to it.** The lives in this world were harder than the one tried beforehand had shown (12 to 15% in pressing need instead of 2%); no more are
+run at this level.

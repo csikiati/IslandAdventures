@@ -168,7 +168,7 @@ Until here reading changed nothing that a body did. Its words went into speech a
 | Thirst, felt | 87% | 9.2 (8.2 to 10.2) | 25.8% |
 | Only what is known of it; the mouth tells the truth | 86% | 8.1 (7.3 to 8.9) | 26.5% |
 | Only what is known of it; the mouth tells another's tale | 0% | 1.3 (1.0 to 1.6) | 28.5% |
-@@F3_NEITHER@@
+| Neither (it is known, but the hands do not get it) | 88% | 0 | 28.4% |
 @@F3_BOTH@@
 
 A body that only knew its thirst went to the water nearly as well as one that felt it, and learned it as fast. Relief did the teaching in both. In bodies that got their relief at random neither the felt nor the known thirst led anywhere (0.1 points each). Knowing gave relief something to teach with. It did not teach.

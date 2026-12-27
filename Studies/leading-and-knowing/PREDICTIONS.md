@@ -177,3 +177,10 @@ In M2 bodies that credit only their last act were led half as far to water and w
 drinker beats a better finder. If so, it should turn round where water is far. A quarter of the water (15 springs and 6 ponds instead of 60 and 25), bodies with relief:
 1. those that also credit the steps before are thirsty for less time than those that credit only the last act, by at least 0.01;
 2. credit to the last act only still gives 30 to 70% of the lead over going.
+
+### M8. How long a way can relief teach? (40 worlds each; added 27 December, 04:00, after M7 had been read)
+In M7 thirst led nobody to water that was far. The credit fades by 0.72 with every act (0.9 times 0.8), so it reaches back about four acts. If that is the reason, a credit that reaches further
+(0.97 times 0.95: about thirteen acts) should teach longer ways. Half of the water (30 springs, 12 ponds; nobody in need for long in the world tried), and the usual world.
+1. Half of the water, usual reach: the lead over going is less than two thirds of what it is in the usual world (9.7).
+2. Half of the water, long reach: it is at least half as large again as with the usual reach.
+3. Usual world, long reach: it changes by less than a third.

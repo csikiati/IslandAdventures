@@ -168,6 +168,8 @@ Little of this is new taken by itself, and it would be wrong to say otherwise.
 
 **What we think is new** is the whole: one small mind in which push, lead and knowledge can each be measured by a test of its own, given and taken away separately, and predicted by number. That makes it possible to say of a given need in a given creature which of the three it does, and to be wrong about it.
 
+**What it changes in Endolexis.** Until now a felt state had two fates there: it was read, or it became pressure. That was too few. A state that nobody reads can give a creature its direction, for a whole life, and can even serve as a sign for something else. So being unread does not mean being blind force. It means that nothing stands for it. And the dictionary turns out to be good for more than reading. It was thought of as a way from the feeling to its name. It can also be used from the name to the feeling, and then a word can move somebody who feels nothing yet.
+
 # 8. What would show us wrong
 
 - A body without relief whose thirst leads it to water it only sees, more than a state linked to nothing does.
@@ -199,6 +201,31 @@ What none of this tells is whether anything is lived in any of the four lives. O
 1. Let a living body learn whom to trust: its feeling or its knowledge, where the two disagree.
 2. Several readers in one head: one for the self, one for what goes on, one for what matters. Do care and loss arise in how they work together?
 3. Take the two-door question to people: for a given failing need, is it that it does not lead, or that it is not known?
+
+# Appendix: the same in formulas
+
+At moment *t* a body has felt states *z*, sees outer signs *e*, and chooses an act *a* from everything it has in view, *x* (in ELEMER all felt states and all senses, each measured against this body's own usual). Its discomfort *D* is the sum of its needs, each to a power (2 in ELEMER).
+
+    choice          P(a | x)  ∝  exp( (W_a + V_a) · x / T )
+
+    first door      r  =  D before the act  −  D at the next choice          (in this body's own units)
+                    d  =  r + g · V_a'(x')  −  V_a(x)
+                    V  ←  V + h · d · (trace of the last acts and what was in view, each x / |x|²)
+
+    second door     for every word w (a pattern in e) and every delay:
+                    m(w), s²(w)  =  mean and spread of z when w was heard
+                    z is read  if  s²(w) < c,  (z − m(w))² < f,  and m(w) has stopped wandering
+
+    lead of z over a    =  mean of  P(a | x with z at this body's high) − P(a | x with z at its low)
+    known               =  share of the moments with z high at which z is read
+
+Three things follow at once, and the experiments only check that nothing else in the program undoes them.
+
+1. *V* depends on *x*, *a* and *D*. *m* and *s²* depend on *e* and *z*. So as long as neither a sign nor what is read by it enters *x* or *D*, a body's whole life is the same whatever that sign tells. (Paper 5: the same life twice.)
+2. A sign that was not in *x* at any act that was credited has the weight nought in *V*. So it can only move an act if something leads from the word to *x*, or back to *z*. (The silent lesson.)
+3. With as many independent numbers in *x* as there are here (107 on average for |x|²), one credited act moves the weight of any one of them by *h* / |x|² of what is still missing. So a lead comes, and goes, with a time constant of |x|² / *h* acts of that kind. (The law of credit.)
+
+The law of the echo, which gives how much can be known from *e* and *z* alone, stands in paper 3.
 
 # Code and data
 
