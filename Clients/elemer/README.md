@@ -1,5 +1,51 @@
 # E.L.E.M.E.R. on Mesa Island: the Linux bundle (Debian 13)
 
+## 27 December: no run is needed, and a tenth kind
+**The questions this client was built for are now answered in a plainer and much faster world** (`Studies/leading-and-knowing`: a hundred worlds of six bodies in four
+minutes) and in the recorded lives up to grid_life17. Nothing has to be run here for the papers. What follows is ready if the big world itself is to be asked again.
+- **KIND=10:** as kind 9, and a hand that goes toward (or away from) something can be chosen only while that something is in sight. In the meadow this made
+  thirst lead a third further, and four times as far where water is rare: a thirsty body mostly sees no water, reaches for it all the same, and learns from it that
+  when it is thirsty going is of no use.
+- **Bench: not shown here.** The twelve bodies of the bench below lived again as the tenth kind, 32,400 moments each. They are thirsty for 20% of their waking time instead of 23%
+  (8 of 12 the right way), the teacher of answers speaks less against going in 7 of 12, thirst leads further in 2 of the 6 with relief. All three marks set before were missed, and
+  could not have been met: such a change takes about a thousand acts of going to be learned, and they had 440 to 760. It takes twelve sessions.
+- **If you want to know:** `./grid.sh` lives grid_life18 (kind 9); `LIFE=grid_life19 ./grid.sh` the same world and minds as the tenth kind. Twelve sessions each.
+  Expected: thirsty for less of the time as the tenth kind in at least 5 of 6 bodies; the teacher of answers no longer speaks against Toward-water by thirst (within 0.1 of zero or above).
+
+## 27 December: the mouth is a sense too (grid_life18)
+**grid_life17 met every measure set before it, in all six bodies.** The teachers changed over, and the bodies with them. Where relief
+was given (A C E) its say for Toward-water by thirst rose from about 0 to 0.62-0.85, what they choose from +2-5 to +12-19 points, and
+they are thirsty 22-25% of the time against 27-33% before. Where it was taken (B D F) the same three went back: 0.58-1.02 to about 0,
++13-30 to +1-5 points, 20-22% to 25-29%. 72 of 72 body-sessions met the wellbeing mark. So relief is the cause.
+- **Wanting without knowing.** Thirst leads what a body with relief does, yet thirst itself is read through a word only 2-5% of the time
+  it is high, no more than a state linked to nothing (3-8%), in any body, in 24 sessions. Nothing in the senses goes with it. Hunger
+  came to be read (44-78%) after ten sessions or more, through the belly.
+- **KIND=9:** as kind 8, and the mouth is a small sense of its own: how moist it is, one number, with its own words. How far it tells of
+  the body's own thirst is set at birth (`--mouths`): 1, its own mouth; 0, a mouth that dries as fast and is wetted at other times,
+  after gaps like this body's own drinks'; between, a mixture. All bodies feel the same thirst.
+- Six new minds, a sixth world (seed 6). Knowing and wanting are crossed:
+
+| | mouth tells the truth (1) | partly (0.6) | another tale (0) |
+|---|---|---|---|
+| relief | A | E | D |
+| relief at random | B | F | C |
+
+- **Set before the run** (last six of 12 sessions):
+  - **knowing follows the mouth:** the share of thirst (0.3 and more) that is read is higher in A and B than in E and F, and there higher than
+    in C and D (1 in 90 by chance). A replay of the recorded lives says 75-100% at 1, 21-71% at 0.6, nothing at 0;
+  - **wanting follows relief:** thirst moves Toward-water more in each of A, D, E than in each of B, C, F (1 in 20 by chance);
+  - so they come apart both ways: D goes to water by thirst and does not read it, B reads it and goes no more than C and F do;
+  - as before: thirst moves Drink and hunger moves Eat in all six, more than the controls; the wellbeing mark; no hunger or thirst
+    longer than 1200 moments after the first session.
+- **New in the report:** `audit.known` (how often hunger, thirst and the slow control are read, by how high they are); in `audit.swap` the
+  pair `thirst_and_mouth` (thirst changed together with what goes with it in the mouth) and what each teacher says of it; and at the end of a
+  run one line per body, "In short".
+- **Bench** (two worlds, twelve other minds crossed in the same way, 32,400 moments each, 54 of their days; last third). Thirst of 0.3 and more is
+  read 68-99% of the time where the mouth tells the truth, 19-62% where it tells six tenths, 0-21% where it tells another tale. Relief's
+  say for Toward-water by thirst is +0.22 to +0.60 in the six bodies with relief and -0.12 to +0.01 in the others. For what they do
+  this is too short (it takes about a thousand acts of going; they had half). The wellbeing mark was met in all.
+- `git pull` is not needed: the world is unchanged.
+
 ## 26 December: the teachers change over (grid_life17)
 **grid_life16 met every measure set before it.** Last six of 12 sessions: thirst moves Toward-water by +30, +23 and +13 points in the
 three relief bodies (B D F), by +5, +2 and +4 in the others; relief says "toward water" far more than "walk" in all three; and they

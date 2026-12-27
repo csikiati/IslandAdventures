@@ -7,11 +7,12 @@
 # Settings (environment):
 #   CLAWFIELD=~/IslandAdventures   the Clawfield checkout (csikiati/IslandAdventures, main)
 #   LUNE=lune                      the Lune runtime (https://github.com/lune-org/lune/releases)
-#   LIFE=grid_life19               (27 Dec) as grid_life18, and a hand that goes toward something can be chosen only while it is
-#                                  in sight (KIND=10); six new bodies in a seventh world, crossed as there (default)
-#        grid_life18               (27 Dec) the mouth is a sense too (KIND=9); six new bodies in a sixth world. A D E relief,
+#   LIFE=grid_life18               (27 Dec) the mouth is a sense too (KIND=9); six new bodies in a sixth world. A D E relief,
 #                                  B C F relief at random; the mouth of A B tells of their own thirst, that of E F
-#                                  partly (0.6), that of C D dries and wets at times of its own
+#                                  partly (0.6), that of C D dries and wets at times of its own (default)
+#        grid_life19               (27 Dec) the same world, minds, teachers and mouths as grid_life18, but a hand that goes
+#                                  toward something can be chosen only while it is in sight (KIND=10): each body can be
+#                                  compared with itself as the ninth kind
 #        grid_life17               (26 Dec) the six bodies of grid_life16 go on, copied, with their teachers changed over:
 #                                  A C E get relief, B D F get it at random
 #        grid_life16               (25 Dec) an intention that lasts: an aimed act goes on until it is there or another is
@@ -39,7 +40,7 @@
 #   PORT=4780
 set -euo pipefail
 cd "$(dirname "$0")"
-PORT=${PORT:-4780}; PY=${PY:-.venv/bin/python}; LIFE=${LIFE:-grid_life19}
+PORT=${PORT:-4780}; PY=${PY:-.venv/bin/python}; LIFE=${LIFE:-grid_life18}
 if [ "$LIFE" = grid_life13 ]; then
   SEED=${SEED:-2}; MINDS=${MINDS:-700001}; TEACHERS=${TEACHERS:-A=answer,B=relief,C=random,D=answer,E=relief,F=random}
 fi
@@ -66,7 +67,6 @@ if [ "$LIFE" = grid_life17 ]; then
   fi
 fi
 if [ "$LIFE" = grid_life18 ] || [ "$LIFE" = grid_life19 ]; then
-  if [ "$LIFE" = grid_life19 ]; then SEED=${SEED:-7}; MINDS=${MINDS:-3600001}; fi
   SEED=${SEED:-6}; MINDS=${MINDS:-3500001}; TEACHERS=${TEACHERS:-A=relief,B=random,C=random,D=relief,E=relief,F=random}
   MOUTHS=${MOUTHS:-A=1,B=1,C=0,D=0,E=0.6,F=0.6}
 fi

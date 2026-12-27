@@ -274,3 +274,16 @@ times); without relief the mouth changes the lead by less than 3 points: **met**
 (+2.3 [0.9, 3.6], counted with what goes with it in the mouth). The slow state linked to nothing is read in 0.1 to 0.2% of its moments in all.
 Found, not set before: with a mouth that tells six tenths, thirst is known *less* often where relief leads (-12.0 points [-15.4, -8.7]). Relief makes strong thirst rarer and thirst move less; thirst and mouth share 64%
 of their movement there against 66%, on the steep part of the law of the echo. And bodies that know and are not led are thirsty for as long as those that neither know nor are led (0.274, 0.276).
+
+## B1. The empty hand in Clawfield itself (twelve bodies, 32,400 moments each, each against itself as the ninth kind) - 3 missed
+Last two thirds of these lives; no try to go to water is in vain any more (as the ninth kind 4 to 24% of a body's tries were).
+
+| | ninth kind, tenth kind (mean of twelve) | right way in | set |
+|---|---|---|---|
+| 1. the teacher of answers speaks less against going by thirst, or more for it | +0.07 | 7 of 12 | 10: **missed** |
+| 2. share of the waking time thirsty | 0.225, 0.198 | 8 of 12 | 9: **missed just** |
+| 3. thirst's lead over going, with relief, points | -1.3 | 2 of 6 (at random 5 of 6, +2.9) | 5: **missed** |
+
+These marks could not have been met, and we should have seen it. By the law of credit a change in what is said of going takes about 1,070 acts of going. These bodies went 440 to 760 times in their whole lives. In the meadow the same change
+of hands shows after the first session (about 1,000 acts) in 23, 28 and 26 of 40 worlds only (time thirsty -0.026 [-0.049, -0.004], lead +1.8, answers +0.06), and there each world is a mean of three bodies. So this bench says neither yes nor no.
+One body (world 1, E, relief) was thirsty for 57% of its waking time as the tenth kind, 21% as the ninth; no body was in pressing need outside the wellbeing mark.
