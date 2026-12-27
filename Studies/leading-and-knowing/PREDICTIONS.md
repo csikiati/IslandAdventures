@@ -213,3 +213,10 @@ worlds each (1-20), one body a world, the second half of twelve sessions: nothin
 vain); half of the water with hands that reach only for what is in sight; power 1.
 1. Each of the three is named in at least 80% of the bodies in which it was made.
 2. "Too faint" and "it shouts late" are named in at most 10% of the others. Reaching in vain is never named where the hands cannot do it, and in at most 25% of the bodies of the usual world.
+
+### B1. The empty hand in Clawfield itself (added 27 December, 04:42; a life of 6,000 moments in a third world had been run to see that the code works)
+The tenth kind of ELEMER: as the ninth, and a hand that goes toward something can be chosen only while it is in sight. Two worlds of the bench (seeds 41 and 42), the same minds, teachers and mouths
+as the ninth kind had there: twelve bodies, 32,400 moments each (54 of their days), each compared with itself as the ninth kind. In Clawfield water is as near as in the usual meadow, so by M10 the gain is not large.
+1. The teacher of answers speaks less against going to water by thirst, or more for it: in at least 10 of 12 bodies.
+2. The share of time thirsty (0.3 and more), over the last two thirds, is lower in at least 9 of 12.
+3. In the six bodies with relief thirst (with what goes with it in the mouth) leads going to water further in at least 5.
