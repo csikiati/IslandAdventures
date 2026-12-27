@@ -92,7 +92,7 @@ A small robot cleans a room. It is a plain neural network, taught in the most co
 
 # 4. When a need does not do its work
 
-The card says that a need does not lead. It does not say why, and from outside the reasons look alike: here is somebody thirsty, and there is the water. We know of eight reasons [4]. Three of them show in a record of the agent's own choices, one line for each choice: how strong the need was, how unpleasant everything was together, what it chose, and whether there was anything to go to.
+The card says that a need does not lead. It does not say why, and from outside the reasons look alike: here is somebody thirsty, and there is the water. We know of nine reasons [4]. Three of them show in a record of the agent's own choices, one line for each choice: how strong the need was, how unpleasant everything was together, what it chose, and whether there was anything to go to.
 
 1. **Is it too faint?** How much does the act that ends the need ease, against what changes from one act to the next anyway? If that is less than the usual spread, other things ease more, and they will get the acts.
 2. **Does it shout late?** How much does the act ease when the need is at half of its strength? If that is less than a sixth of what it eases at full strength, the agent will learn to wait.

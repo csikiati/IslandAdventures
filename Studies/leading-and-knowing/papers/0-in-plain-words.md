@@ -38,6 +38,8 @@ Something outside has to go with it. The yawn, the dry mouth, the heavy eyelids.
 
 It does not matter whether the sign is blurred or the feeling is. Somebody who has never felt a thing clearly cannot learn its name from its signs. Somebody else has to tell them.
 
+And words can outlive their feeling. We let the thirst of some creatures fade after a long healthy life. Where a word could wake the feeling it stands for, the old words did all the work of the lost thirst, and the creatures drank as before. But only if nothing more was written into their dictionary. Otherwise the faint feeling wrote over its own words, and within one session they were worth nothing. What stands written outside, in one's own hand or in somebody who has known one for long, does not fade in this way. *(Paper 3)*
+
 # Two doors
 
 So being led and knowing are two doors, and opening one does not open the other. A creature can go to the water for a whole life and have no word for why. Another can know its thirst perfectly and sit there. *(Paper 1)*

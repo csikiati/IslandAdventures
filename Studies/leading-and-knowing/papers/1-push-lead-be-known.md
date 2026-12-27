@@ -18,7 +18,7 @@ This paper sets out a theory of how a felt state comes to do each of the three, 
 
 Relief and echo are two separate doors. Relief looks at the state, the act, and the state afterwards, and never at the outside. Reading looks at the state and the outside, and never at the act. So opening one door does not open the other, and there must be four kinds of life: led and knowing, led and not knowing, knowing and not led, neither. We built all four. Where the mouth told the truth strong thirst had a word in 87 to 89% of its moments, and where it told another's tale in 0.2%, with relief or without. Where relief was credited to the acts thirst led to water by 10 points, and where it came at random by none, whatever the mouth told.
 
-There is also a third door, from knowing to acting. It can be opened in two ways: what is known becomes one more number to choose by, or the word wakes the feeling. In bodies that were cut off from their own thirst and got only what was read of it, the known thirst led to water nearly as far as the felt one, once relief had taught with it. A word that wakes the feeling needs no such teaching. It leads at once.
+There is also a third door, from knowing to acting. It can be opened in two ways: what is known becomes one more number to choose by, or the word wakes the feeling. In bodies that were cut off from their own thirst and got only what was read of it, the known thirst led to water nearly as far as the felt one, once relief had taught with it. A word that wakes the feeling needs no such teaching. It leads at once. It can even do the work of a feeling that has faded, as long as its own meaning is kept from fading with it.
 
 From this follow eight laws, given here with what we found for and against each. They say how true a sign must be, how long knowing and leading take, how much need is enough, why need can teach that reaching is no use, why whatever we wire into a feeling comes out as a way of living, and how one could find out from outside which door is open.
 
@@ -137,6 +137,8 @@ What was only known led nearly as far as what was felt, and as soon. With a mout
 
 **The word wakes the feeling.** The clock strikes twelve, and one is hungry. In the other way the meaning of a trusted word is not handed to the hands as a piece of news. It is felt. Then the hands have nothing new to learn, for they know already what to do with a thirst. We tried this in the strictest way that we could think of. The bodies had met the sign only while they were held and could do nothing. They then lived for twelve sessions without it. When it came back and said *dry*, though their mouths were not, they set out for water they saw 4.7 points more often (3.9 to 5.6) and drank 29 points more often, at once. Without such words the same sign did nothing [6].
 
+A word of this kind can outlive its feeling. In bodies whose thirst had faded, the words from their healthy days did all its work: they kept 98% of their drinks, and bodies without such words 80%. But this was so only where nothing more was written into the dictionary. Where it stayed open, the faint feeling wrote over the words, and within one session they had lost their force [5].
+
 The difference matters at the old man's table. The doctor's number is for him the first kind of knowledge. It is one more number, and nothing has ever eased by it. To move him it would have to be learned like everything else, one drink after another, each with some easing at its end. Or it would have to wake a thirst. As long as it does neither, he can be told as often as one likes.
 
 # 6. Eight laws
@@ -193,7 +195,7 @@ So there are three ways in which a need can fail to lead: nothing eases it, or i
 
 *What is not led is repaired by relief, what is not known by an echo, and not the other way round.* This follows from the two doors, and it is the one with a use. Give the old man at the table more knowledge and nothing changes. Give the woman with the biscuit a better reason not to eat and she will still find it in her hand.
 
-Behind each door more than one thing can be wrong. These are the ones we have met. Each was made on purpose in our creatures, and all but one were mended there [4, 5, 6].
+Behind each door more than one thing can be wrong. These are the ones we have met. Each was made on purpose in our creatures, and all but one were mended there [4, 5, 6, 10].
 
 | What one sees | What is wrong | What mends it |
 |---|---|---|
@@ -205,8 +207,9 @@ Behind each door more than one thing can be wrong. These are the ones we have me
 | There is a sign, and still it cannot tell | too few meetings for so much doubt | more meetings, close together, or a little less doubt |
 | It never learns the sign | the feeling itself is blurred | no sign helps; somebody else has to tell |
 | It can say it, and does nothing | what is known does not reach the acts | relief while the knowledge is there, or a word that wakes the feeling |
+| It used to do it, and no longer does | the feeling has faded | its old words, if they can wake it and are kept as they were; or something from outside that behaves as the feeling did |
 
-The first four belong to the first door, the next three to the second, the last to the third. Several of them look alike from outside. Paper 6 asks the questions that tell them apart [8].
+The first four belong to the first door, the next three to the second, the eighth to the third. The last is a loss behind all of them. Several of them look alike from outside. Paper 6 asks the questions that tell them apart [8].
 
 # 7. What is old here, and what is new
 
@@ -303,5 +306,6 @@ Coverage: the papers by others that are not marked came to the assistant as thei
 7. Csiki, A. (2026). Made solitary by one line: what we wire into a feeling comes out as a society. Preprint (this series, 4).
 8. Csiki, A. (2026). What moves it? An audit for needs, and the mistakes it would have saved us. Preprint (this series, 6).
 9. Csiki, A. (2026). What does a thirst say? Order, news and unrest. Preprint (this series, 8).
+10. Csiki, A. (2026). A lamp that goes out when you drink: what could stand in for a thirst that is no longer felt. Preprint (this series, 7).
 
 Hebb, D. O. (1949). *The Organization of Behavior.* Wiley. Hull, C. L. (1943). *Principles of Behavior.* Appleton-Century. Wittgenstein, L. (1953). *Philosophical Investigations.* Blackwell. Other papers are linked where they are used.

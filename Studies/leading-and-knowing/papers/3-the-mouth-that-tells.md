@@ -16,7 +16,7 @@ Olvasó is a small program that learns to read its own states. We gave it bodies
 - **There is a wait, and most of it is doubt.** Hunger had an honest sign from the first day, the belly, and was still read only after about 15 sessions. With a third of the doubt it took 5, and the reader believed no more that was untrue.
 - **A blurred feeling cannot be named, however honest its sign is.**
 - **A lying sign is not believed.** When the mouth told another body's tale, thirst was read 0% of the time, in all six bodies.
-- **What is only known can lead.** When thirst itself no longer reached the hands of our bodies, and only what was read of it did, they went to water nearly as well as before. Beside a clear feeling, knowing added nothing. @@F4_ABS@@
+- **What is only known can lead.** When thirst itself no longer reached the hands of our bodies, and only what was read of it did, they went to water nearly as well as before. Beside a clear feeling, knowing added nothing. But when the feeling faded, words that could wake it did its whole work: 98% of the drinks were kept, against 80% without them. They did so only as long as they kept their old meaning. In a dictionary that went on being written they had lost it within one session.
 
 For people the lesson may be plain. Before asking why somebody does not feel a thing, ask what goes with it that they could notice, and how often they meet it.
 
@@ -181,7 +181,22 @@ When a body had both, they shared the credit. A quarter of relief's word for goi
 
 # 7. Results: when the feeling fades and the words remain
 
-@@F4_BODY@@
+Knowing is worth something to the one who does not feel. So we took the feeling away from bodies that had known it. For twelve sessions they lived with an honest mouth and learned its words. From the thirteenth on they felt their thirst at a quarter of its strength. The mouth went on telling the truth, to the reader and not to the hands. (Forty worlds of each kind; bodies that learn from relief.)
+
+| From the thirteenth session on | Drinks in a session, before → at the end | Kept | Time with a dry mouth at the end |
+|---|---|---|---|
+| nothing fades | 224 → 226 | 101% (99 to 103) | 26% |
+| thirst fades; words reach only speech | 224 → 179 | 80% (78 to 82) | 37% |
+| thirst fades; a word can wake the feeling it stands for | 228 → 183 | 80% (78 to 82) | 36% |
+| the same, and nothing more is written into the dictionary | 228 → 224 | **98%** (97 to 100) | 27% |
+
+*Before: sessions 7 to 12; at the end: 19 to 24. In brackets the 95% interval over worlds.*
+
+The last line is what one would wish for. When the mouth said *dry*, the old thirst was there, as strong as it had been, and the hands had long known what to do with it. The words of their healthy days did the whole work of the lost feeling. These bodies lived as if nothing had happened to them.
+
+The third line is the warning. There, too, a word could wake the feeling, and it came to nothing. Already in the first session after the fading they drank no more than bodies without such words (189 times both, against 222 in the last line). The dictionary had gone on being written, as a living one does, and it is written by the one who feels. *Dry* had meant a strong thirst. Now it came along with a faint one, over and over, and soon a faint one was all it meant. The feeling faded and took its words with it.
+
+The first paper of Endolexis called the world outside an external dictionary [1]. Here is a reason for one that we had not seen. A dictionary kept in the head changes with the head. What stands written outside does not: in one's own hand from better days, or in somebody who has known one for a long time and says, *you are thirsty now, I know that face*. For our bodies this is shown. For people it is a guess, and we would like it to be tried.
 
 # 8. What we got wrong
 
@@ -210,7 +225,7 @@ Three pieces of advice follow from the law, for anyone who has to teach a person
 
 # 10. Shown, argued, guessed
 
-- **Shown** in this reader: the law for the ceiling, on made-up feelings and on thirst in six lives; that the wait follows doubt; that a blurred feeling is not read; that a lying sign is not believed; that a need which is only known can lead, once relief has taught with it. @@F4_SHOWN@@
+- **Shown** in this reader: the law for the ceiling, on made-up feelings and on thirst in six lives; that the wait follows doubt; that a blurred feeling is not read; that a lying sign is not believed; that a need which is only known can lead, once relief has taught with it. And that, where a feeling has faded, its old words can do its work if they can wake it and are kept from fading with it.
 - **Argued:** that the law holds for any reader that trusts a sign only when what came with it was alike. It is arithmetic, but other minds may read in other ways.
 - **A guess:** that people's readings of themselves follow anything of the kind. The trials above fit it. They were not made to test it.
 
@@ -228,7 +243,7 @@ Three pieces of advice follow from the law, for anyone who has to teach a person
 
 # Code and data
 
-Everything is in github.com/csikiati/IslandAdventures, in `Studies/leading-and-knowing`: the predictions (`PREDICTIONS.md`), the results against them (`RESULTS.md`), the reader (`src/reader.c`), the experiments (`known.py`; K1, K2, K3 and F3) and the six recorded lives (`data/`).
+Everything is in github.com/csikiati/IslandAdventures, in `Studies/leading-and-knowing`: the predictions (`PREDICTIONS.md`), the results against them (`RESULTS.md`), the reader (`src/reader.c`), the experiments (`known.py` for K1, K2 and K3; `experiments.py` for F3 and F4) and the six recorded lives (`data/`).
 
 The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 

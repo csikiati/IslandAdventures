@@ -314,3 +314,15 @@ So a true report shows that the machine tells us how it is with it, and not that
    is less than half of that in 3 (it is none), and with relief at random the gain of 3 is less than half (none): **met**.
 Counted against what the fading took (25.8 to 37.6), lamp 3 gives back 80%, the clock 37%, another's 12%, the button 8%, the lamp that is not unpleasant nothing.
 Not set before: bodies whose relief comes at random lose nothing by the fading, and no lamp changes anything for them. Why the clock's lamp helps we do not know.
+
+## F4. When the feeling fades and the words remain (40 worlds each; 24 sessions, from the thirteenth on thirst is felt at a quarter; relief) - 3 met
+| | drinks a session, 7-12, 19-24 | kept | session 13 | time really thirsty, 19-24 | thirst's lead over going, 19-24 |
+|---|---|---|---|---|---|
+| (0) no fading, words reach nothing | 224, 226 | 100.8% [98.9, 102.8] | 233 | 0.262 | 7.8 |
+| (1) fading, words reach nothing | 224, 179 | 79.8% [78.0, 81.5] | 189 | 0.373 | 1.3 |
+| (2) fading, words wake the feeling, the dictionary goes on being written | 228, 183 | 80.0% [78.4, 81.6] | 189 | 0.361 | 1.3 |
+| (3) as 2, the dictionary closed when the fading begins | 228, 224 | 98.5% [96.7, 100.2] | 222 | 0.266 | 7.4 |
+
+1. In 1 drinks fall by at least 15%: **met** (20%). 2. In 3 at least 90% are kept: **met**. 3. In 2 the words lose their meaning quickly, session 13 nearer to 1 than to 3: **met** (2 less 1: -0.7 [-10.6, 9.7]; 3 less 2: 33 [25, 41]).
+Not set before: the bodies of 3 live as if nothing had faded (drinks 1.3 fewer than in 0 [-5.6, 3.0]). In 2 the words added 0.0032 to the felt thirst over session 13 and 0.0006 from the next on, in 3 0.068 throughout.
+Bodies with relief at random lose nothing by the fading (103%).
