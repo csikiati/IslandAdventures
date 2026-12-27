@@ -326,3 +326,17 @@ Not set before: bodies whose relief comes at random lose nothing by the fading, 
 1. In 1 drinks fall by at least 15%: **met** (20%). 2. In 3 at least 90% are kept: **met**. 3. In 2 the words lose their meaning quickly, session 13 nearer to 1 than to 3: **met** (2 less 1: -0.7 [-10.6, 9.7]; 3 less 2: 33 [25, 41]).
 Not set before: the bodies of 3 live as if nothing had faded (drinks 1.3 fewer than in 0 [-5.6, 3.0]). In 2 the words added 0.0032 to the felt thirst over session 13 and 0.0006 from the next on, in 3 0.068 throughout.
 Bodies with relief at random lose nothing by the fading (103%).
+
+## F2. When feeling fails: a thirst that reaches the hands blurred (40 worlds each; relief; the hands see the mouth) - both missed
+| blur | the feeling's truth | mouth tells another's tale: relief's say for going, share kept | time really thirsty | honest mouth: say, by the mouth's own word | time really thirsty | honest less other |
+|---|---|---|---|---|---|---|
+| 0 | 1.00 | 0.51 | 0.253 | 0.44, 0.28 | 0.254 | 0.001 [-0.009, 0.012] |
+| 0.05 | 0.93 | 0.33, 65% | 0.260 | 0.38, 0.42 | 0.260 | 0.001 [-0.012, 0.013] |
+| 0.1 | 0.79 | 0.15, 29% | 0.278 | 0.33, 0.53 | 0.252 | -0.026 [-0.039, -0.013] |
+| 0.2 | 0.54 | 0.06, 12% | 0.280 | 0.21, 0.52 | 0.247 | -0.033 [-0.044, -0.021] |
+| 0.4 | 0.31 | 0.02, 4% | 0.282 | 0.12, 0.52 | 0.250 | -0.032 [-0.042, -0.022] |
+
+1. With another's tale the say falls as the truth, within 0.15: **missed**, it falls much faster (0.65, 0.29, 0.12, 0.04 of what it was). 2. With an honest mouth at least 70% of the lead is kept at 0.4: **missed** (25%), though the echo's
+   share of the say rises above three quarters (from 62% to all of it).
+The second count was not fit for its question: it moves the mouth only as far as it goes with the *blurred* thirst, so it shrinks with the blur whatever the mouth does. Seen in how they live (not set before): **with an honest mouth in view a
+blurred thirst costs nothing**, without one the bodies are as thirsty as those with relief at random (0.276 to 0.297). Relief's word for going by the mouth itself rises from 0.28 to 0.52, as much as it says of a clear thirst.

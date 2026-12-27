@@ -192,11 +192,33 @@ Knowing is worth something to the one who does not feel. So we took the feeling 
 
 *Before: sessions 7 to 12; at the end: 19 to 24. In brackets the 95% interval over worlds.*
 
+![Drinks in a session, before and after the thirst has faded](figures/words_outlive.png)
+
+*Words can do the work of a lost feeling, if they are kept from fading with it. Means of forty worlds and their 95% intervals. Until the twelfth session the lives in each pair of lines are the same.*
+
 The last line is what one would wish for. When the mouth said *dry*, the old thirst was there, as strong as it had been, and the hands had long known what to do with it. The words of their healthy days did the whole work of the lost feeling. These bodies lived as if nothing had happened to them.
 
 The third line is the warning. There, too, a word could wake the feeling, and it came to nothing. Already in the first session after the fading they drank no more than bodies without such words (189 times both, against 222 in the last line). The dictionary had gone on being written, as a living one does, and it is written by the one who feels. *Dry* had meant a strong thirst. Now it came along with a faint one, over and over, and soon a faint one was all it meant. The feeling faded and took its words with it.
 
 The first paper of Endolexis called the world outside an external dictionary [1]. Here is a reason for one that we had not seen. A dictionary kept in the head changes with the head. What stands written outside does not: in one's own hand from better days, or in somebody who has known one for a long time and says, *you are thirsty now, I know that face*. For our bodies this is shown. For people it is a guess, and we would like it to be tried.
+
+## When the feeling is blurred
+
+A feeling can also fail without fading. We blurred the thirst on its way to the hands, moment by moment. Some of the bodies had an honest mouth that their hands could see, others a mouth that told another's tale.
+
+| Blur (thirst itself moves by 0.13) | Time with a dry mouth: honest mouth | another's tale | Difference |
+|---|---|---|---|
+| none | 25.4% | 25.3% | 0.1 (−0.9 to 1.2) |
+| 0.05 | 26.0% | 26.0% | 0.1 (−1.2 to 1.3) |
+| 0.1 | 25.2% | 27.8% | −2.6 (−3.9 to −1.3) |
+| 0.2 | 24.7% | 28.0% | −3.3 (−4.4 to −2.1) |
+| 0.4 | 25.0% | 28.2% | −3.2 (−4.2 to −2.2) |
+
+*Forty worlds each; bodies that learn from relief.*
+
+Without an honest sign a blurred thirst soon led nowhere, and its bearers were as thirsty as bodies that learn nothing from relief (28 to 30%). With an honest mouth in view they lost nothing. Relief had moved over to the sign. What it says for going to the water by the mouth alone nearly doubled, from 0.28 to 0.52, and that is as much as it says of a clear thirst.
+
+This takes no reading. The sign had been there whenever something eased, and that was enough. So an honest sign does two things for a need. It lets it be known. And if it is felt poorly, it does its work.
 
 # 8. What we got wrong
 
@@ -205,7 +227,9 @@ The first paper of Endolexis called the world outside an external dictionary [1]
 - **The wait is not a matter of a wild childhood.** We had believed that a body's early days had to be unlearned. Readers born into a settled life wait as long.
 - **The wait does not come out at one number.** We had set 8 to 18 sessions, whenever a reader is born. Of 24 readers 12 were inside, 5 outside, and 7 had too little time left to tell.
 - **A blurred feeling fades a little later than we had said.** At 0.55 it was still read 20% of the time; we had set less than 10%.
-@@WRONG_F@@
+- **What a blurred feeling keeps.** We had thought that relief's word for a blurred thirst would fall off as slowly as the thirst loses its truth. It falls much faster: with four fifths of the truth left, three tenths of the word. What the feeling loses goes to other things in view.
+- **What an honest mouth keeps.** We had set that with it at least 70% of the lead is left at the strongest blur. By our count it was 25%. The count was not fit for the question. It moves the mouth only as far as it goes along with the *blurred* thirst. How the bodies lived says it better (section 7).
+- **Known thirst is worth a little less than we had said.** Bodies that only knew their thirst were to be thirsty for at least 2 points less of their time than those that neither felt it nor were told. It was 1.9.
 
 # 9. What this may mean for people
 
@@ -239,11 +263,12 @@ Three pieces of advice follow from the law, for anyone who has to teach a person
 
 1. Give living bodies in the big world a mouth for a whole series, and let what they read reach their hands.
 2. Let doubt be learned: more of it where believing wrongly has cost something, less where the state is rare.
-3. Try the law on people's records: a glucose meter and a diary of guesses hold everything it needs.
+3. Keep an old meaning beside the new one, so that a reader could notice that it is no longer the word that has changed but the one who feels.
+4. Try the law on people's records: a glucose meter and a diary of guesses hold everything it needs.
 
 # Code and data
 
-Everything is in github.com/csikiati/IslandAdventures, in `Studies/leading-and-knowing`: the predictions (`PREDICTIONS.md`), the results against them (`RESULTS.md`), the reader (`src/reader.c`), the experiments (`known.py` for K1, K2 and K3; `experiments.py` for F3 and F4) and the six recorded lives (`data/`).
+Everything is in github.com/csikiati/IslandAdventures, in `Studies/leading-and-knowing`: the predictions (`PREDICTIONS.md`), the results against them (`RESULTS.md`), the reader (`src/reader.c`), the experiments (`known.py` for K1, K2 and K3; `experiments.py` for F1 to F4) and the six recorded lives (`data/`).
 
 The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 
