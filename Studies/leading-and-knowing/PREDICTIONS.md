@@ -195,3 +195,14 @@ One number for size and shape together (M4 and M6 lived again, the first 20 worl
 the water, less what it gives for all acts on average. (Four kinds are added to those of M4 and M6: power 1 at 0.05 and 0.6, power 0.5 at 0.1 and 0.6.)
 3. Over the 18 kinds of need the drinks gained by relief (relief less random) go with this one number: Spearman at least 0.9, whatever size and shape the need has.
 4. The drinks gained do not go as well with how strongly thirst is felt (its mean): Spearman under 0.6.
+
+### M10. What stands in the way where water is far? (40 worlds each; added 27 December, 04:20, after M7 and M8 had been read)
+The longer reach of the credit did not help (M8). But where water is rare the teacher of *answers* speaks against going to it by thirst (-0.24 with half of the water, -0.31 with a quarter, -0.06 as
+usual). Looked at in eight other worlds (101-108, `diag.py`): with a quarter of the water a body has water in sight at 94% of its choices when it is least thirsty and at 20% when it is most thirsty, and the hand
+"to the water you see" is answered (2.2) when there is some and hardly (0.4) when there is none. So where water is rare, thirst is a sign that there is none in sight; reaching for it is then reaching for
+nothing; and a teacher that looks at each feeling by itself learns that thirst makes going useless. If this is what stands in the way, it should go away when a hand that goes toward something can be
+chosen only while that something is in sight. Half of the water, usual reach of the credit (without this: lead 4.4 and -2.5, answers' say -0.24, time thirsty 0.408):
+1. the teacher of answers no longer speaks against going: within 0.1 of zero in both kinds of body;
+2. thirst's lead over going with relief is at least 1.5 times 4.4; with relief at random within 1.5 points of zero;
+3. bodies with relief are thirsty for less time than those without this change, by at least 0.03.
+4. In the usual world the same change moves the lead over going (9.7) by less than a third.
