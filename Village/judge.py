@@ -1,6 +1,11 @@
 """Holds results/ against PREDICTIONS.md, mark by mark.
 
-    python3 judge.py            # prints every mark, met or missed, with the numbers"""
+    python3 judge.py            # prints every mark, met or missed, with the numbers
+    python3 judge.py write      # and puts them into the table of RESULTS.md"""
+import json
+import re
+import sys
+
 import numpy as np
 
 import experiments as E
@@ -79,7 +84,7 @@ def W3():
     mark("3h", un[a][4:6].min() >= .6 and abs(gain(a) - 1) <= .1, f"not strict: thirst, hunger believed {f(un[a][4:6])}, {f(gain(a))} of the usual gain")
     a = "eight_syllables"
     mark("3i", ag[a][:2].min() >= .9 and ag[a][2] < .5, f"eight syllables: shared {f(ag[a][:3])}")
-    few = {b: (D[b + "_deaf"] - D[b] > 0).sum() for b in ("two", "three", "sixteen")}
+    few = {b: int((D[b + "_deaf"] - D[b] > 0).sum()) for b in ("two", "three", "sixteen")}
     mark("3j", min(ag[b][0] for b in few) >= .9 and min(few.values()) >= 27, f"two, three, sixteen bodies: water shared {f([ag[b][0] for b in few])}, better off in {list(few.values())} of {len(D['two'])}")
     d, e = D["given"] - D["usual"], (D["given_never_misheard"] - D["never_misheard"]).mean()
     mark("3k", (d > 0).sum() >= 24 and e <= .6 * d.mean(), f"a given language is worse than their own in {(d > 0).sum()} of {len(d)}, by {f(d.mean(), 3)}; where nothing is misheard by {f(e, 3)}")
@@ -227,8 +232,8 @@ def W13():
         g.setdefault((x["number"], x["times"]), {0: [], 1: []})[x["deaf"]].append(x)
     share = {k: np.mean([np.array(x["agree"], float)[:2].min() for x in v[0]]) for k, v in g.items()}
     gain = {k: np.mean([x["discomfort"] for x in v[1]]) - np.mean([x["discomfort"] for x in v[0]]) for k, v in g.items()}
-    mark("13a", sum(v >= .9 for v in share.values()) >= 32, f"words for water and fruit shared after {sum(v >= .9 for v in share.values())} of {len(share)} changes; not: " + ", ".join(f"{k[0]} x{k[1]} ({v:.2f})" for k, v in share.items() if v < .9))
-    mark("13b", sum(v > 0 for v in gain.values()) >= 32, f"life easier with words after {sum(v > 0 for v in gain.values())} of {len(gain)}; not: " + ", ".join(f"{k[0]} x{k[1]} ({v:.3f})" for k, v in gain.items() if v <= 0))
+    mark("13a", sum(v >= .9 for v in share.values()) >= 32, f"words for water and fruit shared after {sum(v >= .9 for v in share.values())} of {len(share)} changes" + "".join(f"; not {k[0]} x{k[1]} ({v:.2f})" for k, v in share.items() if v < .9))
+    mark("13b", sum(v > 0 for v in gain.values()) >= 32, f"life easier with words after {sum(v > 0 for v in gain.values())} of {len(gain)}" + "".join(f"; not {k[0]} x{k[1]} ({v:.3f})" for k, v in gain.items() if v <= 0))
     return share, gain
 
 
@@ -271,7 +276,18 @@ def W16():
     return out
 
 
-ALL = (W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15, W16)
+def W17():
+    r = E.load("W17")
+    a, u = {k: col(v, "across").mean(0) for k, v in r.items()}, {k: col(v, "understood").mean(0) for k, v in r.items()}       # [period of 20,000 moments, (water, fruit, flower)]; the ferry begins with period 5
+    mark("17a", a["late"][9, :2].max() <= .15 and a["first_day"][4, :2].min() >= .6, f"100,000 moments after a late ferry has begun, the same word for water, fruit across the river: {f(a['late'][9])}; after 100,000 moments with a ferry from the first day: {f(a['first_day'][4])}")
+    mark("17b", a["late"][29, :2].min() >= .8, f"500,000 moments after a late ferry has begun: {f(a['late'][29])}")
+    mark("17c", u["late"][10:15, :2].mean(0).min() >= .7 and a["late"][10:15, :2].mean() < .5, f"in between, told of water, fruit they understand {f(u['late'][10:15].mean(0))}, with {f(a['late'][10:15].mean(0))} of the pairs across saying the same")
+    s = [a[k][10:15].mean() for k in ("late_short_memory", "late", "late_long_memory")]
+    mark("17d", s[0] > s[1] > s[2], f"the same word across, 100,000 to 200,000 moments after a late ferry has begun, with a memory of 30, 300 and 1,000 hearings: {f(s)}")
+    return a, u
+
+
+ALL = (W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15, W16, W17)
 if __name__ == "__main__":
     for w in ALL:
         try:
@@ -281,3 +297,8 @@ if __name__ == "__main__":
     for name, ok, text in MARKS:
         print(f"{name:4s} {'met   ' if ok else 'MISSED'} {text}")
     print(sum(ok for _, ok, _ in MARKS), "of", len(MARKS), "marks met")
+    if "write" in sys.argv[1:]:
+        table = "\n".join(["| Mark | | What came out |", "|---|---|---|"] + [f"| {n} | {'met' if ok else '**missed**'} | {t[0].upper() + t[1:]} |" for n, ok, t in MARKS])
+        page = E.V.HERE / "RESULTS.md"
+        page.write_text(re.sub(r"(<!-- marks -->).*(<!-- end -->)", lambda m: f"{m[1]}\n{table}\n{m[2]}", page.read_text(), flags=re.S))
+        (E.OUT / "marks.json").write_text(json.dumps([dict(mark=n, met=ok, found=t) for n, ok, t in MARKS], indent=1))

@@ -1,0 +1,246 @@
+---
+title: "The formulas: push, lead, be known, tell"
+---
+
+December 27, 2026 · Attila Csiki
+
+Cite as: Csiki, A. (2026). *The formulas: push, lead, be known, tell.* Preprint, to be archived on Zenodo.
+
+# What this is
+
+Ten papers of this series tell how a felt state comes to do something in small creatures [1 to 10]. This text keeps only their formal part, so that it can be used without the creatures. Every formula here can be asked of an agent, an animal, a person or a group, as soon as the few numbers that it names can be had. Beside it lies one file of code, `formulas.py`, which needs nothing but numpy. Each function in it was tested against a small made-up world in which the answer can be counted.
+
+Three kinds of sentences are kept apart.
+
+- **Measure.** A way to put a number on something. It may be useless, but it cannot be wrong.
+- **Follows.** Something that can be checked with pencil and paper from what is said beside it.
+- **Law.** A sentence about learners of a certain kind. The numbers in it belong to the learner and have to be measured anew in each. Section 8 says where each law held, how well, and where not.
+
+# 1. What there is at one moment
+
+    z     inner states (a thirst, a battery, a mood), each counted from its own usual, in its own usual spreads
+    e     outer signs
+    x     everything that a choice is made from. z and e may be in it, or not
+    a     the act that is chosen, with the chance P(a | x)
+    D     discomfort: a sum over the needs, each to some power (the square, in our creatures)
+
+"High" and "low" always mean the agent's own: what the state goes above, or below, one time in ten.
+
+# 2. Three things a state can do
+
+**Measure: lead.** Take moments that the agent has lived. At each put the state to its low, then to its high, and touch nothing else.
+
+    lead(z → a)  =  mean over the moments of   P(a | x, z high)  −  P(a | x, z low)                  in points
+
+**Measure: push.** The same for how often it acts at all.
+
+    push(z)  =  acts in a moment with z high  /  acts in a moment with z low
+
+**Measure: known.** In what part of the moments with a strong state does what the agent has for it (a word, a reading, a report) lie near it?
+
+    known(z)  =  share of the moments with z high at which   (said − z)²  <  f
+
+**The rule of the dummies.** Ask the same of two numbers that are linked to nothing. We say that a state leads an act when it moves it by more than three points and by more than three times as much as the larger of the two dummies. What means nothing was 3 points in one of our agents and 14 in another, so without the dummies no answer is worth anything.
+
+**Follows 1. What one act gains the others lose.** The leads of one state over all acts add up to nought, because the chances add up to one before and after.
+
+**Follows 2. No way, no lead.** As long as neither a sign nor anything that is read from it enters x or D, the whole life is the same, whatever the sign tells. (The same x gives the same act, the same act gives the same next x, and so on.) So one that knows and one that does not can live the same life, to the last step, and nobody who only watches can tell them apart.
+
+**Follows 3. The silent lesson.** Relief changes only the weights of what was in x at an act that it credits. A sign that was never there at such an act has the weight nought. If it moves an act later, something else ties it to the state. So whoever wants to know whether a sign stands for a state lets the two go together while nothing can be done and nothing is eased by doing, and asks later.
+
+# 3. The first door: relief
+
+    r  =  D before the act  −  D at the next choice                    counted in the changes that this body is used to
+    V  ←  V  +  h · ( r + g · V'x'  −  V x ) · x / |x|²                for the act, and fading for the few acts before it
+
+**Law of credit.** A lead comes, and goes, by acts and not by the clock.
+
+    acts until 63% of it is there (or gone)   =   |x|² / h              |x|² is about the number of things in view
+
+**Law of enough.** Count how far the discomfort falls at the act that ends the need, in the changes that are usual from one choice to the next.
+
+    E  =  fall of D at that act  /  usual spread of the falls           E < 1: the need is neglected.   E > 1: it leads
+
+So a need does not have to be loud. It has to ease more than what usually happens. For a yardstick that stretches with what the body is used to, more need beyond that teaches nothing more.
+
+**Law of the empty hand.** Let there be something to reach for in the part p(z) of the moments with the need z. Let reaching be answered by a when there is and by b when there is not. A learner that cannot tell the two moments apart learns
+
+    worth of reaching at the need z   =   b + (a − b) · p(z)
+
+If the need is highest when nothing is there, it seems to speak against reaching. It then does so also when something is there.
+
+**Law of the wiring.** Whatever is put into D about others, with the weight w, comes out as a lead towards them or away from them, with the sign of w. The size of the lead does not tell the size of w.
+
+# 4. The second door: the echo
+
+For every word (a sign, a pattern in the signs) let m be the mean and s² the spread of the state in the moments in which the word came. The word is *believed* if s² < c. It *fits* now if (z − m)² < f.
+
+**Law of the echo.** How much can be read of a state from a sign:
+
+    read  =  over all values of the sign, how often each comes  ×  (1 if s² < c, else 0)  ×  how often (z − m)² < f
+
+For a state and a sign that wander plainly and share the part S of their movement (their correlation, squared):
+
+    read  =  0                              if  S < 1 − c
+    read  =  erf( √( f / (2 (1 − S)) ) )    otherwise
+
+It does not matter whose fault it is that they part ways. A blurred feeling with an honest sign is as unreadable as a clear feeling with a blurred one.
+
+**Follows 4. The ceiling.** Without the first line the formula is the most that anybody can do who has only this sign. (Given the sign, the state is spread around its mean like a bell, and no other guess has more of a bell within the same distance.)
+
+**Law of doubt.** The wait until a word is believed is counted in meetings with it, not in time. What is rare waits longest.
+
+**A warning.** What an agent itself does is a poor sign of its own need as long as it serves the need well. Whatever keeps a thing steady hides it in its own work.
+
+# 5. From knowing to doing
+
+    one more number      x  ←  (x, what is read of z)       relief has to teach with it from the beginning
+    waking               z  ←  what the word means          it leads at once, by all that relief has taught before
+
+What is known and goes neither way moves nobody (Follows 2). So there are two repairs, and neither does the other's work: what does not lead is mended by relief, what is not known by an echo.
+
+# 6. Between two
+
+**Measure: four voices.** Between a caller and a hearer there are two acts, the call and the coming, and each is taught by its own relief.
+
+| | The hearer gets nothing by coming | The hearer is eased by coming |
+|---|---|---|
+| **The caller gets nothing by calling** | noise | a sign, like smoke |
+| **The caller is eased by calling** | a cry | telling |
+
+**Measure: the told lead.** How far what stands out for one leads what the other does, by way of what is said. For every sound u:
+
+    names(u)   =  P(caller says u | the thing stands out for it)  −  P(caller says u | it does not)
+    heeds(u)   =  P(hearer does a | it hears u and has not the thing)  −  P(hearer does a | it hears some other sound)
+    told lead  =  P(heard)  ×  sum over u of  names(u) · heeds(u)
+
+It is nought if either half is. Counting how often they come together, or how well the sounds fit the caller's state, measures one half only. The test is to swap every sound for another by chance and leave the rest: what is lost was told.
+
+**Measure: company.** A word is learned from hearings. Let q be the part of them in which the hearer had the thing itself: the *company* of the word. Let p be how often it has the thing anyway.
+
+    strength of the word   =   (q − p) / (1 − p)                        0: no more than usual.   1: always
+
+**Law of company.** A word is used by whoever finds it strong enough, and believed by whoever finds the things that went with it alike.
+
+    used       from   q  =  p + m (1 − p)                               m: the least strength that is of use
+    believed   from   q  =  1/2 + √( 1/4 − c · p (1 − p) )              c: as in section 4
+
+With m = 0.2, c = 0.35 and p = 0.2 a word is used from q = 0.36 and believed from q = 0.94. Between the two lies a word that everybody uses and nobody believes. The rarer the thing, the more company it needs: believed from 0.90 at p = 0.5, 0.97 at p = 0.1, 0.997 at p = 0.01.
+
+Three things take company away.
+
+    not everybody can see the thing      q  =  the part of the hearers who can
+    the word is also news                q  =  lessons / (lessons + news)
+    the feeling is only partly shared    see below
+
+**Follows 5. Lessons and news.** A hearing is a *lesson* when the hearer has the thing before it too, and *news* when only the caller has. A word is learned from lessons and is of use only as news. For hearers who cannot tell the two apart
+
+    news for each lesson   ≤   (weight of a near voice / weight of a far one)  ×  (1 − q*) / q*
+
+where q* is the company that is needed. With the numbers above, a word that is believed can bring one piece of news in 17 hearings. Whoever looks to the caller escapes: where one sees what the caller has, it is a lesson and is written down; where one does not see the caller, it is news and is not.
+
+**A feeling without any outer sign.** Let two bodies' feelings go together with the correlation r. The caller speaks of it when it stands out, and at those moments it has the mean M and the variance v (in the feeling's own spreads). Then the hearer's has the mean rM and the variance 1 − r²(1 − v), and the word is
+
+    used       from   r  =  u / M                                       u: by how many spreads it must lift the hearer
+    believed   from   r  =  √( (1 − c) / (1 − v) )
+
+This is the law of the echo with another's voice for a sign.
+
+**Measure: the worth of a word.** The discomfort of a group in which it is never said, less that of the same group in which it is. This can be less than nothing. A believed word opens a way, also where nothing eases at its end.
+
+**A rare word is hurt most by mishearing.** Let the other words be heard R times as often as this one, let the part ε of all words be misheard, and let there be S sounds. Then of what is written under this word about
+
+    n  =  ε R / (S − 1)  /  ( ε R / (S − 1) + 1 − ε )
+
+belongs elsewhere, and q shrinks towards p by that part.
+
+# 7. A word and those who have it
+
+People come to a group and leave it. Whoever comes has not the word (or the practice, the knack, the song). Whoever has it passes it on, whoever has not cannot. A newcomer among people who all have it takes the time t to get it, on average, and with the same chance at every moment. Nobody loses it or finds it anew.
+
+**Follows 6. The word lives on if those who are there have on average been there for longer than it takes to learn it.**
+
+    A  =  mean of (stay²)  /  ( 2 · mean of stay )   >   t              stay: how long each one stays in all
+
+A is also the time that those who are there have on average still before them. The part of them who have the word is the largest x that solves
+
+    x  =  1  −  mean over all ages s of those who are there of   exp( − x s / t )
+
+    all stay equally long, T          A = T / 2        x = 1 − (1 − exp(−xT/t)) / (xT/t)        lives on if T > 2t
+    who goes is drawn by lot          A = T            x = 1 − t / T                            lives on if T > t
+
+(In a steady group, of all who are there a part S(s)/T has the age s, where S is the part that stays longer than s. One of the age s has not met the word with the chance exp(−xs/t). For small x the right side is x·A/t, which must be more than x.) The second line is the law of [Nowak (2000)](https://doi.org/10.1006/jtbi.2000.1085) for a word, and that of an infection that lasts for life.
+
+Only one number has to be measured, in a calm group: the time that a newcomer takes.
+
+# 8. How well each held
+
+| Law | Asked of | What came out |
+|---|---|---|
+| Lead, by the swap | 600 bodies in 100 worlds, whose teachers' books are open; 60 small networks with something hidden in their reward | right in 100 of 100 worlds; the direction right in 54 of 54, the size does not show |
+| No way, no lead | two makes of creature, one that can be moved by words and one that cannot; villages whose words do not reach the hands | the same life in each of 112 counts; the same life to the last step |
+| Silent lesson | two makes of creature, 240 bodies each; 120 networks | those with a dictionary were moved by the bare sign, by 4.7 points and by 60 to 142; the others by nothing that could be told from chance |
+| Credit | four speeds of learning, over an eightfold range | what is lost: within an eighth of the law. What is learned: up to half as many acts more |
+| Enough (E = 1) | 18 kinds of need | the right side of 1 in 18 of 18, but we saw it only afterwards |
+| Empty hand | half of the water; 100 other learners | 0.85 worked out, 0.82 counted. Learners that add up lost half of their lead, networks only if they could not tell when |
+| Wiring | five weights in 500 worlds; 60 networks | the sign right for each weight, and in 54 of 54 networks |
+| Echo | made-up feelings; six recorded lives with a mouth of our making | within 6 points above S = 0.7; within 12 points in 30 of 30 cases after 24 sessions, 43 of 66 after 12. Below S = 0.65 more is read than the law allows, because our reader listens to many words at once |
+| Doubt | five depths of doubt | with a third of the doubt, 5 sessions in place of 15 |
+| Company: the common world | 24 settings that had never been tried | how strong the word is: within 0.03 on average, worked out from the plan alone. Shared or not, believed or not: as the law says in 38 of 42 clear cases |
+| Company: lessons and news | 16 settings that had never been tried, three words | within 0.04 on average; 31 of 31 and 46 of 46 clear cases |
+| Company: the shared feeling | 24 settings that had never been tried | within 0.02 on average and 38 of 38 clear cases, once the misheard words were counted in. Without them it had failed |
+| The word and those who have it | two kinds of village, seven speeds of coming and going; bodies that leave by lot | the part who have it: within 5 in 100 on average. Kept or lost over generations: 30 of 30 clear cases. Where who goes is drawn by lot, tried for the first time: within 12 in 100 in 33 of 36 cases |
+
+*The first nine rows are from papers 1 to 6 [1 to 6], the last four from paper 10 [10]. All of it is one family of small creatures and a few hundred small networks. Nothing here was measured in an animal or a person.*
+
+# 9. To use it elsewhere
+
+| One asks | One records | One works out | In `formulas.py` |
+|---|---|---|---|
+| What moves this agent, and which way? | some thousand of its moments; its chances when asked again | lead of every inner number over every act, and of two dummies | `lead`, `push` |
+| Why does this need not do its work? | need, discomfort, acts, and whether anything was there | E; p at low and at high need | `eases`, `vain` |
+| How long until a change shows? | what its choices are made from | the law of credit | `acts_until_led` |
+| Could this state be told from that sign? | both, side by side | the echo, and the ceiling | `can_be_known`, `echo` |
+| Is anything told here? | who says what when, who does what then | the two halves of the told lead | `told_lead` |
+| Will this signal be used? Believed? | how often the thing was there when the signal came, and how often it is there anyway | company, and what is needed | `strength`, `company_needed` |
+| Does this practice outlive those who have it? | how long people stay; how long a newcomer takes | A against t; the part who have it | `word_lives_on` |
+
+Four examples, to show what is meant. In all of them the limits m and c have to be measured first, since people are not our readers.
+
+**An alarm** is a word with one meaning. Its company is the part of its calls in which the thing was there. If the thing is there one time in a hundred anyway, a hearer as strict as ours believes the alarm only if it is right 997 times in a thousand. It is used long before that. So an alarm that is mostly wrong is not simply ignored. It becomes a word that everybody uses and nobody believes. (With people who judged with the help of a machine, a review put the point below which the help is worse than none at a machine that is right 70 times in a hundred: [Wickens and Dixon 2007](https://doi.org/10.1080/14639220500370105) (not read in full).)
+
+**A word for a feeling.** A child learns *tired* from others who say it. The company of the word is the part of those occasions at which the child is tired. Whoever says it by the clock takes the company away.
+
+**A practice in a workplace** that is picked up from colleagues, and only from them. If a newcomer takes four months to get it, and who leaves is a matter of chance, then nine in ten have it where people stay forty months on average, one half where they stay eight, and nobody where they stay four or less, however good the practice is.
+
+**A machine that is to come when it is called.** Look at both halves of the told lead. That it comes says nothing about what it was told.
+
+# 10. What it does not say
+
+- None of these formulas says whether anything is felt, and none could be made to.
+- The laws were found in one family of small minds. That a law has the same form in another learner is a guess until it has been measured there. The sentences marked *Follows* need no such trust, only that what they start from is so.
+- The laws of company belong to a reader that asks two things: does the word say more than usual, and was what went with it alike? Other readers may ask other things. Then the two limits have to be found by trying, and the three ways to lose company stay the same.
+- Little of this is new taken by itself. Learning from the easing of a need is Hull's (1943). A mean and a spread for every sign is older than any of us. The two halves of the told lead are what [Lowe et al. (2019)](https://arxiv.org/abs/1903.05168) call positive signalling and positive listening. The law of section 7 is known for infections. A limit of another kind, how far two must expect the same topic before a language can begin, was worked out by [Blythe and Fisch (2025)](https://arxiv.org/abs/2504.05211). What we have not found elsewhere are the two limits of a word, the count of news for each lesson, and all of it in one frame with needs and acts. That may be our fault.
+
+# Code
+
+`formulas.py` and its tests lie in the folder `Formulas` of github.com/csikiati/IslandAdventures, with this text. The runs behind section 8 are in `Studies/leading-and-knowing` and in `Village`.
+
+The text and the code were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
+
+Coverage: the papers by others that are not marked came to the assistant as their full text or an automatic summary of it, not as the page itself, so check an exact number against the paper before you reuse it.
+
+# References
+
+1. Csiki, A. (2026). Push, lead, be known: three things a feeling can do. Preprint (this series, 1).
+2. Csiki, A. (2026). From thirst to water: how relief gives a need its direction. Preprint (this series, 2).
+3. Csiki, A. (2026). The mouth that tells: how true must a sign be before a feeling can be read? Preprint (this series, 3).
+4. Csiki, A. (2026). Made solitary by one line: what we wire into a feeling comes out as a society. Preprint (this series, 4).
+5. Csiki, A. (2026). Led, not told: what a test of feeling can see. Preprint (this series, 5).
+6. Csiki, A. (2026). What moves it? An audit for needs, and the mistakes it would have saved us. Preprint (this series, 6).
+7. Csiki, A. (2026). A lamp that goes out when you drink: what could stand in for a thirst that is no longer felt. Preprint (this series, 7).
+8. Csiki, A. (2026). What does a thirst say? Order, news and unrest. Preprint (this series, 8).
+9. Csiki, A. (2026). To call is one deed, to come is a journey: what it takes for a voice to say something. Preprint (this series, 9).
+10. Csiki, A. (2026). A village finds its words: how much must be shared before a sound can mean something. Preprint (this series, 10).
+
+Hull, C. L. (1943). *Principles of Behavior.* Appleton-Century. Other papers are linked where they are used.

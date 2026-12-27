@@ -219,8 +219,25 @@ def W13():
     save("W13", rows)
 
 
+def W17():
+    """A ferry that comes late, when both banks have had their words for a long time."""
+    d = {**U, "moments": 600_000, "periods": 30, "river": 1, "ferry": 10_000}
+    save("W17", {name: V.run(d, range(2501, 2513), keep=A.two_languages, **over) for name, over in dict(
+        first_day={}, late=dict(ferry_from=100_000), late_short_memory=dict(ferry_from=100_000, memory=30.), late_long_memory=dict(ferry_from=100_000, memory=1000.)).items()})
+
+
+def AFTER():
+    """Not predicted and not judged: looked at afterwards, to understand what W4 and W8 had shown. Where are they when they are together? And the two settings of W4 in which fewer pairs had the same word
+    than we had asked: how many words live there side by side?"""
+    d = {**U, "moments": 150_000}
+    out = dict(meeting={str(wake): A.pool(A.meeting, [({**d, "wake": wake}, s) for s in range(1601, 1609)]) for wake in (1, -1)})
+    for name, s, q in (("half of them see it", COMMON[0], .5), ("two thirds of them see it", COMMON[1], .65)):
+        out[name] = V.run(U, range(1201, 1209), keep=A.words_side_by_side, places=[3, 3, 2, int(round(8 / q)), 0], seen_by=[1, 1, 1, q, 1], **s)
+    save("AFTER", out)
+
+
 if __name__ == "__main__":
-    every = dict(W1=W1_W2, W3=W3, W4=W4, W5=W5, W6=W6, W7=W7, W8=W8, W9=W9, W10=W10, W11=W11, W12=W12, W13=W13, W14=W14, W15=W15, W16=W16)
+    every = dict(W1=W1_W2, W3=W3, W4=W4, W5=W5, W6=W6, W7=W7, W8=W8, W9=W9, W10=W10, W11=W11, W12=W12, W13=W13, W14=W14, W15=W15, W16=W16, W17=W17, AFTER=AFTER)
     for name in sys.argv[1:] or every:
         t = time.time()
         every[name]()

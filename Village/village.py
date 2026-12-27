@@ -85,7 +85,7 @@ def _lib():
 
 # --- lives -------------------------------------------------------------------------------------------------------------------------
 def params(**kw):
-    """The usual village. Springs and fruit trees, which are needed; flowers, which nobody needs; and a kind of thing that only one body can see.
+    """The usual village. Springs and fruit trees, which are needed; flowers, which nobody needs; and a kind of thing that one body can see, or two.
     Any argument may be given; one value for a list means the same for all."""
     d = dict(bodies=8, field=48, kinds=4, syllables=32, moments=1_000_000, periods=20, seed=1, mind_seed=1,
              places=[3, 3, 2, 16, 0], place_life=[1200, 1200, 1200, 1200, 0], stock=0, seen_by=[1, 1, 1, .125, 1],
@@ -93,7 +93,7 @@ def params(**kw):
              eye=5., damp=8., faint=5e-4, mishear=1, voice=1, deaf=0, ears_from=0, chosen=0, unsaid=0, urge=.15, stands_out=1.5, breath=12,
              own=0., teach=0., look=1, doubt=5., margin=.2, heed_self=1, alike=.35, enough=8., memory=300.,
              wake=1, keep=60, keep_seen=0, hearsay=0, eta=.1, gamma=.9, trace=.8, temp=.5, stroll=4, relief=1,
-             river=0, ferry=0, newcomers=0, new_hands=1, leaves=0, still_from=-1, log_from=0, log_voices=0, log_choices=0)
+             river=0, ferry=0, ferry_from=0, newcomers=0, new_hands=1, leaves=0, still_from=-1, log_from=0, log_voices=0, log_choices=0)
     unknown = set(kw) - set(d)
     if unknown:
         raise ValueError(f"unknown: {unknown}")

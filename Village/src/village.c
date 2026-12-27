@@ -329,7 +329,7 @@ void v_step(World *w) {
         int o = p->leaves ? ri(&w->r, N) : 0; if (!p->leaves) for (int i = 1; i < N; i++) if (w->b[i].born < w->b[o].born) o = i;
         w->who[w->b[o].y][w->b[o].x] = -1; born(w, o, p->new_hands);
     }
-    if (p->river && p->ferry > 0 && w->t > 0 && w->t % p->ferry == 0) ferry(w);
+    if (p->river && p->ferry > 0 && w->t > p->ferry_from && w->t % p->ferry == 0) ferry(w);
     for (int q = 0; q < w->npl; q++) if (--w->pl[q].left <= 0) { w->pl[q].x = w->pl[q].y = -99; w->pl[q] = open_place(w, w->pl[q].kind); }
     /* bodies: needs rise, moods drift, eyes look */
     const double a = p->mood_slow > 0 ? 1 / p->mood_slow : 0; if (a > 0) w->common += -a * w->common + sqrt(2 * a) * nf(&w->r);

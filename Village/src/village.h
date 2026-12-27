@@ -61,7 +61,7 @@ typedef struct {
     double eta, gamma, trace, temp; int stroll, relief[VB];     /* relief: 1 credited to the acts, 2 at random */
 
     /* The village. */
-    int river; long ferry;                        /* 1: a river runs through the middle that nobody crosses, sees or hears across; every `ferry` moments one body from each bank changes sides (0: never) */
+    int river; long ferry, ferry_from;            /* 1: a river runs through the middle that nobody crosses, sees or hears across; every `ferry` moments one body from each bank changes sides (0: never), from the moment ferry_from on */
     int leaves;                                   /* who goes when a new one comes. 0: the one that has been there longest, so that all stay equally long; 1: one drawn by lot */
     long newcomers; int new_hands;                /* every so many moments the body that has been there longest goes and a new one comes, with an empty dictionary and hands that know nothing (new_hands 1) or the hands of the one that went (0) */
     long still_from;                              /* from this moment on nothing is written in any dictionary (-1: never) */

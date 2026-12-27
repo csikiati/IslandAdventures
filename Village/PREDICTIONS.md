@@ -146,6 +146,15 @@ All three marks of W5 were missed. The law had been worked out, and tried out, f
 - 16b. With mishearing as usual, and *n* counted in, also in at least 21 of 24.
 - 16c, 16d. It is believed or not as the law says, by the rule of 4d, in each of the two. One exception allowed.
 
+**W17. A ferry that comes late** (added after W11 had been seen; 12 villages with a river for each; the ferry goes every 10,000 moments)
+
+In W11 the ferry went from the first day. When we tried a late one on the page, two languages that had settled stayed as they were. In eight trial villages they held for more than 100,000 moments and then became one after all. We think that we can say why. Nothing in the dictionary holds two words for one thing against each other. A body that meets the other language learns its words too, and goes on saying its own, as long as it has heard that one oftener. So the second word has to catch up, and what it has to catch up with is what a body remembers (300 hearings). Then the two are level, and chance decides, village by village. The parts of this that we have seen in the trial runs are marked R.
+
+- 17a (R). 100,000 moments after a late ferry has begun (at 100,000 moments), at most 15% of the pairs across the river have the same word for water and for fruit. With a ferry from the first day it is at least 60% after 100,000 moments.
+- 17b (R). 500,000 moments after it has begun it is at least 80%.
+- 17c (L). In between, from the 100,000th to the 200,000th moment after it has begun, when fewer than half of the pairs across say the same, they understand each other all the same: what is told of water and of fruit is taken rightly in at least 70%.
+- 17d (L). The more they remember, the longer it takes. In that same time more pairs across have the same word with a memory of 30 hearings than with 300, and fewer with 1,000. (30 was tried, 1,000 was not.)
+
 ## What would show us wrong
 
 - Words that come about where the law says that they cannot: for a thing with less company than is needed for use, or for a feeling that is not shared.

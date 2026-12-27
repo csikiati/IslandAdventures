@@ -215,6 +215,16 @@ def banks(x):
     return dict(within=same[home][:, :3].mean(0), across=same[~home][:, :3].mean(0), discomfort=summary(x)["discomfort"])
 
 
+def two_languages(x):
+    """[period, (water, fruit, flower)]: how many pairs that were settled on different banks have the same word; and how often what is told of each and not seen is understood, whoever tells it."""
+    n = x.words["name"][:, :, :3]
+    B = len(n)
+    i, j = np.triu_indices(B, 1)
+    far = (i < B // 2) != (j < B // 2)
+    t = x.told
+    return dict(across=((n[i] == n[j]) & (n[i] >= 0))[far].mean(0), understood=np.array([[p[c, c] / max(1, p[c].sum()) for c in range(3)] for p in t]), discomfort=(x.stats["discomfort"].sum(0) / x.stats["moments"].sum(0)))
+
+
 def when_common(x, least=1.):
     """[water, fruit, flower]: the first moment from which this part of the bodies has the same word (nan: never)."""
     out = []
@@ -275,6 +285,27 @@ def words_and_company(x):
 def gathering(x):
     h, m = second_half(x), x.stats["moments"][:, second_half(x)].sum()
     return dict(lessons=1000 * x.stats["lessons"][:, h].sum((0, 1))[:3] / m, near=x.stats["near_other"][:, h].sum() / m, agree=V.agree(x)[-5:, :3].mean(0))
+
+
+def meeting(job, start=50_000, every=5):
+    """How often another body is in sight, and in what part of those moments, and of the moments alone, a spring or a fruit tree is in sight as well. job: the village and its seed."""
+    d, seed = job
+    d = {**d, "seed": seed, "mind_seed": seed + 5_000_000}
+    n = np.zeros(4)                                                  # together, at a place too; alone, at a place
+    for t, b, places, read in V.watch(d):
+        if t >= start and t % every == 0:
+            x, y, k = b["x"].astype(float), b["y"].astype(float), places["kind"] <= V.FRUIT
+            other = (np.hypot(x[:, None] - x[None], y[:, None] - y[None]) + 1e9 * np.eye(len(x)) <= d["eye"]).any(1)
+            place = (np.hypot(x[:, None] - places["x"][k][None], y[:, None] - places["y"][k][None]) <= d["eye"]).any(1)
+            n += other.sum(), (other & place).sum(), (~other).sum(), (~other & place).sum()
+    return dict(together=n[0] / (n[0] + n[2]), place_when_together=n[1] / n[0], place_when_alone=n[3] / n[2])
+
+
+def words_side_by_side(x, c=V.SECRET):
+    """How many different words the bodies of a village have for one thing at the end, and how many bodies have the commonest."""
+    n = x.words["name"][:, -1, c]
+    u, k = np.unique(n[n >= 0], return_counts=True)
+    return dict(words=len(u), most=int(k.max()) if len(k) else 0)
 
 
 def pool(f, jobs):

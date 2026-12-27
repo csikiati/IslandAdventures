@@ -84,7 +84,7 @@ h1{font-size:clamp(32px,4.4vw,52px)}header p{max-width:62ch}
 @media(max-width:760px){#ends .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="ends"><div class="in"><h2>Why the grey things have no name</h2>
-<div><p>There is a grey kind of thing in the field, and each one shows itself to a single body. They voice it as they voice water. It never gets a common word, because what one sees there the others do not.</p>
+<div><p>There is a grey kind of thing in the field. Each can be seen by one of them only, now and then by two. They voice it as they voice water. It never gets a common word, because what one sees there the others as a rule do not.</p>
 <p>A word means what goes with it. So how many must be able to see a thing before it can have a name? This can be worked out beforehand from how strict their ears are. Let more of them see the grey things, and try it.</p></div>
 <div><label for="public">Of eight bodies, each grey thing is seen by about</label><div class="big" id="seen">1</div><input id="public" type="range" min="1" max="8" value="1" step="1"><p id="say"></p><button id="grey">Start this village</button></div>
 </div></section>
@@ -202,8 +202,8 @@ const DO={look:()=>begin({...same,look:0}),deaf:()=>change({deaf:state.deaf?0:1}
 function label(){const b=k=>document.querySelector(`[data-do=${k}]`);b("deaf").textContent=state.deaf?"Give them their ears back":"Deafen them now";b("swap").textContent=state.voice===2?"Let them hear what is said":"Swap the syllables now";b("river").textContent=!state.river?"Start a village with a river":state.ferry?"Stop the ferry":"Now start the ferry";
   for(const [k,on] of Object.entries({look:!state.look,deaf:state.deaf,swap:state.voice===2,short:state.newcomers,river:state.river}))b(k).setAttribute("aria-pressed",!!on)}
 buttons.forEach(b=>b.onclick=()=>{DO[b.dataset.do]();label();refresh();up()});
-const SAY=["No common word, by the law.","Too few for a common word, by the law.","Just about enough for a word that is used. Nobody will believe it.","A word that they use. Nobody believes it.","A word that they use. Nobody believes it.","A word that all of them use. Nobody believes it.","A word that all of them use. Nobody quite believes it.","A word that all use and believe, like the one for water."];
-$("public").oninput=()=>{const k=+$("public").value;$("seen").textContent=k;$("say").textContent=SAY[k-1]+(k<8?" The law sets in at about 3 of 8 for using a word and between 7 and 8 for believing it.":"")};
+const SAY=["No common word, by the law.","Too few for a common word, by the law.","On the edge of a common word, by the law.","A word that most of them use, by the law, and nobody believes.","A word that all of them use, by the law, and nobody believes.","A word that all of them use, by the law, and nobody believes.","A word that all of them use, by the law, and few believe.","A word that all use and believe, like the one for water."];
+$("public").oninput=()=>{const k=+$("public").value;$("seen").textContent=k;$("say").textContent=SAY[k-1]+(k<8?" It takes between three and four of eight for a word that is used, and between seven and eight for one that is believed.":"")};
 $("grey").onclick=()=>{begin({...same,seen:+$("public").value});label();refresh();up()};
 const grown=new ResizeObserver(()=>{if(w){charts();drawn=1}});grown.observe($("c1"));grown.observe(map);
 const lit=()=>{paint();drawn=1;if(w)charts()};new MutationObserver(lit).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});matchMedia("(prefers-color-scheme:dark)").addEventListener("change",lit);
