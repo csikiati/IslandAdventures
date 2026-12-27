@@ -354,6 +354,49 @@ def side_by_side(*names):
     return np.concatenate([load(n) for n in names], 1)
 
 
+def lived(d, world, body):
+    """One world run again with what one body chose from (at each choice: the act, the places open to it, its discomfort, and whether it is the first choice of a day)."""
+    import ctypes as C
+    M.build()
+    lib, d, most = C.CDLL(str(M.LIB)), {**d, "seed": world, "mind_seed": world + 5_000_000}, 12000 * d["sessions"]
+    nd, nh = 160, 18
+    X, W, V = np.zeros((most, nd), np.float32), np.zeros((nh, nd), np.float32), np.zeros((nh, nd), np.float32)
+    A, K, D, S = np.zeros(most, np.int32), np.zeros(most, np.int32), np.zeros(most), np.zeros(most)
+    ptr = lambda a, t: a.ctypes.data_as(C.POINTER(t))
+    lib.meadow_debug(body, C.c_long(most), ptr(X, C.c_float), ptr(A, C.c_int), ptr(D, C.c_double), ptr(S, C.c_double), ptr(W, C.c_float), ptr(V, C.c_float))
+    lib.meadow_debug_places(ptr(K, C.c_int))
+    lib.meadow_debug_felt(None)                                                                        # the library keeps what an earlier call has set
+    lib.meadow_debug_ground(None)
+    out = (M.Stats * (d["bodies"] * d["sessions"]))()
+    lib.meadow_run(C.byref(M._fill(d)), out, None)
+    lib.meadow_debug_n.restype = C.c_long
+    n = lib.meadow_debug_n()
+    lib.meadow_debug(-1, C.c_long(0), None, None, None, None, None, None)
+    lib.meadow_debug_places(None)
+    return dict(act=A[:n], place=K[:n], discomfort=np.where(D[:n] < 0, -D[:n] - 1, D[:n]), first=D[:n] < 0)
+
+
+def what_a_call_brings(worlds=range(1, 21), later=(4, 8, 12, 16), last=.25):
+    """V4d, seen afterwards: how much a caller's discomfort falls within the next choices, after a call and after anything else but drinking, at the water and elsewhere; one number for each life
+    (the last quarter of it, the day not ending in between). With shared thirst and with nothing shared."""
+    import json
+    out = {}
+    for name, share in (("shared", 1.), ("nothing shared", 0.)):
+        d = M.params(**PAIR, **JOURNEY, relief=1, sessions=24, share=share)
+        for w in worlds:
+            for b in (0, 1):
+                L = lived(d, w, b)
+                n, day = len(L["act"]), np.cumsum(L["first"])
+                for what, is_it in (("call", L["act"] == 15), ("anything else", (L["act"] != 15) & (L["act"] != 11))):
+                    for where, at in (("at the water", (L["place"] & 4) > 0), ("elsewhere", (L["place"] & 4) == 0)):
+                        i = np.where((np.arange(n) > n * (1 - last)) & is_it & at)[0]
+                        i = i[i + later[-1] < n]
+                        i = i[day[i] == day[i + later[-1]]]
+                        out.setdefault(f"{name}, {where}, {what}", []).append([round(float(np.mean(L["discomfort"][i] - L["discomfort"][i + k])), 5) for k in later])
+    (OUT / "V4d_brings.json").write_text(json.dumps(dict(choices_later=list(later), lives=out)))
+    return out
+
+
 def tables_of_voices():
     """The tables of RESULTS.md, V1 to V4, from the saved worlds (the last six sessions; mean and 95% interval, worlds resampled)."""
     t = lambda x, d=2: f"{x[0]:.{d}f} [{x[1]:.{d}f}, {x[2]:.{d}f}]"

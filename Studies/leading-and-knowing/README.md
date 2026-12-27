@@ -6,13 +6,14 @@ What a feeling can do in a small mind: push it, lead it, be known to it. The pre
 |---|---|
 | `PREDICTIONS.md` | what was expected, written and pushed before each run; what failed stays here as it was |
 | `RESULTS.md` | what came, judged against it |
-| `papers/` | the eight papers and an overview in plain words |
+| `papers/` | the nine papers and an overview in plain words |
 | `src/`, `meadow.py` | the meadow: a small fast world with ELEMER's hands and teachers, in C |
 | `src/reader.c`, `readers.py` | ELEMER's reader (Olvasó) in C |
 | `big_world.py` | the numbers of the living bodies in papers 2 and 4, counted from the sessions' own records (`data/big_world.json`) |
 | `experiments.py` | the runs in the meadow: `python3 experiments.py M1 M2 ...` (names as in the predictions) |
 | `known.py` | the reader alone, on made-up feelings and on six recorded lives (`data/`): K1, K2, K3 |
 | `needs/` | the audit for any agent, and why a need fails (W1); the sixty robots (S1), the silent lesson (S3), the empty hand (S4) and the report that is paid for (S5) for ordinary learners |
+| `voices.py` | what passes between the bodies of the big world by voice (paper 9, section 2; `data/voices.json`); V1 to V4 in `experiments.py` ask the rest in the meadow |
 | `diag_far_water.py` | where water is rare, is thirst a sign of being out of its sight? (the premise of M10) |
 | `lamp/` | the program of the lamp that goes out when you drink, its tests, a sketch for an Arduino (never run on a device) |
 | `results/` | what every world gave: arrays [world, arm, session, count] |

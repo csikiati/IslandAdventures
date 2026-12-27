@@ -1,5 +1,5 @@
 ---
-title: "What a thirst can do: eight papers in plain words"
+title: "What a thirst can do: nine papers in plain words"
 ---
 
 December 27, 2026 · Attila Csiki
@@ -52,6 +52,16 @@ One experiment shows it better than all the others. Two creatures lived the same
 
 Descartes wondered why a dry throat should make him think of drinking. He could not see what the one had to do with the other. We believe that there is nothing to see. To begin with, a thirst says nothing. It only makes one restless. Young rats whose bodies lack water look for none until they have once drunk while they were dry. From then on it says *drink*, because drinking has eased it. If something else had eased it, it would say that: we had creatures whose thirst said *press the lamp*. And it says *you are dry* only when something outside has gone along with it. The first is an order, the second is news. They are learned in two schools, and one can have been to only one of them. *(Paper 8)*
 
+# What it takes for a voice to say something
+
+Our creatures also have voices. We had given them these and then hardly looked. When we were asked whether they talk to each other, we counted 73,292 calls. There was a little of the caller in each, as there is a cold in somebody's voice. Whoever heard one stopped short for a moment, as at a slamming door. Nobody came, and nobody answered.
+
+So we tried what it takes. Being answered was enough to make a cry. Where somebody brought water when they called, they called when they were thirsty. Where the same water came whether they called or not, or nobody came, their calls said nothing of their thirst. In a house where nobody answers, silence is no sign that all is well.
+
+To come when called turned out to be much harder. A voice stood at the water every time, and none of them learned to follow it. A call is one deed. To come is a journey, and our creatures changed their minds every three steps. When going lasted until they were there, they learned it.
+
+And telling? Two of them, each troubled by the other's thirst, could have helped each other by calling from the water. They did not. It would have eased them both, but too late for either to see what had done it. With a longer memory for what they had done they began to, a little. Those that did not share each other's thirst never did. It is the smallest finding in these papers, and we asked 120 new pairs before we believed it. *(Paper 9)*
+
 # What follows for animals and machines
 
 When we ask whether a crab feels pain, we look at what it does about it. Does it give something up to get away? Does it learn from its easing? Our creatures pass such tests, and they have no word for what moves them. That does not mean that crabs feel nothing. It means that these tests look at the first door only. We propose one that looks at the second. Rats have been given something very like it for seventy years, under another name, with mixed results. Bees could be asked tomorrow. *(Paper 5)*
@@ -76,7 +86,7 @@ Such lights exist already. What has never been asked is which part of them does 
 
 Everything about people in these papers is either somebody else's finding or a guess of ours, and we say each time which. What we have shown, we have shown in creatures that we made ourselves.
 
-Before almost every experiment we wrote down what we expected and published it, so that we could not be wise afterwards. That makes 108 marks. 71 were met, six by half, and 31 were missed. We have left all of them standing. Several of the best things here came out of being wrong. The most important: in the first draft of paper 5 there was a test for the second door that we were proud of. We gave it to a creature that had no word for its thirst, and it passed.
+Before almost every experiment we wrote down what we expected and published it, so that we could not be wise afterwards. That makes 152 marks. 83 were met, nine by half, and 60 were missed. We have left all of them standing. Several of the best things here came out of being wrong. The most important: in the first draft of paper 5 there was a test for the second door that we were proud of. We gave it to a creature that had no word for its thirst, and it passed.
 
 # The papers
 
@@ -88,6 +98,7 @@ Before almost every experiment we wrote down what we expected and published it, 
 6. **What moves it?** An audit for needs, how to build one, and the mistakes it would have saved us.
 7. **A lamp that goes out when you drink.** What could stand in for a thirst that is no longer felt.
 8. **What does a thirst say?** Descartes' question, put to small creatures: order, news and unrest.
+9. **To call is one deed, to come is a journey.** What it takes for a voice to say something: the cry, the sign, and a beginning of telling.
 
 All code, all predictions with their dates and all results are in github.com/csikiati/IslandAdventures, in `Studies/leading-and-knowing`.
 

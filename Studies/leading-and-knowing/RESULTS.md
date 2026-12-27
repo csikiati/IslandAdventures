@@ -385,3 +385,98 @@ It is what is known of any good regulator: what it does goes along with what dis
 3. Over 18 kinds of need (three shapes, sizes 0.05 to 1.0) the drinks gained go with relief's net word for drinking, at least 0.9: **missed** (rank correlation 0.71 [0.61, 0.77]). 4. Under 0.6 with how strongly thirst is felt: **met** (0.50).
 Seen afterwards: they go better with what a drink eases, counted in the changes of discomfort that are usual in this body from one act to the next (0.89 [0.82, 0.92]). In the three kinds where a drink eases less than one such change
 relief makes the bodies drink less (-38, -34, -21), in the fifteen others more (+3 to +74). It is the limit that `needs.why` uses for "too faint".
+
+# Voices (27 December, afternoon)
+
+## Voices in the big world (seen, not predicted; grid_life13 to 17: 60 sessions, six bodies each, the last two series the same six; `voices.py`, `data/voices.json`)
+73,292 calls. 24,159 times a call reached another body awake; two waking bodies are within earshot (ten cells) 6.2% of the time.
+- **What a syllable tells of its caller** (learned on every other session of a life, tried on the others, call against call within a session; 0.5 is a guess; 30 lives): a load carried 0.62 (over 0.55 in 28 lives), food at hand 0.60 (27), stamina 0.59 (25),
+  hunger 0.58 (27), glow 0.56 (19); damp 0.53, thirst 0.52 (1), another in sight 0.52 (9), ache 0.51, water within two cells 0.51 (0), chill 0.51, tension 0.51; linked to nothing 0.50, 0.50.
+- **What a heard call does.** In the ten moments after it the hearer chooses one of its seldom acts (rest, sleep, take, drop, use, eat, toward a glow, call) in 29.2% of its choices, in the ten before it in 27.4%; beyond fourteen cells 27.1 and 27.3. Difference of the
+  differences 2.0 points [1.5, 2.5], in 51 of 60 sessions. After less before, by distance: under 3 cells 3.2 points, 3 to 6 1.9, 6 to 8 1.9, 8 to 10 1.2, 10 to 12 0.9 [0.3, 1.5], 12 to 14 -0.2, 14 to 25 -0.2. Around the other acts of the same speaker at most 0.6.
+- **What it does not do.** The hearer moves 0.02 cells toward the caller in the next fifty moments [-0.04, 0.07]. It calls 0.05 points more often after a call than before one [0.00, 0.11], of 3.3. What it does fits nothing that the syllable stands for (food at the caller's hand, its
+  hunger, its load: every interval holds zero). *Which* syllable it was makes 0.012 bits of difference to the next act (z 3.3, p 0.003; the last act before the call: z 0.1, p 0.47). No body takes up what another is doing (at most 0.2 points either way).
+
+## V1. The call that is answered (60 worlds) - 3 met
+| | thirst leads calling, points | calls in a hundred choices: thirsty, not | of its calls, made when thirsty | of its choices | time thirsty |
+|---|---|---|---|---|---|
+| answered, relief | **6.8** [6.0, 7.5] | 9.0, 2.6: 3.5 times [3.2, 3.8] | 21% | 7% | 0.11 |
+| the same water unearned, relief | -1.2 [-1.3, -1.1] | 1.0, 2.8: 0.35 | 4% | 11% | 0.15 |
+| answered, relief at random | 1.3 [1.1, 1.4] | 3.1, 2.3: 1.33 | 15% | 12% | 0.16 |
+| unearned, relief at random | 0.0 [-0.1, 0.1] | 3.3, 2.6: 1.25 | 18% | 15% | 0.18 |
+| nobody comes, relief | -0.9 [-1.0, -0.8] | 1.9, 2.8: 0.67 | 16% | 22% | 0.27 |
+| nobody comes, relief at random | 0.0 [-0.1, 0.1] | 3.2, 2.6: 1.21 | 30% | 26% | 0.29 |
+
+1. **Met** (6.8; -1.2). 2. **Met** (3.5 times; 0.35). 3. **Met** (1.3). A state linked to nothing leads calling by at most 0.1.
+
+**V1c, with one ground for all hands and hands that do not reach in vain** (40 worlds) - 1 met, 1 missed just. Answered with relief 3.95 points [3.5, 4.5], set was 4: **missed just**; thirsty bodies call 13.4 times in a hundred choices, the others 2.0 (6.7 times). Nobody comes, relief: -0.4 [-0.5, -0.2]: **met**.
+But counted plainly the thirsty now call a little more there, not less (1.17 times [1.08, 1.27]; unearned 1.35). So that they fall *silent* was in part the seldom hand. What stays: where nobody comes, and where the water comes unearned, thirst does not lead the voice, and a call tells next to nothing of it
+(17% of the calls against 14% of all choices).
+
+## V2 to V2e. The voice that stands at the water
+| hands | voice | thirst leads following: relief | relief at random | the thirsty follow, of a hundred (relief) | time thirsty (relief) |
+|---|---|---|---|---|---|
+| V2, as they were | never | -0.4 | 1.0 | 8 | 0.57 |
+| | half | -0.5 | 1.9 | 8 | 0.50 |
+| | always | **-0.2** [-0.7, 0.2] | 1.6 | 8 | 0.43 |
+| V2b, do not reach in vain | never | -5.3 | 0.4 | 7 | 0.44 |
+| | half | -6.0 | 0.6 | 7 | 0.40 |
+| | always | **-7.9** [-8.9, -7.0] | 0.9 | 7 | 0.35 |
+| V2c, and one ground (three voices for one) | never | 1.0 | 0.7 | 11 | 0.48 |
+| | always | **4.9** [3.9, 5.8] | 3.6 [2.5, 4.6] | 12 | 0.25 |
+| | always, without the ground | 1.4 [-0.2, 2.7] | 1.7 | 9 | 0.28 |
+| V2d, and going lasts until it is there | never | 3.8 [2.5, 5.1] | -0.6 | 22 | 0.59 |
+| | half | 16.7 [15.6, 17.7] | 2.1 | 34 | 0.30 |
+| | always | **15.6** [14.1, 17.0] | 3.3 [2.2, 4.5] | 45 | 0.13 |
+| V2e, going lasts, no ground | always | 17.8 [15.1, 20.4] | 4.2 | 19 | 0.16 |
+| going lasts, may reach in vain | always | 10.4 [9.1, 11.7] | 4.1 | 22 | 0.16 |
+| going lasts, neither | always | **12.8** [11.2, 14.3] | 2.4 | 20 | 0.17 |
+
+The water's own syllable, how much more often it is followed than the other (relief; in brackets with syllables by chance): V2 1.12 (1.00), V2b 1.18 (1.05), V2c 1.12 (0.95), V2d **1.37** [1.30, 1.45] (1.02); with relief at random 1.00, 1.03, 1.07, 1.03.
+
+**V2** - 1 met, 3 missed. 1. Lead at least 8: **missed** (-0.2). 2. Rising from never to always: **missed**. 3. Own syllable 1.3: **missed**. 4. Time thirsty a fifth shorter at always than at never: **met** (0.75 of it). **V2b** - 4 missed (the fourth just: 0.81).
+**V2c** - 1 met, 3 missed. 1. At least 5: **missed just** (4.9). 2. At never at most a third: **met**. 3. Without the ground at least 5 points lower: **missed** (3.5). 4. Own syllable 1.3: **missed**.
+**V2d** - 2 met, 1 missed. 1. At least 10, with relief at random at most half: **met**. 2. At never at most a third: **met** (3.8). 3. Own syllable 1.5: **missed** (1.37).
+**V2e** - 1 met, 2 missed. 1. Without the ground a quarter lower: **missed** (higher). 2. With hands that may reach in vain a quarter lower: **met** (a third). 3. With neither half lower: **missed** (18%).
+So of the three changes only one was needed: *going that lasts*. The empty hand and the seldom hand are there, but neither was what kept them from coming. The ground does something else: with it thirsty bodies follow the voice in 45 of a hundred choices and the others in 22, without it in 19 and 20 (relief; hands that do
+not reach in vain). With going that lasts alone it is 20 and 13.
+The seldom hand, looked at in six lives of V2b: |x|^2 is 105, so a hand needs 1,050 acts for two thirds. Thirst's weight on the often used hands that wet no mouth (walk, run, take, drop: 7,000 to 10,000 times) 0.42 to 0.49, on hands used 3,100 to 3,300 times 0.34 to 0.35, on the three used
+640 to 800 times 0.11 to 0.12 (by the law 0.44 and 0.21 to 0.25: they lag even further behind than it says).
+
+## V3d. Left to themselves (40 worlds, 24 sessions; going lasts, ground, no reaching in vain) - 2 half met, 2 missed
+| another within two cells | calls, ears against deaf | another came within 40 moments after a lone call: ears, deaf | thirsty bodies follow | calls at the water against elsewhere, ears against deaf | time thirsty: ears, deaf | in sight: ears, deaf |
+|---|---|---|---|---|---|---|
+| calms (-0.6) | 1.21 [1.18, 1.25] | 86%, 14% | 52 | 0.87 [0.83, 0.92] | 0.49, 0.40 | 60%, 18% |
+| does nothing | 0.86 [0.81, 0.92] | 60%, 3% | 36 | 1.07 [0.97, 1.20] | 0.48, 0.47 | 32%, 5% |
+| makes tense (0.6) | 0.91 [0.88, 0.94] | 69%, 3% | 39 | 0.78 [0.72, 0.83] | 0.46, 0.46 | 34%, 5% |
+
+1. 1.5 times where company calms: **missed** (1.21); the others in their range. 2. Followed most where it calms, least where it makes tense: **half met** (52; but 36 and 39). 3. Another comes at least twice as often where company calms: met; no more often where it makes tense: missed. **Half met.** 4. Nobody tells
+(0.8 to 1.25): **missed just**, on the other side: where company makes tense they call less from the water (0.78). Being together costs water: where company calms, pairs with ears are thirsty 1.21 times as long as deaf ones.
+
+## V4 to V4more. Shared thirst (pairs; 24 sessions; calls from the water against calls from elsewhere, pairs with ears against deaf ones: 1 is "nobody tells")
+| | another came after a lone call: ears, deaf | **calls from the water, ears against deaf** | all calls, ears against deaf | time thirsty, ears against deaf | in sight: ears, deaf | thirst leads following |
+|---|---|---|---|---|---|---|
+| V4, hands as they were (60) | 16%, 3% | 1.00 [0.94, 1.06] | 0.95 | 0.99 [0.96, 1.02] | 14%, 4% | -1.5 |
+| - only while in sight | 8%, 2% | 1.03 [0.97, 1.08] | 0.87 | 1.00 | 9%, 3% | -1.7 |
+| V4b, do not reach in vain (60) | 16%, 5% | 1.01 [0.93, 1.10] | 0.97 | 0.94 [0.91, 0.98] | 14%, 7% | -8.2 |
+| V4c, and one ground (60) | 20%, 3% | 1.06 [0.99, 1.14] | 0.85 | 0.93 [0.90, 0.96] | 17%, 5% | 1.0 |
+| V4d, and going lasts (60) | 63%, 3% | 1.08 [1.01, 1.17] | 0.88 [0.84, 0.93] | 0.95 [0.91, 0.98] | 34%, 5% | 4.1 [3.3, 4.8] |
+| - only while in sight | 52%, 2% | 1.09 [1.03, 1.15] | **0.71** [0.68, 0.74] | 0.92 [0.89, 0.95] | 25%, 3% | 3.9 |
+| - nothing shared (V3d, 40) | 60%, 3% | 1.07 [0.97, 1.20] | 0.86 [0.81, 0.92] | 1.02 [0.98, 1.07] | 32%, 5% | 3.8 |
+| V4long, and a longer memory of one's own deeds (60) | 68%, 3% | **1.29** [1.11, 1.51] | 1.07 | 0.97 [0.93, 1.01] | 35%, 4% | 0.6 [-0.1, 1.3] |
+| - nothing shared (V3long, 60) | 65%, 3% | 1.05 [0.85, 1.31] | 1.25 | 1.08 [1.03, 1.14] | 31%, 4% | 0.1 |
+| **V4more**, the same in 120 new worlds | 68%, 2% | **1.22** [1.06, 1.41] | 1.10 | 0.97 [0.94, 1.00] | 35%, 4% | 0.3 |
+| - nothing shared, 120 new worlds | 66%, 2% | **0.93** [0.82, 1.06] | 1.11 | 1.00 [0.96, 1.03] | 32%, 4% | -0.2 |
+
+**V4, V4b, V4c** - 9 missed (three each). 1. At least 1.5: **missed** three times. 2. The tension leads calling at the water by 2 points: **missed** three times (-0.1 to -0.3, as in deaf pairs). 3. A tenth less time thirsty: **missed** three times (at most 7%). 4 was not judged: with the old hands no pairs were run that share
+nothing, and of V4b and V4c only the first pair of batches was run.
+**V4d** - 1 half met, 3 missed. 1. **Missed** (1.08, and with nothing shared 1.07). 2. **Missed** (-0.25). 3. **Missed** (5%). 4. In sight at most half as long as pairs that share nothing: missed (25% against 32%); calls from the water do not rise: met. **Half met.** What they do instead is to call less (0.71; sharing nothing 0.86).
+**V4long** - missed: 1.29 and not 1.5. Its check, nothing shared, 0.9 to 1.1: **met** (1.05).
+**V4more** - 2 met, in worlds that had not been seen. 1. Shared thirst, ears against deaf, above 1 with its whole interval: **met** (1.22 [1.06, 1.41]). 2. Shared against nothing shared, above 1 with its whole interval: **met** (1.31 [1.07, 1.61]). Plainly: calls in a hundred choices with water in reach 3.20 with ears and shared thirst;
+deaf 2.49; nothing shared 2.46; nothing shared and deaf 2.39. In 76 of the 120 pairs more with ears than deaf, with nothing shared in 63.
+It is small. The time thirsty hardly changes. The tension does not lead calling at the water (-0.05 [-0.19, 0.09]), so they do not call more when the other is thirstier. The other comes whether it is thirsty or not (43 and 46 of a hundred).
+
+Seen afterwards (V4d and nothing shared; worlds 1 to 20, both bodies, the last quarter of the life; `what_a_call_brings`, `results/V4d_brings.json`): the caller's discomfort falls within the next 4, 8, 12, 16 choices, in thousandths,
+after a call at the water by 11, 22, 28, 28, after anything else there but drinking by 6, 11, 14, 14: after sixteen 14.4 more [6.9, 22.1]. With nothing shared 0.1 more [-8.1, 8.0]. After calls elsewhere 6.9 less [-17.2, 4.7]; with nothing shared 21.1 less. So a call at the water did bring something, by way of the other's drink, and late.
+
+All marks of the voices: 44, of them 12 met, 3 half met, 29 missed.

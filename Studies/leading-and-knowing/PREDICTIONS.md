@@ -337,6 +337,6 @@ Relief now teaches to come when called (15.6 points; 3.3 without relief), after 
 With a longer memory of their own deeds the pairs that share thirst call from the water 1.29 times as often as deaf ones, against calls elsewhere (1.11 to 1.51): short of the 1.5 that was said, but more than nothing. Is it the shared thirst that does it,
 or only the longer memory? The same with nothing shared (60 worlds): expected 0.9 to 1.1.
 
-### V4more. Is there a beginning of telling? (added 27 December, 16:49, before its runs)
+### V4more. Is there a beginning of telling? (added 27 December, 16:48, before its runs)
 The check gave 1.05 [0.85, 1.31] with nothing shared, against 1.29 [1.11, 1.51] with shared thirst. The two together: 1.23 [0.97, 1.58], which decides nothing. So the same four batches again in 120 new worlds (61 to 180), and these alone are judged.
 1. Shared thirst, ears against deaf: more than 1, with its whole interval. 2. Shared against nothing shared, each ears against deaf: more than 1, with its whole interval. If 1 or 2 fails, we say that nobody tells.

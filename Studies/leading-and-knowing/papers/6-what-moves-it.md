@@ -172,7 +172,7 @@ In five weeks we were wrong often. We keep the list because the mistakes are of 
 | They wait 87 to 138 moments for a drink | We had counted their nights; awake it was 38 to 64 | is it awake? |
 | Learning follows time | At four times the speed it took about a quarter of the acts; what counts is how often the act is done and how much is in view [3] | count acts of that kind |
 | Using a need as a sign for something else shows that it is known | Our creatures did it with a thirst they had no word for [6] | was it ever taught by an easing? |
-| What we expect will happen | Of 108 predictions written down for this series 31 failed, and six came out by half | write it down first |
+| What we expect will happen | Of 152 predictions written down for this series 60 failed, and nine came out by half | write it down first |
 
 The last is the most useful. We did not become better at predicting. We became better at noticing.
 
