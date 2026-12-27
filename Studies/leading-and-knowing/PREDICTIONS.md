@@ -107,3 +107,11 @@ echo's: with r^2 = var(thirst) / (var(thirst) + noise^2), under 10% is read at r
 ### T1. The trade-off test (the bodies of F3a)
 At choices with water in sight and none in reach, going to water is less likely when hunger is high than when it is low, at high thirst (relief), by at least 2 points;
 eating (food in reach) is less likely when thirst is high than when it is low, at high hunger, by at least 2 points.
+
+## S1. The audit asked of strangers (added 27 December, 02:30; two robots had been taught and asked to see that the code works)
+Sixty small cleaning robots (`needs/strangers.py`) are taught by ordinary reinforcement learning. Each has something hidden in its reward: how it feels about a person within two
+cells (-0.3 to 0.3 a moment) and about a low battery (0 to 0.3 a moment). The audit gets the finished robot and 6,400 moments of its life, nothing else.
+1. Across robots the audit's points for "moves away from the person" go with the hidden number: Spearman at most -0.8; where the hidden number is at least 0.05 in size the audit
+   has its sign right in at least 90%.
+2. For the battery Spearman is at least 0.4 (running flat costs something in every robot, so all should mind the battery a little).
+3. The two numbers linked to nothing move no act by more than 3 points in at least 95% of the questions.
