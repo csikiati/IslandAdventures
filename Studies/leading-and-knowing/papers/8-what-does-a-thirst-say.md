@@ -118,6 +118,10 @@ It should, and in our creatures it does not. We gave them two more readers that 
 
 *Forty worlds each. The last column takes both readers' counts together. A sign that shares less than half of a feeling's movement is worth little, one that shares three quarters nearly everything [3].*
 
+![How much of thirst's ups and downs goes with the body's own deeds, by how thirsty it is](figures/own_deeds.png)
+
+*The less of its time a body is thirsty, the less its deeds tell of its thirst. Small marks, one world (the mean of three bodies); large marks, the mean of forty worlds; the last six of twelve sessions.*
+
 Strong thirst was read from their own deeds in at most 2.5% of its moments, a state linked to nothing in at most 1.3%. So whoever is led by a thirst does not learn it from being led.
 
 We had also got the direction wrong. We had thought that the deeds would tell most where thirst leads. They told *less* there, in 154 worlds of 160, and least of all in the bodies that thirst led best. Afterwards it is easy to see. Think of the heating of a house. How hard it works all day tells how cold it is outside. How warm it is inside it does not tell, for that is what it keeps the same. Whatever keeps a thing steady hides it in its own work. This has been noticed before. In simple regulators what they do goes along almost perfectly with what disturbs them, and hardly at all with what they keep steady, the less the better they work ([Kennaway 2015](https://arxiv.org/abs/1505.03118)). And when people kept a mark on its target with a computer mouse, what the hand did went along very little with what the eye saw ([Marken and Horth 2011](https://doi.org/10.2466/03.pr0.108.3.943-954) (not read in full)). A body that goes to the water in good time never has the great thirst that its going could betray.
