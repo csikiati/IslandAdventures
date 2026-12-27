@@ -13,7 +13,7 @@ We would like to know whether a crab feels, or a bee, and soon we shall have to 
 This paper reports on small creatures that pass tests of this kind, and whose insides are open. Thirst leads them to water. They weigh it against hunger. They learn from its easing, they work to put out an unpleasant light, and they even use their thirst as a sign for something that has nothing to do with water. And in the same creatures nothing stands for thirst. No word of theirs fits it more often than it fits a state linked to nothing. They are led and not told.
 
 - **What follows is not that they do not feel.** That cannot be seen from outside either.
-- **What follows is that such tests look at one door and are blind to the other.** @@F1_BLIND_ABS@@
+- **What follows is that such tests look at one door and are blind to the other.** We gave some of our bodies an honest sign of their thirst and others a false one. The first then had a word for strong thirst in 87% of its moments, the others in 0.2%. They went to the water equally well, gave way to hunger equally and drank equally often.
 - **We thought we had a test for the other door, and it was the wrong one.** Our creatures passed it without a word for their thirst. The mistake shows what a right one needs: a lesson in which nothing can be done, so that nothing is ever eased by doing. We call it the *silent lesson*. In it an outer sign goes along with a need. Later the sign comes back alone, and one sees whether it calls for what the need calls for. Two makes of our creatures lived the same life, to the last step and the last gulp. Then the sign came back and said *dry*. One make set out for water more often and drank nearly twice as often as when it said *wet*. The other did nothing different.
 - **Rats have been asked this for decades**, under another name. For hunger they mostly said no; for thirst the answers disagree. Bees, as far as we could find, have not been asked.
 - **How to treat needs that we have made does not have to wait for an answer.** We give seven rules. Each can be checked by somebody else, and none needs to know whether anything is lived.
@@ -76,7 +76,17 @@ This was no weakness of the reader. In the same heads, hunger, whose sign is the
 
 Then we gave thirst its sign, or a false one, and changed nothing else.
 
-@@F1_BLIND@@
+| Bodies that learn from relief | An honest mouth | A mouth that tells another's tale |
+|---|---|---|
+| Strong thirst has a word, % of its moments | **87** (86 to 88) | **0.2** (0 to 0.4) |
+| Thirst leads to water in sight, points | 9.6 (8.9 to 10.5) | 10.2 (9.4 to 11.0) |
+| The way to the water gives way to hunger, points | −6.2 (−6.6 to −5.6) | −6.5 (−6.9 to −6.0) |
+| Drinks in a session | 226 | 226 |
+| Time thirsty | 25.4% | 25.3% |
+
+*Forty worlds for each mouth; in brackets the 95% interval over worlds. The mouth is there for the hands to see as well, so in the second line it is changed along with the thirst it goes with.*
+
+It could hardly be otherwise in bodies whose words do not reach their hands. But that is the point. Such bodies can exist, and these tests cannot tell them from others.
 
 That is the core of this paper. Two bodies, one that has a word for its thirst and one that has not, do the same things about it. Whoever watches what they do about it cannot tell which is which.
 
@@ -210,7 +220,7 @@ There is a second trap, on the other side. If the reading is the experience, the
 
 # 9. Shown, argued, guessed
 
-- **Shown:** that creatures can pass tests of this kind with a state that is demonstrably not read; @@F1_SHOWN5@@
+- **Shown:** that creatures can pass tests of this kind with a state that is demonstrably not read; that whether it is read changes nothing that such tests look at, as long as words do not reach the acts;
 - **Shown**, in ordinary networks: that those which learn from what is there together pass the silent lesson, and those which learn only from what their acts bring do not.
 - **Argued:** that every test in which the watched act has ever paid can be passed by being led; that a lesson without acts and without easing cannot; that the old failures to condition hunger were a test of the second door; that the rules of care can do without knowing which door counts.
 - **A guess:** that animals differ from each other in the second door. Nobody knows. That is the point of asking.

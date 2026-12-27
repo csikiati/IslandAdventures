@@ -262,3 +262,15 @@ So thirst gets the blame for reaching in vain because nothing else in plain view
 Found, not set before: with gamma = 0 the act alone is credited, neither the steps before nor what the next act is worth. Then relief teaches thirst *away* from water that is only seen: lead over going -5.2 [-5.7, -4.6] (random
 0.5), and time thirsty 0.258 against 0.271 (-0.013 [-0.031, 0.006]).
 
+## F1. Four lives (40 worlds each) - 4 met
+| the mouth tells | strong thirst read, %: relief, random | lead over going, with what goes with it in the mouth: relief, random | lead over drinking: relief, random | time thirsty: relief, random | drinks a session |
+|---|---|---|---|---|---|
+| the truth | 87.0 [85.7, 88.4], 89.0 [87.6, 90.3] | 9.6 [8.9, 10.5], 0.6 [0.0, 1.2] | 57.8, 40.4 | 0.254, 0.274 | 226, 216 |
+| six tenths of it | 42.5 [39.0, 46.0], 54.6 [51.9, 57.1] | 9.6 [8.7, 10.5], 0.2 [-0.5, 1.0] | 54.5, 37.4 | 0.252, 0.285 | 226, 212 |
+| another's tale | 0.2 [0.0, 0.4], 0.2 [0.1, 0.4] | 10.2 [9.4, 11.0], 0.0 [-0.6, 0.5] | 53.6, 38.1 | 0.253, 0.276 | 226, 214 |
+
+1. Read at least 75%, 20 to 75%, at most 5%: **met**; relief makes at most 10 points of difference at 1 and at 0: **met** (-2.0, 0.0). 2. Thirst leads more with relief whatever the mouth tells: **met** (40 worlds of 40, three
+times); without relief the mouth changes the lead by less than 3 points: **met** (0.6). 3. All four kinds of life exist: **met**. 4. Without relief a true mouth gives thirst more lead over drinking than a false one: **met**
+(+2.3 [0.9, 3.6], counted with what goes with it in the mouth). The slow state linked to nothing is read in 0.1 to 0.2% of its moments in all.
+Found, not set before: with a mouth that tells six tenths, thirst is known *less* often where relief leads (-12.0 points [-15.4, -8.7]). Relief makes strong thirst rarer and thirst move less; thirst and mouth share 64%
+of their movement there against 66%, on the steep part of the law of the echo. And bodies that know and are not led are thirsty for as long as those that neither know nor are led (0.274, 0.276).

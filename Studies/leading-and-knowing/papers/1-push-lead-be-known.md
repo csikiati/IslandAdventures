@@ -16,7 +16,7 @@ This paper sets out a theory of how a felt state comes to do each of the three, 
 - A state can **lead**: it changes which act is taken. For this something must ease after the act when the state is there, and the act must get the credit. We call this door *relief*.
 - A state can **be known**: some word stands for it. For this, something outside must change with it. We call this door *the echo*.
 
-Relief and echo are two separate doors. Relief looks at the state, the act, and the state afterwards, and never at the outside. Reading looks at the state and the outside, and never at the act. So opening one door does not open the other, and there must be four kinds of life: led and knowing, led and not knowing, knowing and not led, neither. @@F1_ABS@@
+Relief and echo are two separate doors. Relief looks at the state, the act, and the state afterwards, and never at the outside. Reading looks at the state and the outside, and never at the act. So opening one door does not open the other, and there must be four kinds of life: led and knowing, led and not knowing, knowing and not led, neither. We built all four. Where the mouth told the truth strong thirst had a word in 87 to 89% of its moments, and where it told another's tale in 0.2%, with relief or without. Where relief was credited to the acts thirst led to water by 10 points, and where it came at random by none, whatever the mouth told.
 
 There is also a third door, from knowing to acting. It can be opened in two ways: what is known becomes one more number to choose by, or the word wakes the feeling. In bodies that were cut off from their own thirst and got only what was read of it, the known thirst led to water nearly as far as the felt one, once relief had taught with it. A word that wakes the feeling needs no such teaching. It leads at once.
 
@@ -90,9 +90,26 @@ If there are two doors, there are four kinds of life.
 
 We built all four in the meadow by crossing the two doors.
 
-@@F1_TABLE@@
+| The mouth tells | Relief | Strong thirst is read | Thirst leads to water it sees, points | Time thirsty |
+|---|---|---|---|---|
+| the truth | credited | 87% (86 to 88) | 9.6 (8.9 to 10.5) | 25.4% |
+| the truth | at random | 89% (88 to 90) | 0.6 (0.0 to 1.2) | 27.4% |
+| six tenths of it | credited | 43% (39 to 46) | 9.6 (8.7 to 10.5) | 25.2% |
+| six tenths of it | at random | 55% (52 to 57) | 0.2 (−0.5 to 1.0) | 28.5% |
+| another's tale | credited | 0.2% | 10.2 (9.4 to 11.0) | 25.3% |
+| another's tale | at random | 0.2% | 0.0 (−0.6 to 0.5) | 27.6% |
 
-@@F1_TEXT@@
+*Forty worlds of six bodies for each mouth, the last six of twelve sessions; in brackets the 95% interval over worlds.*
+
+![Relief sets how far thirst leads, the mouth how often it is known](figures/four_lives.png)
+
+*Relief sets how high a body stands, the truth of its mouth how far to the right. Every mark is the mean of three bodies in one small world.*
+
+All four lives are there, within the bounds that we had set beforehand. What the mouth told took being known from nothing to nearly everything, and moved the lead by less than a point. Relief took the lead from nothing to ten points, and at both ends it did nothing to being known.
+
+The weak tie shows in the middle. With a mouth that tells six tenths of the truth, the bodies that were led knew their strong thirst in 43% of its moments and the others in 55%.
+
+And the last column shows the old man's glass. Bodies that knew their thirst and were not led by it were thirsty for as long as those that neither knew it nor were led (27.4 and 27.6% of the time).
 
 ## What leading can do without knowing
 
@@ -219,7 +236,7 @@ The last would be the most interesting, because it would say that our two doors 
 
 # 9. Shown, argued, guessed
 
-- **Shown**, in these small minds: that relief is what makes thirst lead to water; that an echo is what makes it known; @@F1_SHOWN@@ that a need can lead by being known, if what is known reaches the acts; that a state for which there is no word can serve as a sign for something else; and that a lesson without acts tells who has the second door.
+- **Shown**, in these small minds: that relief is what makes thirst lead to water; that an echo is what makes it known; that each can be had without the other, so that all four kinds of life exist; that a need can lead by being known, if what is known reaches the acts; that a state for which there is no word can serve as a sign for something else; and that a lesson without acts tells who has the second door.
 - **Argued:** that the two doors must be separate in any mind that learns acts from relief and words from signs, because of what each is given to see.
 - **A guess:** that the same three jobs are three in animals and people, with the same two repairs. The three people in the kitchen are a picture, not data.
 
