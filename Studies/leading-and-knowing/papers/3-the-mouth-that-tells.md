@@ -78,6 +78,10 @@ The law says two things that we had not seen before we wrote it down. The thresh
 
 # 4. Results: the ceiling
 
+![How much is read, by how true the sign is, and how long it takes, by how much the reader doubts](figures/ceiling_and_wait.png)
+
+*A feeling is read nearly always once its sign shares three quarters of its movement (left), and how soon depends on doubt (right). Left: blue, made-up feelings (8 lives each, band from lowest to highest); circles, single bodies whose mouth tells part of the truth; squares, thirst that is itself blurred while the mouth stays honest (means of six); dashed, the law. Right: means of six bodies; the lines differ only in how far back the reader looks before it trusts a word.*
+
 ## Made-up feelings
 
 We gave the reader slow, plain, made-up feelings, each with a sign that shares a known part of its movement (120 lives of 400,000 moments for each strictness).
@@ -161,7 +165,12 @@ Doubt is counted in meetings, not in days. So a rare feeling pays for it most. T
 
 # 7. What we got wrong
 
-@@WRONG@@
+- **The law came too early.** We had set that it would hold within 12 points in three quarters of the recorded cases after twelve sessions. It held in 65%. Only later, over 24 sessions, was it right everywhere. The law says what can be known, and we had judged it before doubt was done.
+- **There is no step.** The one-line law says: nothing below 0.65. The reader begins to climb at 0.3. We had tested words one at a time in our heads, and it listens to sixty.
+- **The wait is not a matter of a wild childhood.** We had believed that a body's early days had to be unlearned. Readers born into a settled life wait as long.
+- **The wait does not come out at one number.** We had set 8 to 18 sessions, whenever a reader is born. Of 24 readers 12 were inside, 5 outside, and 7 had too little time left to tell.
+- **A blurred feeling fades a little later than we had said.** At 0.55 it was still read 20% of the time; we had set less than 10%.
+@@WRONG_F@@
 
 # 8. What this may mean for people
 

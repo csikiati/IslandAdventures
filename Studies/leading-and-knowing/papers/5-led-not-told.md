@@ -10,11 +10,12 @@ Cite as: Csiki, A. (2026). *Led, not told: what a test of feeling can see.* Prep
 
 We would like to know whether a crab feels, or a bee, and soon we shall have to ask it of machines. We cannot look, so we watch. Does it give something up to escape a thing? Does it learn from its easing? Does it go and get what eases it?
 
-This paper reports on small creatures that pass tests of this kind, and whose insides are open. Thirst leads them to water. They weigh it against hunger. They learn from its easing, and they work to put out an unpleasant light. And in the same creatures nothing stands for thirst. No word of theirs fits it more often than it fits a state linked to nothing. They are led and not told.
+This paper reports on small creatures that pass tests of this kind, and whose insides are open. Thirst leads them to water. They weigh it against hunger. They learn from its easing, they work to put out an unpleasant light, and they even use their thirst as a sign for something that has nothing to do with water. And in the same creatures nothing stands for thirst. No word of theirs fits it more often than it fits a state linked to nothing. They are led and not told.
 
 - **What follows is not that they do not feel.** That cannot be seen from outside either.
 - **What follows is that such tests look at one door and are blind to the other.** @@F1_BLIND_ABS@@
-- **The other door can be tested too.** What only leads can be used for one thing, its own end. What is known can be used for anything. So let a need serve as a sign for something that does not ease it. Rats pass this. It has hardly been asked of anybody else.
+- **We thought we had a test for the other door, and it was the wrong one.** Our creatures passed it without a word for their thirst. The mistake shows what a right one needs: a lesson in which nothing can be done and nothing is eased. We call it the *silent lesson*. In it an outer sign goes along with a need. Later the sign comes back alone, and one sees whether it calls for what the need calls for. Of creatures that were alike by every other test, those who had been able to learn it went to the water at the bare sign, and the others did not.
+- **Rats have been asked this for decades**, under another name. For hunger they mostly said no; for thirst the answers disagree. Bees, as far as we could find, have not been asked.
 - **How to treat needs that we have made does not have to wait for an answer.** We give seven rules. Each can be checked by somebody else, and none needs to know whether anything is lived.
 
 # 1. Introduction: the crab in the shell
@@ -63,6 +64,8 @@ The authors do not claim more than is there: no single point is a "smoking gun",
 
 **They work to end what is unpleasant.** @@A1_WORK@@
 
+**They use their thirst as a sign for something else.** @@D1_TEXT@@
+
 ## And they are not told
 
 In the six bodies of the big world, over their second twelve sessions, strong thirst was read in 2 to 5% of its moments. A state that is linked to nothing was read in 3 to 8%. For thirst, then, there was no word at all, in bodies whose thirst was taking them to water several hundred times a session.
@@ -91,19 +94,51 @@ Somebody may say that such machines are cheap: anybody can build a thing that pa
 
 # 6. A test for the other door
 
-If a state only leads, it is good for one thing: its own end. If it is known, it is good for anything. "I'm thirsty" can make me drink. It can also make me put a jug on the table for you, or say that I have been walking too long, or remember that it was like this last summer.
+## The wrong one
 
-So here is a question that does look at the other door:
+In a first draft of this paper stood the following. If a state only leads, it is good for one thing, its own end. If it is known, it is good for anything. *I'm thirsty* can make me drink; it can also make me put a jug on the table for you. So let a need serve as a sign for something that does not ease it, and see whether the creature can use it.
 
-> *Can the state serve as a sign for something that does nothing to ease it?*
+This has been done with rats. In one half of the animals sugar came only on days on which they were hungry, in the other half only on days on which they had eaten; both halves learned to expect it on the right days ([Sample et al. 2015](https://doi.org/10.1016/j.appet.2015.05.018); the first of these studies, with shock instead of sugar, is [Davidson 1987](https://doi.org/10.1037/0735-7044.101.2.198) (not read in full)). For these rats hunger was not only a push towards food. It was news about something else. We took it for the test that we were looking for.
 
-It has been asked of rats. One group got a shock in a box when it had gone without food for a day, and none when it had just eaten. In a second group it was the other way round. Each froze more in the state in which it had been shocked ([Davidson 1987](https://doi.org/10.1037/0735-7044.101.2.198) (not read in full)). For these rats hunger was not only a push towards food. It was also news about something else.
+Then we gave it to our own creatures, who had no word for thirst, and they passed (section 4). The reason is plain once one has seen it. Relief looks at what was there when the act was chosen, thirst included, and at whether something eased. It does not ask *what* eased. So a need can come to stand for anything that pays, as long as it pays. That is still the first door.
 
-By our test rats have a hunger that is known. We looked for the same question put to bees or crabs and did not find it, which may be our fault. It could be asked tomorrow. Let a hungry bee find that blue pays and a fed bee that yellow pays, with sugar for neither hunger nor fullness in particular; or let thirst say which way to turn for a warmer place.
+It is worse than one wrong test. Every test in which the act that is watched has ever been followed by an easing, or by sugar, can be passed through the first door. That holds for the whole list in section 3, and for any report that an animal has been trained to give.
 
-It can also be asked of ELEMER, and it gave the answer the theory expects. @@F3_USE@@
+## The silent lesson
 
-A test of this kind would not show that anything is lived. It would show which of the two doors is open, and today we mostly see one.
+What did the second door learn from? Not from acts, and not from easing. From company alone: this pattern outside, that state inside, together. So take the acts and the easing away and see what is left.
+
+1. **The lesson.** The need comes and goes, and an outer sign goes along with it. Nothing can be done: no act is possible, and what ends the need comes by itself, at any time, whatever the creature does.
+2. **Life.** The sign is gone. The creature lives, and its need leads it, as needs do.
+3. **The question.** The sign comes back, at times that have nothing to do with the need. Does the creature now do what the need would make it do?
+
+(What the need would make it do, and not merely keep away from the sign. A place where one has been miserable may be disliked, and for that nothing has to stand for anything.)
+
+Whoever says yes has learned that this sign *stands for* that need, and learned it where relief could teach nothing.
+
+We gave this to our creatures. For six sessions they were held; water came to them at random times, and a sign told of the dryness of a mouth: for half of them their own, for the other half another's. For twelve sessions they lived freely, and the sign was silent. Then it came back and told everybody another mouth's tale. And they came in two makes. In one, what a trusted word means of thirst is felt as thirst: the word wakes the feeling, as the clock at noon wakes hunger. In the other, words reach their speech and nothing else.
+
+@@S2_TABLE@@
+
+@@S2_TEXT@@
+
+## It has been asked before
+
+In the 1950s psychologists wanted to know whether hunger can be called up by a sign. For 24 days rats sat in a striped box for half an hour a day, some of them when they were very hungry, some when they had just eaten. Afterwards all were let into the box equally hungry, and those who had been very hungry there ate more ([Calvin, Bicknell and Sperling 1953](https://doi.org/10.1037/h0060708) (not read in full)). Two repetitions did not find it, and a recent review calls the evidence that a need can be conditioned in this way weak ([Kendig and Corbit 2024](https://doi.org/10.1016/j.nlm.2024.107984)). [Mineka (1975)](https://doi.org/10.1037/0097-7403.1.2.134) (not read in full) got it a few times with tastes and called the results elusive and transitory. With thirst the answers disagree. One study found nothing ([Novin and Miller 1962](https://doi.org/10.1037/h0048737) (not read in full)). Another found twice that rats without any need of water drank more in the place in which they had been kept thirsty for two weeks ([Swanson and Richmond 1969](https://doi.org/10.2466/pr0.1969.24.1.331) (not read in full)).
+
+That is the silent lesson, or nearly, and it was given to rats long before we thought of it. They were asked whether a need can be conditioned. We would say: whether it can be known by a sign.
+
+Beside it stands a finding that has held. If the sign goes along with *food*, sated rats eat when it comes back ([Weingarten 1983](https://doi.org/10.1126/science.6836286) (not read in full)). On our reading the two belong together. Food eases, and hunger alone does not. The sign that came with food was taught by relief, through the first door. The sign that came with hunger alone had only the second, and for hunger that door seems to be narrow in rats.
+
+We say "seems". A yes in the silent lesson says something. A no says little. The creature may have learned nothing. It may also know and not be moved, like the old man with the full glass in another paper of this series [6].
+
+## For bees
+
+We looked for the same question put to insects and did not find it, which may be our fault. The parts are all there. Bees learn that two smells belong together though nothing was ever paid for either ([Müller et al. 2000](https://doi.org/10.1242/jeb.203.8.1351)). The effect is small, but it is there: 44 of 301 bees answered to the smell that had gone along, and 25 to a new one. So bees can learn from company alone, about two things outside. Can they about one outside and one inside?
+
+One would hold bees in a harness, as is done every day. One smell comes only in their hungry hours, another only in their fed ones, and neither ever near food. Some days later, when all are fed alike, one smell or the other is in the air, and one asks how weak a sugar solution they still put out their tongue for. If the hungry smell makes them take the weaker one, then for a bee something outside can stand for being hungry.
+
+It would not show that anything is lived. It would show which of the two doors is open, and today we only see one.
 
 # 7. What we owe to needs that we have made
 
@@ -116,7 +151,7 @@ For some weeks bodies of ours lived in a world with too little water. In one ser
 What we learned from this went into seven rules. They are meant for anybody who gives a need to something that learns from it: a creature in a simulation, a robot, one day perhaps a program with a budget.
 
 1. **An end within reach.** No need without something that ends it, and that the one who has the need can get to by itself.
-2. **No more than leads.** @@M4_RULE@@
+2. **No more than leads, and no less.** In our bodies a thirst of at most 0.3, on a scale from 0 to 1, taught nearly all that a thirst of 1 did, and spared them the quarter of their lives that the loud one filled with pressing need. But a thirst of at most 0.1 was neglected: bodies that learned from relief drank a sixth less than those that did not [3]. There is a right size, and it can be found by trying.
 3. **Early and softly, not late and loudly.** A need that grew evenly from the start left our bodies thirsty for less time than one that kept quiet and then shouted (20% of the time against 30%). With the shouting kind, bodies that learned from relief were even worse off than bodies that learned nothing from it [3].
 4. **A sign for every need.** Then the one who has it may come to know it, and those who made it can see it.
 5. **Look at whom else it touches.** One number of ours, meant as a startle, made bodies avoid each other for life [4].
@@ -138,8 +173,8 @@ There is a second trap, on the other side. If the reading is the experience, the
 # 9. Shown, argued, guessed
 
 - **Shown:** that creatures can pass tests of this kind with a state that is demonstrably not read; @@F1_SHOWN5@@
-- **Argued:** that the usual tests look at being led; that using a state as a sign for something else looks at being told; that the rules of care can do without knowing which counts.
-- **A guess:** that bees or crabs differ from each other in the second door. Nobody knows. That is the point of asking.
+- **Argued:** that every test in which the watched act has ever paid can be passed by being led; that a lesson without acts and without easing cannot; that the old failures to condition hunger were a test of the second door; that the rules of care can do without knowing which door counts.
+- **A guess:** that animals differ from each other in the second door. Nobody knows. That is the point of asking.
 
 # 10. Limits
 
@@ -150,13 +185,13 @@ There is a second trap, on the other side. If the reading is the experience, the
 
 # Next steps
 
-1. Put the question of section 6 to bees, with people who know bees.
-2. Ask it of learning machines that are not ours, along with the audit of paper 6 [5].
+1. Put the silent lesson to bees, with people who know bees.
+2. Ask it of learning machines that are not ours, along with the audit of paper 6 [5]. In a machine it is easier than in a bee.
 3. Find out what a need is worth to its bearer once it is known: does knowing make it lighter, as Endolexis would have it, or heavier?
 
 # Code and data
 
-Everything is in github.com/csikiati/IslandAdventures: `Studies/leading-and-knowing` holds the predictions, the results and the experiments (F1, F3, T1, A1, M4), `Clients/elemer` the bodies of the big world.
+Everything is in github.com/csikiati/IslandAdventures: `Studies/leading-and-knowing` holds the predictions, the results and the experiments (F1, T1, A1, D1, S2, M4), `Clients/elemer` the bodies of the big world.
 
 The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 
@@ -169,5 +204,6 @@ Coverage: the papers by others that are not marked came to the assistant as thei
 3. Csiki, A. (2026). From thirst to water: how relief gives a need its direction. Preprint (this series, 2).
 4. Csiki, A. (2026). Made solitary by one line: what we wire into a feeling comes out as a society. Preprint (this series, 4).
 5. Csiki, A. (2026). What moves it? An audit for needs. Preprint (this series, 6).
+6. Csiki, A. (2026). Push, lead, be known: three things a feeling can do. Preprint (this series, 1).
 
 Papers by others are linked where they are used.

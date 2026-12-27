@@ -98,6 +98,25 @@ void rd_live(Reader *r,const double *sensed,const double *felt){
     if(w>=0){ if(r->t-r->last_seen[w]>r->episode_gap) r->episodes[w]++; r->last_seen[w]=r->t; hear(r,w); }
     do_read(r); learn(r); r->t++;
 }
+static double unsoften(double z){ double a=fabs(z); return a<=1?z:(z>0?1:-1)*exp(a-1); }
+static int nearest(Reader *r,const double *sz){                    /* as word(), but nothing moves and nothing is born */
+    int ns=r->ns,cd=RD_WIN*ns; if(r->nbuf==RD_WIN){ memmove(r->sbuf,r->sbuf+ns,(cd-ns)*sizeof(double)); memcpy(r->sbuf+cd-ns,sz,ns*sizeof(double)); }
+    else { memcpy(r->sbuf+r->nbuf*ns,sz,ns*sizeof(double)); r->nbuf++; }
+    if(r->nbuf<RD_WIN) return -1;
+    double best=INFINITY; int w=-1;
+    for(int i=0;i<r->n_words;i++){ if(!r->alive[i]) continue; const double *c=r->cent+(size_t)i*cd; double d=0; for(int j=0;j<cd;j++){ double e=c[j]-r->sbuf[j]; d+=e*e; } if(d<best){ best=d; w=i; } }
+    return w>=0&&sqrt(best)<=r->radius?w:-1;
+}
+void rd_listen(Reader *r,const double *sensed,const double *felt){
+    int ns=r->ns; double sz[256]; for(int j=0;j<ns;j++) sz[j]=r->sn<2?0:(sensed[j]-r->smean[j])/(sqrt(r->sm2[j]/(r->sn-1))+1e-9);
+    feel(r,felt,0); int w=nearest(r,sz); r->sensed_word=w; hear(r,w); do_read(r); r->t++;
+}
+int rd_called(const Reader *r,int k,double *raw){
+    double lo=INFINITY,mu=0; if(r->fn<200) return 0;
+    for(int l=0;l<r->nhist;l++){ int w=r->hist[l]; if(w<0||!r->alive[w]||r->episodes[w]<r->min_episodes||r->occ[w*RD_LAGS+l]<r->min_occasions) continue; size_t i=IDX(w,l)+k;
+        double cn=r->cnt[i]; if(cn<r->min_count||r->dn[i]<r->doubt_min||r->dvar[i]>=r->doubt_limit) continue; double v=r->m2[i]/(cn-1>1?cn-1:1); if(v>=r->consistency) continue; if(v<lo){ lo=v; mu=r->mean[i]; } }
+    if(lo==INFINITY) return 0; *raw=r->fmean[k]+unsoften(mu)*sqrt(r->fm2[k]/(r->fn-1)); return 1;
+}
 void rd_sleep(Reader *r,const double *felt){ feel(r,felt,0); hear(r,-1); do_read(r); r->t++; }
 static int meaningful(Reader *r,int w){
     for(int l=0;l<RD_LAGS;l++){ if(r->occ[w*RD_LAGS+l]<r->min_occasions) continue; size_t i=IDX(w,l);

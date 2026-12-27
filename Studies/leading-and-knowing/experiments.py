@@ -10,13 +10,19 @@ OUT = Path(__file__).resolve().parent / "results"
 c = M.col
 
 
-def two_arms(worlds, name=None, a=1, b=2, **kw):
-    """Three bodies of a kind against three of another in the same meadow; odd worlds one way round, even worlds the other."""
+def two_arms(worlds, name=None, a=1, b=2, by="relief", **kw):
+    """Three bodies of a kind against three of another in the same meadow; odd worlds one way round, even worlds the other.
+    The kinds differ in their teacher (1 relief, 2 relief at random) or, with `by`, in another number that every body has of its own."""
     worlds = np.array(list(worlds))
     out = np.empty((len(worlds), 2, kw.get("sessions", 12), len(M.COLUMNS)))
     for odd in (1, 0):
         sel = worlds % 2 == odd
         first = [a, b] * 3 if odd else [b, a] * 3
+        if by != "relief":
+            A = M.run(M.params(**{**kw, by: first}), worlds[sel])
+            on = np.array(first) == a
+            out[sel, 0], out[sel, 1] = A[:, on].mean(1), A[:, ~on].mean(1)
+            continue
         second = kw.get("relief2", None)
         extra = {} if second is None else {"relief2": [{a: b, b: a}[x] for x in first] if second == "swap" else second}
         A = M.run(M.params(**{**kw, "relief": first, "relief2": first, **extra}), worlds[sel])
@@ -56,7 +62,15 @@ def have(name):
 
 
 def load(name):
-    return np.load(OUT / f"{name}.npz")["A"].astype(float)
+    """What was saved, in today's order of columns (a count that did not exist yet is nan)."""
+    z = np.load(OUT / f"{name}.npz")
+    A, cols = z["A"].astype(float), [str(x) for x in z["columns"]]
+    if cols == list(M.COLUMNS):
+        return A
+    out = np.full(A.shape[:-1] + (len(M.COLUMNS),), np.nan)
+    for i, n in enumerate(cols):
+        out[..., c(n)] = A[..., i]
+    return out
 
 
 def M2():
@@ -111,6 +125,50 @@ def F1(worlds=FORTY):
     for true in (1., .6, 0.):
         if not have(f"F1_true{true}"):
             two_arms(worlds, f"F1_true{true}", mouth_sensed=1, mouth_true=true, read_belly=1, read_mouth=1)
+
+
+# --- asked on 27 December, 02:25 and 03:10 --------------------------------------------------------------------------------
+def F3():
+    """The third door: what is read of thirst is one more number a choice is made from. (T1 is read from F3_felt.)"""
+    for name, kw in {"felt": {}, "known": dict(known=1, felt_hidden=1), "known_false": dict(known=1, felt_hidden=1, mouth_true=0.),
+                     "neither": dict(felt_hidden=1), "both": dict(known=1)}.items():
+        if not have(f"F3_{name}"):
+            two_arms(FORTY, f"F3_{name}", mouth_sensed=1, mouth_hidden=1, read_mouth=1, **kw)
+
+
+def D1():
+    """A state as a sign for something that does not ease it: pressing puts the lamp out only when thirsty (6), only when not (7)."""
+    for lamp in (6, 7):
+        if not have(f"D1_lamp{lamp}"):
+            two_arms(FORTY, f"D1_lamp{lamp}", lamp=lamp, lamp_every=100, lamp_for=50, lamp_need=.2, read_belly=1)
+
+
+LESSON = dict(sessions=20, lesson_to=6, test_from=18, mouth_sensed=1, read_mouth=1, relief=[1] * 6, relief2=[1] * 6)
+
+
+def S2(worlds=FORTY, tag=""):
+    """A silent lesson: a sign that went with thirst while nothing could be done about it. Arm 0: the sign told of the body's own mouth, arm 1: of another's."""
+    for name, kw in {"a": dict(wakes=1), "b": {}}.items():
+        if not have(f"S2_{name}{tag}"):
+            two_arms(worlds, f"S2_{name}{tag}", a=1., b=0., by="mouth_true", mouth_hidden=1, silent_from=6, silent_to=18, **LESSON, **kw)
+    if not have(f"S2_c{tag}"):          # in view and true all through life; arm 0: relief, arm 1: relief at random
+        two_arms(worlds, f"S2_c{tag}", **{k: v for k, v in LESSON.items() if not k.startswith("relief")})
+
+
+def F4():
+    """When the feeling fades and the words remain."""
+    fade = dict(thirst_gain=.25, gain_from=12)
+    for name, kw in {"0_healthy": {}, "1_fading": fade, "2_words_open": dict(fade, wakes=1), "3_words_closed": dict(fade, wakes=1, keep_from=12)}.items():
+        if not have(f"F4_{name}"):
+            two_arms(FORTY, f"F4_{name}", sessions=24, mouth_sensed=1, mouth_hidden=1, read_mouth=1, **kw)
+
+
+def M6():
+    """The shape of a need against its size."""
+    for power, caps in ((1., (.1, .2, .3, .4)), (2., (.1, .2, .4, 1.)), (.5, (.2, .4))):
+        for cap in caps:
+            if not have(f"M6_power{power}_cap{cap}"):
+                two_arms(FORTY, f"M6_power{power}_cap{cap}", need_power=power, mouth_felt=cap)
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@
 #define MEADOW_H
 #define MB 6            /* bodies in a world */
 #define MH 17           /* hands: the sixteen, and Press (only where a lamp can be pressed) */
-#define ND 132          /* numbers a choice is made from, at most */
+#define ND 134          /* numbers a choice is made from, at most */
 typedef struct {
     int bodies, sessions, session_len, day, night_from, night_to;
     unsigned long long seed, mind_seed;
@@ -22,10 +22,18 @@ typedef struct {
     double company[MB];
     /* a lamp: 0 no lamp at all; 9 one that is never lit; 1 lit by the clock (lamp_for of every lamp_every moments); 2 by the body's real need, put out
        by pressing, then dark for lamp_every moments; 3 by the need, goes out by drinking; 4 as 3 but not unpleasant; 5 by the next body's need,
-       out when that one drinks. annoy: how unpleasant a lit lamp is felt */
+       out when that one drinks; 6 lit by the clock, put out by pressing only while the need is lamp_need or more; 7 the same, only while it is less.
+       annoy: how unpleasant a lit lamp is felt */
     int lamp[MB], lamp_from, lamp_to; double lamp_annoy, lamp_need; int lamp_every, lamp_for;
     /* reading: 1: the belly's and the mouth's vocabularies read the felt states */
     int read_belly, read_mouth;
+    int known, mouth_hidden, felt_hidden;           /* the third door: what is read of thirst reaches the hands; the mouth's tale, or thirst itself, does not */
+    /* the third door, another way: `wakes`: what a trusted word means of thirst is felt, if it is more than the thirst that is there (and presses, and can be eased).
+       From session `keep_from` on the dictionary is closed: words are heard and read, and no longer written. */
+    int wakes, keep_from;
+    /* a silent lesson: before session `lesson_to` the bodies are held (no act is possible; water comes at random times, food when the stomach is half empty). In the sessions
+       from `silent_from` to before `silent_to` the mouth's sign is silent. From `test_from` on nothing is learned and the sign tells everybody another mouth's tale. */
+    int lesson_to, silent_from, silent_to, test_from;
     double other_noise;                             /* unrelated discomforts: weather (1 as in Clawfield) */
     int water_springs, water_ponds, fruit_trees, rocks;
     int log_body; long log_n;                       /* if log_n > 0: felt, awake, mouth, belly of one body, for replays */
@@ -38,6 +46,9 @@ typedef struct {     /* one body, one session */
     double go_acts, drink_acts, x2, drinks, eaten, presses, acts, toward_body, away_body, water_reach, food_reach;
     double wait_med; int waits;
     double read_thirst, read_thirst_mid, read_hunger, read_slow, n_thirst, n_hunger, n_slow;
+    double go_known[2], drink_known[2], go_both[2], says_go_known, says_go_f, says_go_k, go_trade[4], eat_trade[4];
+    double parched, felt_all, woken, press_thirst[2], press_slow[2], press_drift[2];
+    double go_dry, go_wet, drink_dry, drink_wet, own_dry, own_wet; int n_go_dry, n_go_wet, n_drink_dry, n_drink_wet;
     int n_go, n_drink, n_eat;
 } Stats;
 int meadow_run(const Params *p, Stats *out /* [bodies][sessions] */, float *log);

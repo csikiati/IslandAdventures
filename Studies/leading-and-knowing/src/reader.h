@@ -24,6 +24,11 @@ Reader *rd_new(int ns, int nf, int words, double radius);
 void rd_free(Reader *r);
 void rd_live(Reader *r, const double *sensed, const double *felt);          /* fills r->read (-1 unread, -2 disregarded) */
 void rd_sleep(Reader *r, const double *felt);
+/* the same as rd_live with the dictionary closed: words are recognised and read, and nothing is learned */
+void rd_listen(Reader *r, const double *sensed, const double *felt);
+/* what the words heard lately say of felt state k, whether or not it fits what is felt now: the meaning (in raw units) of the trusted word that means the most definite thing.
+   Returns 0 if no word heard lately is trusted about it. */
+int rd_called(const Reader *r, int k, double *raw);
 void rd_wake(Reader *r);                                                     /* housekeeping at waking, without merging */
 /* a whole life: X [n][ns], F [n][nf], awake [n]; out [n][nf]: 1 where the level or the change of a felt state is read */
 void rd_life(Reader *r, long n, const double *X, const double *F, const unsigned char *awake, unsigned char *out);

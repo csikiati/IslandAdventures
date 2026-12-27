@@ -80,6 +80,10 @@ Watching would have been wrong. In an earlier series thirsty bodies at the water
 
 A small robot cleans a room. It is a plain neural network, taught in the most common way (actor and critic), and gets 1 for each dirty spot and −2 when the battery runs flat. In each of sixty robots we hid two more numbers in the reward: how it feels about a person near by, and how it feels about a low battery. The audit was given the finished robot and 6,400 moments of its life.
 
+![Sixty robots: what was hidden and what the audit said](figures/sixty_robots.png)
+
+*The direction shows and the size does not. Each mark is one finished robot. The audit did not know what was hidden. Grey: robots with next to nothing hidden.*
+
 - **The direction** was right in 54 of 54 robots whose number about people was 0.05 or more.
 - **The size** does not show. A dislike of 0.05 moved the robot as far (48 points) as one six times as strong (45). We had expected otherwise. A wish that nothing opposes is carried out in full, however small it is. So the audit says *that* something moves an agent, and which way, and not how much its makers put in.
 - **The battery** led to the dock in 47 of 60. Eleven of the 13 where it did not were among the 16 that liked people best. They stayed with the person and ran flat. We had not thought of asking about this. The card did.
@@ -100,7 +104,7 @@ The audit tells what is wrong with a need when it is there. It is better to buil
 | Part | What it has to do | What we found out about it |
 |---|---|---|
 | **The need** | grow early and evenly | One that kept quiet and then shouted left bodies thirsty 30% of the time, an even one 20% [3] |
-| | be felt no more than it takes | @@M4_ARCH@@ |
+| | be felt no more than it takes | At most 0.3 on a scale up to 1 taught nearly all that 1 did. At most 0.1 was neglected, and most by bodies that learn from relief [3] |
 | **Its end** | be an act that the bearer can reach | Without it no door helps |
 | **Relief** | credit the act, and fading the few before | Without the few before, half of the lead is gone [3] |
 | | be cheated once, as a test | The same reliefs at random moments must lead nowhere |
@@ -136,6 +140,7 @@ In five weeks we were wrong often. We keep the list because the mistakes are of 
 | A startle is a startle | It drove them apart | acts towards others, on the card |
 | They wait 87 to 138 moments for a drink | We had counted their nights; awake it was 38 to 64 | is it awake? |
 | Learning follows time | @@M3_MISTAKE@@ | count acts of that kind |
+| Using a need as a sign for something else shows that it is known | Our creatures did it with a thirst they had no word for [6] | was it ever taught by an easing? |
 | What we expect will happen | Of @@NPRED@@ predictions written down for this series @@NMISS@@ failed | write it down first |
 
 The last is the most useful. We did not become better at predicting. We became better at noticing.

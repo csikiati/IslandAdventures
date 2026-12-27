@@ -69,6 +69,10 @@ The meadow is a plainer and faster world with ELEMER's hands and teachers, teste
 
 *Means of the last six of twelve sessions; in brackets the 95% interval over a hundred worlds.*
 
+![One number, five societies, and the same six bodies with and without relief](figures/one_number.png)
+
+*Whoever learns from relief lives by the number (left, means and 95% intervals over a hundred worlds each, logarithmic axis). In the big world each of the six bodies went towards the others less in the series in which it had relief (right; choices with another body in sight, last six of twelve sessions).*
+
 At nought the two kinds of body live alike. Turn the number one way and those with relief grow solitary; turn it the other way and they seek company. It does not come at once. In the calm worlds they are near each other 2.7% of the first session and 10 to 12% from the sixth on. They eat and drink as well as before.
 
 Look at the right-hand column. Bodies whose relief came at random have no use for the number. Still, in the calm worlds they are three times as often near another. Nothing in them wants it. They are being visited. What is written into some is lived by all.

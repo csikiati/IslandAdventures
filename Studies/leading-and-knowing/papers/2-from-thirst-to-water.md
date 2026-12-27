@@ -124,7 +124,21 @@ The most surprising line is the third. A body that credits only its last act is 
 
 # 8. How much need, and of what shape
 
-@@M4_TEXT@@
+**How large?** Until now a dry mouth was felt by at most 0.4, on a scale on which 1 is all the discomfort there is and 0.6 is what we call pressing. We tried everything from 0.05 to 1 (40 worlds each).
+
+| A dry mouth is felt by at most | Relief's say | Going to water by thirst | Drinks in a session: relief, at random | Time in pressing need |
+|---|---|---|---|---|
+| 0.05 | 0.05 | 0.4 | 174, 212 | under 1% |
+| 0.1 | 0.05 | 0.3 | 176, 211 | under 1% |
+| 0.2 | 0.19 | 3.1 | 195, 212 | under 1% |
+| 0.3 | 0.47 | 9.0 | 217, 214 | under 1% |
+| 0.4 | 0.51 | 9.7 | 227, 217 | under 1% |
+| 0.6 | 0.51 | 11.7 | 247, 213 | 13% |
+| 1.0 | 0.45 | 13.4 | 273, 215 | 25% |
+
+Two things can be read from it. Above 0.3 the teacher has said nearly all that it has to say. A louder need makes the body drink more, but it does not make the lesson clearer, and it is paid for with a quarter of a life in pressing need.
+
+And below 0.3 something happens that we had not expected. Bodies that learn from relief then drink *less* than bodies that do not, and at the faintest thirst they were the thirstier ones in 40 worlds of 40. They have learned what eases, and thirst hardly does. So hunger and the rest get the acts. A creature that lives by relief neglects what it hardly feels.
 
 **The shape matters more than the size.** A need can press evenly from the start, or keep quiet for long and then shout. In the bodies so far it was in between: twice the thirst counted as four times the discomfort. We tried one on either side.
 

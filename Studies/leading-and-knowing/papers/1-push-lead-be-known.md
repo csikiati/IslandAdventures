@@ -128,11 +128,13 @@ It does not matter who is at fault. A blurred feeling with an honest sign is as 
 
 ## The law of enough
 
-*A need has to be felt to lead, but it does not have to hurt.* @@M4_TEXT@@
+*A need has to be felt to lead, but it does not have to hurt.* We let a dry mouth be felt by at most 0.05, then 0.1, and so on up to 1, which is all the discomfort there is. Up to 0.1 thirst led nowhere. At 0.3 relief spoke for going to water almost as clearly as it ever would, and thirst never got near what we call pressing. Above 0.4 relief's word for it did not rise any further, it fell a little. More need only weighs more [4].
+
+The law has a second half, which we had not expected. *A need that is too faint is worse off with a creature that learns from relief than with one that does not.* With the faintest thirst such bodies drank 174 times a session, and those that got their relief at random 212 times. They were the thirstier ones in 40 worlds of 40. What hardly eases is hardly worth an act, as long as other things ease more.
 
 ## The law of the wiring
 
-*Whatever is wired into a feeling comes out as a way of living, once the feeling leads.* Weeks ago we wrote one line that made a body a little tense when another body stood near. It was meant as a startle. For as long as nothing led, it did nothing. As soon as relief led the acts, the bodies began to keep away from each other. @@M5_TEXT@@
+*Whatever is wired into a feeling comes out as a way of living, once the feeling leads.* Weeks ago we wrote one line that made a body a little tense when another body stood near. It was meant as a startle. For as long as nothing led, it did nothing. As soon as relief led the acts, the bodies began to keep away from each other. In five times a hundred small worlds we changed nothing but that line. Bodies with relief spent 0.6% of their time close to another when the line made them tense, 1.1% when it said nothing and 10.7% when it made them calm. Those that got their relief at random spent 0.8, 1.1 and 3.0%. They have no use for the line; in the calm worlds the others came to them [7].
 
 ## The law of the two repairs
 
@@ -197,5 +199,6 @@ Coverage: the papers by others that are not marked came to the assistant as thei
 4. Csiki, A. (2026). From thirst to water: how relief gives a need its direction. Preprint (this series, 2).
 5. Csiki, A. (2026). The mouth that tells: how true must a sign be before a feeling can be read? Preprint (this series, 3).
 6. Csiki, A. (2026). Led, not told: what a test of feeling can see. Preprint (this series, 5).
+7. Csiki, A. (2026). Made solitary by one line: what we wire into a feeling comes out as a society. Preprint (this series, 4).
 
 Hull, C. L. (1943). *Principles of Behavior.* Appleton-Century. Wittgenstein, L. (1953). *Philosophical Investigations.* Blackwell. Other papers are linked where they are used.

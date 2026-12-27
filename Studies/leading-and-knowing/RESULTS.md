@@ -72,3 +72,21 @@ Found, not set before: in 13 robots the battery does not lead to the dock; 11 of
 
 1. With relief it falls steadily as the number rises, **met**. At random its range is under a fifth of that with relief: **missed just** (22%). They have no use for the number; they are visited by the others.
 2. At 0 within 15%: **met** (7%).
+
+## M4. How much need is enough? (40 worlds each) - 1 met, 1 missed
+| a dry mouth is felt at most | say for going | lead over going | drinks a session: relief, random | difference | pressing need (0.6 and more), % of the time: relief, random |
+|---|---|---|---|---|---|
+| 0.05 | 0.05 | 0.4 | 174, 212 | -38 [-43, -34] | 0.3, 0.5 |
+| 0.1 | 0.05 | 0.3 | 176, 211 | -35 [-39, -30] | 0.7, 0.5 |
+| 0.2 | 0.19 | 3.1 | 195, 212 | -17 [-23, -12] | 0.4, 0.5 |
+| 0.3 | 0.47 | 9.0 | 217, 214 | +3 [-2, 8] | 0.3, 0.8 |
+| 0.4 (M2) | 0.51 | 9.7 | 227, 217 | +10 [5, 16] | 0.4, 0.5 |
+| 0.6 | 0.51 | 11.7 | 247, 213 | +34 [30, 38] | 13, 20 |
+| 0.8 | 0.48 | 13.1 | 262, 214 | +49 [44, 53] | 19, 28 |
+| 1.0 | 0.45 | 13.4 | 273, 215 | +58 [53, 62] | 25, 35 |
+
+1. The say rises with the cap and levels off, but at 0.2 it is 42% [36, 48] of what it is at 1.0, not half: **missed**.
+2. From 0.4 to 1.0 it does not grow by a quarter, it falls by 11%: **met**. The lead over going still rises, because a body's own high thirst is then higher.
+
+Found, not set before: **a faint need is neglected by a body that learns from relief.** At 0.05 bodies with relief drink less than those with relief at random and are thirstier in 40 worlds of 40,
+at 0.1 in 39. What hardly eases is hardly chosen while other things ease. From 0.3 on this turns round.
