@@ -249,3 +249,14 @@ answered or not). What they read reaches nothing. No mouth. Bodies with relief a
 2. The more decided the hands, the more going tells, and only where relief leads: at 0.125 its R^2 with relief is at least twice that at 0.5 and at least 0.2; with relief at random it stays under 0.1.
 3. Drinking tells more than going, led or not: R^2 at least 0.3 in both kinds of body at 0.5. The deed that ends a need tells of it, the deed that seeks its end hardly.
 4. The state linked to nothing is read by either in less than 2% of its moments.
+
+### S5. A report that is paid for: is it news to the one who makes it? (added 27 December, 06:16, before its code was written)
+The plain networks of S3 (two tanks, relief) also learn to say how full their tank A is, in one of five words. In school the machine is held, sees its tanks and is asked; the word that is said is heard
+by it a moment later, so in all three kinds word and tank are there together. Life: it steers, is still asked, and hears no word. Twenty networks of each kind.
+(P) paid: it says a word, and is paid if it is right. (N) shown: it is taught the right word for what it sees (the state leads to the word, one way). (F) as N, and it also practises filling in
+what is covered, the word among it (both ways). Test, nothing learned: a word is heard that tells of another machine's tank, the own tanks are covered. How much more often is A filled when the word says low (under 0.25) than
+when it says full (0.75 and more), less the same for B?
+1. All three report rightly at the end: at least 85% of the words are right (tanks in view; 20% by chance), and the kinds differ by less than 10 points. So nobody can tell them apart by their reports.
+2. The heard word moves P and N by less than 10 points on average, and F by at least 50.
+3. In all of them a low tank A raises filling it by at least 90 points.
+If 2 holds, a true report shows that the machine tells us how it is with it, and not that it tells the machine.
