@@ -109,3 +109,63 @@ def test_an_unlinked_mouth_is_unlinked():
     A = M.one({**d, "seed": 9})
     r = A[:, 1, M.col("goes_with")]
     assert r[0] > .95 and r[3] > .95 and .4 < r[1] < .9 and .4 < r[4] < .9 and r[2] < .1 and r[5] < .1
+
+
+# --- the parts added on 27 December: they change nothing where they are not used, and do what they say where they are ---------------
+def test_published_runs_come_out_again():
+    """The first four sessions of worlds 1 and 2 of M1, run today, are those of the saved file (every count that existed then). Not all twelve: another processor or
+    compiler rounds the last digit differently, one day a choice falls the other way, and from then on it is another life."""
+    import experiments as E
+    old, new = E.load("M1_kind8")[:2, :, :4], E.two_arms([1, 2])[:, :, :4]
+    there = np.isfinite(old)
+    assert there.any() and np.allclose(old[there], new[there], rtol=1e-4, atol=1e-5)
+
+
+def _reader(lib):
+    lib.rd_new.restype = C.c_void_p
+    lib.rd_new.argtypes = [C.c_int, C.c_int, C.c_int, C.c_double]
+    for f in (lib.rd_live, lib.rd_listen):
+        f.argtypes = [C.c_void_p, C.POINTER(C.c_double), C.POINTER(C.c_double)]
+    lib.rd_called.argtypes = [C.c_void_p, C.c_int, C.POINTER(C.c_double)]
+    return lib, lib.rd_new(1, 4, 10, float(3 * np.sqrt(1 / 3)))
+
+
+def _moment(lib, r, how, sign, thirst, noise):
+    x, f = (C.c_double * 1)(sign), (C.c_double * 4)(noise.normal(.2, .05), thirst, noise.normal(.35, .1), noise.normal(0, .1))
+    how(r, x, f)
+
+
+def test_words_call_up_what_they_mean_and_a_closed_dictionary_stays_as_it_is():
+    lib, r = _reader(C.CDLL(str(M.LIB)))
+    noise, dry = np.random.default_rng(1), 0.
+    for t in range(60000):                                                                             # a mouth that dries for 300 moments, wetted at random times
+        dry = 0. if noise.random() < 1 / 250 else min(1., dry + 1 / 300)
+        _moment(lib, r, lib.rd_live, 1 - dry + noise.normal(0, .02), .4 * dry + noise.normal(0, .02), noise)
+    raw, said = C.c_double(), {}
+    for name, dry in (("dry", 1.), ("wet", .05), ("dry again", 1.)):                                    # the sign alone; the thirst itself is nought
+        for t in range(3000):
+            _moment(lib, r, lib.rd_listen, 1 - dry + noise.normal(0, .02), 0., noise)
+        said[name] = raw.value if lib.rd_called(r, 1, C.byref(raw)) else None
+    assert abs(said["dry"] - .4) < .05 and (said["wet"] is None or said["wet"] < .1)
+    assert abs(said["dry again"] - said["dry"]) < .02                                                  # three thousand moments without thirst have not changed what "dry" means
+    for t in range(6000):                                                                              # an open dictionary is rewritten by them
+        _moment(lib, r, lib.rd_live, noise.normal(0, .02), 0., noise)
+    ok = lib.rd_called(r, 1, C.byref(raw))
+    assert not ok or raw.value < .2
+
+
+def test_a_held_body_does_nothing_and_the_sign_of_the_test_is_not_its_own():
+    kw = dict(sessions=3, lesson_to=1, silent_from=1, silent_to=2, test_from=2, mouth_sensed=1, mouth_hidden=1, read_mouth=1, wakes=1, relief=[1] * 6, relief2=[1] * 6)
+    A = M.run(M.params(**kw), [1, 2, 3, 4], procs=2)
+    c = M.col
+    assert (A[:, :, 0, c("acts")] == 0).all() and (A[:, :, 1:, c("acts")] > 5000).all()
+    assert .2 < A[:, :, 0, c("parched")].mean() < .7                                                    # the mouth comes and goes in the lesson
+    assert A[:, :, 1, c("woken")].max() == 0 and A[:, :, 2, c("woken")].mean() > .01                     # a silent sign wakes nothing
+    assert abs(A[:, :, 2, c("own_dry")].mean() - A[:, :, 2, c("own_wet")].mean()) < .08
+
+
+def test_lamps_that_answer_only_in_one_state():
+    c = M.col
+    A6, A7 = (M.run(M.params(sessions=4, lamp=L, lamp_every=100, lamp_for=50, lamp_need=.2), [1, 2], procs=2) for L in (6, 7))
+    lead = lambda A: (A[:, :, -1, c("press_thirst_hi")] - A[:, :, -1, c("press_thirst_lo")]).mean()     # noqa: E731
+    assert lead(A6) > .05 and lead(A7) < -.05

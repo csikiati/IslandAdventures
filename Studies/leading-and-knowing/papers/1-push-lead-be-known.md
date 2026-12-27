@@ -96,7 +96,7 @@ We built all four in the meadow by crossing the two doors.
 
 ## What leading can do without knowing
 
-It is easy to think too little of the first door. For a while we believed that a need which nobody has told us about can serve only its own end: an unknown thirst takes us to water and is good for nothing else. That was wrong. @@D1_SHORT@@
+It is easy to think too little of the first door. For a while we believed that a need which nobody has told us about can serve only its own end: an unknown thirst takes us to water and is good for nothing else. That was wrong. We put up an unpleasant lamp that could be put out by pressing it, but only while the body was thirsty. Bodies that had no word for thirst found this out in 40 worlds of 40. At a lit lamp they pressed in 52% of their choices when they were thirsty and in 2% when they were not. Where the lamp could be put out only by a body that was *not* thirsty it was the other way round, 24% and 93% [6]. Their thirst told them something about a lamp, and nothing in them could have said that it was thirst.
 
 So "led" does not mean "driven blindly to one thing". A state that leads is something the acts can be fitted to, whatever they are for. What it is not is something that stands for itself.
 

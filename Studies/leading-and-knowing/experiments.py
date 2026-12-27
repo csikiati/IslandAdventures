@@ -73,6 +73,12 @@ def load(name):
     return out
 
 
+def M1():
+    """The meadow as a stand-in for the big world."""
+    if not have("M1_kind8"):
+        two_arms(HUNDRED, "M1_kind8")
+
+
 def M2():
     """One thing removed at a time."""
     for name, kw in {"base": {}, "no_lasting_aim": dict(persist=0), "no_trace": dict(trace=0.), "never_full": dict(fill_limit=0), "blind_hands": dict(water_senses=0),

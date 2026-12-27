@@ -106,3 +106,15 @@ Sessions 19 and 20 of 20, nothing learned any more, the sign tells everybody ano
 1. a: at least 2 points after its own tale, within 1 point of zero after another's: **met**. 2. b within 1 point of zero: **met**. 3. c at least 2 points: **met**.
 4. Thirst leads going by at least 5 points at the end of life: 9.8 and 10.1 in a and b, **met**; in c 3.8 by thirst alone (8.9 together with the sign that goes with it), **missed**: relief shares the credit.
 Found, not set before: the bodies of a and b lived the same life from the end of the lesson to the test. In twelve sessions none of the 112 counts differs.
+
+## D1. A state as a sign for something that does not ease it (40 worlds each) - 3 met: the draft was wrong
+A lamp is lit half of the time and unpleasant. Chance to press it at a lit lamp, by the swap test (thirst at the body's own low and high, last six sessions):
+
+| pressing puts it out only when the body is | relief: thirst low, high | difference | relief at random | the two states linked to nothing |
+|---|---|---|---|---|
+| (6) thirsty (0.2 and more) | 2.1, 51.9% | +49.8 [47.4, 52.3] | +48.7 [46.9, 50.4] | 0.1 at most |
+| (7) not thirsty | 93.3, 24.0% | -69.3 [-71.7, -67.1] | -71.4 [-72.6, -70.2] | 0.1 at most |
+
+1. At least 5 points up in (6), down in (7): **met**, in 40 worlds of 40 each. 2. The dummies under 3: **met**. 3. Thirst (0.3 and more) is read in 0.2% of its moments, the slow state in 0.2%: **met**.
+So a state for which there is no word serves as a sign for something that has nothing to do with easing it. It needs no relief teacher either; the teacher of answers learns when the lamp answers.
+Not set before: where pressing works only with thirst, thirst leads less to water (+4.4 points; relief at random -4.8): the lamp takes its acts.

@@ -64,7 +64,7 @@ The authors do not claim more than is there: no single point is a "smoking gun",
 
 **They work to end what is unpleasant.** @@A1_WORK@@
 
-**They use their thirst as a sign for something else.** @@D1_TEXT@@
+**They use their thirst as a sign for something else.** We put up a lamp that was unpleasant while it was lit. In forty worlds pressing it put it out only when the body was thirsty, in forty others only when it was not. Neither has anything to do with water. They found it out in all eighty. In the first kind thirst raised pressing from 2 to 52% of their choices at a lit lamp, in the second it lowered it from 93 to 24%. (For this they did not even need relief. That the lamp answered was enough.)
 
 ## And they are not told
 
@@ -112,11 +112,11 @@ What did the second door learn from? Not from acts, and not from easing. From co
 2. **Life.** The sign is gone. The creature lives, and its need leads it, as needs do.
 3. **The question.** The sign comes back, at times that have nothing to do with the need. Does the creature now do what the need would make it do?
 
-(What the need would make it do, and not merely keep away from the sign. A place where one has been miserable may be disliked, and for that nothing has to stand for anything.)
+Two things have to be watched when one gives it to an animal, or to a machine that learns in more ways than ours. It may also learn what *follows* a sign, as Pavlov's dogs did. So the sign must never be near the easing, neither just before it nor while it comes. And a sign that was there in bad hours may come to mean no more than that things are bad. So one asks for what *this* need calls for, against what another need calls for: for water, and not just as much for food.
 
-Whoever says yes has learned that this sign *stands for* that need, and learned it where relief could teach nothing.
+Whoever then says yes has learned that this sign *stands for* that need, and learned it where relief could teach nothing.
 
-We gave this to our creatures. For six sessions they were held; water came to them at random times, and a sign told of the dryness of a mouth: for half of them their own, for the other half another's. For twelve sessions they lived freely, and the sign was silent. Then it came back and told everybody another mouth's tale. And they came in two makes. In one, what a trusted word means of thirst is felt as thirst: the word wakes the feeling, as the clock at noon wakes hunger. In the other, words reach their speech and nothing else.
+Our creatures learn by relief only what follows their own acts, so for them the lesson could be simple. For six sessions they were held; water came to them at random times, and a sign told of the dryness of a mouth: for half of them their own, for the other half another's. For twelve sessions they lived freely, and the sign was silent. Then it came back and told everybody another mouth's tale. And they came in two makes. In one, what a trusted word means of thirst is felt as thirst: the word wakes the feeling, as the clock at noon wakes hunger. In the other, words reach their speech and nothing else.
 
 | The creature | In the lesson the sign told of | Sets out for water it sees, % of its choices: sign says dry, says wet | Difference, points |
 |---|---|---|---|
@@ -146,7 +146,7 @@ That is the silent lesson, or nearly, and it was given to rats long before we th
 
 Beside it stands a finding that has held. If the sign goes along with *food*, sated rats eat when it comes back ([Weingarten 1983](https://doi.org/10.1126/science.6836286) (not read in full)). On our reading the two belong together. Food eases, and hunger alone does not. The sign that came with food was taught by relief, through the first door. The sign that came with hunger alone had only the second, and for hunger that door seems to be narrow in rats.
 
-We say "seems". A yes in the silent lesson says something. A no says little. The creature may have learned nothing. It may also know and not be moved, like the old man with the full glass in another paper of this series [6].
+We say "seems". A yes in the silent lesson says something: that the creature has a dictionary, in which this sign stands beside that need. (Reading is using the same dictionary from the other side, from the need to the word.) A no says little. The creature may have learned nothing. It may also know and not be moved, like the old man with the full glass in another paper of this series [6].
 
 ## For bees
 

@@ -1,0 +1,81 @@
+---
+title: "What a thirst can do: seven papers in plain words"
+---
+
+December 27, 2026 · Attila Csiki
+
+*This is the short way in. It leaves out nearly all numbers and all methods. Each part names the paper in which they can be found and checked.*
+
+# Three people in a kitchen
+
+A man opens the fridge, looks, closes it, walks to the window, comes back, opens the fridge. Ask him what he wants, and he doesn't know.
+
+A woman is talking to you, and there is a biscuit in her hand. Ask her if she is hungry. She looks at the biscuit and laughs.
+
+An old man sits before a full glass. The doctor has shown him the numbers. He knows that he should drink. In the evening the glass is still full.
+
+We have one word for what goes on in all three, a feeling, and it does three different jobs. It can *push* us, so that we get restless. It can *lead* us, so that we end up at the right place. And it can *be known*, so that we can say what it is. In most of us, most of the time, the three come together. That is why nobody needed three words.
+
+These papers are about what happens when they come apart, and how each of them comes about.
+
+# Where we looked
+
+We did not look in people. We looked in small creatures in a computer, for one reason: they can be opened. They have a body that gets thirsty and hungry, a small world with water, fruit and nights, hands that learn from what they do, and a reader that learns to put words to what it feels. Everything in them is a number that can be looked up or changed. Whether anything is *felt* in them we do not know, and nothing in these papers depends on it.
+
+# How a feeling learns to lead
+
+For weeks our creatures got thirsty and did nothing about it. They drank when they happened to stand in water. It never occurred to them to go there.
+
+What was missing was credit. When a drink eased the thirst, the easing had to be credited to the act that brought it, and also, a little less, to the steps before. Then thirst began to take them to water that they only saw. To be sure, we took this away from three of them and gave it to three others. The seeking changed sides with it, in all six. In a hundred small worlds it was the same in a hundred. *(Paper 2)*
+
+Two things surprised us. A feeling does not have to hurt in order to lead: a third of all the discomfort there is taught nearly as much as all of it. And a feeling that is too faint is worse than useless to somebody who lives by what eases. Such a one goes after whatever eases more, and forgets to drink.
+
+# How a feeling comes to be known
+
+Something outside has to go with it. The yawn, the dry mouth, the heavy eyelids. We gave the creatures a mouth that told the truth about their thirst, or a part of the truth, or somebody else's truth. How much they could know of their thirst could be worked out beforehand from that alone. A half-true sign is worth little, a three-quarters-true one nearly everything, and a lying one is not believed. How long it takes depends on how much one doubts. *(Paper 3)*
+
+It does not matter whether the sign is blurred or the feeling is. Somebody who has never felt a thing clearly cannot learn its name from its signs. Somebody else has to tell them.
+
+# Two doors
+
+So being led and knowing are two doors, and opening one does not open the other. A creature can go to the water for a whole life and have no word for why. Another can know its thirst perfectly and sit there. *(Paper 1)*
+
+One experiment shows it better than all the others. Two creatures lived the same life, to the last step and the last gulp. Nobody could have told them apart. But one of them had learned, long before, at a time when nothing could be done about it, what a certain sign had to do with thirst. When that sign came back and said *dry*, she got up and went to the water. The other did not. *(Paper 5)*
+
+# What follows for animals and machines
+
+When we ask whether a crab feels pain, we look at what it does about it. Does it give something up to get away? Does it learn from its easing? Our creatures pass such tests, and they have no word for what moves them. That does not mean that crabs feel nothing. It means that these tests look at the first door only. We propose one that looks at the second. Rats have been given something very like it for seventy years, under another name, with mixed results. Bees could be asked tomorrow. *(Paper 5)*
+
+And because nobody can say whether a made creature minds its needs, we wrote down how to treat them as long as we don't know. The rules came from our own mistakes. For some weeks bodies of ours went thirsty for a month of their time, and we noticed it only in the records.
+
+# One line, and a society
+
+Long before, we had written a line that made a body a little tense when another came near. It was meant as a start, something that passes. Once the bodies learned from what eases, they kept away from each other for life, because the only thing that eased this was the other's being gone. We changed the sign of that one number, and they sought each other out. *(Paper 4)*
+
+Nobody had meant to build a lonely people. So there is now a short program that asks a finished creature, or a robot, or any other agent, what moves it, and it always also asks what it does to others. It takes seconds. Of sixty robots in whose rewards we had hidden something, it found the direction in all 54 in which there was enough to find. *(Paper 6)*
+
+# A lamp
+
+Back to the old man. He doesn't lack knowledge, so it is no use to tell him again. What he lacks is the little unpleasantness that comes when water is wanted and goes with the sip. Could one give him that from outside? A small warm light beside the glass, that comes on when he has fallen behind, and goes out by itself at the next sip. Not by a button: a button would teach the button. @@LAMP_PLAIN@@
+
+Such lights exist already. What has never been asked is which part of them does the work. We say what we expect, how forty-eight people could show us wrong, and what it would cost. The program for the lamp is written and tested. Nobody has built it yet. *(Paper 7)*
+
+# How far to trust this
+
+Everything about people in these papers is either somebody else's finding or a guess of ours, and we say each time which. What we have shown, we have shown in creatures that we made ourselves.
+
+Before almost every experiment we wrote down what we expected and published it, so that we could not be wise afterwards. @@COUNT_PLAIN@@ We have left all of them standing. Several of the best things here came out of being wrong. The most important: in the first draft of paper 5 there was a test for the second door that we were proud of. We gave it to a creature that had no word for its thirst, and it passed.
+
+# The papers
+
+1. **Push, lead, be known.** The theory: three jobs, two doors and a third, seven laws, and what would show us wrong.
+2. **From thirst to water.** How relief gives a need its direction, how much need is enough, and why it should come early and softly.
+3. **The mouth that tells.** How true a sign must be before a feeling can be read, and how long it takes.
+4. **Made solitary by one line.** What we wire into a feeling comes out as a society.
+5. **Led, not told.** What a test of feeling can see, a test for what it cannot, and what we owe to needs that we have made.
+6. **What moves it?** An audit for needs, how to build one, and the mistakes it would have saved us.
+7. **A lamp that goes out when you drink.** What could stand in for a thirst that is no longer felt.
+
+All code, all predictions with their dates and all results are in github.com/csikiati/IslandAdventures, in `Studies/leading-and-knowing`.
+
+*The code, the experiments and these papers were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.*

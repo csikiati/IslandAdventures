@@ -1,0 +1,23 @@
+# Leading and knowing
+
+What a feeling can do in a small mind: push it, lead it, be known to it. The predictions, the experiments, the results and the papers of December 2026.
+
+| | |
+|---|---|
+| `PREDICTIONS.md` | what was expected, written and pushed before each run; what failed stays here as it was |
+| `RESULTS.md` | what came, judged against it |
+| `papers/` | the seven papers and an overview in plain words |
+| `src/`, `meadow.py` | the meadow: a small fast world with ELEMER's hands and teachers, in C |
+| `src/reader.c`, `readers.py` | ELEMER's reader (Olvasó) in C |
+| `experiments.py` | the runs in the meadow: `python3 experiments.py M1 M2 ...` (names as in the predictions) |
+| `known.py` | the reader alone, on made-up feelings and on six recorded lives (`data/`): K1, K2, K3 |
+| `needs/` | the audit for any agent, the sixty robots (S1), the silent lesson for ordinary networks (S3) |
+| `lamp/` | the program of the lamp that goes out when you drink, its tests, a sketch for an Arduino (never run on a device) |
+| `results/` | what every world gave: arrays [world, arm, session, count] |
+| `tests/` | the C code against ELEMER's own Python (`ENDOLEXIS=<folder> pytest tests`), and what the added parts do |
+
+Needs Python with numpy, and gcc. A hundred worlds of twelve sessions take about four minutes on two cores.
+
+**Doing it again.** The same seeds give the same lives, on the same processor. On another one the last digit is sometimes rounded differently; then, one day, a choice falls the other
+way and the rest is another life. Single worlds can differ for that reason, the means and intervals do not. What was run after 03:05 on 27 December ran on another processor than what
+was run before (M1, M2, M4, M5, K1 to K3, S1 and the first of M3).
