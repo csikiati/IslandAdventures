@@ -239,7 +239,7 @@ how much more often is tank A filled when it is low than when it is full?
 3. Hands that can fill only while the tap is open bring the lead back to at least 90% of the plain one.
 4. Networks: at least 90 points with a plain light, and with the riddle in short spells; with the riddle in long spells at least 20 points less.
 
-### F5. A fourth door: can a need be known by one's own deeds? (40 worlds each; added 27 December, 06:20, before its code was written; F1 had been read)
+### F5. A fourth door: can a need be known by one's own deeds? (40 worlds each; added 27 December, 06:04, before its code was written; F1 had been read)
 Our claim is that being led does not open the way to being known. But whoever notices what his own hands do has one more sign outside: *I keep going to the water, so I must be thirsty*
 (the woman who looks at the biscuit in her hand). If thirst leads, going goes with thirst. So relief could open the second door from behind. Each body gets two more vocabularies that hear nothing
 but its own hands: one hears how much of what it did lately was going to water, the other how much was drinking (each as three fading counts: over about 5, 20 and 60 acts; tries count, whether
