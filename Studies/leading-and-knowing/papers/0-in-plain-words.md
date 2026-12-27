@@ -44,6 +44,8 @@ And words can outlive their feeling. We let the thirst of some creatures fade af
 
 So being led and knowing are two doors, and opening one does not open the other. A creature can go to the water for a whole life and have no word for why. Another can know its thirst perfectly and sit there. *(Paper 1)*
 
+One might think that whoever is led will find it out by watching himself. *I'm at the fridge for the third time, so I must be hungry.* In our creatures this did not work. What their hands did told them next to nothing about their thirst, and the better the thirst was served, the less it told. It is the same with a good heating: from how hard it works one learns how cold it is outside, and not how warm it is in the room. *(Paper 8)*
+
 One experiment shows it better than all the others. Two creatures lived the same life, to the last step and the last gulp. Nobody could have told them apart. Long before, at a time when nothing could be done about it, both had been shown what a certain sign had to do with thirst. In one of them a word can wake the feeling it stands for. In the other words are only for saying. When the sign came back and said *dry*, the first got up and went to the water. The other did not. *(Paper 5)*
 
 # What a thirst says
@@ -53,6 +55,8 @@ Descartes wondered why a dry throat should make him think of drinking. He could 
 # What follows for animals and machines
 
 When we ask whether a crab feels pain, we look at what it does about it. Does it give something up to get away? Does it learn from its easing? Our creatures pass such tests, and they have no word for what moves them. That does not mean that crabs feel nothing. It means that these tests look at the first door only. We propose one that looks at the second. Rats have been given something very like it for seventy years, under another name, with mixed results. Bees could be asked tomorrow. *(Paper 5)*
+
+And a machine that tells us how it is with it? Sixty small networks learned to do that, and were right 98 times in a hundred. Forty of them had been paid for right words, or shown them. When the same words came to those forty from outside they meant nothing to them. A true report is news for whoever hears it. It need not be news for the one who makes it. *(Paper 8)*
 
 And because nobody can say whether a made creature minds its needs, we wrote down how to treat them as long as we don't know. The rules came from our own mistakes. For some weeks bodies of ours went thirsty for a month of their time, and we noticed it only in the records.
 

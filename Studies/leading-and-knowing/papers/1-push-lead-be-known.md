@@ -117,6 +117,12 @@ It is easy to think too little of the first door. For a while we believed that a
 
 So "led" does not mean "driven blindly to one thing". A state that leads is something the acts can be fitted to, whatever they are for. What it is not is something that stands for itself.
 
+## Watching one's own hands
+
+There is one way in which the first door might open the second from behind. If thirst leads, then going to the water goes along with thirst, and what my hands do is something outside. *I'm at the fridge for the third time, so I must be hungry.* So we gave some bodies two more readers, which heard nothing but what the body's own hands had lately been doing.
+
+They learned next to nothing. In bodies that were led, going and drinking together shared 11 to 17% of thirst's ups and downs, and strong thirst was read from them in less than 1% of its moments. And the better a body was served, the less its deeds told of its need. It is the same with a good heating. From how hard it works one learns how cold it is outside, and not how warm it is in the room [9].
+
 # 5. The third door
 
 Until now a thing that was read could change *when* Olvasó acts, by taking away pressure. It could not change *which* act it takes. The words went into speech and nowhere else. We had built it so, and noticed only later that by our own doing knowing could not steer.
@@ -193,6 +199,8 @@ So there are three ways in which a need can fail to lead: nothing eases it, or i
 
 *What a creature does at a sign that was never there when anything eased, it does from knowing.* Relief can teach any act, and it can teach by any state, but only where it was present. So to see from outside whether something stands for a need, one gives a lesson in which nothing can be done and nothing is eased by doing, and asks later. We gave it to our creatures and to 120 ordinary neural networks. Those that had learned from what was there together passed. Those that learn only from what follows their own acts did not. The tests of feeling that we know of ask the other door [6].
 
+A true report does not show it either. Sixty networks learned to say how full a tank of theirs was, and were right 98 times in a hundred. To forty of them their own word meant nothing when it came from outside [9].
+
 ## The law of the two repairs
 
 *What is not led is repaired by relief, what is not known by an echo, and not the other way round.* This follows from the two doors, and it is the one with a use. Give the old man at the table more knowledge and nothing changes. Give the woman with the biscuit a better reason not to eat and she will still find it in her hand.
@@ -205,13 +213,14 @@ Behind each door more than one thing can be wrong. These are the ones we have me
 | It goes after other things instead | the need is too faint beside theirs | a little more of it, or something that stands in for it |
 | It waits until it is bad | the need keeps quiet and then shouts | let it press early and evenly |
 | It does not go even when the thing is there | in the hours of need it has learned that reaching is no use | no more reaching for what is not there, or a plain sign that nothing is there |
+| It goes there now and then, as if by chance | the need reaches the hands blurred | an honest sign that the hands can see; relief then moves over to it |
 | It is restless and cannot say why | nothing outside goes with the need | an honest sign beside it |
 | There is a sign, and still it cannot tell | too few meetings for so much doubt | more meetings, close together, or a little less doubt |
 | It never learns the sign | the feeling itself is blurred | no sign helps; somebody else has to tell |
 | It can say it, and does nothing | what is known does not reach the acts | relief while the knowledge is there, or a word that wakes the feeling |
 | It used to do it, and no longer does | the feeling has faded | its old words, if they can wake it and are kept as they were; or something from outside that behaves as the feeling did |
 
-The first four belong to the first door, the next three to the second, the eighth to the third. The last is a loss behind all of them. Several of them look alike from outside. Paper 6 asks the questions that tell them apart [8].
+The first five belong to the first door, the next three to the second, the ninth to the third. The last is a loss behind all of them. Several of them look alike from outside. Paper 6 asks the questions that tell them apart [8].
 
 # 7. What is old here, and what is new
 
@@ -243,7 +252,7 @@ The last would be the most interesting, because it would say that our two doors 
 
 # 9. Shown, argued, guessed
 
-- **Shown**, in these small minds: that relief is what makes thirst lead to water; that an echo is what makes it known; that each can be had without the other, so that all four kinds of life exist; that a need can lead by being known, if what is known reaches the acts; that a state for which there is no word can serve as a sign for something else; and that a lesson without acts tells who has the second door.
+- **Shown**, in these small minds: that relief is what makes thirst lead to water; that an echo is what makes it known; that each can be had without the other, so that all four kinds of life exist; that a need can lead by being known, if what is known reaches the acts; that a state for which there is no word can serve as a sign for something else; that a body does not get to know its need by watching its own deeds; and that a lesson without acts tells who has the second door.
 - **Argued:** that the two doors must be separate in any mind that learns acts from relief and words from signs, because of what each is given to see.
 - **A guess:** that the same three jobs are three in animals and people, with the same two repairs. The three people in the kitchen are a picture, not data.
 
