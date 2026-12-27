@@ -54,6 +54,7 @@ typedef struct {
     int bell_every, bell_words; double bell_true;
     /* how much the others' thirst (their mean) makes this body tense. share_sight: 1 only the thirst of those within eight cells */
     double share; int share_sight;
+    int ground;                                     /* 1: the relief teacher has one more column that hears of every act: what is to come whatever is done. Each hand then learns only its own difference */
     int field;                                      /* the bodies live in a square of so many cells in the middle, and all water, trees and rocks are in it (0: the whole meadow) */
     int log_body; long log_n;                       /* if log_n > 0: felt, awake, mouth, belly of one body, for replays */
 } Params;

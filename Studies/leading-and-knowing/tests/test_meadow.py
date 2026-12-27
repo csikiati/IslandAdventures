@@ -242,3 +242,45 @@ def test_the_thirst_of_the_other_makes_tense():
     A, B = (np.array([M.one({**M.params(**PAIR, deaf=1, share=x), "seed": w}) for w in (9, 10)]) for x in (0., 1.))
     assert abs(v(A, "tension")).max() < .02
     assert np.abs(v(B, "tension") - v(B, "thirst_mean")[:, ::-1]).max() < .03                                  # each is as tense as the other is thirsty
+
+
+def test_the_ground_hears_of_every_act():
+    """The relief teacher with a ground, learned again in plain numpy from the same choices, is the same."""
+    lib, d = C.CDLL(str(M.LIB)), M.params(sessions=1, session_len=20000, relief=1, ground=1)
+    nd, mx = 11 + 115 + 1, 9000
+    X, A, D, S = np.zeros((mx, nd), np.float32), np.zeros(mx, np.int32), np.zeros(mx), np.full(mx, np.nan)
+    W, V, G = np.zeros((16, nd), np.float32), np.zeros((16, nd), np.float32), np.zeros(nd, np.float32)
+    ptr = lambda a, t: a.ctypes.data_as(C.POINTER(t))
+    lib.meadow_debug(1, C.c_long(mx), ptr(X, C.c_float), ptr(A, C.c_int), ptr(D, C.c_double), ptr(S, C.c_double), ptr(W, C.c_float), ptr(V, C.c_float))
+    lib.meadow_debug_ground(ptr(G, C.c_float))
+    out = (M.Stats * 6)()
+    lib.meadow_run(C.byref(M._fill({**d, "seed": 11})), out, None)
+    lib.meadow_debug_n.restype = C.c_long
+    n = lib.meadow_debug_n()
+    lib.meadow_debug(-1, C.c_long(0), None, None, None, None, None, None)
+    lib.meadow_debug_ground(None)
+    v, g, e, eg = np.zeros((16, nd)), np.zeros(nd), np.zeros((16, nd)), np.zeros(nd)
+    rn, mu, m2, last = 0, 0., 0., None
+    for i in range(n):
+        x, fresh = X[i].astype(float), D[i] < 0                                                        # the first choice of a day: the night is not credited
+        dis = D[i] if D[i] >= 0 else -D[i] - 1
+        if fresh:
+            e[:], eg[:], last = 0, 0, None
+        if last is not None:
+            k, x0, d0 = last
+            q = d0 - dis
+            rn += 1
+            dr = q - mu
+            mu += dr / rn
+            m2 += dr * (q - mu)
+            z = np.clip((q - mu) / (np.sqrt(m2 / max(rn - 1, 1)) + 1e-9), -2, 3)
+            miss = z + .9 * ((v[A[i]] + g) @ x) - (v[k] + g) @ x0
+            e *= .72
+            eg *= .72
+            e[k] += x0 / (x0 @ x0)
+            eg += x0 / (x0 @ x0)
+            v += .1 * miss * e
+            g += .1 * miss * eg
+        last = (int(A[i]), x, dis)
+    assert n > 3000 and np.abs(g).max() > .01
+    assert np.abs(v - V).max() < 1e-3 * np.abs(V).max() and np.abs(g - G).max() < 1e-3 * np.abs(G).max()

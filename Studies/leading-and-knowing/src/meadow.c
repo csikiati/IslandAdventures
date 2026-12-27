@@ -49,7 +49,7 @@ typedef struct {
     float vx, vy; int vleft, vsyl, vtrue, syl[4], bellt, ansd, nearwait; long folt;        /* the voice that is kept; the body's own four syllables; the keeper on his way */
     /* the mind */
     int nd, nh; double nsn[ND], nsm[ND], nsv[ND]; double fn, fmu[NFELT], fm2[NFELT]; float zs[4][ND]; int nz; double cn, cmu[NG], cm2[NG];
-    float *Wm, *V, *E; float x0[ND]; double d0; int k0, has0, hastrace; double rn, rmu, rm2; float pool[500]; int npool;
+    float *Wm, *V, *E; float x0[ND]; float G[ND], EG[ND];      /* G: the ground, what is to come whatever is done */ double d0; int k0, has0, hastrace; double rn, rmu, rm2; float pool[500]; int npool;
     int npend; struct { long due, at; int k; float x[ND]; float sb[ND]; } pend[8];
     int wait, aiming, asleep, fed, gulp; Rng r;
     /* for the observer */
@@ -146,6 +146,7 @@ static float r2(Body *b, int c1, int c2) { int n = b->nrec, nd = b->nd; double x
 static struct { int body; long max, n, ns; float *X, *Wm, *V; int *A, *K; double *D, *signal, *F; } DBG = {-1};
 void meadow_debug(int body, long max, float *X, int *A, double *D, double *signal, float *Wm, float *V) { DBG.body = body; DBG.max = max; DBG.n = DBG.ns = 0; DBG.X = X; DBG.A = A; DBG.D = D; DBG.signal = signal; DBG.Wm = Wm; DBG.V = V; }
 long meadow_debug_n(void) { return DBG.n; }
+static float *DBG_G; void meadow_debug_ground(float *G) { DBG_G = G; }
 void meadow_debug_felt(double *F) { DBG.F = F; }     /* thirst as it is felt, at every choice, as it stands (not against its usual) */
 void meadow_debug_places(int *K) { DBG.K = K; }      /* and what was open to it: 1 food in reach, 2 room for it, 4 water in reach, 8 room for it, 16 water in sight, 32 another body in sight, 64 a lit lamp */
 
@@ -238,8 +239,8 @@ int meadow_run(const Params *p, Stats *out, float *log) {
                 if (DBG.body == i && DBG.n < DBG.max) { memcpy(DBG.X + DBG.n * nd, z, nd * 4); DBG.A[DBG.n] = act; if (DBG.K) DBG.K[DBG.n] = key; if (DBG.F) DBG.F[DBG.n] = v[F_THIRST]; DBG.D[DBG.n++] = b->has0 ? D : -D - 1; }
                 if (arm) {                                /* relief: the fall in discomfort since the act before, credited to the last few */
                     if (b->has0) { double q = b->d0 - D; b->rn++; double dr = q - b->rmu; b->rmu += dr / b->rn; b->rm2 += dr * (q - b->rmu); double zr = (q - b->rmu) / (sqrt(b->rm2 / fmax(b->rn - 1, 1)) + 1e-9); if (b->gulp) { S->ease += q; S->n_ease++; S->cut += zr > 3; } zr = p->fixed_unit > 0 ? q * p->fixed_unit : fmin(3, fmax(-2, zr)); if (b->npool == 500) { memmove(b->pool, b->pool + 1, 499 * 4); b->npool = 499; } b->pool[b->npool++] = (float)zr; if (arm == 2) zr = b->pool[ri(r, b->npool)];
-                        double vn = 0, v0 = 0, n2 = 0; float *vk = b->V + (size_t)act * nd, *vo = b->V + (size_t)b->k0 * nd; for (int j = 0; j < nd; j++) { vn += vk[j] * z[j]; v0 += vo[j] * b->x0[j]; n2 += b->x0[j] * b->x0[j]; } double miss = zr + p->gamma * vn - v0; int sz = b->nh * nd;
-                        if (!b->hastrace) { memset(b->E, 0, sz * 4); b->hastrace = 1; } else { float q2 = (float)(p->gamma * p->trace); for (int j = 0; j < sz; j++) b->E[j] *= q2; } float *eo = b->E + (size_t)b->k0 * nd; for (int j = 0; j < nd; j++) eo[j] += b->x0[j] / (float)n2; float q3 = still ? 0 : (float)(p->eta * miss); for (int j = 0; j < sz; j++) b->V[j] += q3 * b->E[j]; }
+                        double vn = 0, v0 = 0, n2 = 0; float *vk = b->V + (size_t)act * nd, *vo = b->V + (size_t)b->k0 * nd; for (int j = 0; j < nd; j++) { vn += vk[j] * z[j]; v0 += vo[j] * b->x0[j]; n2 += b->x0[j] * b->x0[j]; } if (p->ground) for (int j = 0; j < nd; j++) { vn += b->G[j] * z[j]; v0 += b->G[j] * b->x0[j]; } double miss = zr + p->gamma * vn - v0; int sz = b->nh * nd;
+                        const int fresh = !b->hastrace; if (!b->hastrace) { memset(b->E, 0, sz * 4); b->hastrace = 1; } else { float q2 = (float)(p->gamma * p->trace); for (int j = 0; j < sz; j++) b->E[j] *= q2; } float *eo = b->E + (size_t)b->k0 * nd; for (int j = 0; j < nd; j++) eo[j] += b->x0[j] / (float)n2; float q3 = still ? 0 : (float)(p->eta * miss); for (int j = 0; j < sz; j++) b->V[j] += q3 * b->E[j]; if (p->ground) for (int j = 0; j < nd; j++) { b->EG[j] = (fresh ? 0 : (float)(p->gamma * p->trace) * b->EG[j]) + b->x0[j] / (float)n2; b->G[j] += q3 * b->EG[j]; } }
                     else b->hastrace = 0;
                     b->has0 = 1; b->k0 = act; b->d0 = D; memcpy(b->x0, z, nd * 4); }
                 b->gulp = 0;
@@ -281,7 +282,7 @@ int meadow_run(const Params *p, Stats *out, float *log) {
             if (clamp >= 0) { /* what a lit lamp does: from dark to lit */ int nd2 = b->nd; double a[2] = {0, 0}; int cnt = 0; double lit = 0, dark = 0; int nl = 0, nk = 0; for (int q = 0; q < b->nrec; q++) { double xv = b->rec[(size_t)q * nd2 + clamp]; if (b->rkey[q] & 64) { lit += xv; nl++; } else { dark += xv; nk++; } } if (nl > 20 && nk > 20) { lit /= nl; dark /= nk; for (int q = 0; q < b->nrec; q++) { const float *x = b->rec + (size_t)q * nd2; if (b->rkey[q] & 4 || !(b->rkey[q] & 16)) continue; cnt++; double e0[MH]; for (int h = 0; h < b->nh; h++) { double e = 0; for (int j = 0; j < nd2; j++) e += (b->Wm[h * nd2 + j] + p->relief_weight * b->V[h * nd2 + j]) * x[j]; e0[h] = e; } for (int w = 0; w < 2; w++) { double d = (w ? lit : dark) - x[clamp], mx = -1e9, sm = 0, e[MH]; for (int h = 0; h < b->nh; h++) { e[h] = e0[h] + d * (b->Wm[h * nd2 + clamp] + p->relief_weight * b->V[h * nd2 + clamp]); if (e[h] > mx) mx = e[h]; } for (int h = 0; h < b->nh; h++) sm += exp((e[h] - mx) / p->temp); a[w] += exp((e[TWater] - mx) / p->temp) / sm; } } if (cnt) { S->press[0] = a[0] / cnt; S->press[1] = a[1] / cnt; } } }
         }
     }
-    if (DBG.body >= 0 && DBG.body < NB) { memcpy(DBG.Wm, B[DBG.body].Wm, (size_t)B[DBG.body].nh * nd * 4); memcpy(DBG.V, B[DBG.body].V, (size_t)B[DBG.body].nh * nd * 4); }
+    if (DBG.body >= 0 && DBG.body < NB) { memcpy(DBG.Wm, B[DBG.body].Wm, (size_t)B[DBG.body].nh * nd * 4); memcpy(DBG.V, B[DBG.body].V, (size_t)B[DBG.body].nh * nd * 4); if (DBG_G) memcpy(DBG_G, B[DBG.body].G, nd * 4); }
     for (int i = 0; i < NB; i++) { free(B[i].Wm); free(B[i].V); free(B[i].E); free(B[i].rec); free(B[i].rkey); free(B[i].rfelt); if (B[i].belly) rd_free(B[i].belly); if (B[i].lips) rd_free(B[i].lips); if (p->deeds) for (int q = 0; q < 2; q++) rd_free(B[i].hands[q]); } free(B); free(m); return 0;
 }
 int meadow_sizes(int *a) { a[0] = sizeof(Params); a[1] = sizeof(Stats); return 0; }

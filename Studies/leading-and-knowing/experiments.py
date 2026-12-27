@@ -266,10 +266,10 @@ def V2b():
     V2(tag="b", offered=1)
 
 
-def V3(worlds=SIXTY):
+def V3(worlds=range(1, 41)):
     for deaf in (0, 1):
         for company in (-.6, 0., .6):
-            bodies(f"V3_company{company}_{'deaf' if deaf else 'ears'}", worlds, **{**PAIR, "company": company}, relief=1, sessions=24, deaf=deaf, offered=1)
+            bodies(f"V3c_company{company}_{'deaf' if deaf else 'ears'}", worlds, **{**PAIR, "company": company}, relief=1, sessions=24, deaf=deaf, **GROUND)
 
 
 def V4(worlds=SIXTY, tag="", **more):
@@ -279,12 +279,30 @@ def V4(worlds=SIXTY, tag="", **more):
 
 
 def V4b():
+    """Only the first pair was run."""
     V4(tag="b", offered=1)
+
+
+# one ground for all hands, and hands that go only toward what is there
+GROUND = dict(ground=1, offered=1)
+
+
+def V1c():
+    bodies("V1c", range(1, 41), relief=[1, 1, 2, 2, 1, 2], answer=[1, 2, 1, 2, 0, 0], **GROUND)
+
+
+def V2c():
+    for name, kw in {"never": dict(bell_true=0.), "always": dict(bell_true=1.), "always_without": dict(bell_true=1., ground=0), "half_word": dict(bell_true=.5, bell_words=1), "half_chance": dict(bell_true=.5, bell_words=2)}.items():
+        bodies(f"V2c_{name}", range(1, 41), **{**PAIR, **GROUND, "relief": [1, 2], "deaf": 1, "bell_every": 50, "sessions": 24, **kw})
+
+
+def V4c():
+    V4(tag="c", **GROUND)
 
 
 def V4long():
     """A longer memory of one's own deeds."""
-    V4(tag="long", offered=1, trace=.95, gamma=.97)
+    V4(tag="long", **GROUND, trace=.95, gamma=.97)
 
 
 def pooled(A, f, last=6, n=2000, seed=0):

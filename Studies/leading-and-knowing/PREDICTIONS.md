@@ -301,7 +301,20 @@ Each body is as tense as the other is thirsty: wherever the other is, or only wh
 3. With ears the pair is thirsty for at least a tenth less of its time than deaf.
 4. Only while within eight cells: they are in each other's sight at most half as long as pairs who share nothing. It is easier to look away than to help. Calls at the water do not rise (below 1.25).
 
-### V2b, V3, V4b. The same with hands that do not reach in vain (added 27 December, 15:36: V1 and V2 had been read, V4 was running, V3 had not begun)
+### V2b, V3, V4b. The same with hands that do not reach in vain (added 27 December, 15:32: V1 and V2 had been read, V4 was running, V3 had not begun)
 V1 came as expected. V2 did not: relief teaches nobody to follow a voice, though it always stands at the water (lead -0.2; expected 8). I should have seen it, for it is our own law of the empty hand (M8 to M10): nine times in ten the hand that
 goes toward a voice was chosen with no voice in the ear, it came to nothing, and the thirst that was there got the blame. So V2 and V4 are run again, and V3 from the start, with hands that can be chosen only while there is something
 to go to (`offered`, the tenth kind of ELEMER). Every prediction above stands for these runs as it is, with the same numbers. What V2 and V4 gave with the old hands stays judged as it came.
+
+### V1c to V4c. The seldom hand, and one ground for all hands (added 27 December, 15:52, before its runs; V1, V2, V2b, V4 and the first pair of V4b had been read; the rest of V4b and V3 were not run)
+Hands that do not reach in vain did not help. Thirst now leads *away* from a voice that always stands at the water (-7.9 points with relief, nothing without), and no pair with shared thirst tells (1.01). Looked into six of those lives:
+all common acts carry the same growing weight with thirst (0.35 to 0.49), for the thirstier a body is, the more relief is still to come, whatever it does. Every hand has to learn this by itself, and by our credit-time law that takes some
+1,050 acts *of that hand*. Going after a voice was chosen 802 times in a whole life and stood at 0.12, as did the two other seldom hands (toward and away from a body). So a hand that is seldom used is led away from by every strong need:
+not because it failed, but because it has not yet heard what all the others know. What goes for a hand goes for a word: heeding is seldom, at first.
+The remedy (`ground`): the relief teacher gets one more column that hears of every act. It learns what is to come whatever is done, and every hand learns only its own difference. All with this and with hands that go only toward what is there.
+(In other people's machines such a split is known as a dueling network; there it is a matter of speed.)
+- **V2c** (24 sessions, 40 worlds; a voice every 50 moments, so that following gets its practice): 1. always from the water: thirst leads following by at least 5 points with relief. 2. At never it is at most a third of that.
+  3. Without the ground, all else the same, it is at least 5 points lower. 4. With a syllable of its own the voice from the water is followed at least 1.3 times as often as the other; with syllables by chance 0.9 to 1.1.
+- **V4c** (60 worlds): the four predictions of V4 as they stand.
+- **V3c** (40 worlds): the four predictions of V3 as they stand.
+- **V1c** (12 sessions, 40 worlds): the answered with relief still at least 4 points; where nobody comes thirst still leads away from calling (below -0.3), so the silence of the thirsty is not made by the seldom hand.
