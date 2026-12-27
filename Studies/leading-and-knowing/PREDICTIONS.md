@@ -327,3 +327,8 @@ changed (`journey`): whoever has set out toward a voice goes on until it is ther
 - **V2d** (as V2c, 40 worlds, 24 sessions): 1. always from the water: with relief thirst leads following by at least 10 points, with relief at random at most half as far. 2. At never it is at most a third of that at always.
   3. The water's own syllable is followed at least 1.5 times as often as the other one; with syllables by chance 0.9 to 1.1.
 - **V4d** (60 worlds, 24 sessions): the four predictions of V4 as they stand. **V3d** (40 worlds): the four predictions of V3 as they stand. V3c is not run.
+
+### V2e. Is each of the three needed? (added 27 December, 16:28, before its runs; V2d and V4d had been read)
+Relief now teaches to come when called (15.6 points; 3.3 without relief), after three changes made one after the other. That does not show that each is needed. So each is taken away alone, all else as in V2d, the voice always at the water
+(40 worlds, 24 sessions): going lasts but the hands may reach in vain; going lasts but there is no ground; and going lasts with neither. (Without the lasting aim: V2c, 4.9.)
+1. Without the ground the lead is at least a quarter lower. 2. With hands that may reach in vain it is at least a quarter lower. 3. With neither it is at least half lower.

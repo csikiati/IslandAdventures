@@ -1,0 +1,213 @@
+{
+ "calls": 73292,
+ "heard": 24159,
+ "share of waking time two bodies are within earshot": 0.0618,
+ "what a syllable tells of its caller (0.5: nothing)": {
+  "stamina": {
+   "mean": 0.587,
+   "lives_above_055": 25,
+   "lives": 30
+  },
+  "weight": {
+   "mean": 0.624,
+   "lives_above_055": 28,
+   "lives": 30
+  },
+  "tension": {
+   "mean": 0.505,
+   "lives_above_055": 4,
+   "lives": 30
+  },
+  "ache": {
+   "mean": 0.514,
+   "lives_above_055": 1,
+   "lives": 30
+  },
+  "glow": {
+   "mean": 0.556,
+   "lives_above_055": 19,
+   "lives": 30
+  },
+  "hunger": {
+   "mean": 0.582,
+   "lives_above_055": 27,
+   "lives": 30
+  },
+  "thirst": {
+   "mean": 0.515,
+   "lives_above_055": 1,
+   "lives": 30
+  },
+  "chill": {
+   "mean": 0.509,
+   "lives_above_055": 1,
+   "lives": 30
+  },
+  "damp": {
+   "mean": 0.525,
+   "lives_above_055": 6,
+   "lives": 30
+  },
+  "slow": {
+   "mean": 0.5,
+   "lives_above_055": 0,
+   "lives": 30
+  },
+  "drift": {
+   "mean": 0.5,
+   "lives_above_055": 0,
+   "lives": 30
+  },
+  "water within two cells": {
+   "mean": 0.511,
+   "lives_above_055": 0,
+   "lives": 30
+  },
+  "food at hand": {
+   "mean": 0.605,
+   "lives_above_055": 27,
+   "lives": 30
+  },
+  "another in sight": {
+   "mean": 0.515,
+   "lives_above_055": 9,
+   "lives": 30
+  }
+ },
+ "seldom chosen acts after less before a call, points, by distance": {
+  "0-3": [
+   3.1933,
+   1.9539,
+   4.6057
+  ],
+  "3-6": [
+   1.9141,
+   1.0751,
+   2.8217
+  ],
+  "6-8": [
+   1.8564,
+   1.063,
+   2.6916
+  ],
+  "8-10": [
+   1.2003,
+   0.475,
+   1.9234
+  ],
+  "10-12": [
+   0.9199,
+   0.3305,
+   1.4841
+  ],
+  "12-14": [
+   -0.1569,
+   -0.8537,
+   0.5681
+  ],
+  "14-25": [
+   -0.2379,
+   -0.4674,
+   0.006
+  ]
+ },
+ "seldom chosen acts, per cent: within ten cells after, before; beyond fourteen after, before": [
+  29.2,
+  27.4,
+  27.1,
+  27.3
+ ],
+ "within ten cells less beyond fourteen, points, around each act of the other": {
+  "Talk": [
+   2.0265,
+   1.524,
+   2.5241
+  ],
+  "Rest": [
+   0.3946,
+   -0.0672,
+   0.8557
+  ],
+  "Use": [
+   0.5895,
+   0.1701,
+   0.9862
+  ],
+  "Sleep": [
+   -0.2201,
+   -0.7567,
+   0.333
+  ],
+  "Toward-glow": [
+   0.0993,
+   -0.32,
+   0.5127
+  ],
+  "Drop": [
+   -0.1917,
+   -0.5881,
+   0.1954
+  ],
+  "Take": [
+   -0.1648,
+   -0.4935,
+   0.2144
+  ],
+  "Eat": [
+   -0.2696,
+   -0.6712,
+   0.1332
+  ],
+  "Drink": [
+   0.1052,
+   -0.2949,
+   0.5221
+  ],
+  "Toward-body": [
+   0.0127,
+   -0.2705,
+   0.3156
+  ],
+  "Away-body": [
+   0.5551,
+   0.272,
+   0.8585
+  ],
+  "Walk": [
+   -0.0736,
+   -0.2469,
+   0.1072
+  ],
+  "Run": [
+   0.5654,
+   0.378,
+   0.7368
+  ]
+ },
+ "sessions in which a call does it": [
+  51,
+  60
+ ],
+ "calls after less before a call, points (an answer?)": [
+  0.0522,
+  0.0035,
+  0.1064
+ ],
+ "cells moved toward the caller in the next fifty moments": [
+  0.0154,
+  -0.0367,
+  0.065
+ ],
+ "does it matter which syllable: the next act": {
+  "calls": 23757,
+  "z": 3.266266552098623,
+  "p": 0.0033222591362126247,
+  "bits": 0.01241566494887138
+ },
+ "and the last act before the call, which it cannot have caused": {
+  "calls": 24051,
+  "z": 0.10444713406471676,
+  "p": 0.46511627906976744,
+  "bits": 0.00037347613532911247
+ }
+}

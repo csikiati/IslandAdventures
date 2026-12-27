@@ -304,6 +304,12 @@ def V2d():
         bodies(f"V2d_{name}", range(1, 41), **{**PAIR, **JOURNEY, "relief": [1, 2], "deaf": 1, "bell_every": 50, "sessions": 24, **kw})
 
 
+def V2e():
+    """Each of the three taken away alone."""
+    for name, kw in {"no_ground": dict(ground=0), "in_vain": dict(offered=0), "neither": dict(ground=0, offered=0)}.items():
+        bodies(f"V2e_{name}", range(1, 41), **{**PAIR, **JOURNEY, "relief": [1, 2], "deaf": 1, "bell_every": 50, "bell_true": 1., "sessions": 24, **kw})
+
+
 def V3d():
     for deaf in (0, 1):
         for company in (-.6, 0., .6):
@@ -333,6 +339,48 @@ def pooled(A, f, last=6, n=2000, seed=0):
 def side_by_side(*names):
     """Several batches of the same worlds as one: their arms one after the other."""
     return np.concatenate([load(n) for n in names], 1)
+
+
+def tables_of_voices():
+    """The tables of RESULTS.md, V1 to V4, from the saved worlds (the last six sessions; mean and 95% interval, worlds resampled)."""
+    t = lambda x, d=2: f"{x[0]:.{d}f} [{x[1]:.{d}f}, {x[2]:.{d}f}]"
+    arm = lambda A, i, n: ci(late_bodies(A, n)[:, np.atleast_1d(i)].mean(1))
+    share = lambda A, i, a, n: pooled(A, lambda g: 100 * g(i, a) / g(i, n))
+    for name in ("V1", "V1c"):
+        if have(name):
+            A = load(name)
+            print(f"\n{name}: thirst leads calling | calls in a hundred choices: thirsty, not, ratio | a caller is thirsty, anybody is | brought, drunk a day | time thirsty")
+            for i, who in enumerate(("answered, relief", "unearned, relief", "answered, random", "unearned, random", "nobody comes, relief", "nobody comes, random")):
+                print(f"{who:22s} {t(arm(A, i, 'call*'))} (slow {arm(A, i, 'call_slow*')[0]:.2f}) | {t(share(A, i, 'calls_dry', 'n_dry'))}, {t(share(A, i, 'calls_wet', 'n_wet'))}, "
+                      f"{t(pooled(A, lambda g: g(i, 'calls_dry') / g(i, 'n_dry') / (g(i, 'calls_wet') / g(i, 'n_wet'))))} | {t(share(A, i, 'calls_dry', 'calls'), 1)}, {t(pooled(A, lambda g: 100 * g(i, 'n_dry') / (g(i, 'n_dry') + g(i, 'n_wet'))), 1)} | "
+                      f"{arm(A, i, 'given')[0] / 72:.2f}, {arm(A, i, 'drinks')[0] / 72:.2f} | {t(arm(A, i, 'thirsty'))}")
+    for tag in ("", "b", "c", "d", "e"):
+        for k in ("never", "half", "always", "always_without", "half_word", "half_chance", "no_ground", "in_vain", "neither"):
+            if have(f"V2{tag}_{k}"):
+                A = load(f"V2{tag}_{k}")
+                for i, who in enumerate(("relief", "random")):
+                    word = t(pooled(A, lambda g: g(i, "follow_true") / g(i, "n_true") / (g(i, "follow_false") / g(i, "n_false")))) if k.startswith("half") else "-"
+                    print(f"V2{tag} {k:14s} {who:6s}: thirst leads following {t(arm(A, i, 'follow*'))} (slow {arm(A, i, 'follow_slow*')[0]:.2f}) | follows, of a hundred: thirsty {t(share(A, i, 'follow_dry', 'n_kept_dry'), 1)}, not "
+                          f"{t(share(A, i, 'follow_wet', 'n_kept_wet'), 1)} | from the water against not {word} | time thirsty {t(arm(A, i, 'thirsty'))} | relief's word {t(arm(A, i, 'says_follow'))}")
+    for name in [f"V3d_company{x}" for x in (-.6, 0., .6)] + [f"V4{x}_{y}" for x in ("", "b", "c", "d", "long") for y in ("everywhere", "sight")]:
+        if have(name + "_ears") and have(name + "_deaf"):
+            A = side_by_side(name + "_ears", name + "_deaf")
+            for who, i in (("ears", [0, 1]), ("deaf", [2, 3])):
+                print(f"{name:20s} {who}: calls {t(share(A, i, 'calls', 'acts'))}; with water in reach {t(share(A, i, 'calls_water', 'n_water'))}, elsewhere "
+                      f"{t(pooled(A, lambda g: 100 * (g(i, 'calls') - g(i, 'calls_water')) / (g(i, 'acts') - g(i, 'n_water'))))} | tension leads calling at the water {t(arm(A, i, 'call_water_tense*'))} | thirsty {t(arm(A, i, 'thirsty'))}, "
+                      f"in sight {t(arm(A, i, 'seen'), 3)}, within two cells {t(arm(A, i, 'near2'), 3)} | another came after a lone call {t(share(A, i, 'came', 'calls_alone'), 1)}"
+                      + (f" | follows: thirsty {t(share(A, i, 'follow_dry', 'n_kept_dry'), 1)}, not {t(share(A, i, 'follow_wet', 'n_kept_wet'), 1)}, lead {t(arm(A, i, 'follow*'))}; callers at the water against others "
+                         f"{t(pooled(A, lambda g: g(i, 'follow_true') / g(i, 'n_true') / (g(i, 'follow_false') / g(i, 'n_false'))))}; heard from the water {t(share(A, i, 'heard_water', 'heard'), 1)}%" if who == "ears" else ""))
+            at = lambda g, i: g(i, "calls_water") / g(i, "n_water") / ((g(i, "calls") - g(i, "calls_water")) / (g(i, "acts") - g(i, "n_water")))
+            e, d = [0, 1], [2, 3]
+            print(f"{'':20s} ears against deaf: calls at the water, against elsewhere {t(pooled(A, lambda g: at(g, e) / at(g, d)))}; calls {t(pooled(A, lambda g: g(e, 'calls') / g(e, 'acts') / (g(d, 'calls') / g(d, 'acts'))))}; "
+                  f"another came {t(pooled(A, lambda g: g(e, 'came') / g(e, 'calls_alone') / (g(d, 'came') / g(d, 'calls_alone'))))}; time thirsty {t(pooled(A, lambda g: g(e, 'thirsty') / g(d, 'thirsty')))}; "
+                  f"in sight {t(pooled(A, lambda g: g(e, 'seen') / g(d, 'seen')))}")
+
+
+def late_bodies(A, name, last=6):
+    v = M.points(A, name[:-1]) if name.endswith("*") else A[..., c(name)]
+    return v[..., -last:].mean(-1)
 
 
 if __name__ == "__main__":
