@@ -208,3 +208,37 @@ def test_listening_to_its_own_deeds_changes_nothing_in_a_life_and_the_shares_are
     arms = np.stack([B[:, ::2].mean(1), B[:, 1::2].mean(1)], 1)
     going, both = E.shared(arms, 0, (0, 1, 2)), E.shared(arms, 0, range(6))
     assert (going >= 0).all() and (both >= going - 1e-9).all() and (both < 1).all()
+
+
+# --- voices ---------------------------------------------------------------------------------------------------------------------------
+PAIR = dict(bodies=2, sessions=2, relief=1, company=0., field=40, water_springs=4, water_ponds=0, fruit_trees=42, rocks=80, voice=1)
+v = lambda A, n: A[..., M.col(n)]
+
+
+def test_nobody_hears_where_all_are_deaf_and_the_near_hear_where_they_are_not():
+    deaf, ears = (np.array([M.one({**M.params(**PAIR, deaf=d), "seed": w}) for w in (3, 4)]) for d in (1, 0))
+    assert v(deaf, "calls").min() > 50 and v(deaf, "heard").sum() == 0 and v(deaf, "n_kept_dry").sum() == 0
+    assert v(ears, "heard").min() > 10 and v(ears, "heard").sum() < v(ears, "calls").sum()                    # some are out of earshot
+    all_near = np.array([M.one({**M.params(**PAIR, voice_loud=6.), "seed": w}) for w in (3, 4)])
+    reached = v(all_near, "heard")[:, ::-1] / v(all_near, "calls")
+    assert reached.min() > .97 and reached.max() <= 1                                                          # loud enough, every call reaches the other (but for the first moment of a day)
+
+
+def test_the_bell_stands_at_the_water_as_often_as_it_is_told():
+    for part in (0., .5, 1.):
+        A = np.array([M.one({**M.params(**PAIR, deaf=1, bell_every=150, bell_true=part), "seed": w}) for w in (5, 6)])
+        heard = v(A, "heard").sum()
+        assert heard > 600 and abs(v(A, "heard_water").sum() / heard - part) < .05
+
+
+def test_the_keeper_brings_water_to_the_caller_and_the_same_to_the_other():
+    A = np.array([M.one({**M.params(sessions=2, relief=1, answer=[1, 2, 0, 1, 2, 0]), "seed": w}) for w in (7, 8)])
+    given = v(A, "given").sum((0, 2))
+    assert given[0] > 50 and given[3] > 50 and given[2] == given[5] == 0
+    assert .5 < given[1] / given[0] < 1.1 and .5 < given[4] / given[3] < 1.1                                  # water goes in only where there is room for it
+
+
+def test_the_thirst_of_the_other_makes_tense():
+    A, B = (np.array([M.one({**M.params(**PAIR, deaf=1, share=x), "seed": w}) for w in (9, 10)]) for x in (0., 1.))
+    assert abs(v(A, "tension")).max() < .02
+    assert np.abs(v(B, "tension") - v(B, "thirst_mean")[:, ::-1]).max() < .03                                  # each is as tense as the other is thirsty

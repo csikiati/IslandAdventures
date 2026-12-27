@@ -260,3 +260,43 @@ when it says full (0.75 and more), less the same for B?
 2. The heard word moves P and N by less than 10 points on average, and F by at least 50.
 3. In all of them a low tank A raises filling it by at least 90 points.
 If 2 holds, a true report shows that the machine tells us how it is with it, and not that it tells the machine.
+
+## Voices (added 27 December, 15:25, before any of the runs V2 to V4; of V1 a trial run of six worlds had been seen, so its predictions test the size only)
+Asked by Attila: *did you notice anything pertaining to some kind of communication?* In the big world (`voices.py`, looked at without a prediction) a call carries a little of its caller (the load, food at hand, hunger;
+not thirst), a heard call throws the hearer briefly out of what it was doing, and nobody comes, goes, answers, or does anything that would fit what was called. By our own laws that is what must come out:
+- **The caller's door.** A state leads a call only if calling is followed by ease. There nothing follows a call.
+- **The hearer's door.** A heard voice leads (with the hearer's own need) only if heeding it is followed by ease. There no hand goes toward a voice, and nothing says that anything is there.
+- **Two doors, two teachers.** Relief is private. So a call becomes a word between two only if each of them is eased by what the other does with it: the caller by the heeding, the hearer by what is where the call came from.
+  One open door gives a *cry* (the caller's) or a *sign* (the hearer's), like smoke, which does not mean to tell of the fire. Both give *telling*.
+
+New in the meadow (`voice`, `answer`, `bell_*`, `share`, `field`; nothing changes where they are not used): a call is one of four syllables, the one for what the caller has before it (water in reach, fruit in reach, another in
+sight, none of these), each body with its own four, as ELEMER's words are its own; a heard call is kept for 30 moments (from where, how near, which syllable) and fades; one more hand goes where it came from. A voice is not
+startling and carries 18.7 cells (a shout), sight 8. V2 to V4: two bodies in a square of 40 cells with four springs. This was chosen by what deaf bodies felt there: a dry mouth (0.3 and more) 0.65 of the time, a pressing thirst (0.6) 0.13.
+Lead as always; *call share*: calls in a hundred choices. The last six sessions count. 60 worlds each.
+
+### V1. The call that is answered (the usual meadow, six bodies, 12 sessions)
+One body with relief and one with relief at random are answered: whenever they call, somebody brings them water six moments later. Two others get the same water at the same moments, whatever they do; two get none.
+1. With relief and an answer thirst leads calling by at least 4 points; with the same water unearned it does not (-2 to 1).
+2. Answered bodies with relief call at least twice as often when thirsty as when not; those with unearned water no more often.
+3. With relief at random the lead of the answered is at most half as large.
+
+### V2. The voice that stands at the water (one body with relief, one with relief at random; deaf to each other; 12 sessions)
+Every 150 moments a voice without a body sounds six cells away or more: never from the water, half of the times, always; and half of the times with a syllable of its own for the water, or with the two syllables by chance.
+1. Always from the water: with relief thirst leads following it by at least 8 points, with relief at random by less than 3.
+2. The lead rises from never to half to always; at never it is at most a third of that at always.
+3. With a syllable of its own the voice from the water is followed by thirsty bodies with relief at least 1.3 times as often as the other one; with one syllable for both, or by chance, 0.9 to 1.1 times.
+4. With relief, the time thirsty is at least a fifth shorter with voices always from the water than with voices never from it.
+
+### V3. Left to themselves (both with relief; 24 sessions; with ears and deaf; another body within two cells calms (-0.6), does nothing, or makes tense (0.6))
+1. Where company calms, bodies with ears call at least 1.5 times as often as deaf ones; where it does nothing or makes tense, 0.75 to 1.25 times.
+2. A voice is followed most where company calms, least where it makes tense (thirsty, no water in sight).
+3. After a call made alone another stands near within 40 moments at least twice as often with ears as deaf where company calms, and no more often where it makes tense.
+4. Nobody tells: calls with water in reach, against calls elsewhere, are no more frequent with ears than deaf (ratio of the ratios 0.8 to 1.25) in all three.
+
+### V4. Shared thirst (both with relief; 24 sessions; company does nothing; with ears and deaf)
+Each body is as tense as the other is thirsty: wherever the other is, or only while it is within eight cells.
+1. Wherever it is, with ears: calls with water in reach, against calls elsewhere, at least 1.5 times as frequent as in deaf pairs. *Now somebody tells.* The risk: between the call and the other's drink lie some five choices, and each
+   lets only 0.72 of the credit through (0.2 is left). If it fails, the same with a longer memory of one's own deeds (trace 0.95, gamma 0.97: 0.92 for each choice), where it should not.
+2. The tension (the other's thirst) leads calling at the water by at least 2 points with ears, within 1 of nothing when deaf.
+3. With ears the pair is thirsty for at least a tenth less of its time than deaf.
+4. Only while within eight cells: they are in each other's sight at most half as long as pairs who share nothing. It is easier to look away than to help. Calls at the water do not rise (below 1.25).
