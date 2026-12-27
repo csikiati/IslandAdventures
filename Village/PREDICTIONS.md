@@ -265,6 +265,58 @@ In all the runs so far a relief was about fifteen times as large as the usual sp
 - 30b. A share of a fifth, which in a calm life goes nine tenths of the way (W20), goes at most 0.45 of it with the larger ache.
 - 30c. What is missing can be made up for by sharing more. With a share of 3 the lead is at least 5 with either ache.
 
+## Third part: what it costs to ask (paper 12)
+
+Written on 28 December 2026, after trial runs with old seeds (2701 to 2712) and before the runs named here. "R": what the trial runs showed, asked of new pairs. "L": from the law, asked of settings that were never tried.
+
+Paper 11 ended with a question. If a need shows only in the face, close by, does the one in need come to ask, and does the other answer? In the trial runs nobody asked. That sent us back to pencil and paper.
+
+**What an ask is worth.** An ask does nothing by itself. It is worth what it changes: the chance that the other helps if asked, less the chance that it helps anyway, times the relief. Where the other tells what it has to tell without being asked, or cannot help at that moment, an ask is worth nothing. Our village is such a place. Words are free there, and whoever stands at the water says its word again and again.
+
+**What a word costs.** Give words a price, and let it be paid in water: each word makes the mouth a little drier. The discomfort of a need n is n², so a price p raises it by p (2n + p). The hands feel this against the usual spread of their own ups and downs, σ. And they feel it at once, while help comes later and is never felt as more than three spreads. The odds of a word then fall by
+
+exp( − p (2n + p) / (σ τ) ),
+
+where τ says how decidedly the hands choose. No number in this is fitted. It says who falls silent first. At the same price it is the one who lacks what the price is paid in.
+
+**W31. Nobody asks** (30 pairs, seeds 3851 to 3880; R)
+
+Needs show in the face as far as the eye sees, and nowhere else. What goes with a word for a need is the need in the face of the one who said it. A word for a need that was heard stays in mind for a while.
+
+- 31a. Words for thirst and for hunger come about: each is the same in both of at least half of the pairs.
+- 31b. Nobody asks. One that is in need, alone, and knows of no place says so at most 1.15 times as often as one in a deaf pair.
+- 31c. Asking would change nothing. The chance to be told of a place within 20 moments differs by at most 0.02 between those who had just said so and those who had not.
+- 31d. Nobody heeds it. One that stands at the place says its word as often with the other's need in mind as without (between 0.85 and 1.15 times).
+- 31e. So the words for needs are worth nothing: the discomfort is not lower by more than 3% than where they cannot be said.
+
+**W32. When neither can do without the other** (30 pairs, 10 deaf ones, 20 who share, 30 with light wells; from seed 3881; R)
+
+From the middle of their lives on the wells have a rope, and the trees a branch, that needs two. Nobody gets anything there unless the other stands beside the place. These two share nothing and know nothing of each other's needs. The deaf pairs are few and their lives are short, because we do not expect them to live well.
+
+- 32a. Before that all live well (thirst and hunger at most 0.25 on average).
+- 32b. After it at least 80% of the hearing pairs still live well (below 0.35), and at most 10% of the deaf ones.
+- 32c. It does not take sharing. Of those who share at least 60% live well (in the trial runs they did a little worse).
+- 32d. What the words do: one that needs little and is called comes at least 1.25 times as often as where the wells are light.
+- 32e. And still nobody asks. One that stands at the heavy well in need says "water" in at least 20% of its choices, and at most 1.25 times as often as one that needs little there. It is their free talk that brings them together, and not a call for help.
+
+**W33. The law of a price** (20 pairs each, seeds 3911 to 3930; L)
+
+Wells are light, and each can help itself. From the 350,000th moment on every word costs 0.004, 0.008 or 0.015 of a full thirst. Four kinds of lives: slow needs, softer hands, needs that rise as quickly as in the usual village, and rough lives (the ache of W30). None of these prices was tried, and no price in a rough life.
+
+- 33a. For thirsts below 0.6 the law gives how often words are said, worked out from the same pairs without a price: off by at most 0.05 on average, and within 0.08 in at least 85% of the 72 cases.
+- 33b. The price silences those in need. In slow lives, at the two higher prices, the logarithm of the odds of a word falls at a thirst from 0.4 to 0.6 at least four times as far as below 0.1.
+- 33c. Whoever has a rough life feels a price less. At 0.008 and a thirst from 0.3 to 0.6 at least 1.5 times as much of the talk is left as in a calm life.
+- 33d. At the very top, above 0.9, thirst can hardly grow, and a price takes nothing. There words come back: at 0.015 at least 1.5 times as often as at a thirst from 0.4 to 0.6, in the three kinds of lives that were tried (R).
+- 33e. Where each can help itself the price does no harm: thirst and hunger are at most 15% higher (R).
+
+**W34. The same price where they need each other** (30 pairs each, seeds 3931 to 3960; R; the prices were not tried)
+
+The heavy wells of W32, and from the 350,000th moment on a price: at once, or the same water taken from the next drink instead. By the law the odds of a word are halved for a body with a thirst of one half at a price of about 0.004.
+
+- 34a. At once: without a price at least 80% of the pairs live well at the end, at 0.004 at least 60%, at 0.015 at most 60%, at 0.04 at most 20%.
+- 34b. Taken from the next drink: at least 90% live well at each of the three prices.
+- 34c. What makes the difference is whether those in need still speak. At the heavy well, in need, "water" is said at 0.015 at most half as often as without a price if it is paid at once, and at least 0.8 times as often if it is paid later.
+
 ## What would show us wrong
 
 - Words that come about where the law says that they cannot: for a thing with less company than is needed for use, or for a feeling that is not shared.
@@ -273,3 +325,5 @@ In all the runs so far a relief was about fifteen times as large as the usual sp
 - A gain from words in a village whose syllables were swapped by chance.
 - A call that goes with the other's need where the call has no effect, or where nothing is shared, as strongly as where both are given.
 - A lead that keeps growing with the share beyond a third, or one that is at its highest with a share of a twentieth.
+- Words for needs that are said more often where they help, although the other would have told without them.
+- A price that falls most on the talk of those who need nothing.

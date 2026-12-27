@@ -493,7 +493,83 @@ def W30():
     return out
 
 
-ALL = (W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15, W16, W17, W18, W19, W20, W21, W22, W23, W24, W25, W26, W27, W28, W29, W30)
+def W31():
+    r = E.load("W31")
+    g = {k: {n: np.nanmean([x[n] for x in v], 0) for n in ("asks", "told", "says", "same")} for k, v in r.items()}
+    a, D = g["faces_and_words"], {k: float(col(v, "discomfort").mean()) for k, v in r.items()}
+    mark("31a", a["same"][2:].min() >= .5, f"both have the same word for thirst, for hunger: {f(a['same'][2:])}")
+    mark("31b", a["asks"][0] <= 1.15 * g["deaf"]["asks"][0], f"in need, alone, and knowing of no place, it says so in {f(a['asks'][0], 3)} of the choices, a deaf one in {f(g['deaf']['asks'][0], 3)}")
+    mark("31c", abs(a["told"][0] - a["told"][1]) <= .02, f"told of a place within 20 moments, if it had said so {f(a['told'][0], 3)}, if not {f(a['told'][1], 3)}")
+    mark("31d", .85 <= a["says"][0] / a["says"][1] <= 1.15, f"at the place, the other's need heard: its word in {f(a['says'][0], 3)}; not heard: {f(a['says'][1], 3)}")
+    mark("31e", D["faces_and_words"] >= .97 * D["needs_unsaid"], f"discomfort {f(D['faces_and_words'], 3)}, with words for needs unsaid {f(D['needs_unsaid'], 3)}, if all is known {f(D['all_is_known'], 3)}, deaf {f(D['deaf'], 3)}")
+    return g, D
+
+
+def well(rows):
+    """The part of the pairs that live well at the end: thirst and hunger are below 0.35 on average."""
+    return float((col(rows, "need") < .35).mean())
+
+
+def W32():
+    r = E.load("W32")
+    w, b = {k: well(v) for k, v in r.items()}, {k: float(col(v, "before").mean()) for k, v in r.items()}
+    p, g = {k: np.nanmean([x["at_place"] for x in v], 0) for k, v in r.items()}, {k: np.nanmean([x["goes"] for x in v], 0) for k, v in r.items()}
+    mark("32a", max(b["strangers"], b["deaf"]) <= .25, f"need before the wells are heavy: hearing {f(b['strangers'])}, deaf {f(b['deaf'])}")
+    mark("32b", w["strangers"] >= .8 and w["deaf"] <= .1, f"live well afterwards: hearing {f(w['strangers'])}, deaf {f(w['deaf'])}")
+    mark("32c", w["sharing"] >= .6, f"live well afterwards, of those who share: {f(w['sharing'])}")
+    mark("32d", g["strangers"][0] >= 1.25 * g["light"][0], f"needs little and is called: goes in {f(g['strangers'][0])}, where wells are light in {f(g['light'][0])}")
+    mark("32e", p["strangers"][1, 0] >= .2 and p["strangers"][1, 0] <= 1.25 * p["strangers"][0, 0], f"at the place and alone, says its word: in need {f(p['strangers'][1, 0])}, needing little {f(p['strangers'][0, 0])}")
+    return w, b, p, g
+
+
+def price_table(life):
+    """{price: (chance of a word at each tenth of thirst, what the law makes of the lives without a price)}, and the choices behind them."""
+    free = life["0.0"]
+    n = np.sum([x["words"] for x in free], 0)
+    chance, thirst = n[:, 0] / n[:, 1], np.nansum([np.array(x["thirst"]) * np.array(x["words"])[:, 1] for x in free], 0) / n[:, 1]
+    spread, out = float(col(free, "spread").mean()), {}
+    for p, rows in life.items():
+        m = np.sum([x["words"] for x in rows], 0)
+        out[float(p)] = m[:, 0] / np.maximum(m[:, 1], 1), chance if float(p) == 0 else None, m[:, 1]
+    return out, chance, thirst, spread
+
+
+def W33():
+    r, temp = E.load("W33"), dict(slow=.25, softer_hands=.5, quick=.25, rough=.25)
+    T, off, text = {}, [], []
+    for name, life in r.items():
+        out, chance, thirst, spread = price_table(life)
+        T[name] = {p: (v[0], L.priced(chance, p, thirst, spread, temp[name]), v[2]) for p, v in out.items()}, spread, chance, thirst
+        for p in E.PRICES:
+            d = np.abs(T[name][0][p][0] - T[name][0][p][1])[:6]
+            off += list(d)
+            text.append(f"{name} {p}: {f(T[name][0][p][0][:6])}, the law {f(T[name][0][p][1][:6])}")
+    off = np.array(off)
+    mark("33a", off.mean() <= .05 and (off <= .08).mean() >= .85, f"off by {f(off.mean(), 3)} on average, within 0.08 in {int((off <= .08).sum())} of {len(off)}: " + "; ".join(text))
+    odds = lambda q: np.log(q / (1 - q))
+    slow, _, free, _ = T["slow"]
+    fall = {p: (odds(free[0]) - odds(slow[p][0][0]), np.mean(odds(free[4:6]) - odds(slow[p][0][4:6]))) for p in (.008, .015)}
+    mark("33b", all(b >= 4 * a for a, b in fall.values()), "ln of the odds of a word falls by, at a thirst below 0.1 and from 0.4 to 0.6: " + "; ".join(f"price {p}: {f(v)}" for p, v in fall.items()))
+    left = {k: float(np.mean(T[k][0][.008][0][3:6] / T[k][2][3:6])) for k in ("slow", "rough")}
+    mark("33c", left["rough"] >= 1.5 * left["slow"], f"left of the words at a thirst from 0.3 to 0.6 and a price of 0.008: in a calm life {f(left['slow'])}, in a rough one {f(left['rough'])} (usual spread {f([T[k][1] for k in left], 3)})")
+    top = {k: (T[k][0][.015][0][9], T[k][0][.015][0][4:6].mean()) for k in ("slow", "softer_hands", "quick")}
+    mark("33d", all(a >= 1.5 * b for a, b in top.values()), "at a price of 0.015, words at a thirst above 0.9 and from 0.4 to 0.6: " + "; ".join(f"{k}: {f(v)}" for k, v in top.items()))
+    need = {p: float(col(v, "need").mean()) for p, v in r["slow"].items()}
+    mark("33e", max(need.values()) <= 1.15 * need["0.0"], f"need in slow lives at the prices {f([float(p) for p in need], 3)}: {f(list(need.values()), 3)}")
+    return T
+
+
+def W34():
+    r = E.load("W34")
+    w, say = {k: well(v) for k, v in r.items()}, {k: float(np.nanmean([x["at_place"][1][0] for x in v])) for k, v in r.items()}
+    once, later = [f"{p} at once" for p in (.004, .015, .04)], [f"{p} later" for p in (.004, .015, .04)]
+    mark("34a", w["none"] >= .8 and w[once[0]] >= .6 and w[once[1]] <= .6 and w[once[2]] <= .2, f"live well at the end, without a price {f(w['none'])}; at 0.004, 0.015, 0.04 at once {f([w[k] for k in once])}")
+    mark("34b", min(w[k] for k in later) >= .9, f"the same water taken from the next drink: {f([w[k] for k in later])}")
+    mark("34c", say[once[1]] <= .5 * say["none"] and say[later[1]] >= .8 * say["none"], f"in need, at the place and alone, says its word: without a price {f(say['none'])}, at 0.015 at once {f(say[once[1]])}, later {f(say[later[1]])}")
+    return w, say
+
+
+ALL = (W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15, W16, W17, W18, W19, W20, W21, W22, W23, W24, W25, W26, W27, W28, W29, W30, W31, W32, W33, W34)
 if __name__ == "__main__":
     for w in ALL:
         try:

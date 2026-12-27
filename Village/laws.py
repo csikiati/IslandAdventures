@@ -107,3 +107,21 @@ LEAD = .53, 1.78                                                  # from the tri
 def lead_of_the_need(share, reliefs, spread, others=1):
     """How much oftener a useful word is said when the other needs the thing: ln of the chance when it does over the chance when it does not."""
     return LEAD[0] + LEAD[1] * part_felt(share, reliefs, spread, others)
+
+
+# --- what a word costs -------------------------------------------------------------------------------------------------------------------
+def price_felt(price, need, spread):
+    """What a price is worth to the hands of a body that has this need of what it has to pay with. The discomfort of a need n is n^2, so a price p raises it by p (2 n + p); it is felt against the usual spread of one's
+    own ups and downs, and at once."""
+    return price * (2 * np.asarray(need, float) + price) / spread
+
+
+def priced(chance, price, need, spread, temp):
+    """How often words are said at this price, if they were said with this chance when they cost nothing: their odds fall by exp(-felt / temp). (Where need can still grow. At its top a price takes nothing.)"""
+    odds = np.asarray(chance, float) / (1 - np.asarray(chance, float)) * np.exp(-price_felt(price, need, spread) / temp)
+    return odds / (1 + odds)
+
+
+def half_price(need, spread, temp):
+    """The price at which the odds of a word are half of what they were."""
+    return np.sqrt(need ** 2 + np.log(2) * temp * spread) - need

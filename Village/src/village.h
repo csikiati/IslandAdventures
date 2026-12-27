@@ -30,9 +30,12 @@ typedef struct {
     int places[VK]; double place_life[VK]; int stock[VK]; double seen_by[VK];
     /* A need goes with a kind of place: it rises from 0 to 1 in `rise` moments (0: nobody needs this kind); one taking lowers it by `eases`. */
     double rise[VK], eases[VK];
+    double alone[VK];                             /* the chance that one gets something there by itself, at each try. With another body within reach of the same place it is certain. 1: nobody needs anybody; 0: a well whose rope needs two */
+    long alone_from;                              /* before this moment everybody gets it alone, and from then on as `alone` says (0: from the beginning) */
     /* What the others need can press as well: beside its own discomfort a body has `share` times the mean discomfort of the others (share_sight 1: of those in its sight only).
-       feel 1: how much they need of each kind is also among the numbers that it chooses by. hear_need 1: a word for a need, heard from another and used, is such a number for `keep` moments. */
-    double share; int share_sight, feel, hear_need; long share_until;     /* share_until: from this moment on nothing is shared any more, though the numbers stay (0: never) */
+       feel 1: how much they need of each kind is also among the numbers that it chooses by. hear_need 1: a word for a need, heard from another and used, is such a number for `keep` moments.
+       face 1: a need shows in the face, as far as the eye sees, and nowhere else. Then `feel` gives only the needs of those in its sight, and what goes with a word is not the hearer's own need but the one in the face of the caller. */
+    double share; int share_sight, feel, hear_need, face; long share_until;     /* share_until: from this moment on nothing is shared any more, though the numbers stay (0: never) */
     /* An ache: a discomfort that comes and goes for no reason and that nothing eases, `ache` on average and half of that up and down, slower or faster (ache_slow, in moments), in each body for itself. It is a part of its
        discomfort like its needs, and is shared like them. Nothing tells the hands of it. (0: none) */
     double ache, ache_slow;
@@ -52,8 +55,9 @@ typedef struct {
                                                      done when what it names is so: a place within reach, a need or a mood above its usual. 3: the same, and any word can be said at any time */
     long free_from;                               /* chosen 2: from this moment on any word can be said at any time (0: never) */
     int word_takes;                               /* how many moments the act of speaking takes. The voice sounds in the first. (A stroll takes `stroll`) */
-    double price;                                 /* a voice dries the mouth: every word raises the thirst of the one that says it by so much */
-    int unsaid;                                   /* the kinds of places that nobody ever voices (one bit for each kind; 0: none) */
+    double price; long price_from; int price_later;       /* a voice dries the mouth: every word raises the thirst of the one that says it by so much (from the moment price_from on). price_later 1: not at once; it is
+                                                     taken off what the next drink eases */
+    int unsaid;                                   /* what nobody ever voices: one bit for each column, first the kinds of places and then the needs (needs only where words are acts, chosen 2 or 3); 0: nothing */
     double urge, stands_out; int breath;          /* what is `stands_out` of its own spreads above its usual is voiced, with the chance urge x the rest in a moment; then silence for `breath` moments */
 
     /* The dictionary (Olvaso's rules: what went with a word, how alike that was, and whether it can be trusted). */
@@ -87,7 +91,7 @@ typedef struct {
 
 typedef struct {                                  /* one body, one period: sums over the moments */
     double moments, need[VK], pressing[VK], free_, discomfort, near_other, in_sight[VK];
-    double takes[VK], seen_go[VK], told_go[VK], told_found[VK], told_vain[VK], chosen;
+    double takes[VK], vain[VK], seen_go[VK], told_go[VK], told_found[VK], told_vain[VK], chosen;
     double voiced[VC], babbled[VC], heard, heard_seen, evoked;
     double misheard;                              /* hearings that were written down under another syllable than was said */
     double offered, offered_near, looks, looks_near, looks_found;   /* choices with a voice in the ear, and from within the eye's reach; looks to a voice, to a near one, and with some place found there */
@@ -98,10 +102,11 @@ typedef struct {                                  /* one body, one period: sums 
 typedef struct {                                  /* the dictionaries at the end of a period, one body */
     int name[VC], born, id;                       /* the syllable it has for each column (-1: none), and when this body came */
     float sure[VC], usual[VC], spread[VC];        /* how surely that syllable says it (0: no more than usual, 1: always), what is usual, and its spread in the usual one */
+    float falls;                                  /* what its hands measure a relief against: the spread of all falls of its discomfort from one choice to the next since it was born */
 } Words;
 
 typedef struct { int t; short who, column, syllable, babble, x, y; } Voice;
-typedef struct { int t; short who, act; int id, open, told; float discomfort, x[VX]; } Choice;
+typedef struct { int t; short who, act; int id, open, told; float discomfort, need[VK], x[VX]; } Choice;
 
 typedef struct {
     Stats *stats;                                 /* [bodies][periods] */

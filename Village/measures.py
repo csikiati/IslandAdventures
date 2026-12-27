@@ -490,6 +490,72 @@ def until_it_has_drunk(x, reach=60, step=5):
     return out
 
 
+def _open(c, hand):
+    return (c["open"] >> hand & 1) > 0
+
+
+def asked(x, soon=20):
+    """Needs that show only in the face, and words for them (face 1). Does the one in need say so, does the other heed it, and what comes of it? Thirst and hunger together.
+    asks    [no such place known and nobody in sight, no such place known and somebody in sight, such a place known]: how often one that is in need says the word for its need
+    told    [it had just said so, it had done something else]: how often it is told of such a place within `soon` moments, if it is in need and knows of none
+    says    [the word for the need of the other is in its mind, it is not]: how often one that stands at the place, needs nothing of it and sees nobody says the word for the place, asked of its hands
+    same    [water, fruit, thirst, hunger]: whether both have the same word for it"""
+    d, c, K = x.params, x.choices, x.params["kinds"]
+    c = c[c["t"] >= (d["log_from"] + d["moments"]) // 2]
+    said, asks, told, says = 5 * K + 11, np.zeros((3, 2)), np.zeros((2, 2)), []
+    for i in range(d["bodies"]):
+        m = c[c["who"] == i]
+        for k in (V.WATER, V.FRUIT):
+            need, knows, sees = m["x"][:, 5 * k] > .5, _open(m, V.TOWARD + k) | _open(m, V.TOWARD + K + k), _open(m, V.TO_BODY)
+            ask = m["act"] == say(d, K + k)
+            for a, s in enumerate((need & ~knows & ~sees, need & ~knows & sees, need & knows)):
+                asks[a] += ask[s].sum(), s.sum()
+            s, when = np.where(need & ~knows)[0], m["t"][(m["told"] >> k & 1) > 0]
+            if len(when) and len(s):
+                q = np.searchsorted(when, m["t"][s], side="right")
+                got = np.where(q < len(when), when[np.minimum(q, len(when) - 1)], 1 << 30) - m["t"][s] <= soon
+                for a, b in enumerate((ask[s], ~ask[s])):
+                    told[a] += got[b].sum(), b.sum()
+            here, heard = m[(m["x"][:, 5 * k + 3] > 0) & (m["x"][:, 5 * k] < 0) & ~sees][-4000:], m["x"][:, said + k] > 0
+            if len(here) >= 50 and heard.any() and (~heard).any():
+                says.append([would(x, i, here, **{f"n{said + k}": m["x"][h, said + k].mean()})[:, say(d, k)].mean() for h in (heard, ~heard)])
+    n = x.words["name"][:, -1][:, [V.WATER, V.FRUIT, K, K + 1]]
+    return dict(asks=asks[:, 0] / np.maximum(asks[:, 1], 1), told=told[:, 0] / np.maximum(told[:, 1], 1), says=np.mean(says, 0) if says else np.full(2, np.nan), same=((n == n[0]) & (n >= 0)).all(0),
+                discomfort=summary(x)["discomfort"])
+
+
+THIRSTS = np.arange(0, 1.01, .1)
+
+
+def at_what_price(x, stretch=50_000):
+    """How they live, and what they say, where words have a price or a place needs two.
+    need, before    the mean of thirst and hunger over the last `stretch` moments of the life, and over the same time just before the places need two (before anything, if they always did)
+    words           [thirst in steps of a tenth]: (words, choices), over the second half of what was recorded; thirst: the mean thirst at these choices
+    at_place        [needs little of it (below 0.15), needs it (above 0.4)]: how often one that stands at the water or the fruit, with nobody in sight, says the word for it; and how often it tries to take of it
+    goes            [needs little of it (below 0.2), needs it (above 0.5)]: how often one that was told of such a place goes there
+    spread          what the hands of a body measure a relief against (Words.falls), just before a price begins, or at the end if there is none"""
+    d, c, K, s = x.params, x.choices, x.params["kinds"], x.stats
+    c, step = c[c["t"] >= (d["log_from"] + d["moments"]) // 2], d["moments"] / d["periods"]
+    n = max(1, int(round(stretch / step)))
+    mean = lambda a, b: s["need"][:, a:b, :2].sum() / s["moments"][:, a:b].sum() / 2
+    b = int(round((d["alone_from"] or stretch) / step))
+    words, thirst, place, goes = np.zeros((10, 2)), np.zeros(10), np.zeros((2, 3)), np.zeros((2, 2))
+    spread = x.words["falls"][:, int(round(d["price_from"] / step)) - 1 if d["price_from"] else -1].mean()
+    for i in range(d["bodies"]):
+        m = c[c["who"] == i]
+        q, w = np.minimum((m["need"][:, 0] * 10).astype(int), 9), m["act"] >= say(d, 0)
+        words += np.stack([np.bincount(q, w, 10), np.bincount(q, minlength=10)], 1)
+        thirst += np.bincount(q, m["need"][:, 0], 10)
+        for k in (V.WATER, V.FRUIT):
+            at, was_told, need = (m["x"][:, 5 * k + 3] > 0) & ~_open(m, V.TO_BODY), ((m["told"] >> k & 1) > 0) & _open(m, V.TOWARD + k), m["need"][:, k]
+            for a, v in enumerate((at & (need < .15), at & (need > .4))):
+                place[a] += (m["act"][v] == say(d, k)).sum(), (m["act"][v] == V.TOWARD + K + k).sum(), v.sum()
+            for a, v in enumerate((was_told & (need < .2), was_told & (need > .5))):
+                goes[a] += (m["act"][v] == V.TOWARD + k).sum(), v.sum()
+    return dict(need=mean(d["periods"] - n, None), before=mean(b - n, b), words=words, thirst=thirst / np.maximum(words[:, 1], 1), at_place=place[:, :2] / np.maximum(place[:, 2:], 1), goes=goes[:, 0] / np.maximum(goes[:, 1], 1),
+                spread=spread, same=V.agree(x)[-1][:2])
+
+
 def pool(f, jobs):
     import os
     from multiprocessing import get_context

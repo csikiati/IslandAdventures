@@ -335,6 +335,44 @@ def W30():
     save("W30", {str(ache): {str(s): V.run(PAIR, range(3831, 3851), keep=A.called, share=s, ache=ache) for s in (0., .1, .2, .4, .8, 3.)} for ache in (.2, .5)})
 
 
+# --- what it costs to ask (paper 12) ------------------------------------------------------------------------------------------------------
+STRANGERS = {**PAIR, "feel": 0, "rise": [1000, 1000, 0, 0, 0]}        # two who share nothing and know nothing of each other's needs, in lives with time to spare
+HEAVY = {**STRANGERS, "alone": [0, 0, 1, 1, 1], "alone_from": 250_000}      # from the middle of their lives on neither gets water or fruit without the other beside it
+NEEDS = 1 << 5 | 1 << 6                                          # the words for thirst and for hunger
+
+
+def W31():
+    """Needs that show only in the face, and words for them. Does one of a pair come to say what it lacks, and does the other heed it?"""
+    d = dict(share=1., face=1, hear_need=1)
+    save("W31", {name: V.run(PAIR, range(3851, 3881), keep=A.asked, **{**d, **over}) for name, over in dict(faces_and_words={}, needs_unsaid=dict(unsaid=NEEDS), deaf=dict(deaf=1), all_is_known=dict(face=0)).items()})
+
+
+def W32():
+    """Wells and trees that need two, from the middle of life on. (The deaf are few and their lives are short, for they will not live well.)"""
+    d = {**HEAVY, **until(350_000), "periods": 14}
+    save("W32", {name: V.run(d, range(3881, 3881 + n), keep=A.at_what_price, **over) for name, n, over in (
+        ("strangers", 30, {}), ("deaf", 10, dict(deaf=1)), ("sharing", 20, dict(share=1.)), ("light", 30, dict(alone=1.)))})
+
+
+PRICES = .004, .008, .015
+
+
+def W33():
+    """A price on every word, from the 350,000th moment on, where each can help itself: four kinds of lives, one of them rough, which was never tried."""
+    lives = dict(slow={}, softer_hands=dict(temp=.5), quick=dict(rise=[400, 400, 0, 0, 0]), rough=dict(ache=.2))
+    save("W33", {name: {str(p): V.run(STRANGERS, range(3911, 3931), keep=A.at_what_price, price=p, price_from=350_000, **over) for p in (0.,) + PRICES} for name, over in lives.items()})
+
+
+def W34():
+    """The same where neither can do without the other: a price at once, and the same water taken from the next drink instead."""
+    d = {**HEAVY, **until(450_000), "periods": 18, "price_from": 350_000}
+    out = {"none": V.run(d, range(3931, 3961), keep=A.at_what_price)}
+    for p in (.004, .015, .04):
+        for later in (0, 1):
+            out[f"{p} {'later' if later else 'at once'}"] = V.run(d, range(3931, 3961), keep=A.at_what_price, price=p, price_later=later)
+    save("W34", out)
+
+
 def AFTER_CALLS():
     """Not predicted and not judged: looked at afterwards. What else do bodies that share nothing do more often when the other is in need (the pairs of W19)? And how do the lives of W24 and W28 go, period by period?"""
     save("AFTER_CALLS", dict(acts={name: V.run(PAIR, range(2701, 2731), keep=A.every_act, **over) for name, over in dict(share=dict(share=1.), nothing_shared={}, nothing_shared_deaf=dict(deaf=1)).items()},
@@ -344,7 +382,7 @@ def AFTER_CALLS():
 
 if __name__ == "__main__":
     every = dict(W1=W1_W2, W3=W3, W4=W4, W5=W5, W6=W6, W7=W7, W8=W8, W9=W9, W10=W10, W11=W11, W12=W12, W13=W13, W14=W14, W15=W15, W16=W16, W17=W17, W18=W18, W19=W19, W20=W20, W21=W21, W22=W22, W23=W23, W24=W24, W25=W25,
-                 W26=W26, W27=W27, W28=W28, W29=W29, W30=W30, AFTER=AFTER, AFTER_CALLS=AFTER_CALLS)
+                 W26=W26, W27=W27, W28=W28, W29=W29, W30=W30, W31=W31, W32=W32, W33=W33, W34=W34, AFTER=AFTER, AFTER_CALLS=AFTER_CALLS)
     for name in sys.argv[1:] or every:
         t = time.time()
         every[name]()

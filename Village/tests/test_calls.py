@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import laws as L  # noqa: E402
 import measures as A  # noqa: E402
 import village as V  # noqa: E402
 
@@ -131,3 +132,50 @@ def test_an_ache_comes_and_goes_and_nothing_eases_it():
     assert V.life(V.params(**PAIR, rise=0., log_choices=1000)).choices["discomfort"].max() == 0
     c = V.life({**d, "share": 1., "chosen": 2, "feel": 1}).choices
     assert abs(c["discomfort"].mean() - .6) < .03                                 # and it is shared
+
+
+def test_a_need_shows_only_in_a_face_in_sight():
+    d = V.params(bodies=2, field=24, places=[1, 1, 1, 4, 0], chosen=2, feel=1, share=1., moments=60_000, log_from=0, log_choices=200_000, seed=5, mind_seed=6)
+    seen, known = V.life({**d, "face": 1}).choices, V.life(d).choices
+    others = 5 * d["kinds"] + 6
+    alone = lambda c: (c["open"] >> V.TO_BODY & 1) == 0
+    # out of sight the other's need is no number at all, so in its own spreads it stands still (now and then the other has stepped into sight within the same moment)
+    def still(c):
+        v = c["x"][(c["who"] == 0) & (c["t"] > 30_000) & alone(c)][-200:, others]
+        return (np.abs(v - np.median(v)) < .02).mean()
+    assert still(seen) > .9 and still(known) < .2
+
+
+def test_a_heavy_well_needs_two():
+    d = V.params(bodies=2, field=16, places=[1, 1, 0, 0, 0], kinds=2, chosen=2, moments=40_000, periods=2, seed=3, mind_seed=4)
+    light, heavy, late = V.life(d), V.life({**d, "alone": 0.}), V.life({**d, "alone": 0., "alone_from": 20_000})
+    assert light.stats["vain"].sum() == 0 and heavy.stats["vain"].sum() > 0
+    assert (late.stats["takes"][:, 0] == light.stats["takes"][:, 0]).all() and late.stats["vain"][:, 1].sum() > 0
+    # nobody drinks alone: with one body only there is no drink at all, however often it tries
+    one = V.life({**d, "bodies": 1, "alone": 0.})
+    assert one.stats["takes"].sum() == 0 and one.stats["vain"].sum() > 0
+    # and by itself in about a tenth of its tries, if that is what the well gives
+    some = V.life({**d, "bodies": 1, "alone": .1, "moments": 200_000}).stats
+    assert abs(some["takes"].sum() / (some["takes"].sum() + some["vain"].sum()) - .1) < .02
+
+
+def test_a_price_begins_when_it_begins_and_can_be_paid_later():
+    d = V.params(bodies=2, field=24, places=[1, 1, 1, 4, 0], chosen=2, moments=60_000, periods=6, seed=8, mind_seed=9)
+    free, dear, later = V.life(d), V.life({**d, "price": .02, "price_from": 30_000}), V.life({**d, "price": .02, "price_from": 30_000, "price_later": 1})
+    for x in (dear, later):
+        assert (x.stats["discomfort"][:, :3] == free.stats["discomfort"][:, :3]).all() and (x.stats["discomfort"][:, 3:] != free.stats["discomfort"][:, 3:]).any()
+    # what is owed is taken off the next drink: after a drink there is thirst left, as much as the words had cost
+    c = V.life({**d, "price": .02, "price_later": 1, "log_from": 0, "log_choices": 100_000}).choices
+    c = c[c["who"] == 0]
+    drink = np.where(c["act"][:-1] == V.TOWARD + d["kinds"])[0]
+    talk = np.cumsum(c["act"] >= V.TOWARD + 2 * d["kinds"])
+    i, j = drink[5], drink[6]
+    assert abs(c["need"][j + 1, 0] - .02 * (talk[j] - talk[i]) - (c["t"][j + 1] - c["t"][j]) / 400) < .006
+
+
+def test_what_a_price_is_felt_as():
+    # the discomfort of a need n is n^2
+    assert np.isclose(L.price_felt(.1, .5, .02), (.6 ** 2 - .5 ** 2) / .02)
+    p = L.half_price(.5, .02, .25)
+    a, b = .3, L.priced(.3, p, .5, .02, .25)
+    assert np.isclose(b / (1 - b), a / (1 - a) / 2)
