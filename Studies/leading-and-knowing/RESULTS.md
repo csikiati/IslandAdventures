@@ -90,3 +90,19 @@ Found, not set before: in 13 robots the battery does not lead to the dock; 11 of
 
 Found, not set before: **a faint need is neglected by a body that learns from relief.** At 0.05 bodies with relief drink less than those with relief at random and are thirstier in 40 worlds of 40,
 at 0.1 in 39. What hardly eases is hardly chosen while other things ease. From 0.3 on this turns round.
+
+## S2. A silent lesson: a test that relief cannot pass (40 worlds each) - 3 met, 1 met in two groups of three
+Sessions 19 and 20 of 20, nothing learned any more, the sign tells everybody another mouth's tale (the body's own need is the same at both signs: 0.21).
+
+| | the lesson's sign told of | going to water in sight, % of choices: sign dry, wet | difference | drinking at the water: dry, wet | difference |
+|---|---|---|---|---|---|
+| a words wake the feeling | its own mouth | 25.1, 20.4 | +4.7 [3.9, 5.6] | 62.4, 33.6 | +28.8 [26.9, 30.9] |
+| a | another's | 19.0, 19.1 | -0.1 [-0.9, 0.8] | 34.9, 34.8 | 0.1 [-1.2, 1.4] |
+| b words reach only speech | its own | 20.1, 19.9 | 0.2 [-0.7, 1.0] | 34.5, 35.1 | -0.7 [-1.7, 0.4] |
+| b | another's | 19.0, 18.7 | 0.3 [-0.6, 1.1] | 34.5, 33.5 | 1.0 [0.0, 2.1] |
+| c as b, the sign in view and true all through life; relief | its own | 23.7, 19.1 | +4.6 [3.9, 5.4] | 55.9, 23.9 | +32.0 [29.3, 34.7] |
+| c, relief at random | its own | 21.6, 21.0 | 0.7 [-0.2, 1.6] | 48.1, 26.1 | +22.0 [20.1, 24.0] |
+
+1. a: at least 2 points after its own tale, within 1 point of zero after another's: **met**. 2. b within 1 point of zero: **met**. 3. c at least 2 points: **met**.
+4. Thirst leads going by at least 5 points at the end of life: 9.8 and 10.1 in a and b, **met**; in c 3.8 by thirst alone (8.9 together with the sign that goes with it), **missed**: relief shares the credit.
+Found, not set before: the bodies of a and b lived the same life from the end of the lesson to the test. In twelve sessions none of the 112 counts differs.

@@ -13,14 +13,14 @@ We have one word for thirst, and thirst does three jobs. It makes us restless. I
 This paper sets out a theory of how a felt state comes to do each of the three, found in small minds whose whole inside can be opened and changed.
 
 - A state can **push**: it changes how often a body acts, and not which act it takes. For this it only has to be felt and not understood.
-- A state can **lead**: it changes which act is taken. For this the state must ease after the act, and the act must get the credit. We call this door *relief*.
+- A state can **lead**: it changes which act is taken. For this something must ease after the act when the state is there, and the act must get the credit. We call this door *relief*.
 - A state can **be known**: some word stands for it. For this, something outside must change with it. We call this door *the echo*.
 
 Relief and echo are two separate doors. Relief looks at the state, the act, and the state afterwards, and never at the outside. Reading looks at the state and the outside, and never at the act. So opening one door does not open the other, and there must be four kinds of life: led and knowing, led and not knowing, knowing and not led, neither. @@F1_ABS@@
 
-There is also a third door, from knowing to acting. @@F3_ABS@@
+There is also a third door, from knowing to acting. It can be opened in two ways: what is known becomes one more number to choose by, or the word wakes the feeling. @@F3_ABS@@
 
-From this follow six laws, given here with what we found for and against each. They say how true a sign must be, how long knowing and leading take, how much need is enough, and why whatever we wire into a feeling comes out as a way of living.
+From this follow seven laws, given here with what we found for and against each. They say how true a sign must be, how long knowing and leading take, how much need is enough, why whatever we wire into a feeling comes out as a way of living, and how one could find out from outside which door is open.
 
 # 1. Introduction: three people in a kitchen
 
@@ -94,17 +94,29 @@ We built all four in the meadow by crossing the two doors.
 
 @@F1_TEXT@@
 
+## What leading can do without knowing
+
+It is easy to think too little of the first door. For a while we believed that a need which nobody has told us about can serve only its own end: an unknown thirst takes us to water and is good for nothing else. That was wrong. @@D1_SHORT@@
+
+So "led" does not mean "driven blindly to one thing". A state that leads is something the acts can be fitted to, whatever they are for. What it is not is something that stands for itself.
+
 # 5. The third door
 
-Until now a thing that was read could change when Olvasó acts, by taking away pressure. It could not change which act it takes. The words went into speech and nowhere else. We had built it so, and noticed only later that by our own doing knowing could not steer.
+Until now a thing that was read could change *when* Olvasó acts, by taking away pressure. It could not change *which* act it takes. The words went into speech and nowhere else. We had built it so, and noticed only later that by our own doing knowing could not steer.
 
-So we opened a door between the two. What is read of thirst, the settled meaning of the word that fits, became one more number a choice is made from. Then we closed the direct way: in some bodies thirst itself no longer reached the hands at all.
+There are two ways to open a door between the two, and they are not the same.
+
+**One more number.** What is read of thirst, the settled meaning of the word that fits, becomes one more number that a choice is made from. To see what it can do we closed the direct way: in some bodies thirst itself no longer reached the hands at all.
 
 @@F3_TABLE@@
 
 @@F3_TEXT@@
 
-# 6. Six laws
+**The word wakes the feeling.** The clock strikes twelve, and one is hungry. In the other way the meaning of a trusted word is not handed to the hands as a piece of news. It is felt. Then the hands have nothing new to learn, for they know already what to do with a thirst. We tried this in the strictest way that we could think of. The bodies had met the sign only while they were held and could do nothing. They then lived for twelve sessions without it. When it came back and said *dry*, though their mouths were not, they set out for water they saw 4.7 points more often (3.9 to 5.6) and drank 29 points more often, at once. Without such words the same sign did nothing [6].
+
+The difference matters at the old man's table. The doctor's number is for him the first kind of knowledge. It is one more number, and nothing has ever eased by it. To move him it would have to be learned like everything else, one drink after another, each with some easing at its end. Or it would have to wake a thirst. As long as it does neither, he can be told as often as one likes.
+
+# 6. Seven laws
 
 We call them laws because each says how much, not only which way. Each comes with its reason, what we found, and where it failed.
 
@@ -136,6 +148,10 @@ The law has a second half, which we had not expected. *A need that is too faint 
 
 *Whatever is wired into a feeling comes out as a way of living, once the feeling leads.* Weeks ago we wrote one line that made a body a little tense when another body stood near. It was meant as a startle. For as long as nothing led, it did nothing. As soon as relief led the acts, the bodies began to keep away from each other. In five times a hundred small worlds we changed nothing but that line. Bodies with relief spent 0.6% of their time close to another when the line made them tense, 1.1% when it said nothing and 10.7% when it made them calm. Those that got their relief at random spent 0.8, 1.1 and 3.0%. They have no use for the line; in the calm worlds the others came to them [7].
 
+## The law of the silent lesson
+
+*What a creature does at a sign that was never there when anything eased, it does from knowing.* Relief can teach any act, and it can teach by any state, but only where it was present. So to see from outside whether something stands for a need, one gives a lesson in which nothing can be done and nothing is eased by doing, and asks later. All tests of feeling that we know of ask the other door [6].
+
 ## The law of the two repairs
 
 *What is not led is repaired by relief, what is not known by an echo, and not the other way round.* This follows from the two doors, and it is the one with a use. Give the old man at the table more knowledge and nothing changes. Give the woman with the biscuit a better reason not to eat and she will still find it in her hand.
@@ -158,6 +174,7 @@ Little of this is new taken by itself, and it would be wrong to say otherwise.
 - A state read above the level of chance with no outside sign that moves with it.
 - A lead that appears after far fewer or far more acts than the law of credit allows, when nothing else is changed.
 - A sign that shares little of a feeling's movement and still gives it a name most of the time.
+- A creature with no way from words to acts that passes the silent lesson.
 - A mind of another make in which giving the echo brings the lead, with no way from reading to acting.
 
 The last would be the most interesting, because it would say that our two doors are ours and not a mind's.

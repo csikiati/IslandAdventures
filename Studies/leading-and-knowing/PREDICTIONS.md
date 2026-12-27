@@ -153,3 +153,16 @@ written; (3) as 2, but the dictionary is closed when the fading begins. Bodies w
 1. In 1 drinks fall by at least 15%.
 2. In 3 at least 90% are kept.
 3. In 2 the words lose their meaning quickly: already in session 13 it is nearer to 1 than to 3.
+
+### S3. The silent lesson asked of strangers (added 27 December, 03:30, before its code; S2 had been read, D1 not)
+Is the silent lesson a test only for creatures built like ours? Sixty and more plain neural networks (two hidden layers, taught by actor and critic) steer a robot with two tanks, A and B, that drain
+alike and are filled at two places. The reward is minus the discomfort (the squares of what is missing). A sign can tell how full a tank A is: the robot's own, or another robot's.
+Lesson (held: no act, no reward counted for any; the tanks are filled at random times, never foretold by the sign), life (free; the sign is silent), test (the sign is back, tells another robot's tale,
+nothing is learned). An animal, and a network with a critic, also learns how bad things are when a sign is there. So the question has to be asked of this need against another: how much more
+often does the robot step towards A when the sign says "A is low" (under 0.25) than when it says "A is full" (0.75 and more), less the same for B. Twenty networks for each make and lesson.
+(1) Taught by reward only: it learns nothing in the lesson. (2) As 1, and its critic also learns in the lesson. (3) As 1, and it also practises, on remembered moments of the lesson and of life, to
+fill in what is covered (a tank or the sign), as many networks are taught today.
+1. 1: within 2 points of zero on average, whatever the lesson told, with the tanks in view and covered.
+2. 3: with the tanks covered at least +10 points if the lesson told of its own tank, within 3 of zero if it told of another's. With the tanks in view less than half of that.
+3. 2: less than a third of what 3 shows.
+4. In all of them a low tank A itself raises the steps towards A by at least 20 points at the end of life.

@@ -118,9 +118,25 @@ Whoever says yes has learned that this sign *stands for* that need, and learned 
 
 We gave this to our creatures. For six sessions they were held; water came to them at random times, and a sign told of the dryness of a mouth: for half of them their own, for the other half another's. For twelve sessions they lived freely, and the sign was silent. Then it came back and told everybody another mouth's tale. And they came in two makes. In one, what a trusted word means of thirst is felt as thirst: the word wakes the feeling, as the clock at noon wakes hunger. In the other, words reach their speech and nothing else.
 
-@@S2_TABLE@@
+| The creature | In the lesson the sign told of | Sets out for water it sees, % of its choices: sign says dry, says wet | Difference, points |
+|---|---|---|---|
+| Words wake the feeling | its own mouth | 25.1, 20.4 | **+4.7** (3.9 to 5.6) |
+| Words wake the feeling | another's mouth | 19.0, 19.1 | −0.1 (−0.9 to 0.8) |
+| Words reach only speech | its own mouth | 20.1, 19.9 | 0.2 (−0.7 to 1.0) |
+| Words reach only speech | another's mouth | 19.0, 18.7 | 0.3 (−0.6 to 1.1) |
+| *Words reach only speech, and the sign stayed in view all through life* | *its own mouth* | *23.7, 19.1* | *+4.6 (3.9 to 5.4)* |
 
-@@S2_TEXT@@
+*Forty worlds of six bodies each; in brackets the 95% interval over worlds. Nothing is learned any more in these two sessions. The body's own thirst was the same at both signs (0.21).*
+
+![The same life in two makes of creature, and what the bare sign did in the end](figures/silent_lesson.png)
+
+*Two creatures that nobody could have told apart. Left: how far thirst led them to water, session by session; the two lines are one. Right: how much more often they set out for water when the sign came back and said "dry".*
+
+Only those who had been able to learn what the sign stands for went to the water at the bare sign. At the water it moved them further still. They drank at 62% of their choices when it said dry and at 34% when it said wet; the others at 34 or 35%, whatever it said.
+
+The first row and the third deserve a second look. They are the same bodies in the same places. In the twelve sessions between the lesson and the question they lived the same life, to the last step and the last gulp: of the 112 things that we count not one differs. Whoever had watched them, for as long as he liked and with any of the tests above, would have called them one and the same creature. Then the sign said *dry*, and one of them got up and went.
+
+The last row shows why the lesson has to be silent. There the sign stayed in view while the bodies lived and relief taught them. In the end it moved them just as far, and no word had any part in it. Relief had taught the sign itself.
 
 ## It has been asked before
 
