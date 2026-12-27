@@ -19,6 +19,8 @@ Six small creatures live in a simulated world with water, fruit, weather and nig
 - **Early rather than loud.** A need that kept quiet and then shouted led its body well and left it worse off. One that pressed early did as much for its bearer at a fifth of the size, with less than a quarter of the thirst.
 - **The empty hand.** Where water was rare thirst led nowhere. In the hours of need nothing was there, the bodies reached all the same, and thirst itself learned that reaching is no use. When a hand could reach only for what was in sight, thirst led four times as far. When the bodies were merely told whether there was anything there, nearly three times.
 
+Young rats begin in the same way. When their bodies lack water they drink what runs into their mouths, and look for none until they have once drunk while they were dry.
+
 We were wrong about much on the way, and list it: @@NWRONG2@@
 
 # 1. Introduction: the tap at night
@@ -57,6 +59,8 @@ In the first series that could be asked with the swap (six bodies, twelve sessio
 (That much had needed a repair already. Our program had been dropping the sense that tells whether water is within reach. For weeks our creatures had been trying to drink in the dark.)
 
 But thirst did not turn one of the six towards water that it only saw: −1, 0, −1, −1, 0 and +1 points. They were like somebody who drinks gladly when a glass is put into his hand and never thinks of going to the kitchen.
+
+(Afterwards we learned that young rats are just like this. In section 11 we come back to them.)
 
 We had given two of them a relief teacher and had been sure that it would do this. It took two more repairs.
 
@@ -260,7 +264,11 @@ The first draft of this paper advised to let the steps before share in the easin
 
 # 11. In animals and people
 
-**In mice thirst teaches in this way.** Cells in the front of the brain that are active in thirst can be switched on by light. Mice learn to press a lever that switches them off, though they get no water for it ([Leib et al. 2017](https://doi.org/10.1016/j.neuron.2017.11.041)). They press the more, the stronger the light, and the activity falls when they drink and not when they merely press for water that does not come ([Allen et al. 2017](https://doi.org/10.1126/science.aan6747)). What is learned there is the easing.
+**Young rats have to learn the way, too.** A rat of two days whose body lacks water swallows more when some runs into its mouth. A rat of three weeks whose body lacks water still does not look for any. It begins to when it has once drunk while it was dry; a single time is enough ([Hall, Arnold and Myers 2000](https://doi.org/10.1111/1467-9280.00223) (not read in full); [Changizi, McGehee and Hall 2002](https://doi.org/10.1016/s0031-9384%2801%2900660-6) (not read in full)). To have been dry is not enough, nor to have drunk; it has to be drinking while dry ([Myers and Hall 2001](https://doi.org/10.1002/dev.1008) (not read in full)). With hunger and food it was the same. And young doves had to be shown the water, or come upon it by chance, before thirst took them there, as Craig described in 1912 (all this is told in [Harshaw 2008](https://doi.org/10.1016/j.dr.2008.08.001)). So thirst that drinks and does not seek, as we found it in section 3, is how thirst begins in these animals. We came upon this only when that section had long been written.
+
+One thing is very different. The rat learned from one drink. Our bodies need about a thousand walks to the water. If the law of section 7 holds for rats at all, it says why: a rat does not spread its credit over everything that is in view, as ours do. Something tells it where to look for what has helped. That much it may have been born with.
+
+**In mice thirst teaches by its easing.** When the cells that make a mouse thirsty are switched on from outside, it learns to avoid what goes with that. Those for hunger were also quietened, and the mice came to like the taste or the place that had gone with it ([Betley et al. 2015](https://doi.org/10.1038/nature14416) (not read in full)). Cells in the front of the brain that are active in thirst can be switched on by light. Mice learn to press a lever that switches them off, though they get no water for it ([Leib et al. 2017](https://doi.org/10.1016/j.neuron.2017.11.041)). They press the more, the stronger the light, and the activity falls when they drink and not when they merely press for water that does not come ([Allen et al. 2017](https://doi.org/10.1126/science.aan6747)). What is learned there is the easing.
 
 **And when the easing is taken out of an act, the act goes.** Drivers in whose vans a small unpleasantness ended with the click of the belt used it in most trips, and hardly at all once the device was switched off ([Van Houten et al. 2005](https://doi.org/10.1901/jaba.2005.48-04)). Another paper of this series starts from there [2].
 
@@ -275,7 +283,7 @@ For anyone who wants to teach by easing, a child, an animal, a machine or onesel
 
 - **Shown**, in these creatures: that relief is the cause of thirst leading to water, by exchange in six bodies and by comparison in a hundred worlds; what each part contributes; that credit which reaches back too far harms; that thirst learns to give up where water is rare, and that sparing it the empty reaching mends this; that an early, even need leaves its bearer less thirsty. And that the time it takes is counted in acts and can be worked out beforehand.
 - **Argued:** that an act which is its own end needs no relief to be led by its need, and the way to it does.
-- **A guess:** that this is how the dryness in *your* mouth learned the way to the tap. It fits the mice. It has not been tested on you.
+- **A guess:** that this is how the dryness in *your* mouth learned the way to the tap. It fits the rats and the mice. In people nobody seems to have looked how thirst begins; a review of 2008 found no study at all ([Harshaw 2008](https://doi.org/10.1016/j.dr.2008.08.001)).
 
 That a need leads does not mean that it is known. In all six bodies thirst was never read by their minds more often than a state linked to nothing [1]. They went to the water, and nothing in them could have said why.
 
