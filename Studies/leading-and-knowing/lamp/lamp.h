@@ -10,6 +10,8 @@
      4. Dark at night, and dark for the rest of the day at the day's upper limit.
      5. When anything is wrong (no cup, a broken scale, a low battery) it is dark. It never warns about itself with light.
      6. It keeps its few numbers to itself: seven days of amounts, read by whoever holds it. There is no radio.
+     7. For somebody who cannot fill the cup alone, it is dark while the cup is empty (`cup_g`): a light that nothing can be done about
+        teaches that nothing can be done.
 
    Not a medical device. The day's amounts are set by whoever is responsible for the person's care, and people who must limit
    what they drink (some heart and kidney illness) should not be given it without their doctor. */
@@ -34,6 +36,7 @@ struct Plan {
   uint16_t shines_min = 20;        /* BY_TIME only, and how long a clock lamp shines */
   uint16_t empty_cup_g = 20;       /* anything lighter on the coaster is not a cup (a light plastic beaker weighs 30 to 60) */
   uint16_t gulp_most_ml = 400;     /* a larger loss of weight at once was poured away or is another cup */
+  uint16_t cup_g = 0;              /* what the empty cup weighs, for somebody who cannot fill it alone; 0: not set, and an empty cup is lit as a full one */
   LitBy lit_by = BY_NEED;
   OutBy out_by = BY_DRINK;
 };
@@ -53,7 +56,7 @@ class Lamp {
     if (button && plan.out_by == BY_BUTTON && lit_) { lit_ = false; last_out_ = minutes_; }
     if (lit_ && plan.out_by == BY_TIME && shines_ >= plan.shines_min) { lit_ = false; last_out_ = minutes_; }
     bool day = plan.wake <= minute && minute < plan.bed, enough = today_ >= plan.most_ml;
-    if (!day || enough || plan.lit_by == NEVER || missing_long()) return dark();
+    if (!day || enough || plan.lit_by == NEVER || missing_long() || nothing_left()) return dark();
     if (!lit_) {
       bool rested = minutes_ - last_drink_ >= plan.rest_min && minutes_ - last_out_ >= plan.rest_min;
       bool wants = plan.lit_by == BY_NEED ? behind(minute) >= plan.behind_ml : (minute - plan.wake) % plan.every_min == 0 && minute > plan.wake;
@@ -79,6 +82,7 @@ class Lamp {
  private:
   void new_day() { memmove(days + 1, days, sizeof days - sizeof days[0]); days[0] = today_; today_ = 0; times_ = 0; }
   uint8_t dark() { lit_ = false; return 0; }
+  bool nothing_left() const { return plan.cup_g && before_ >= 0 && before_ < plan.cup_g + 1.5f * plan.sip_ml; }
   bool missing_long() const { return !have_cup_ && minutes_ - gone_at_ >= 120; }          /* the cup has been elsewhere for two hours */
 
   /* A drink is a cup that was lifted and came back lighter. A weight counts when it has stood still for a second. */

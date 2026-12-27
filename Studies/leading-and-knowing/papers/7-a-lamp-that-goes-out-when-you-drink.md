@@ -101,7 +101,7 @@ In another paper we gave seven rules for anybody who gives a need to a creature 
 
 | Rule | In the lamp |
 |---|---|
-| An end within reach | the sip. The cup stands on it. If there is no cup, there is no light |
+| An end within reach | the sip. The cup stands on it. If there is no cup, there is no light: one that shone with nothing to drink beside it would teach that it is no use [5] |
 | No more than leads | a warm glow, never red, never blinking, no sound; it can be seen across a table and not across a room |
 | Early and softly | it comes when she is a glass behind, and takes ten minutes to rise |
 | A sign for every need | the light is the sign; whoever comes in sees it too, and can sit down and drink along |
@@ -111,7 +111,7 @@ In another paper we gave seven rules for anybody who gives a need to a creature 
 
 The last row needs a word. We say there must be no button to silence the light, and we also say that she can always switch it off. These are different things. A button that ends *this* light is a way of not drinking that brings the same relief as drinking. Turning the thing over ends the arrangement. That is her right, every day anew.
 
-The coaster itself is simple: a small scale, a ring of warm lights, a clock, a battery, no cable. Its thinking part is finished and free to use. It weighs four times a second. A cup that was lifted and comes back at least 20 millilitres lighter has been drunk from. A cup that comes back heavier was filled. More than 400 millilitres at once was poured away. It knows how far she is behind a straight line through the day, and lights at 120 millilitres. It has been tested on 38 points, among them a hundred simulated days with a forgetful person, in which it never shone at night, above the day's limit, or in the half hour after a drink. When the scale or the battery fails it stays dark. No built device has run it yet.
+The coaster itself is simple: a small scale, a ring of warm lights, a clock, a battery, no cable. Its thinking part is finished and free to use. It weighs four times a second. A cup that was lifted and comes back at least 20 millilitres lighter has been drunk from. A cup that comes back heavier was filled. More than 400 millilitres at once was poured away. It knows how far she is behind a straight line through the day, and lights at 120 millilitres. It has been tested on 43 points, among them a hundred simulated days with a forgetful person, in which it never shone at night, above the day's limit, or in the half hour after a drink. When the scale or the battery fails it stays dark. And for somebody who cannot fill the cup alone it can be told what the empty cup weighs. Then it is dark while there is nothing in it, because a light that nothing can be done about teaches that nothing can be done. No built device has run it yet.
 
 What it cannot do: it sees one cup. It cannot tell drinking from watering the flowers. It does not know what else she drank today, so the day's amount has to be set by somebody who does.
 

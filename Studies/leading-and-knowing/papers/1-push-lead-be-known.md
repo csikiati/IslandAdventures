@@ -170,6 +170,21 @@ So there are three ways in which a need can fail to lead: nothing eases it, or i
 
 *What is not led is repaired by relief, what is not known by an echo, and not the other way round.* This follows from the two doors, and it is the one with a use. Give the old man at the table more knowledge and nothing changes. Give the woman with the biscuit a better reason not to eat and she will still find it in her hand.
 
+Behind each door more than one thing can be wrong. These are the ones we have met. Each was made on purpose in our creatures, and all but one were mended there [4, 5, 6].
+
+| What one sees | What is wrong | What mends it |
+|---|---|---|
+| It does not go to what would ease it | nothing eases after the act, or too late | let it ease at once, and let the last few steps share in it |
+| It goes after other things instead | the need is too faint beside theirs | a little more of it, or something that stands in for it |
+| It waits until it is bad | the need keeps quiet and then shouts | let it press early and evenly |
+| It does not go even when the thing is there | in the hours of need it has learned that reaching is no use | no more reaching for what is not there |
+| It is restless and cannot say why | nothing outside goes with the need | an honest sign beside it |
+| There is a sign, and still it cannot tell | too few meetings for so much doubt | more meetings, close together, or a little less doubt |
+| It never learns the sign | the feeling itself is blurred | no sign helps; somebody else has to tell |
+| It can say it, and does nothing | what is known does not reach the acts | relief while the knowledge is there, or a word that wakes the feeling |
+
+The first four belong to the first door, the next three to the second, the last to the third. Several of them look alike from outside. Paper 6 asks the questions that tell them apart [8].
+
 # 7. What is old here, and what is new
 
 Little of this is new taken by itself, and it would be wrong to say otherwise.
@@ -258,5 +273,6 @@ Coverage: the papers by others that are not marked came to the assistant as thei
 5. Csiki, A. (2026). The mouth that tells: how true must a sign be before a feeling can be read? Preprint (this series, 3).
 6. Csiki, A. (2026). Led, not told: what a test of feeling can see. Preprint (this series, 5).
 7. Csiki, A. (2026). Made solitary by one line: what we wire into a feeling comes out as a society. Preprint (this series, 4).
+8. Csiki, A. (2026). What moves it? An audit for needs, and the mistakes it would have saved us. Preprint (this series, 6).
 
 Hull, C. L. (1943). *Principles of Behavior.* Appleton-Century. Wittgenstein, L. (1953). *Philosophical Investigations.* Blackwell. Other papers are linked where they are used.

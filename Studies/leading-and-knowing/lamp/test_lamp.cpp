@@ -38,6 +38,9 @@ int main() {
   { Day d; d.fill(500); d.until(9 * 60); d.well = false; d.run(1); CHECK(d.light == 0); d.well = true; d.over = true; d.run(1); CHECK(d.light == 0); }   /* fails dark; turned over: off */
   { Day d; d.fill(60 + 150); d.until(9 * 60); d.drink(150); CHECK(std::abs(d.lamp.today() - 150) <= 2); }                 /* a light beaker, emptied */
   { Day d; d.fill(500); d.until(9 * 60); d.grams = 0; d.run(130); CHECK(d.light == 0); }                                   /* the cup is elsewhere */
+  { Plan p; p.cup_g = 200; Day d(p); d.fill(210); d.until(9 * 60); CHECK(d.light == 0); d.fill(450); d.run(12); CHECK(d.light > 0);     /* nothing to drink, no light; filled, it comes */
+    d.drink(240); CHECK(d.light == 0); d.run(120); CHECK(d.light == 0); }                                                    /* emptied: dark, though the day is far behind */
+  { Day d; d.fill(210); d.until(9 * 60); CHECK(d.light == 255); }                                                            /* not set: an empty cup may send one to the tap */
   { Plan p; p.lit_by = BY_CLOCK; p.out_by = BY_TIME; Day d(p); d.fill(500); d.until(8 * 60 + 40); CHECK(d.light > 0); d.until(8 * 60 + 55); CHECK(d.light == 0); d.drink(200); d.until(10 * 60 + 5); CHECK(d.light > 0); }
   { Plan p; p.out_by = BY_BUTTON; Day d(p); d.fill(500); d.until(9 * 60); d.drink(60); CHECK(d.light == 255); d.button = true; d.run(.1); CHECK(d.light == 0); }
   { /* a hundred days of a forgetful person who answers the light 6 times in 10: does it ever shine at night, above the limit or right after a drink? */

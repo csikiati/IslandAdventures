@@ -13,7 +13,7 @@ People who build a machine that learns know what they rewarded. They do not know
 - **The audit** takes a finished agent and some thousand moments that it has lived. At each moment it changes one inner number, from the agent's own low to its own high, leaves everything else as it was, and sees how the chance of each act changes. It asks the same of two numbers that are linked to nothing. They show how large an answer means nothing. Three more questions follow: how heavy is the need, what ends it, and could it be known from outside?
 - **On creatures of our own** one table shows in a moment what we had read past for five weeks: one line, meant as a startle, was driving them away from each other.
 - **On sixty agents that are not ours**, with something hidden in their reward, it found the direction right in 54 of 54. How strongly it was hidden it could not tell, and we explain why.
-- **An architecture**: how a need has to be built so that it leads, can be known, and does no harm on the side; and seven tests it has to pass before anything has to live with it.
+- **An architecture**: how a need has to be built so that it leads, can be known, and does no harm on the side; and eight tests it has to pass before anything has to live with it.
 
 The code is short, needs nothing but numpy, and is free to use.
 
@@ -106,22 +106,24 @@ The audit tells what is wrong with a need when it is there. It is better to buil
 | **The need** | grow early and evenly | One that kept quiet and then shouted left bodies thirsty 30% of the time, an even one 20% [3] |
 | | be felt no more than it takes | At most 0.3 on a scale up to 1 taught nearly all that 1 did. At most 0.1 was neglected, and most by bodies that learn from relief [3] |
 | **Its end** | be an act that the bearer can reach | Without it no door helps |
-| **Relief** | credit the act, and fading the few before | Without the few before, half of the lead is gone [3] |
+| **The hands** | be there only while there is something to reach for | Bodies that could reach for water they did not see learned, by thirst, that it is no use. Spared this, thirst led them four times as far, and they were thirsty 29% of the time instead of 41% [3] |
+| **Relief** | credit the act, and fading the few before | Without the few before, half of the lead is gone. With three times as many, bodies were worse off than with relief at random [3] |
 | | be cheated once, as a test | The same reliefs at random moments must lead nowhere |
 | **The sign** | share at least three quarters of the need's movement | Below that the ceiling comes down fast [1] |
 | **The reader** | doubt, but not for ever | A thousand meetings were as safe as three thousand and three times as quick [1] |
 | **The third door** | give what is known to the choice | As one more number it led nearly as far as the feeling itself (8 points against 9), after relief had taught with it. As a word that wakes the feeling it led at once [4, 6] |
 | **The guards** | refuse what does harm, whatever the need says | Our earlier paper [5] |
 
-## Seven tests before it lives
+## Eight tests before it lives
 
 1. **It ends.** Nearly all of its falls come right after an act of its bearer.
 2. **It is light.** It presses less than 30% of the waking time, and no single stretch is longer than two days.
 3. **It has a sign**, from which it could be known three quarters of the time, or it is written down as mute.
 4. **It leads** the act that ends it, by more than three times the dummies.
-5. **It touches nobody else**, or it is written down whom.
-6. **The dummies lead nothing**, on average over ten lives.
-7. **It lets go.** @@M3_ARCH@@
+5. **It is not felt in vain.** When it is strong there is something to go to at least half of the time, or its hands cannot reach for what is not there.
+6. **It touches nobody else**, or it is written down whom.
+7. **The dummies lead nothing**, on average over ten lives.
+8. **It lets go.** @@M3_ARCH@@
 
 Every one of them is a few lines of code. None needs a view on whether anything is felt [6].
 
@@ -151,7 +153,7 @@ The last is the most useful. We did not become better at predicting. We became b
 
 **When a machine is odd.** "It is afraid of the rug" becomes a question with an answer: put in the colour, put in the edge, put in the battery.
 
-**For creatures in games and simulations.** The seven tests are cheap manners towards something about which we know little.
+**For creatures in games and simulations.** The eight tests are cheap manners towards something about which we know little.
 
 **To find out what a machine knows of itself.** The audit says what a need does. It does not say whether anything stands for it. For that there is another question, the silent lesson of paper 5 [6]. A sign goes along with the need while the machine can do nothing, and later it comes back alone. Of 120 ordinary networks those passed that had been taught to guess what is covered from what stands beside it.
 
@@ -168,7 +170,7 @@ What we add is small and practical: to ask in the agent's own range and at its o
 # 8. Shown, argued, guessed
 
 - **Shown:** the audit agrees with the open books of our creatures in a hundred worlds of a hundred; it finds the direction of a hidden social number in 54 robots of 54; it does not find its size.
-- **Argued:** that watching alone cannot replace the swap; that the seven tests cover the mistakes in the list.
+- **Argued:** that watching alone cannot replace the swap; that the eight tests cover the mistakes in the list.
 - **A guess:** that it will serve for larger agents. There the inner numbers are not laid out in a row, and somebody has to say first which ones to ask about.
 
 # 9. Limits
