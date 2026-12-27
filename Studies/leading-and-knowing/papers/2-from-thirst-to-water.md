@@ -219,6 +219,8 @@ This also answers the question we had left open in section 6. The body that cred
 
 **The second: thirst had learned that it is no use.** There are two teachers, and it was the other one that stood in the way. Where water is rare, a thirsty body is mostly a body that sees none. With a quarter of the water there was some in sight at 94% of the choices when a body was least thirsty, and at 20% when it was most thirsty. It reached for water all the same, for water that was not there, and nothing answered. So the teacher of answers learned that going to water is no use when one is thirsty. On average it was right. But it says the same on the rare occasion when there is water to be seen.
 
+(It had been going on in the big world, too, and we had not noticed. In the records of the two series of section 4, of all tries to go to water 5 to 7% were in vain when a body was least thirsty, and 37 to 45% when it was most thirsty, in each of the six.)
+
 If that is so, one small change should help. A hand that goes towards something could now be chosen only while that something was in sight. Nothing else was changed. With half of the water:
 
 | A hand may reach | Going to water by thirst: relief, at random | What the teacher of answers says for it | Time thirsty: relief, at random |

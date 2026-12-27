@@ -198,6 +198,8 @@ least 0.03: **met** (-0.123 [-0.139, -0.107], in 39 of 40; at random -0.091). 4.
 With half of the water these bodies are thirsty for hardly more of their time than the old ones with all of it.
 The premise, in eight other worlds (`diag_far_water.py`), water in sight at a body's least and most thirsty choices: 98, 67% (usual), 96, 44% (half), 94, 20% (a quarter); answer to going with water in sight and without:
 2.0-2.2 and 0.4-0.5.
+In Clawfield itself (looked at afterwards; the six bodies, last six sessions of grid_life16 and of grid_life17, 584,056 choices): of the tries to go to water 5, 7, 6, 5, 5, 6% were in vain (nothing in sight) at the
+body's least thirsty third of choices, and 39, 45, 40, 41, 38, 37% at its most thirsty third.
 
 ## M6. The shape of a need against its size (40 worlds each) - 3 met
 | twice the thirst counts as | a dry mouth is felt at most | drinks a session: relief, random | gained | mean thirst felt | mouth long dry (225 moments and more) | pressing need |
