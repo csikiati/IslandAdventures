@@ -18,7 +18,7 @@ Philosophers still ask what such a feeling says. Some take it for news: *you are
 - **Neither brings the other by itself.** @@F5_ABS@@
 - **So the quarrel has no loser.** Each side describes something that can become of a thirst. None describes what it is to begin with.
 
-One thing follows that can be used. Whoever pays a machine for true reports about itself will get true reports. They are news for him. They need not be news for the machine.
+One thing follows that can be used. Sixty small networks learned to say how full a tank of theirs was, and all of them were right 98 times in a hundred. For those that had been paid for right words, and for those that had only been shown them, the same words meant nothing when they came from outside. A true report is news for whoever hears it. It need not be news for the one who makes it.
 
 # 1. Introduction: the cry at night
 
@@ -127,12 +127,21 @@ Whether a thirst that only gives orders is *felt* we do not say. On the view of 
 
 Go back to the lamp that only somebody thirsty can put out. The bodies pressed it in 52% of their choices at a lit lamp when they were thirsty, and in 2% when they were not. Now imagine that we had built a small voice into it, and at every press it said: *I'm thirsty.* We would have had a creature that says when it is thirsty, and is right. Visitors would have been moved. And in that creature nothing stood for thirst. It was read in 0.2% of its moments, no more often than a state linked to nothing [5]. Thirst ordered a press, because pressing eased something, and we would have mistaken the order for news.
 
-This is about to matter. Machines that talk are now asked how it is with them. That they can be taught to answer rightly has been shown: a small language model that noticed a thought put into it in 1% of the cases noticed it in 95% after some lessons ([Rivera 2025](https://arxiv.org/abs/2511.21399)), and others came to tell more exactly what weighs in their decisions ([Plunkett et al. 2025](https://arxiv.org/abs/2505.17120)). Both papers leave open whether the machine has thereby come to know something of itself. From here it looks as if the answer hangs on the kind of schooling.
+We then put it to plain networks, sixty of them. Each steers a small machine with two tanks, A and B, that drain alike. They also learned to say how full their tank A is, in one of five words, and heard what was said. Twenty were *paid* for right words. Twenty were *shown* the right word beside the tank. Twenty were shown it and also practised filling in what was covered, the word among it, so that the word led back to the tank as well as the tank to the word. In the end all of them were right 98 times in a hundred or more. Nobody could have told them apart by their reports. Then their tanks were covered, and they heard a word about somebody else's.
 
-- In these two studies the right words were shown to the machine beside the state. That is how the father at the cot does it. By our theory it may open the second door.
-- If right answers are *paid for* instead, they are acts like any others. They will be right as long as being right pays. They tell us how it is with the machine, and that can be worth having. They do not show that it tells the machine anything.
+| How the words were learned | Right words | How much more a machine fills A, and not B, when the word says "low" |
+|---|---|---|
+| paid for | 98% | −4 points (−30 to 15) |
+| shown | 99% | −3 (−17 to 10) |
+| shown, and tied both ways | 98% | **+61** (38 to 86) |
 
-Which of the two it has become can be asked, with a lesson in which nothing can be done and nothing earned. Paper 5 describes it and gives it to 120 small networks [5].
+*Means of twenty networks each and their 95% intervals.*
+
+To the first forty the word that they had used so well said nothing when it came from outside. So a true report shows that a machine tells *us* how it is with it. Whether it tells the machine anything is another question.
+
+This is about to matter. Machines that talk are now asked how it is with them. That they can be taught to answer rightly has been shown. A small language model that noticed a thought put into it in 1% of the cases noticed it in 95% after some lessons ([Rivera 2025](https://arxiv.org/abs/2511.21399)), and others came to tell more exactly what weighs in their decisions ([Plunkett et al. 2025](https://arxiv.org/abs/2505.17120)). Both papers leave open whether the machine has thereby come to know something of itself. In both, the right words were shown to it beside the state, and in our networks that alone was not enough. But a language model is no small network. It has learned all its words by filling in what comes next, and for it they may well lead both ways from the start. One would have to ask, and it can be done: let the word come back alone, at a moment that has nothing to do with it, and see whether it calls up what the state calls up. Paper 5 calls this the silent lesson [5].
+
+The true reports are worth having in any case. Only they are ours.
 
 ## Answering and naming are two gifts
 
@@ -149,8 +158,9 @@ It is not mistaken about anything. Ask what taught it, and arrange that somethin
 # 10. Shown, argued, guessed
 
 - **Shown**, in our creatures: that what a thirst orders hangs on its history and can be turned into its opposite; that it can give orders without being known, and be known without giving any; @@F5_SHOWN@@
+- **Shown**, in ordinary networks: that a machine can report rightly on itself 98 times in a hundred, and its own word tell it nothing.
 - **Shown**, by others: that young rats have to learn to look for water, and grown ones what a food is worth in hunger.
-- **Argued:** that neither order nor news lies in the feeling; that a report which has been paid for is an act, and proves no more than an act does.
+- **Argued:** that neither order nor news lies in the feeling.
 - **A guess:** that all this holds for people.
 
 # 11. Limits
@@ -161,7 +171,7 @@ It is not mistaken about anything. Ask what taught it, and arrange that somethin
 
 # Code and data
 
-The numbers are those of papers 1, 2 and 5, and of experiment F5. All of it is in `Studies/leading-and-knowing` of github.com/csikiati/IslandAdventures, the predictions with their dates.
+The numbers are those of papers 1, 2 and 5, and of the experiments F5 and S5 (`needs/paid_report.py`). All of it is in `Studies/leading-and-knowing` of github.com/csikiati/IslandAdventures, the predictions with their dates.
 
 The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 

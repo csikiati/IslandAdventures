@@ -287,3 +287,14 @@ Last two thirds of these lives; no try to go to water is in vain any more (as th
 These marks could not have been met, and we should have seen it. By the law of credit a change in what is said of going takes about 1,070 acts of going. These bodies went 440 to 760 times in their whole lives. In the meadow the same change
 of hands shows after the first session (about 1,000 acts) in 23, 28 and 26 of 40 worlds only (time thirsty -0.026 [-0.049, -0.004], lead +1.8, answers +0.06), and there each world is a mean of three bodies. So this bench says neither yes nor no.
 One body (world 1, E, relief) was thirsty for 57% of its waking time as the tenth kind, 21% as the ninth; no body was in pressing need outside the wellbeing mark.
+
+## S5. A report that is paid for: is it news to the one who makes it? (sixty networks, twenty of each kind) - 3 met
+| how the words were learned | right words, tanks in view (20% by chance) | a word heard that tells of another's tank, own tanks covered: filling A at "low" less at "full", less the same for B, points | the same, tanks in view | a low tank A raises filling it by |
+|---|---|---|---|---|
+| (P) paid if right | 98.1% | -4.4 [-29.9, 15.1], median 1.6, 11 of 20 above zero | 5.9 [-4.1, 16.2] | 99.5 |
+| (N) shown (tank to word) | 98.6% | -2.7 [-16.5, 10.2], median -1.4, 8 of 20 | -8.0 [-19.3, 4.3] | 99.3 |
+| (F) shown, and tied both ways | 98.5% | 61.5 [38.4, 85.8], median 43, 19 of 20 | 28.1 [20.4, 36.1] | 99.7 |
+
+1. At least 85% right, the kinds within 10 points: **met**. 2. P and N within 10 points of zero on average, F at least 50: **met** (single networks of the first two kinds stray from -188 to 88). 3. **Met**.
+One network of each kind had been tried before (seeds 900000 to 900002: -1.5, 13.6, 1.2; not counted).
+So a true report shows that the machine tells us how it is with it, and not that it tells the machine. Being shown the word beside the state was not enough either; the word has to lead back to the state.

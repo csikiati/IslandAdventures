@@ -119,6 +119,10 @@ After only 12 sessions 43 of 66 cases were within 12 points, fewer than the thre
 
 So the sign sets how much can be known. Time, or rather doubt, decides when.
 
+## Living bodies
+
+In the replays the mouth could not touch the life. So we gave it to living bodies as well, whose hands could also see it. In the plainer world of papers 1 and 2, with 240 bodies for each kind of mouth, strong thirst was read in 87 to 89% of its moments with an honest mouth, in 43 to 55% with a mouth that tells six tenths of the truth, and in 0.2% with one that tells another's tale [6]. In the big world we have only short lives so far, 24 of 54 days each. There it was 57 to 99%, 19 to 99% and 0 to 21%.
+
 ## A blurred feeling
 
 The law says that a blurred feeling is as unreadable as a blurred sign. We left the mouth honest and blurred the thirst itself, moment by moment, before the reader got it.
@@ -212,13 +216,13 @@ Three pieces of advice follow from the law, for anyone who has to teach a person
 
 # 11. Limits
 
-- Six lives, one world, one need made readable by one made-up mouth. The mouth is ours: in these replays it could not change how the body lived.
+- One need, made readable by one made-up mouth. In the replays it could not change how the body lived; in the living bodies the big world has given only short lives so far.
 - The law for the recorded lives was fitted to nothing, but it was judged at 24 sessions after it had missed its mark at 12. That order matters, and we say it.
 - "Read" is this program's own count of moments when a trusted word fits. Whether anything is lived in those moments the numbers do not say.
 
 # Next steps
 
-1. Give living bodies a mouth, and let the reading change their lives (under way).
+1. Give living bodies in the big world a mouth for a whole series, and let what they read reach their hands.
 2. Let doubt be learned: more of it where believing wrongly has cost something, less where the state is rare.
 3. Try the law on people's records: a glucose meter and a diary of guesses hold everything it needs.
 
