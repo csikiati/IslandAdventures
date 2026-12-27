@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>A village finds its words</title>
+<meta name="claude:search" content="A small simulated village drawn as a map. Eight bodies with thirst and hunger live in a field and call out syllables that mean nothing at first; one watches words for water, fruit and flowers come about, in a table and on the map. Controls change one thing at a time: ears, looking, newcomers, a river. An interactive explainer of how a language can begin, an artificial life model.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Alegreya:ital,wght@1,500;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--field:light-dark(#cde2ab,#17271a);--paper:light-dark(#ffffff,#0c140e);--ink:light-dark(#16220d,#e8f1dc);--soft:light-dark(#4b5a3c,#a9b99a);--rule:light-dark(#9fba78,#33503a);
+--water:light-dark(#0062a8,#6cc0ff);--fruit:light-dark(#c03d0c,#ff9a62);--flower:light-dark(#a4117f,#ff86d8);--grey:light-dark(#5c5c5c,#b9b9b9);--relief:light-dark(#b58a4c,#5d4a2c);--crown:light-dark(#3f7d2a,#5d9a48);--deep:light-dark(#004a7f,#08304f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "Alegreya Sans","Gill Sans",Calibri,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800;text-wrap:balance}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:21px}p{margin:0}
+.band{padding-block:clamp(22px,3vw,44px);padding-inline:max(4vw,16px)}.in{max-width:1240px;margin-inline:auto}
+button,select{font:inherit;font-weight:700;color:var(--ink);background:var(--paper);border:1.5px solid var(--ink);border-radius:7px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:hover,select:hover{background:var(--ink);color:var(--paper)}:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+input[type=range]{accent-color:var(--water);width:100%;height:32px}
+.w{color:var(--water)}.f{color:var(--fruit)}.b{color:var(--flower)}.g{color:var(--grey)}
+.word{font-family:Alegreya,"Palatino Linotype",Georgia,serif;font-style:italic;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#sheet{background:var(--field)}#sheet .in{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:18px clamp(20px,3vw,44px);align-items:start}
+#sheet header{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px clamp(20px,3vw,44px);align-items:end}
+h1{font-size:clamp(32px,4.4vw,52px)}header p{max-width:62ch}
+#map{display:block;width:100%;aspect-ratio:1;border:2px solid var(--ink);touch-action:pan-y}
+#note{font-size:15px;color:var(--soft);margin-top:6px}
+#side{display:grid;gap:14px}
+#now{font-size:20px;line-height:1.3;min-height:2.6em}
+#words{border-collapse:separate;border-spacing:3px;width:100%;table-layout:fixed}
+#words th{font-weight:700;text-align:center;font-size:15px;padding:0}#words th:first-child{text-align:left;width:31%;font-size:17px;padding-right:4px;line-height:1.1}
+#words td{height:36px;text-align:center;font-size:19px;background:light-dark(#ffffff80,#ffffff0d);border-radius:4px;border:2px solid transparent;padding:0;overflow:hidden}
+#words td.none{color:var(--soft);opacity:.7}
+#words tr.w td.same{color:var(--water)}#words tr.f td.same{color:var(--fruit)}#words tr.b td.same{color:var(--flower)}#words tr.g td.same{color:var(--grey)}
+#words td.same{border-color:currentColor;background:var(--paper)}
+#words td.same.sure{color:var(--paper)!important}#words tr.w td.sure{background:var(--water);border-color:var(--water)}#words tr.f td.sure{background:var(--fruit);border-color:var(--fruit)}#words tr.b td.sure{background:var(--flower);border-color:var(--flower)}#words tr.g td.sure{background:var(--grey);border-color:var(--grey)}
+#key{font-size:15px;color:var(--soft)}
+#go{display:flex;flex-wrap:wrap;gap:8px}#go button{flex:1 1 auto}
+#pace{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:center}#pace output{grid-column:1/-1;font-size:15px;color:var(--soft)}
+@media(max-width:860px){#sheet .in,#sheet header{grid-template-columns:minmax(0,1fr)}#side{order:2}#words td{font-size:17px;height:34px}}
+</style>
+<section class="band" id="sheet"><div class="in">
+<header><h1>A village finds its words</h1><p>Eight bodies live in a field. They grow thirsty and hungry, see a short way and hear a long way. No sound means anything to them, and nobody is paid for talking. Watch the map get its names.</p></header>
+<div><canvas id="map" role="img" aria-label="Map of the field with springs, fruit trees, flowers and eight bodies"></canvas>
+<p id="note">A place carries the word that most of them have for it. Around each body, blue is its thirst and orange its hunger. A dashed line is a way that it was told. (The contour lines are decoration. The field is flat.)</p></div>
+<div id="side"><p id="now" aria-live="off">Nobody has a word yet.</p>
+<table id="words"><thead><tr><th scope="col">Its word for</th></tr></thead><tbody></tbody></table>
+<p id="key">Filled: the village’s word, and this body would believe it. Outlined: it says the word and would not believe it.</p>
+<div id="go"><button id="play" aria-pressed="false">Pause</button><button id="skip">On by 5,000 moments</button><button id="fresh">Another village</button></div>
+<div id="pace"><label for="speed">Pace</label><input id="speed" type="range" min="0" max="100" value="43"><output id="rate" for="speed"></output></div></div>
+</div></section>
+
+<style>
+#lines .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px clamp(24px,4vw,64px)}#lines svg{display:block;width:100%;height:210px;overflow:visible;margin-top:8px}
+#lines text{font:700 15px "Alegreya Sans",sans-serif;fill:var(--ink)}#lines .tick{font-weight:400;fill:var(--soft);font-size:14px}#lines path{fill:none;stroke-width:3;stroke-linejoin:round}#lines line{stroke:var(--rule)}
+@media(max-width:700px){#lines .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="lines"><div class="in">
+<div><h3>How many pairs of bodies have the same word</h3><svg id="c1" role="img" aria-label="Share of pairs with the same word over time"></svg></div>
+<div><h3>Discomfort, here and in the same village deaf</h3><svg id="c2" role="img" aria-label="Discomfort over time in this village and in its deaf twin"></svg></div>
+</div></section>
+
+<style>
+#try{background:var(--field)}#try .in{display:grid;gap:22px}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px clamp(20px,3vw,40px)}
+#cards div{display:grid;grid-template-rows:auto 1fr auto;gap:8px;border-top:2px solid var(--ink);padding-top:12px}#cards button{justify-self:start}
+</style>
+<section class="band" id="try"><div class="in"><h2>Change one thing</h2>
+<div id="cards">
+<div><h3>Nobody looks</h3><p>A body that hears a voice looks to where it comes from, and writes down what it sees there. Take the looking away, and each writes down what lies before its own eyes. No word comes about.</p><button data-do="look">Start a village where nobody looks</button></div>
+<div><h3>Take their ears</h3><p>Let them find their words first. Then deafen them, and see the discomfort climb to that of the village that was always deaf.</p><button data-do="deaf">Deafen them now</button></div>
+<div><h3>Swap every syllable</h3><p>They still hear that somebody calls, and from where. But what they hear is some syllable, drawn by lot. A voice without words is worth nothing here.</p><button data-do="swap">Swap the syllables now</button></div>
+<div><h3>Short lives</h3><p>One goes and a new one comes, with an empty dictionary. A word lives on if a life is longer than about twice the time that it takes to learn it. Here a life is hardly that long.</p><button data-do="short">Start a village of short lives</button></div>
+<div><h3>A river</h3><p>Nobody walks, sees or hears across. Two banks come to two languages. Then let a ferry take one from each side to the other every 5,000 moments.</p><button data-do="river">Start a village with a river</button></div>
+<div><h3>As it was</h3><p>Ears that hear, eyes that look, no river, and nobody leaves.</p><button data-do="usual">Start the usual village</button></div>
+</div></div></section>
+
+<style>
+#ends{background:var(--deep);color:#fff}#ends .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px clamp(24px,4vw,64px)}#ends h2{grid-column:1/-1}#ends p+p{margin-top:12px}
+#ends .big{font-size:clamp(44px,6vw,72px);font-weight:800;line-height:1}#ends :focus-visible{outline-color:#fff}#ends input{accent-color:#fff}
+#ends button{background:#fff;color:#08304f;border-color:#fff;margin-top:12px}#ends button:hover{background:transparent;color:#fff}#say{min-height:4.6em}
+@media(max-width:760px){#ends .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="ends"><div class="in"><h2>Why the grey things have no name</h2>
+<div><p>There is a grey kind of thing in the field, and each one shows itself to a single body. They voice it as they voice water. It never gets a common word, because what one sees there the others do not.</p>
+<p>A word means what goes with it. So how many must be able to see a thing before it can have a name? This can be worked out beforehand from how strict their ears are. Let more of them see the grey things, and try it.</p></div>
+<div><label for="public">Of eight bodies, each grey thing is seen by about</label><div class="big" id="seen">1</div><input id="public" type="range" min="1" max="8" value="1" step="1"><p id="say"></p><button id="grey">Start this village</button></div>
+</div></section>
+
+<style>#end .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 36px}#end h3{margin-bottom:6px}@media(max-width:1000px){#end .in{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){#end .in{grid-template-columns:minmax(0,1fr)}}#end p{max-width:64ch}#end a{color:var(--water)}</style>
+<section class="band" id="end"><div class="in">
+<div><h3>What they were given</h3><p>Needs that rise by themselves. Hands that learn from relief what each act is worth. A voice that sounds when something stands out. A dictionary that writes down what goes with each syllable that others say. And when a word is believed, what it stands for is as if seen, there where the voice came from.</p></div>
+<div><h3>What nobody told them</h3><p>Which syllable means what. That syllables mean anything. That it is good to speak, or to listen. No relief is ever credited to a voice.</p></div>
+<div><h3>What this does not show</h3><p>Nobody here means to tell anybody anything. The syllables and the kinds of things were given, and so was the habit of looking to the caller. Whether anything is felt in any of them we do not know.</p></div>
+<div><h3>Where it comes from</h3><p>The page runs the same C code as the study: <a href="https://github.com/csikiati/IslandAdventures/tree/main/Village">github.com/csikiati/IslandAdventures</a>, folder Village. Attila Csiki, December 2026, made with the help of artificial intelligence (Claude, Anthropic).</p></div>
+</div></section>
+
+<script>
+{
+const USUAL=/*USUAL*/, LAY=/*LAYOUT*/;
+const $=id=>document.getElementById(id), N=8, SYL="b d g k l m n s".split(" ").flatMap(c=>[..."aeio"].map(v=>c+v));
+const KINDS=[["water","w"],["fruit","f"],["flowers","b"],["grey things","g"]], ROWS=[[0,"water","w"],[1,"fruit","f"],[2,"the flower nobody needs","b"],[3,"the grey thing","g"],[4,"its thirst","w"],[5,"its hunger","f"],[8,"its mood","g"]];
+const COUNT="nobody,one,two of eight,three of eight,four of eight,five of eight,six of eight,seven of eight,all eight".split(",");
+const letter=id=>String.fromCharCode(65+id%26), fmt=n=>Math.round(n).toLocaleString("en-US");
+let X, mem, w=0, twin=0, state, look=[], was=[], spots=[], voices=[], playing=true, last=0, owed=0, cost=.02, colours={}, hills=null, series, common, waited=0;
+
+/* --- the C code ------------------------------------------------------------------------------------------------ */
+const GET={i32:"getInt32",u32:"getUint32",f32:"getFloat32",f64:"getFloat64"}, SET={i32:"setInt32",u32:"setUint32",f32:"setFloat32",f64:"setFloat64"}, BYTES={i32:4,u32:4,f32:4,f64:8,u64:8};
+function put(p){const v=new DataView(mem.buffer),at=X.p_params();
+  for(const [k,[kind,off,n]] of Object.entries(LAY.Params.fields)){const a=Array.isArray(p[k])?p[k]:Array(Math.max(n,1)).fill(p[k]);
+    for(let i=0;i<Math.max(n,1);i++){const q=at+off+i*BYTES[kind],x=a[i]??0;kind==="u64"?v.setBigUint64(q,BigInt(x),true):v[SET[kind]](q,x,true)}}}
+function take(at,lay,count){const v=new DataView(mem.buffer),out=[];
+  for(let i=0;i<count;i++){const o={};for(const [k,[kind,off,n]] of Object.entries(lay.fields)){const q=at+i*lay.size+off;o[k]=n?Array.from({length:n},(_,j)=>v[GET[kind]](q+j*BYTES[kind],true)):v[GET[kind]](q,true)}out.push(o)}
+  return out}
+function numbers(deaf){const s=state,p={...USUAL,moments:2e9,periods:1,seed:s.seed,mind_seed:s.seed+5e6,deaf:deaf??s.deaf,look:s.look,voice:s.voice,newcomers:s.newcomers,new_hands:0,river:s.river,ferry:s.ferry};
+  p.places=[3,3,2,Math.round(8/(s.seen/8)),0];p.seen_by=[1,1,1,s.seen/8,1];if(s.seen===1)p.places[3]=16;return p}
+function begin(change){state={...state,...change};if(w){X.p_free(w);X.p_free(twin)}put(numbers(1));twin=X.p_new();put(numbers());w=X.p_new();
+  series={bin:500,t:[],agree:[[],[],[]],here:[],deaf:[],sum:[0,0],n:0};common={};voices=[];was=[];owed=0;hills=null;see();told()}
+function change(c){state={...state,...c};put(numbers(1));X.p_change(twin);put(numbers());X.p_change(w)}
+function see(){const n=X.p_look(w);was=look;look=take(X.p_looks(),LAY.Looks,N);spots=take(X.p_spots(),LAY.Spot,n)}
+function top(c){const n={};let best=-1;for(const b of look){const u=b.name[c];if(u>=0){n[u]=(n[u]||0)+1;if(best<0||n[u]>n[best])best=u}}return [best,best<0?0:n[best]]}
+function pairs(c){let s=0;for(let i=0;i<N;i++)for(let j=0;j<i;j++)s+=look[i].name[c]>=0&&look[i].name[c]===look[j].name[c];return s/28}
+function run(n){X.p_run(w,twin,n);const v=new DataView(mem.buffer),at=X.p_sums();series.sum[0]+=v.getFloat64(at,true);series.sum[1]+=v.getFloat64(at+8,true);series.n+=n}
+function note(){const s=series;if(s.n<s.bin)return;s.t.push(X.p_time(w));for(const c of [0,1,2])s.agree[c].push(pairs(c));s.here.push(s.sum[0]/s.n);s.deaf.push(s.sum[1]/s.n);s.sum=[0,0];s.n=0;
+  for(const c of [0,1,2])if(!common[c]&&top(c)[1]===N)common[c]=X.p_time(w);
+  if(s.t.length>=240){const half=a=>a.filter((_,i)=>i%2).map((x,i)=>(x+a[2*i])/2);s.t=s.t.filter((_,i)=>i%2);s.agree=s.agree.map(half);s.here=half(s.here);s.deaf=half(s.deaf);s.bin*=2}}
+
+/* --- the map --------------------------------------------------------------------------------------------------- */
+const map=$("map"),g=map.getContext("2d");
+function paint(){const probe=document.createElement("i");document.body.append(probe);for(const k of ["field","paper","ink","soft","rule","water","fruit","flower","grey","relief","crown"]){probe.style.color=`var(--${k})`;colours[k]=getComputedStyle(probe).color}probe.remove();hills=null}
+const hue=c=>[colours.water,colours.fruit,colours.flower,colours.grey,colours.water,colours.fruit,colours.grey,colours.grey,colours.grey][c]??colours.soft;
+function relief(size){const c=document.createElement("canvas");c.width=c.height=size;const q=c.getContext("2d");let r=state.seed*16807%2147483647;const rnd=()=>(r=r*16807%2147483647)/2147483647;
+  const waves=Array.from({length:7},()=>[rnd()*5-2.5,rnd()*5-2.5,rnd()*6.3,.5+rnd()]),M=72,h=[];
+  for(let y=0;y<=M;y++){h.push([]);for(let x=0;x<=M;x++)h[y].push(waves.reduce((s,[a,b,f,k])=>s+k*Math.cos(3.1*(a*x+b*y)/M+f),0))}
+  q.strokeStyle=colours.relief;q.lineWidth=size/900;q.globalAlpha=.55;const u=size/M;
+  for(let l=-5;l<=5;l+=.55){q.beginPath();for(let y=0;y<M;y++)for(let x=0;x<M;x++){const a=h[y][x]-l,b=h[y][x+1]-l,d=h[y+1][x+1]-l,e=h[y+1][x]-l,p=[];
+    if(a*b<0)p.push([x+a/(a-b),y]);if(b*d<0)p.push([x+1,y+b/(b-d)]);if(d*e<0)p.push([x+1-d/(d-e),y+1]);if(e*a<0)p.push([x,y+1-e/(e-a)]);
+    if(p.length>1){q.moveTo(p[0][0]*u,p[0][1]*u);q.lineTo(p[1][0]*u,p[1][1]*u)}}q.stroke()}
+  q.globalAlpha=.16;q.strokeStyle=colours.ink;q.beginPath();for(let k=8;k<48;k+=8){q.moveTo(k*size/48,0);q.lineTo(k*size/48,size);q.moveTo(0,k*size/48);q.lineTo(size,k*size/48)}q.stroke();return c}
+function disc(x,y,r,fill){g.fillStyle=fill;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+const SIGN=[(x,y,s)=>{g.fillStyle=colours.water;g.beginPath();g.ellipse(x,y,s*1.15,s*.8,0,0,7);g.fill();g.strokeStyle=colours.paper;g.lineWidth=s*.17;g.beginPath();for(const d of [-.22,.25]){g.moveTo(x-s*.62,y+s*d);g.quadraticCurveTo(x-s*.3,y+s*(d-.3),x,y+s*d);g.quadraticCurveTo(x+s*.3,y+s*(d+.3),x+s*.62,y+s*d)}g.stroke()},
+  (x,y,s)=>{g.fillStyle=colours.relief;g.fillRect(x-s*.14,y+s*.3,s*.28,s*.95);for(const [a,b,r] of [[-.45,0,.62],[.45,0,.62],[0,-.42,.72]])disc(x+a*s,y+b*s,r*s,colours.crown);for(const [a,b] of [[-.5,.1],[.05,-.5],[.5,-.05],[.02,.15]])disc(x+a*s,y+b*s,s*.2,colours.fruit)},
+  (x,y,s)=>{for(let k=0;k<5;k++)disc(x+Math.cos(k*1.257-1.57)*s*.55,y+Math.sin(k*1.257-1.57)*s*.55,s*.42,colours.flower);disc(x,y,s*.3,colours.paper)},
+  (x,y,s)=>{g.fillStyle=colours.grey;g.beginPath();g.moveTo(x,y-s*.7);g.lineTo(x+s*.55,y);g.lineTo(x,y+s*.7);g.lineTo(x-s*.55,y);g.fill()}];
+function draw(part){
+  const d=devicePixelRatio||1,size=Math.round(map.clientWidth*d);if(!size)return;if(map.width!==size){map.width=map.height=size;hills=null}
+  if(!hills)hills=relief(size);const u=size/48,at=v=>(v+.5)*u,s=Math.max(u*.72,8*d);g.fillStyle=colours.field;g.fillRect(0,0,size,size);g.drawImage(hills,0,0);
+  if(state.river){g.fillStyle=colours.water;g.globalAlpha=.8;g.fillRect(24*u-u*.1,0,u*1.2,size);g.globalAlpha=1}
+  const words=[0,1,2,3].map(top);g.textBaseline="middle";
+  for(const p of spots){const c=p.kind;if(c===3&&state.seen<8)g.globalAlpha=.45;SIGN[c](at(p.x),at(p.y),s*(c===3?.75:1));g.globalAlpha=1;
+    const [word,n]=words[c];if(n>4){g.font=`italic 700 ${Math.max(u*1.55,17*d)}px Alegreya, Georgia, serif`;g.globalAlpha=n/N;g.fillStyle=hue(c);g.strokeStyle=colours.field;g.lineWidth=4*d;g.lineJoin="round";
+      const wide=g.measureText(SYL[word]).width,left=at(p.x)+s*1.35+wide>size;g.textAlign=left?"right":"left";const x=at(p.x)+(left?-1:1)*s*1.35;g.strokeText(SYL[word],x,at(p.y));g.fillText(SYL[word],x,at(p.y));g.globalAlpha=1}}
+  const place=look.map((b,i)=>{const a=was[i];return a&&a.id===b.id&&Math.abs(a.x-b.x)<2&&Math.abs(a.y-b.y)<2?[at(a.x+(b.x-a.x)*part),at(a.y+(b.y-a.y)*part)]:[at(b.x),at(b.y)]});
+  look.forEach((b,i)=>{if(b.told&&b.to_x>=0){g.strokeStyle=hue(b.going);g.lineWidth=2.2*d;g.setLineDash([6*d,5*d]);g.beginPath();g.moveTo(...place[i]);g.lineTo(at(b.to_x),at(b.to_y));g.stroke();g.setLineDash([])}});
+  const r=Math.max(u*.62,8.5*d);
+  look.forEach((b,i)=>{const [x,y]=place[i];disc(x,y,r+3.6*d,colours.paper);g.lineWidth=3.2*d;
+    g.strokeStyle=colours.water;g.beginPath();g.arc(x,y,r+1.9*d,-Math.PI/2-Math.PI*b.need[0],-Math.PI/2);g.stroke();g.strokeStyle=colours.fruit;g.beginPath();g.arc(x,y,r+1.9*d,-Math.PI/2,-Math.PI/2+Math.PI*b.need[1]);g.stroke();
+    disc(x,y,r-.4*d,colours.ink);g.fillStyle=colours.paper;g.font=`700 ${r*1.25}px "Alegreya Sans", sans-serif`;g.textAlign="center";g.fillText(letter(b.id),x,y+r*.06)});
+  const t=performance.now();voices=voices.filter(v=>t-v.t<v.life);
+  for(const v of voices){const i=look.findIndex(b=>b.id===v.id);if(i<0)continue;const [x,y]=place[i],f=Math.max(u*1.35,16*d),k=(t-v.t)/v.life;g.font=`italic 700 ${f}px Alegreya, Georgia, serif`;g.textAlign="center";
+    const wide=g.measureText(v.text).width+f*.7,x0=Math.min(Math.max(x,wide/2+4*d),size-wide/2-4*d),y0=y>f*2.6?y-r-f*1.05:y+r+f*1.05;g.globalAlpha=k>.7?(1-k)/.3:1;
+    g.fillStyle=v.babble?colours.paper:hue(v.c);g.beginPath();g.roundRect(x0-wide/2,y0-f*.68,wide,f*1.36,f*.35);g.fill();if(v.babble){g.strokeStyle=colours.soft;g.lineWidth=1.2*d;g.stroke()}
+    g.fillStyle=v.babble?colours.soft:colours.paper;g.fillText(v.text,x0,y0+f*.02);g.globalAlpha=1}}
+
+/* --- the table, the sentence, the lines ---------------------------------------------------------------------- */
+const head=$("words").tHead.rows[0],body=$("words").tBodies[0];
+for(let i=0;i<N;i++)head.insertAdjacentHTML("beforeend",'<th scope="col"></th>');
+body.innerHTML=ROWS.map(([c,name,k])=>`<tr class="${k}"><th scope="row">${name}</th>${'<td class="word none">–</td>'.repeat(N)}</tr>`).join("");
+function told(){
+  look.forEach((b,i)=>{head.cells[i+1].textContent=letter(b.id)});
+  ROWS.forEach(([c],r)=>{const [word,n]=top(c);look.forEach((b,i)=>{const td=body.rows[r].cells[i+1],u=b.name[c],k="word"+(u<0?" none":u===word&&n>1?" same"+(b.believed[c]?" sure":""):"");if(td.className!==k)td.className=k;const s=u<0?"–":SYL[u];if(td.textContent!==s)td.textContent=s})});
+  const t=X.p_time(w),names=["water","fruit","the flower"],have=[0,1,2].map(top),all=[0,1,2].filter(c=>have[c][1]===N),q=c=>`<b class="word ${"wfb"[c]}">${SYL[have[c][0]]}</b>`;
+  let s=have.every(([,n])=>n<2)?"Nobody has a word that another has.":all.length===3?`All eight say ${q(0)} for water, ${q(1)} for fruit and ${q(2)} for the flower.`:[0,1,2].filter(c=>have[c][1]>1).map(c=>`${names[c]} is ${q(c)} for ${COUNT[have[c][1]]}`).join(", ")+".";
+  s=s[0]==="<"?s:s[0].toUpperCase()+s.slice(1);$("now").innerHTML=`After ${fmt(t)} moments: ${s}`}
+function lines(id,sets,max,ticks){const svg=$(id),W=svg.clientWidth,H=svg.clientHeight,L=34,R=84,B=24,T=8,t=series.t,n=t.length;if(!W)return;
+  const x=i=>L+(W-L-R)*(n<2?1:i/(n-1)),y=v=>T+(H-T-B)*(1-Math.min(v,max)/max);let out=ticks.map(k=>`<line x1="${L}" x2="${W-R}" y1="${y(k)}" y2="${y(k)}"/><text class="tick" x="${L-6}" y="${y(k)+5}" text-anchor="end">${k*(max===1?100:1)}${max===1?"%":""}</text>`).join("");
+  const ends=sets.map(([a,label,c])=>({label,c,y:n?y(a[n-1]):H})).sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)ends[i].y=Math.max(ends[i].y,ends[i-1].y+17);for(let i=ends.length-1,lim=H-B+4;i>=0;i--,lim-=17)ends[i].y=Math.min(ends[i].y,lim);
+  if(n>1)out+=sets.map(([a,,c,dash])=>`<path stroke="var(--${c})" ${dash?'stroke-dasharray="7 5"':""} d="M${a.map((v,i)=>`${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join("L")}"/>`).join("")+ends.map(e=>`<text x="${W-R+8}" y="${e.y+5}" style="fill:var(--${e.c})">${e.label}</text>`).join("");
+  out+=`<text class="tick" x="${L}" y="${H-4}">start</text><text class="tick" x="${W-R}" y="${H-4}" text-anchor="end">${n?fmt(t[n-1])+" moments":""}</text>`;svg.innerHTML=out}
+function charts(){lines("c1",[[series.agree[0],"water","water"],[series.agree[1],"fruit","fruit"],[series.agree[2],"flower","flower"]],1,[0,.5,1]);lines("c2",[[series.here,"here","ink"],[series.deaf,"deaf","grey",1]],1.2,[0,.5,1])}
+
+/* --- time ------------------------------------------------------------------------------------------------------ */
+const rate=()=>4*25000**($("speed").value/100);
+function pace(){const r=rate(),n=r<30?Math.round(r):r<1000?Math.round(r/10)*10:Math.round(r/1000)*1000;$("rate").textContent=`${fmt(n)} moments a second. ${r<30?"Slow enough to follow one of them.":r<3000?"":"Words, not steps."}`}
+function step(n){run(n);see();const r=rate(),life=r<30?1500:700;for(const b of look)if(b.saying>=0){voices=voices.filter(v=>v.id!==b.id);voices.push({id:b.id,c:b.what,babble:b.what>8,text:SYL[b.saying],t:performance.now(),life})}}
+let shown=0,drawn=0;
+function frame(t){requestAnimationFrame(frame);const dt=Math.min(.1,(t-last)/1000);last=t;let part=1;
+  if(playing){owed+=dt*rate();let n=Math.floor(owed);const start=performance.now();
+    if(n>0){owed-=n;if(n<=12)for(let i=0;i<n;i++)step(1);else{n=Math.min(n,Math.max(12,Math.floor(11/cost)));run(n-1);step(1);cost=.8*cost+.2*(performance.now()-start)/n;owed=Math.min(owed,n)}note()}
+    part=rate()<45?Math.min(1,owed):1}
+  if(playing||drawn){draw(part);drawn=0}
+  if(playing&&t-shown>220){shown=t;told();charts()}}
+function refresh(){see();told();charts();drawn=1}
+$("play").onclick=()=>{playing=!playing;$("play").textContent=playing?"Pause":"Go on"};
+$("skip").onclick=()=>{for(let i=0;i<10;i++){run(500);see();note()}voices=[];refresh()};
+$("speed").oninput=pace;$("fresh").onclick=()=>{begin({seed:1+Math.floor(Math.random()*1e6)});refresh()};
+const same={deaf:0,look:1,voice:1,newcomers:0,river:0,ferry:0,seen:1},buttons=document.querySelectorAll("[data-do]");
+const up=()=>{$("sheet").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});if(!playing)$("play").click()};
+const DO={look:()=>begin({...same,look:0}),deaf:()=>change({deaf:state.deaf?0:1}),swap:()=>change({voice:state.voice===2?1:2}),short:()=>begin({...same,newcomers:300}),river:()=>state.river?change({ferry:state.ferry?0:5000}):begin({...same,river:1}),usual:()=>begin(same)};
+function label(){const b=k=>document.querySelector(`[data-do=${k}]`);b("deaf").textContent=state.deaf?"Give them their ears back":"Deafen them now";b("swap").textContent=state.voice===2?"Let them hear what is said":"Swap the syllables now";b("river").textContent=!state.river?"Start a village with a river":state.ferry?"Stop the ferry":"Now start the ferry";
+  for(const [k,on] of Object.entries({look:!state.look,deaf:state.deaf,swap:state.voice===2,short:state.newcomers,river:state.river}))b(k).setAttribute("aria-pressed",!!on)}
+buttons.forEach(b=>b.onclick=()=>{DO[b.dataset.do]();label();refresh();up()});
+const SAY=["No common word, by the law.","Too few for a common word, by the law.","Just about enough for a word that is used. Nobody will believe it.","A word that they use. Nobody believes it.","A word that they use. Nobody believes it.","A word that all of them use. Nobody believes it.","A word that all of them use. Nobody quite believes it.","A word that all use and believe, like the one for water."];
+$("public").oninput=()=>{const k=+$("public").value;$("seen").textContent=k;$("say").textContent=SAY[k-1]+(k<8?" The law sets in at about 3 of 8 for using a word and between 7 and 8 for believing it.":"")};
+$("grey").onclick=()=>{begin({...same,seen:+$("public").value});label();refresh();up()};
+const grown=new ResizeObserver(()=>{if(w){charts();drawn=1}});grown.observe($("c1"));grown.observe(map);
+const lit=()=>{paint();drawn=1;if(w)charts()};new MutationObserver(lit).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});matchMedia("(prefers-color-scheme:dark)").addEventListener("change",lit);
+
+WebAssembly.instantiate(Uint8Array.from(atob("/*WASM*/"),c=>c.charCodeAt(0)),{wasi_snapshot_preview1:new Proxy({},{get:()=>()=>0})}).then(({instance})=>{
+  X=instance.exports;mem=X.memory;X._initialize?.();paint();state={...same,seed:1+Math.floor(Math.random()*1e6)};begin({});label();pace();$("public").oninput();
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){for(let i=0;i<30;i++){run(500);see();note()}voices=[];$("play").click();refresh()}
+  document.fonts?.ready.then(()=>{drawn=1});requestAnimationFrame(t=>{last=t;frame(t)});window.village={get state(){return state},see:()=>({time:X.p_time(w),look,spots,series,common}),skip:n=>{for(let i=0;i<n/500;i++){run(500);see();note()}refresh()}}
+}).catch(e=>{$("now").textContent="This browser would not start the village: "+e.message});
+}
+</script></body></html>

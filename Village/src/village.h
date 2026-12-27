@@ -96,8 +96,9 @@ int village(const Params *p, Out *out);
 /* Or moment by moment, to be watched. */
 typedef struct World World;
 typedef struct {                                  /* what can be seen of one body, and of one place */
-    int x, y, id, act, going, told, saying, what; /* act: the hand in use; going: the kind it is on its way to (-1); told: 1 because it was told; saying: the syllable of this moment (-1), and what it names (VC: babble) */
-    float need[VK], mood; int near[VK], name[VC]; float sure[VC];
+    int x, y, id, act, going, told, to_x, to_y;   /* act: the hand in use; going: the kind it is on its way to (-1); told: 1 because it was told; to: where it is going (-1) */
+    int saying, what;                             /* the syllable of this moment (-1), and what it names (VC: babble) */
+    float need[VK], mood; int near[VK], name[VC], believed[VC]; float sure[VC];      /* its word for each column, whether it would believe it, and how surely the word says it */
 } Looks;
 typedef struct { int kind, x, y, left; unsigned seen; } Spot;
 World *v_new(const Params *p, Out *out);          /* out may be NULL */

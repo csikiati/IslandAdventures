@@ -370,10 +370,13 @@ int village(const Params *p, Out *out) {
 int v_look(const World *w, Looks *L, Spot *s) {
     for (int i = 0; i < w->N; i++) {
         const Body *b = &w->b[i]; const int k = b->act - TOWARD; Looks *l = &L[i]; memset(l, 0, sizeof *l);
-        l->x = b->x; l->y = b->y; l->id = b->id; l->act = b->act; l->going = k >= 0 && k < w->K ? k : -1; l->told = b->aim_told == 1; l->saying = -1; l->mood = (float)b->mood;
+        l->x = b->x; l->y = b->y; l->id = b->id; l->act = b->act; l->going = k >= 0 && k < w->K ? k : -1; l->told = b->aim_told == 1; l->to_x = l->to_y = -1; l->saying = -1; l->mood = (float)b->mood;
+        if (l->going >= 0) {
+            const int g = l->going; if (b->near[g] >= 0) { l->to_x = w->pl[b->near[g]].x; l->to_y = w->pl[b->near[g]].y; } else if (b->kept[g].left > 0) { l->to_x = b->kept[g].x; l->to_y = b->kept[g].y; }
+        }
         for (int v = 0; v < w->nnow; v++) if (w->now[v].who == i) { l->saying = w->now[v].syllable; l->what = w->now[v].babble ? VC : w->now[v].column; }
         for (int q = 0; q < w->K; q++) { l->need[q] = (float)b->need[q]; l->near[q] = b->near[q] >= 0; }
-        for (int c = 0; c < VC; c++) { double g = 0; l->name[c] = c < w->nc ? name(w, b, c, &g) : -1; l->sure[c] = (float)g; }
+        for (int c = 0; c < VC; c++) { double g = 0; const int u = l->name[c] = c < w->nc ? name(w, b, c, &g) : -1; l->sure[c] = (float)g; l->believed[c] = u >= 0 && trusted(w, b, u, c); }
     }
     for (int q = 0; q < w->npl; q++) s[q] = (Spot){w->pl[q].kind, w->pl[q].x, w->pl[q].y, w->pl[q].left, w->pl[q].seen};
     return w->npl;
