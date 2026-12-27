@@ -192,6 +192,50 @@ def M8():
             two_arms(FORTY, f"M8_{name}", **kw)
 
 
+def M9():
+    """Is it the need, or the yardstick? Relief in a fixed unit; and M4 and M6 lived again (20 worlds) with relief's net word for drinking counted."""
+    for cap in (.4, 1., .1, .2):
+        if not have(f"M9_fixed_cap{cap}"):
+            two_arms(FORTY, f"M9_fixed_cap{cap}", mouth_felt=cap, fixed_unit=34.)
+    for power, caps in ((2., (.05, .1, .2, .3, .4, .6, .8, 1.)), (1., (.05, .1, .2, .3, .4, .6)), (.5, (.1, .2, .4, .6))):
+        for cap in caps:
+            if not have(f"M9_own_power{power}_cap{cap}"):
+                two_arms(range(1, 21), f"M9_own_power{power}_cap{cap}", need_power=power, mouth_felt=cap)
+
+
+def M10():
+    """What stands in the way where water is far? A hand that goes toward something can only be chosen when that something is in sight."""
+    for name, kw in {"half_offered": dict(water_springs=30, water_ponds=12), "usual_offered": {}}.items():
+        if not have(f"M10_{name}"):
+            two_arms(FORTY, f"M10_{name}", offered=1, **kw)
+
+
+def M11():
+    """The empty hand again: hands as before, and one more number that says plainly whether there is water in sight."""
+    if not have("M11_half_plain"):
+        two_arms(FORTY, "M11_half_plain", plain=1, water_springs=30, water_ponds=12)
+
+
+def F5():
+    """A fourth door: what a body can know of its thirst by its own deeds."""
+    for name, kw in {"usual": {}, "temp0.25": dict(temp=.25), "temp0.125": dict(temp=.125), "offered": dict(offered=1)}.items():
+        if not have(f"F5_{name}"):
+            two_arms(FORTY, f"F5_{name}", deeds=1, **kw)
+
+
+def shared(A, arm, counts, last=6):
+    """How much of thirst's movement some of the six counts of own deeds share (R^2 of a straight line), for each world: the sums of the last sessions of a kind of body.
+    counts: 0-2 going (over 5, 20, 60 acts), 3-5 drinking."""
+    n = A[:, arm, -last:, c("n_dc")].sum(-1)
+    m = np.stack([A[:, arm, -last:, c(f"dm_{i}")].sum(-1) for i in range(7)], -1) / n[:, None]
+    S = np.empty((len(A), 7, 7)); o = 0
+    for a in range(7):
+        for b in range(a, 7):
+            S[:, a, b] = S[:, b, a] = A[:, arm, -last:, c(f"dc_{o}")].sum(-1) / n - m[:, a] * m[:, b]; o += 1
+    k = [1 + i for i in counts]
+    return np.array([s[0, k] @ np.linalg.solve(s[np.ix_(k, k)] + 1e-12 * np.eye(len(k)), s[0, k]) / s[0, 0] for s in S])
+
+
 if __name__ == "__main__":
     import sys
     import time

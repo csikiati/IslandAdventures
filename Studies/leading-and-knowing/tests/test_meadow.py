@@ -169,3 +169,42 @@ def test_lamps_that_answer_only_in_one_state():
     A6, A7 = (M.run(M.params(sessions=4, lamp=L, lamp_every=100, lamp_for=50, lamp_need=.2), [1, 2], procs=2) for L in (6, 7))
     lead = lambda A: (A[:, :, -1, c("press_thirst_hi")] - A[:, :, -1, c("press_thirst_lo")]).mean()     # noqa: E731
     assert lead(A6) > .05 and lead(A7) < -.05
+
+
+def test_what_was_added_changes_nothing_while_it_is_off_and_does_what_it_says_when_on():
+    c, kw = M.col, dict(sessions=3, water_springs=30, water_ponds=12)
+    A = M.run(M.params(**kw), [1, 2], procs=2)
+    F = M.run(M.params(**kw, fixed_unit=34.), [1, 2], procs=2)
+    G = M.run(M.params(**kw, offered=1), [1, 2], procs=2)
+    P = M.run(M.params(**kw, plain=1), [1, 2], procs=2)
+    assert .01 < A[:, :, -1, c("unit")].mean() < .1 and A[:, :, -1, c("cut")].mean() > .1               # the body's own yardstick, and how often a drink's easing is cut off
+    assert not np.allclose(F[..., c("says_go")], A[..., c("says_go")])
+    lib, n, nd = C.CDLL(str(M.build())), 30000, 11 + 115 + 1
+    p = lambda a, t: a.ctypes.data_as(C.POINTER(t))                                                     # noqa: E731
+    for offered in (0, 1):                                                                              # is "toward water" ever chosen with no water in sight?
+        X, D, S, W, V = np.zeros((n, nd), np.float32), np.zeros(n), np.zeros(n), np.zeros((16, nd), np.float32), np.zeros((16, nd), np.float32)
+        a, k = np.zeros(n, np.int32), np.zeros(n, np.int32)
+        lib.meadow_debug(0, C.c_long(n), p(X, C.c_float), p(a, C.c_int), p(D, C.c_double), p(S, C.c_double), p(W, C.c_float), p(V, C.c_float))
+        lib.meadow_debug_places(p(k, C.c_int))
+        M.one(M.params(**kw, offered=offered))
+        lib.meadow_debug_n.restype = C.c_long
+        m = lib.meadow_debug_n()
+        lib.meadow_debug(-1, C.c_long(0), None, None, None, None, None, None)
+        lib.meadow_debug_places(None)
+        in_vain = ((a[:m] == 3) & ((k[:m] & 16) == 0)).sum()
+        assert (in_vain == 0) if offered else (in_vain > 50)
+    assert G[:, :, -1, c("drinks")].mean() > 0 and abs(P[..., c("x2")].mean() - A[..., c("x2")].mean() - 1) < 1.5   # one more number in view
+
+
+def test_listening_to_its_own_deeds_changes_nothing_in_a_life_and_the_shares_are_shares():
+    import experiments as E
+    c = M.col
+    A = M.run(M.params(sessions=3), [1, 2], procs=2)
+    B = M.run(M.params(sessions=3, deeds=1), [1, 2], procs=2)
+    told = {n for n in M.COLUMNS if n.startswith(("deed_", "n_deed", "n_dc", "dm_", "dc_"))}
+    same = [c(n) for n in M.COLUMNS if n not in told]
+    assert np.array_equal(A[..., same], B[..., same], equal_nan=True)                                   # what is read there reaches nothing
+    assert A[..., c("n_dc")].sum() == 0 and (B[..., c("n_dc")] > 1000).all()
+    arms = np.stack([B[:, ::2].mean(1), B[:, 1::2].mean(1)], 1)
+    going, both = E.shared(arms, 0, (0, 1, 2)), E.shared(arms, 0, range(6))
+    assert (going >= 0).all() and (both >= going - 1e-9).all() and (both < 1).all()

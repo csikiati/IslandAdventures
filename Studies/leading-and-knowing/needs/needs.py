@@ -80,6 +80,35 @@ def can_be_known(state, sign, spread=.35, near=.35, bins=60):
     return float(((v[b] < spread) & ((z - m[b]) ** 2 < near)).mean())
 
 
+def why(need, discomfort, acts, end, way=None, there=None):
+    """Why does a need not do its work? Three ways to fail that show in a record of the agent's own choices, one row for each, in order.
+    `need`: how strong it was; `discomfort`: all that was unpleasant then, this need included (or minus the running reward); `acts`: what was
+    chosen; `end`: the act that ends the need; `way`: the act that goes to where it ends; `there`: was there anything to go to?
+    Returns the numbers and what was found. The limits are ours, set on a few small creatures. If nothing is found and the need still does
+    not lead (see lead), what is left is the credit: its easing comes too late, or goes to other acts, or to none."""
+    z, D, a = np.asarray(need, float), np.asarray(discomfort, float), np.asarray(acts)
+    fall, after = np.r_[D[:-1] - D[1:], np.nan], np.r_[z[1:], np.nan]
+    ended = (a == end) & (after <= z / 2) & (z > 0)
+    if ended.sum() < 30:
+        return dict(ended=int(ended.sum()), found=["nothing it does ends it"])
+    top = np.quantile(z[ended], .9)
+    strong, half = ended & (z >= .8 * top), ended & (z >= .4 * top) & (z < .6 * top)
+    whole = float(np.nanmedian(fall[strong]))
+    out = dict(ended=int(ended.sum()), eases=whole / float(np.nanstd(fall)),                       # in spreads of what usually changes
+               half_eases=float(np.nanmedian(fall[half])) / whole if half.sum() >= 10 else np.nan, found=[])
+    if out["eases"] < 1:
+        out["found"].append("too faint beside the others")
+    elif out["half_eases"] < .16:
+        out["found"].append("it shouts late")
+    if there is not None:
+        t, low, high = np.asarray(there, bool), z <= np.quantile(z, .3), z >= np.quantile(z, .7)
+        tried = high & (a == way)
+        out.update(there_when_low=float(t[low].mean()), there_when_high=float(t[high].mean()), in_vain=float((~t[tried]).mean()) if tried.any() else 0.0)
+        if out["there_when_low"] - out["there_when_high"] >= .4 and out["in_vain"] >= .45:
+            out["found"].append("in need it reaches for what is not there")
+    return out
+
+
 @dataclass
 class Card:
     policy: object

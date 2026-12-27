@@ -40,4 +40,9 @@ those passed that had learned something from what was there together (a critic i
 
     python3 needs/silent_lesson.py 20             # twenty networks for each make and lesson (ten minutes)
 
+`paid_report.py` asks the same of a report. Sixty networks learned to say how full a tank of theirs is, and all were right 98 times in a hundred; for those that had been paid for right words, or had only been shown them,
+the word meant nothing when it came from outside. So a true report is no sign that the agent knows. (Paper 8.)
+
+`empty_hand.py` asks whether a need gives up where its acts are often in vain. It does, by half, in every learner that cannot tell when a try is of use, and hands that can try only then undo it. (Paper 2, section 9.)
+
 Written with the help of artificial intelligence (Claude, Anthropic); Attila Csiki is responsible for it.

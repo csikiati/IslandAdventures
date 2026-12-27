@@ -15,7 +15,7 @@ Philosophers still ask what such a feeling says. Some take it for news: *you are
 - **To begin with thirst says nothing.** It has a cause, and it makes one restless. Young rats whose bodies lack water look for none until they have once drunk while they were dry.
 - **It becomes an order when an act that eases it gets the credit.** What it orders does not lie in the thirst. It lies in its history. The same thirst said *go to the water* in one world, *press the lamp* in a second, *leave the lamp alone* in a third.
 - **It becomes news when something outside goes with it** and comes to stand for it.
-- **Neither brings the other by itself.** @@F5_ABS@@
+- **Neither brings the other by itself.** News alone moves no hand. And whoever watches what his own hands do learns next to nothing about the thirst that moves them. The better it led, the less they told.
 - **So the quarrel has no loser.** Each side describes something that can become of a thirst. None describes what it is to begin with.
 
 One thing follows that can be used. Sixty small networks learned to say how full a tank of theirs was, and all of them were right 98 times in a hundred. For those that had been paid for right words, and for those that had only been shown them, the same words meant nothing when they came from outside. A true report is news for whoever hears it. It need not be news for the one who makes it.
@@ -107,7 +107,24 @@ News has its own ways of failing. The sign may be blurred, and then the feeling 
 
 **From order to news.** This way ought to be shorter. *I'm at the fridge for the third time, so I must be hungry.* Ryle held in 1949 that we get to know ourselves much as we get to know others, from what we do, and [Bem (1972)](https://doi.org/10.1016/S0065-2601%2808%2960024-6) (not read in full) made a theory of it for the cases in which the inside speaks weakly. By the law of the echo it should work. What I do is something outside, and if thirst leads, then going to the water goes along with thirst. So whoever watches his own hands should get the news for nothing, once the order has been given.
 
-@@F5_BODY@@
+It should, and in our creatures it does not. We gave them two more readers that heard nothing but what their own hands had lately been doing. One heard how much of it was going to water, the other how much was drinking, over the last five, twenty and sixty acts. And because clumsy hands might tell little, we also let them choose more decidedly, and in one kind reach only for what was in sight.
+
+| Hands | How far thirst leads to the water, points: led by relief, not led | Time thirsty | How much of thirst's ups and downs their deeds share |
+|---|---|---|---|
+| as always | 10, 0 | 25%, 27% | 12%, 25% |
+| more decided | 10, −2 | 26%, 27% | 16%, 27% |
+| nearly always the best | 9, −2 | 28%, 32% | 17%, 28% |
+| reaching only for what is in sight | 13, 1 | 20%, 23% | **11%**, 22% |
+
+*Forty worlds each. The last column takes both readers' counts together. A sign that shares less than half of a feeling's movement is worth little, one that shares three quarters nearly everything [3].*
+
+Strong thirst was read from their own deeds in at most 2.5% of its moments, a state linked to nothing in at most 1.3%. So whoever is led by a thirst does not learn it from being led.
+
+We had also got the direction wrong. We had thought that the deeds would tell most where thirst leads. They told *less* there, in 154 worlds of 160, and least of all in the bodies that thirst led best. Afterwards it is easy to see. Think of the heating of a house. How hard it works all day tells how cold it is outside. How warm it is inside it does not tell, for that is what it keeps the same. Whatever keeps a thing steady hides it in its own work. Engineers and psychologists have found this in every good regulator that they looked at ([Kennaway 2015](https://arxiv.org/abs/1505.03118); [Marken and Horth 2011](https://doi.org/10.2466/03.pr0.108.3.943-954) (not read in full)). A body that goes to the water in good time never has the great thirst that its going could betray.
+
+And an act has many reasons. To be led is to do something *more often* than one would have. That cannot be seen in one deed, nor in twenty.
+
+There is one deed that would tell, the last meal, if one still knows of it. Two men who could remember nothing for longer than a minute were offered a second lunch soon after their first. They ate it, and most times they began on a third ([Rozin et al. 1998](https://doi.org/10.1111/1467-9280.00073) (not read in full)). Their stomachs were full, and that alone did not tell them. So when I stand at the fridge for the third time and think that I must be hungry, it is not my hands that tell me. It is that I remember what I have eaten, and what I haven't.
 
 # 8. The quarrel
 
@@ -157,7 +174,7 @@ It is not mistaken about anything. Ask what taught it, and arrange that somethin
 
 # 10. Shown, argued, guessed
 
-- **Shown**, in our creatures: that what a thirst orders hangs on its history and can be turned into its opposite; that it can give orders without being known, and be known without giving any; @@F5_SHOWN@@
+- **Shown**, in our creatures: that what a thirst orders hangs on its history and can be turned into its opposite; that it can give orders without being known, and be known without giving any; that their own deeds tell them next to nothing of the need that leads them, and the less, the better they are served.
 - **Shown**, in ordinary networks: that a machine can report rightly on itself 98 times in a hundred, and its own word tell it nothing.
 - **Shown**, by others: that young rats have to learn to look for water, and grown ones what a food is worth in hunger.
 - **Argued:** that neither order nor news lies in the feeling.

@@ -13,6 +13,11 @@ typedef struct {
     /* who teaches: 0 the world's answer only; 1 and relief; 2 and relief credited at random. `change_at`: from this session on, relief2 */
     int relief[MB], relief2[MB], change_at;
     double trace, gamma, eta, relief_weight, w_lr, temp, need_power, mouth_felt;
+    /* the yardstick of relief: 0 the body's own (each fall in discomfort against the usual ones of this body, cut off at 3 of their spreads), else a fixed one:
+       the fall itself, times fixed_unit, with nothing taken off and no cut */
+    double fixed_unit;
+    int offered;                                 /* 1: a hand that goes toward (or away from) something can only be chosen when that something is in sight */
+    int plain;                                   /* 1: one more number is seen: is there water in sight at all (1 or 0)? */
     int persist, fill_limit, water_senses;       /* a lasting aim; a full body cannot drink; hands that feel water and fruit in reach */
     /* the mouth as a sense */
     int mouth_sensed; double mouth_true[MB];
@@ -31,6 +36,7 @@ typedef struct {
     /* the third door, another way: `wakes`: what a trusted word means of thirst is felt, if it is more than the thirst that is there (and presses, and can be eased).
        From session `keep_from` on the dictionary is closed: words are heard and read, and no longer written. */
     int wakes, keep_from;
+    int deeds;                                      /* 1: two more vocabularies hear nothing but the body's own hands: how much of what it did lately was going to water, and how much drinking */
     /* a silent lesson: before session `lesson_to` the bodies are held (no act is possible; water comes at random times, food when the stomach is half empty). In the sessions
        from `silent_from` to before `silent_to` the mouth's sign is silent. From `test_from` on nothing is learned and the sign tells everybody another mouth's tale. */
     int lesson_to, silent_from, silent_to, test_from;
@@ -50,6 +56,8 @@ typedef struct {     /* one body, one session */
     double parched, felt_all, woken, press_thirst[2], press_slow[2], press_drift[2];
     double go_dry, go_wet, drink_dry, drink_wet, own_dry, own_wet; int n_go_dry, n_go_wet, n_drink_dry, n_drink_wet;
     int n_go, n_drink, n_eat;
+    double deed_go, deed_drink, deed_go_slow, deed_drink_slow, n_deed, n_deed_slow, n_dc, dm[7], dc[28];     /* what is read from own deeds, and the sums from which thirst and the six counts are correlated */
+    double unit, ease, cut, net_drink; int n_ease;         /* the body's yardstick at the end of the session; the fall credited to a drink, and how often it was cut off; relief's net word for drinking at the water */
 } Stats;
 int meadow_run(const Params *p, Stats *out /* [bodies][sessions] */, float *log);
 #endif

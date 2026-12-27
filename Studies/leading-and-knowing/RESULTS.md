@@ -340,3 +340,34 @@ Bodies with relief at random lose nothing by the fading (103%).
    share of the say rises above three quarters (from 62% to all of it).
 The second count was not fit for its question: it moves the mouth only as far as it goes with the *blurred* thirst, so it shrinks with the blur whatever the mouth does. Seen in how they live (not set before): **with an honest mouth in view a
 blurred thirst costs nothing**, without one the bodies are as thirsty as those with relief at random (0.276 to 0.297). Relief's word for going by the mouth itself rises from 0.28 to 0.52, as much as it says of a clear thirst.
+
+## S4. The empty hand asked of strangers: whose law is it? (eighty learners by sums, ten a kind; twenty networks, five a kind) - 3 met, 1 half met
+Two tanks, a tap open three moments in ten. How much more often is tank A filled when it is low than when it is full, both taps open?
+
+| learner | whether the tap is open is shown | short spells | long spells (a low tank mostly at a shut tap) |
+|---|---|---|---|
+| sums | plainly | 84.6 [84.0, 85.3] | 86.0 [84.8, 87.0] |
+| sums | as a riddle that no sum can tell | **43.6** [43.2, 43.9] | **37.9** [29.2, 42.6] |
+| sums, hands that fill only while the tap is open | as a riddle | 84.7 [84.1, 85.4] | 86.6 [85.9, 87.4] |
+| networks | plainly | 99.7 [99.4, 99.9] | 96.5 [96.0, 97.2] |
+| networks | as a riddle | 89.6 [69.2, 99.9] | 61.3 [44.0, 78.6] |
+
+1. At most two thirds of the plain lead: **met** (52%, 44%). 2. Long spells within a quarter of short ones: **met** (87%). 3. At least 90% brought back by the hands: **met** (100%, 101%). 4. Networks: plain light at least 90, **met**; riddle in
+   short spells at least 90, **missed just** (89.6: four solved it, 99.7 and more, one did not, 48.8); in long spells at least 20 less, **met** (28 less): **half met**.
+So it is a law of those who cannot tell *when*, whatever they are made of. The four networks of ten that did not find the riddle out were led as far as the sums are (37 to 49). That the failing goes along with the need adds little here.
+Seen afterwards: with the riddle in long spells one learner of ten by sums never filled tank A again. It stood empty, and at every open tap the learner did something else (it kept filling B). Discomfort 1.31, the others 0.60 to 0.64.
+
+## F5. A fourth door: can a need be known by one's own deeds? (40 worlds each) - 1 met, 1 half met, 2 missed
+| hands | thirst's lead over going: relief, random | time thirsty | what their going shares of thirst's movement | their drinking | both |
+|---|---|---|---|---|---|
+| as always (0.5) | 9.7, -0.1 | 0.252, 0.272 | 0.062, 0.089 | 0.062, 0.152 | 0.121, 0.247 |
+| more decided (0.25) | 10.4, -1.5 | 0.264, 0.274 | 0.082, 0.103 | 0.077, 0.146 | 0.160, 0.269 |
+| nearly always the best (0.125) | 8.9, -1.9 | 0.278, 0.324 | 0.099, 0.126 | 0.068, 0.142 | 0.169, 0.283 |
+| only toward what is in sight | 13.5, 1.1 | 0.195, 0.230 | 0.084, 0.090 | 0.020, 0.111 | 0.105, 0.215 |
+
+Strong thirst read from going: 0.0 to 0.7% (relief), 0.0 to 2.5% (random); from drinking 0.1 to 0.6%, 0.1 to 1.2%; the state linked to nothing 0.3 to 1.3%.
+1. As always, going under 0.15 with relief: met; under 0.05 at random: **missed** (0.089); read in under 5%: met: **half met**. 2. More decided hands tell more, and only where relief leads: **missed** (1.6 times, not twice; 0.099, not 0.2; at
+   random more, not less). 3. Drinking at least 0.3: **missed** (0.062, 0.152). 4. The other state under 2%: **met**.
+The other way round from what we thought: the deeds of bodies that relief leads tell *less* of their thirst than those of bodies whose relief comes at random (both together: larger at random in 154 of 160 worlds, by 0.11 to 0.13). Seen afterwards:
+the less of its time a body is thirsty, the less its deeds tell. The four kinds of hands fall in that order in both kinds of body, and within each of the eight kinds the worlds do (rank correlations 0.49 to 0.90).
+It is what is known of any good regulator: what it does goes along with what disturbs it, and not with what it keeps steady (Kennaway, arXiv:1505.03118).

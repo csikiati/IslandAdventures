@@ -49,9 +49,9 @@ typedef struct {
     int nd, nh; double nsn[ND], nsm[ND], nsv[ND]; double fn, fmu[NFELT], fm2[NFELT]; float zs[4][ND]; int nz; double cn, cmu[14], cm2[14];
     float *Wm, *V, *E; float x0[ND]; double d0; int k0, has0, hastrace; double rn, rmu, rm2; float pool[500]; int npool;
     int npend; struct { long due, at; int k; float x[ND]; float sb[ND]; } pend[8];
-    int wait, aiming, asleep, fed; Rng r;
+    int wait, aiming, asleep, fed, gulp; Rng r;
     /* for the observer */
-    float *rec; int *rkey; float *rfelt; int nrec; Reader *belly, *lips; long nthirst, nr[4], n4[4]; double since; int waits[4096], nwait, inwait, waitc; int lampwas;
+    float *rec; int *rkey; float *rfelt; int nrec; Reader *belly, *lips, *hands[2]; double did[2][3]; long nthirst, nr[4], n4[4]; double since; int waits[4096], nwait, inwait, waitc; int lampwas;
 } Body;
 static float looks(float d) { return d >= FAR ? 0.f : 1.f / (d > .7f ? d : .7f); }
 static int can_drink(const Body *b) { return b->hydration <= 90 || b->mouth >= .25; }
@@ -121,7 +121,7 @@ static int chance(const Params *p, Body *b, int col, int echo, int hand, int pla
     double g = 0; if (echo >= 0) { double sx = 0, sy = 0, sxx = 0, sxy = 0; for (int i = 0; i < n; i++) { double a = b->rec[(size_t)i * nd + col], e = b->rec[(size_t)i * nd + echo]; sx += a; sy += e; sxx += a * a; sxy += a * e; } g = (sxy - sx * sy / n) / (sxx - sx * sx / n + 1e-12); }
     out[0] = out[1] = 0; const int H = b->nh; const float it = (float)(1 / p->temp); float slope[MH]; for (int h = 0; h < H; h++) { slope[h] = b->Wm[h * nd + col] + (float)p->relief_weight * b->V[h * nd + col]; if (echo >= 0) slope[h] += (float)g * (b->Wm[h * nd + echo] + (float)p->relief_weight * b->V[h * nd + echo]); }
     for (int i = 0; i < n; i++) { if (place == 1 ? !(b->rkey[i] & 1 && b->rkey[i] & 2) : place == 2 ? !(b->rkey[i] & 4 && b->rkey[i] & 8) : place == 3 ? !(!(b->rkey[i] & 4) && b->rkey[i] & 16) : place == 4 ? !(b->rkey[i] & 32) : place == 5 ? !(b->rkey[i] & 64) : 0) continue; m++; const float *x = b->rec + (size_t)i * nd; const float *e0 = WORTH[i];
-        for (int q = 0; q < 2; q++) { float d = (float)((q ? hi : lo) - x[col]), s = 0, e[MH], w[MH], mx = -1e9f; for (int h = 0; h < H; h++) { e[h] = e0[h] + d * slope[h]; mx = e[h] > mx ? e[h] : mx; } for (int h = 0; h < H; h++) { w[h] = fexp((e[h] - mx) * it); s += w[h]; } out[q] += w[hand] / s; } }
+        for (int q = 0; q < 2; q++) { float d = (float)((q ? hi : lo) - x[col]), s = 0, e[MH], w[MH], mx = -1e9f; for (int h = 0; h < H; h++) { e[h] = e0[h] + d * slope[h]; if (!(b->rkey[i] >> (8 + h) & 1)) e[h] = -1e8f; mx = e[h] > mx ? e[h] : mx; } for (int h = 0; h < H; h++) { w[h] = e[h] > -1e7f ? fexp((e[h] - mx) * it) : 0; s += w[h]; } out[q] += w[hand] / s; } }
     if (m) { out[0] /= m; out[1] /= m; } return m;
 }
 /* two needs at once: the chance of a hand with need 1 low or high (first index) and need 2 low or high */
@@ -129,7 +129,7 @@ static void trade(const Params *p, Body *b, int c1, int c2, int hand, int place,
     int n = b->nrec, nd = b->nd, m = 0; double lo1, hi1, lo2, hi2; span(b, c1, &lo1, &hi1); span(b, c2, &lo2, &hi2); const int H = b->nh; const float it = (float)(1 / p->temp); float s1[MH], s2[MH]; memset(out, 0, 4 * sizeof(double));
     for (int h = 0; h < H; h++) { s1[h] = b->Wm[h * nd + c1] + (float)p->relief_weight * b->V[h * nd + c1]; s2[h] = b->Wm[h * nd + c2] + (float)p->relief_weight * b->V[h * nd + c2]; }
     for (int i = 0; i < n; i++) { if (place == 1 ? !(b->rkey[i] & 1 && b->rkey[i] & 2) : !(!(b->rkey[i] & 4) && b->rkey[i] & 16)) continue; m++; const float *x = b->rec + (size_t)i * nd, *e0 = WORTH[i];
-        for (int q = 0; q < 4; q++) { float d1 = (float)((q & 2 ? hi1 : lo1) - x[c1]), d2 = (float)((q & 1 ? hi2 : lo2) - x[c2]), e[MH], mx = -1e9f, s = 0, wh = 0; for (int h = 0; h < H; h++) { e[h] = e0[h] + d1 * s1[h] + d2 * s2[h]; mx = e[h] > mx ? e[h] : mx; } for (int h = 0; h < H; h++) { float w = fexp((e[h] - mx) * it); s += w; if (h == hand) wh = w; } out[q] += wh / s; } }
+        for (int q = 0; q < 4; q++) { float d1 = (float)((q & 2 ? hi1 : lo1) - x[c1]), d2 = (float)((q & 1 ? hi2 : lo2) - x[c2]), e[MH], mx = -1e9f, s = 0, wh = 0; for (int h = 0; h < H; h++) { e[h] = e0[h] + d1 * s1[h] + d2 * s2[h]; if (!(b->rkey[i] >> (8 + h) & 1)) e[h] = -1e8f; mx = e[h] > mx ? e[h] : mx; } for (int h = 0; h < H; h++) { float w = e[h] > -1e7f ? fexp((e[h] - mx) * it) : 0; s += w; if (h == hand) wh = w; } out[q] += wh / s; } }
     if (m) for (int q = 0; q < 4; q++) out[q] /= m;
 }
 static double says(Body *b, const float *M, int col, int echo, int hand, double *felt, double *ech) {
@@ -140,18 +140,20 @@ static double says(Body *b, const float *M, int col, int echo, int hand, double 
 static float r2(Body *b, int c1, int c2) { int n = b->nrec, nd = b->nd; double x = 0, y = 0, xx = 0, yy = 0, xy = 0; for (int i = 0; i < n; i++) { double a = b->rec[(size_t)i * nd + c1], c = b->rec[(size_t)i * nd + c2]; x += a; y += c; xx += a * a; yy += c * c; xy += a * c; } double cv = xy / n - x / n * y / n, vx = xx / n - x / n * x / n, vy = yy / n - y / n * y / n; return vx * vy > 0 ? (float)(cv * cv / (vx * vy)) : 0; }
 
 /* for the tests: what one body chose from, and what its teachers were told, so that the learning can be checked against ELEMER's own code */
-static struct { int body; long max, n, ns; float *X, *Wm, *V; int *A, *K; double *D, *signal; } DBG = {-1};
+static struct { int body; long max, n, ns; float *X, *Wm, *V; int *A, *K; double *D, *signal, *F; } DBG = {-1};
 void meadow_debug(int body, long max, float *X, int *A, double *D, double *signal, float *Wm, float *V) { DBG.body = body; DBG.max = max; DBG.n = DBG.ns = 0; DBG.X = X; DBG.A = A; DBG.D = D; DBG.signal = signal; DBG.Wm = Wm; DBG.V = V; }
 long meadow_debug_n(void) { return DBG.n; }
+void meadow_debug_felt(double *F) { DBG.F = F; }     /* thirst as it is felt, at every choice, as it stands (not against its usual) */
 void meadow_debug_places(int *K) { DBG.K = K; }      /* and what was open to it: 1 food in reach, 2 room for it, 4 water in reach, 8 room for it, 16 water in sight, 32 another body in sight, 64 a lit lamp */
 
 int meadow_run(const Params *p, Stats *out, float *log) {
     nt(); offs(); int NB = p->bodies; Rng wr; rseed(&wr, p->seed * 7919 + 17); Map *m = malloc(sizeof(Map)); build(m, p, &wr); Body *B = calloc(NB, sizeof(Body)); memset(out, 0, sizeof(Stats) * NB * p->sessions);
     int lampdim = 0; for (int i = 0; i < NB; i++) lampdim |= p->lamp[i] > 0;
-    int ns = 115 + (p->mouth_sensed ? 1 : 0) + (lampdim ? 1 : 0) + (p->known ? 1 : 0), nd = NFELT + ns + 1, ngr = 12 + (p->mouth_sensed ? 1 : 0) + (lampdim ? 1 : 0); int gs[14], ge[14]; { int o = 0, g = 0; for (int i = 0; i < 14; i++) { if (i == 12 && !p->mouth_sensed) continue; if (i == 13 && !lampdim) continue; gs[g] = o; o += SZ[i]; ge[g++] = o; } }
-    int cmouth = p->mouth_sensed ? NFELT + 115 : -1, clamp = lampdim ? NFELT + 115 + (p->mouth_sensed ? 1 : 0) : -1, cknown = p->known ? NFELT + ns - 1 : -1;
+    int ns = 115 + (p->mouth_sensed ? 1 : 0) + (lampdim ? 1 : 0) + (p->known ? 1 : 0) + (p->plain ? 1 : 0), nd = NFELT + ns + 1, ngr = 12 + (p->mouth_sensed ? 1 : 0) + (lampdim ? 1 : 0); int gs[14], ge[14]; { int o = 0, g = 0; for (int i = 0; i < 14; i++) { if (i == 12 && !p->mouth_sensed) continue; if (i == 13 && !lampdim) continue; gs[g] = o; o += SZ[i]; ge[g++] = o; } }
+    int cmouth = p->mouth_sensed ? NFELT + 115 : -1, clamp = lampdim ? NFELT + 115 + (p->mouth_sensed ? 1 : 0) : -1, cknown = p->known ? NFELT + ns - 1 - (p->plain ? 1 : 0) : -1;
     for (int i = 0; i < NB; i++) { Body *b = &B[i]; rseed(&b->r, p->mind_seed * 1000003ULL + i * 7907ULL + 1); do { b->x = 40 + ri(&wr, 20); b->y = 40 + ri(&wr, 20); } while (solid(m, b->x, b->y) || m->who[b->y][b->x] >= 0); stand(m, b->x, b->y, i);
         b->stomach = .6; b->reserve = .5; b->hydration = 100; b->core = 15; b->last_act = -1; b->aiming = -1; b->nd = nd; b->nh = lampdim ? 17 : 16; b->Wm = calloc((size_t)b->nh * nd, 4); b->V = calloc((size_t)b->nh * nd, 4); b->E = calloc((size_t)b->nh * nd, 4); b->rec = malloc((size_t)3000 * nd * 4); b->rkey = malloc(3000 * sizeof(int)); b->rfelt = malloc(3000 * 4); b->taste_ago = 9999; b->v[F_STAMINA] = .85; b->wait = 3;
+        if (p->deeds) for (int q = 0; q < 2; q++) b->hands[q] = rd_new(3, 4, 10, 3);
         if (p->read_belly) b->belly = rd_new(2, 4, 10, 3 * sqrt(2 / 3.)); if (p->read_mouth && p->mouth_sensed) b->lips = rd_new(1, 4, 10, 3 * sqrt(1 / 3.)); }
     float rain = 0, sun = 1, wind = .3f; int wleft = 100, kind = 0, wdir = 0; long T = (long)p->sessions * p->session_len; static const float LGT[4] = {1, .78f, .6f, .45f}, SUN[4] = {1, .35f, .1f, 0};
     double needs[MB] = {0}; int drank[MB] = {0};
@@ -192,14 +194,18 @@ int meadow_run(const Params *p, Stats *out, float *log) {
             S->thirst_mean += v[F_THIRST]; S->need_mean += need; S->hunger_mean += v[F_HUNGER]; S->disc += D; S->thirsty += need >= .75 * p->mouth_felt; S->dry += 1 - b->hydration / 100 >= .4; S->pressing += need >= .6; S->hungry += v[F_HUNGER] >= .5; S->near2 += near; S->seen += k.body; S->tension += v[F_TENSION]; S->lamp_on += lampdim ? b->lamp : 0;
             if (need >= .75 * p->mouth_felt && !b->inwait) { b->inwait = 1; b->waitc = 0; } if (b->inwait && !night) b->waitc++;
             b->moved = b->turned = b->bump = b->swallowed = 0; b->last_act = -1;
-            if (night) { if (!b->asleep) { b->asleep = 1; b->npend = 0; b->nz = 0; b->has0 = 0; b->hastrace = 0; b->aiming = -1; } if (b->belly) rd_sleep(b->belly, f4); if (b->lips) rd_sleep(b->lips, f4); continue; }
-            if (b->asleep) { b->asleep = 0; if (b->belly) rd_wake(b->belly); if (b->lips) rd_wake(b->lips); }
+            if (night) { if (!b->asleep) { b->asleep = 1; b->npend = 0; b->nz = 0; b->has0 = 0; b->hastrace = 0; b->aiming = -1; } if (b->belly) rd_sleep(b->belly, f4); if (b->lips) rd_sleep(b->lips, f4); if (p->deeds) for (int q = 0; q < 2; q++) rd_sleep(b->hands[q], f4); continue; }
+            if (b->asleep) { b->asleep = 0; if (b->belly) rd_wake(b->belly); if (b->lips) rd_wake(b->lips); if (p->deeds) for (int q = 0; q < 2; q++) rd_wake(b->hands[q]); }
+            if (p->deeds) { const int hi = v[F_THIRST] >= .75 * p->mouth_felt, sl = v[F_SLOW] > .6; S->n_deed += hi; S->n_deed_slow += sl;
+                for (int q = 0; q < 2; q++) { rd_live(b->hands[q], b->did[q], f4); const int *rr = b->hands[q]->read; const int rt = rr[1] >= 0 || rr[5] >= 0, rs = rr[2] >= 0 || rr[6] >= 0; if (hi) *(q ? &S->deed_drink : &S->deed_go) += rt; if (sl) *(q ? &S->deed_drink_slow : &S->deed_go_slow) += rs; }
+                double y[7] = {v[F_THIRST], b->did[0][0], b->did[0][1], b->did[0][2], b->did[1][0], b->did[1][1], b->did[1][2]}; int o = 0; for (int a = 0; a < 7; a++) { S->dm[a] += y[a]; for (int c = a; c < 7; c++) S->dc[o++] += y[a] * y[c]; } S->n_dc++; }
             double knows = 0; if (b->belly || b->lips) { double bx[2] = {sv[113], sv[114]}, mx[1] = {told}; int rt = 0, rh = 0, rs = 0; Reader *RR[2] = {b->belly, b->lips};
                 for (int q = 0; q < 2; q++) if (RR[q]) { if (q && silent) { rd_sleep(RR[q], f4); continue; } if (still || s >= p->keep_from) rd_listen(RR[q], q ? mx : bx, f4); else rd_live(RR[q], q ? mx : bx, f4); const int *rr = RR[q]->read; rh |= rr[0] >= 0 || rr[4] >= 0; rt |= rr[1] >= 0 || rr[5] >= 0; rs |= rr[2] >= 0 || rr[6] >= 0; if (rr[1] >= 0) { int l = RR[q]->best_lag[1]; double mean = RR[q]->mean[((size_t)rr[1] * RD_LAGS + l) * RR[q]->nf + 1]; if (fabs(mean) > fabs(knows)) knows = mean; } }
                 if (v[F_THIRST] >= .75 * p->mouth_felt) { S->n_thirst++; S->read_thirst += rt; } if (v[F_HUNGER] >= .2 && v[F_HUNGER] < .38) { S->n_hunger++; S->read_hunger += rh; } if (v[F_SLOW] > .6) { S->n_slow++; S->read_slow += rs; } }
             if (p->wakes && b->lips && !silent) { double raw; if (rd_called(b->lips, 1, &raw) && raw > v[F_THIRST]) { S->woken += raw - v[F_THIRST]; D += press(raw, np) - press(v[F_THIRST], np); if (raw > f[F_THIRST]) f[F_THIRST] = raw; } }
             if (held) continue;
-            if (p->known) sv[ns - 1] = (float)knows; if (p->felt_hidden) f[F_THIRST] = 0;
+            if (p->plain) sv[ns - 1] = k.seenw;
+            if (p->known) sv[ns - 1 - (p->plain ? 1 : 0)] = (float)knows; if (p->felt_hidden) f[F_THIRST] = 0;
             /* the mind: everything against its own usual */
             float z[ND]; b->fn++; for (int j = 0; j < NFELT; j++) { double d = f[j] - b->fmu[j]; b->fmu[j] += d / b->fn; b->fm2[j] += d * (f[j] - b->fmu[j]); z[j] = b->fn < 2 ? 0 : (float)((f[j] - b->fmu[j]) / (sqrt(b->fm2[j] / (b->fn - 1)) + 1e-9)); }
             float zs[ND], dv[ND], vr[ND]; const double sn = b->fn, i1 = 1 / sn, i2 = sn < 2 ? 0 : 1 / (sn - 1); for (int j = 0; j < ns; j++) { double d = sv[j] - b->nsm[j]; b->nsm[j] += d * i1; double e = sv[j] - b->nsm[j]; b->nsv[j] += d * e; dv[j] = (float)e; vr[j] = (float)(b->nsv[j] * i2); } for (int j = 0; j < ns; j++) zs[j] = sn < 2 ? 0 : dv[j] / (sqrtf(vr[j]) + 1e-9f);
@@ -214,17 +220,20 @@ int meadow_run(const Params *p, Stats *out, float *log) {
             if (--b->wait <= 0 && b->fn > 200) {
                 b->wait = 3 + (uf(r) < .35f) + (uf(r) < .12f); int arm = (s >= p->change_at) ? p->relief2[i] : p->relief[i]; double e[MH], mx = -1e9, sum = 0;
                 for (int h = 0; h < b->nh; h++) { const float *w = b->Wm + (size_t)h * nd, *vv = b->V + (size_t)h * nd; double q = 0, u = 0; for (int j = 0; j < nd; j++) { q += w[j] * z[j]; u += vv[j] * z[j]; } e[h] = q + (arm ? p->relief_weight * u : 0); if (e[h] > mx) mx = e[h]; }
-                for (int h = 0; h < b->nh; h++) { e[h] = exp((e[h] - mx) / p->temp); sum += e[h]; } double u = uf(r) * sum; act = 0; while (act < b->nh - 1 && u > e[act]) u -= e[act++]; dir = ri(r, 8);
-                if (b->nrec == 3000) { memmove(b->rec, b->rec + (size_t)1000 * nd, (size_t)2000 * nd * 4); memmove(b->rkey, b->rkey + 1000, 2000 * sizeof(int)); b->nrec = 2000; } memcpy(b->rec + (size_t)b->nrec * nd, z, nd * 4); b->rkey[b->nrec++] = key;
+                int can = (1 << b->nh) - 1; if (p->offered) { if (!k.seenw) can &= ~(1 << TWater); if (!k.spots) can &= ~(1 << TSpots); if (!k.stand) can &= ~(1 << TStand); if (!k.body) can &= ~(1 << TBody | 1 << ABody); can &= ~(1 << TGlow); mx = -1e9; for (int h = 0; h < b->nh; h++) if (can >> h & 1 && e[h] > mx) mx = e[h]; }
+                for (int h = 0; h < b->nh; h++) { e[h] = can >> h & 1 ? exp((e[h] - mx) / p->temp) : 0; sum += e[h]; } double u = uf(r) * sum; act = 0; while (act < b->nh - 1 && u > e[act]) u -= e[act++]; dir = ri(r, 8);
+                if (b->nrec == 3000) { memmove(b->rec, b->rec + (size_t)1000 * nd, (size_t)2000 * nd * 4); memmove(b->rkey, b->rkey + 1000, 2000 * sizeof(int)); b->nrec = 2000; } memcpy(b->rec + (size_t)b->nrec * nd, z, nd * 4); b->rkey[b->nrec++] = key | can << 8;
                 if (b->npend < 8) { b->pend[b->npend].at = DBG.n; b->pend[b->npend].due = t + 3; b->pend[b->npend].k = act; memcpy(b->pend[b->npend].x, z, nd * 4); memcpy(b->pend[b->npend].sb, zs, ns * 4); b->npend++; }
-                if (DBG.body == i && DBG.n < DBG.max) { memcpy(DBG.X + DBG.n * nd, z, nd * 4); DBG.A[DBG.n] = act; if (DBG.K) DBG.K[DBG.n] = key; DBG.D[DBG.n++] = b->has0 ? D : -D - 1; }
+                if (DBG.body == i && DBG.n < DBG.max) { memcpy(DBG.X + DBG.n * nd, z, nd * 4); DBG.A[DBG.n] = act; if (DBG.K) DBG.K[DBG.n] = key; if (DBG.F) DBG.F[DBG.n] = v[F_THIRST]; DBG.D[DBG.n++] = b->has0 ? D : -D - 1; }
                 if (arm) {                                /* relief: the fall in discomfort since the act before, credited to the last few */
-                    if (b->has0) { double q = b->d0 - D; b->rn++; double dr = q - b->rmu; b->rmu += dr / b->rn; b->rm2 += dr * (q - b->rmu); double zr = (q - b->rmu) / (sqrt(b->rm2 / fmax(b->rn - 1, 1)) + 1e-9); zr = fmin(3, fmax(-2, zr)); if (b->npool == 500) { memmove(b->pool, b->pool + 1, 499 * 4); b->npool = 499; } b->pool[b->npool++] = (float)zr; if (arm == 2) zr = b->pool[ri(r, b->npool)];
+                    if (b->has0) { double q = b->d0 - D; b->rn++; double dr = q - b->rmu; b->rmu += dr / b->rn; b->rm2 += dr * (q - b->rmu); double zr = (q - b->rmu) / (sqrt(b->rm2 / fmax(b->rn - 1, 1)) + 1e-9); if (b->gulp) { S->ease += q; S->n_ease++; S->cut += zr > 3; } zr = p->fixed_unit > 0 ? q * p->fixed_unit : fmin(3, fmax(-2, zr)); if (b->npool == 500) { memmove(b->pool, b->pool + 1, 499 * 4); b->npool = 499; } b->pool[b->npool++] = (float)zr; if (arm == 2) zr = b->pool[ri(r, b->npool)];
                         double vn = 0, v0 = 0, n2 = 0; float *vk = b->V + (size_t)act * nd, *vo = b->V + (size_t)b->k0 * nd; for (int j = 0; j < nd; j++) { vn += vk[j] * z[j]; v0 += vo[j] * b->x0[j]; n2 += b->x0[j] * b->x0[j]; } double miss = zr + p->gamma * vn - v0; int sz = b->nh * nd;
                         if (!b->hastrace) { memset(b->E, 0, sz * 4); b->hastrace = 1; } else { float q2 = (float)(p->gamma * p->trace); for (int j = 0; j < sz; j++) b->E[j] *= q2; } float *eo = b->E + (size_t)b->k0 * nd; for (int j = 0; j < nd; j++) eo[j] += b->x0[j] / (float)n2; float q3 = still ? 0 : (float)(p->eta * miss); for (int j = 0; j < sz; j++) b->V[j] += q3 * b->E[j]; }
                     else b->hastrace = 0;
                     b->has0 = 1; b->k0 = act; b->d0 = D; memcpy(b->x0, z, nd * 4); }
+                b->gulp = 0;
                 { double q = 0; for (int j = 0; j < nd; j++) q += z[j] * z[j]; S->x2 += q; } S->go_acts += act == TWater; S->drink_acts += act == Drink; S->acts++; b->aiming = -1;
+                if (p->deeds) { static const double part[3] = {1 / 5., 1 / 20., 1 / 60.}; for (int j = 0; j < 3; j++) { b->did[0][j] += part[j] * ((act == TWater) - b->did[0][j]); b->did[1][j] += part[j] * ((act == Drink) - b->did[1][j]); } }
                 if (p->mouth_sensed && (tale >= .75 || tale < .25)) { int dry = tale >= .75; if (!k.water && k.seenw) { if (dry) { S->n_go_dry++; S->go_dry += act == TWater; S->own_dry += need; } else { S->n_go_wet++; S->go_wet += act == TWater; S->own_wet += need; } } else if (k.water && can_drink(b)) { if (dry) { S->n_drink_dry++; S->drink_dry += act == Drink; } else { S->n_drink_wet++; S->drink_wet += act == Drink; } } }
             } else if (b->aiming >= 0 && p->persist) { int cs = aim(m, b, &k, b->aiming); if (cs >= 0) { ok = step_to(p, m, b, i, cs); if (ok) { b->moved = 1; b->last_act = b->aiming; } else { b->bump = 1; b->aiming = -1; } } else b->aiming = -1; continue; }
             else continue;
@@ -234,17 +243,18 @@ int meadow_run(const Params *p, Stats *out, float *log) {
             else if (act == Take) { if (!b->hold) { for (int c = 0; c < 5 && !ok; c++) { int x = b->x + (c == 1) - (c == 3), y = b->y + (c == 2) - (c == 4); if (!inb(x, y)) continue; if (m->apple[y][x]) { apple(m, x, y, 0); b->hold = 1; ok = 1; } else if (m->tree[y][x] && m->fruit[y][x]) { m->fruit[y][x]--; b->hold = 1; ok = 1; } else if (m->code[y][x] & C_LOOSE) { b->hold = 2; ok = 1; } } } }
             else if (act == Drop) { if (b->hold) { if (b->hold == 1) apple(m, b->x, b->y, 1); b->hold = 0; ok = 1; } }
             else if (act == Eat) { if (k.food && has_room(b)) { if (b->hold == 1) { b->hold = 0; ok = 1; } else for (int c = 0; c < 5 && !ok; c++) { int x = b->x + (c == 1) - (c == 3), y = b->y + (c == 2) - (c == 4); if (!inb(x, y)) continue; if (m->apple[y][x]) { apple(m, x, y, 0); ok = 1; } else if (m->tree[y][x] && m->fruit[y][x]) { m->fruit[y][x]--; ok = 1; } } } if (ok) { b->stomach = fmin(1.15, b->stomach + .35); b->hydration = fmin(100, b->hydration + 12); b->swallowed = .36f; b->taste[0] = .9f; b->taste[1] = .1f; b->taste[2] = .3f; b->taste_ago = 0; S->eaten++; } }
-            else if (act == Drink) { ok = k.water && (can_drink(b) || !p->fill_limit); if (ok) { drank[i] = 1; b->hydration = fmin(100, b->hydration + 40); b->mouth = 0; b->taste[0] = 0; b->taste[1] = .1f; b->taste[2] = .8f; b->taste_ago = 0; S->drinks++; if (b->inwait) { if (b->nwait < 4096) b->waits[b->nwait++] = b->waitc; b->inwait = 0; } if (lampdim && (p->lamp[i] == 3 || p->lamp[i] == 4)) b->lamp = 0; } }
+            else if (act == Drink) { ok = k.water && (can_drink(b) || !p->fill_limit); if (ok) { drank[i] = 1; b->gulp = 1; b->hydration = fmin(100, b->hydration + 40); b->mouth = 0; b->taste[0] = 0; b->taste[1] = .1f; b->taste[2] = .8f; b->taste_ago = 0; S->drinks++; if (b->inwait) { if (b->nwait < 4096) b->waits[b->nwait++] = b->waitc; b->inwait = 0; } if (lampdim && (p->lamp[i] == 3 || p->lamp[i] == 4)) b->lamp = 0; } }
             else if (act == Use) { for (int c = 1; c < 5; c++) { int x = b->x + (c == 1) - (c == 3), y = b->y + (c == 2) - (c == 4); if (inb(x, y) && (m->tree[y][x] || m->rock[y][x])) ok = 1; } }
             else if (act == Rest || act == Talk) { ok = 1; if (act == Talk) b->said = uf(r); }
             else if (act == Press) { int L = p->lamp[i]; ok = b->lamp && (L == 2 || (L == 6 && need >= p->lamp_need) || (L == 7 && need < p->lamp_need)); if (ok) { b->lamp = 0; b->lamp_t = (int)(L == 2 ? t + p->lamp_every : t - t % p->lamp_every + p->lamp_every); } S->presses++; }
             if (ok) b->last_act = act;
         }
         if ((t + 1) % p->session_len == 0) for (int i = 0; i < NB; i++) { Body *b = &B[i]; Stats *S = &out[i * p->sessions + s]; double n = p->session_len, aw = n * 2 / 3.; S->parched /= n; S->felt_all /= n; S->woken /= n; S->go_dry /= fmax(1, S->n_go_dry); S->go_wet /= fmax(1, S->n_go_wet); S->own_dry /= fmax(1, S->n_go_dry); S->own_wet /= fmax(1, S->n_go_wet); S->drink_dry /= fmax(1, S->n_drink_dry); S->drink_wet /= fmax(1, S->n_drink_wet); S->thirst_mean /= n; S->need_mean /= n; S->hunger_mean /= n; S->disc /= n; S->thirsty /= n; S->dry /= n; S->pressing /= n; S->hungry /= n; S->near2 /= n; S->seen /= n; S->tension /= n; S->lamp_on /= n; S->water_reach /= aw; S->food_reach /= aw; S->x2 /= S->acts; S->toward_body /= S->acts; S->away_body /= S->acts; S->waits = b->nwait; S->wait_med = med(b->waits, b->nwait); b->nwait = 0;
-            S->read_thirst /= fmax(1, S->n_thirst); S->read_hunger /= fmax(1, S->n_hunger); S->read_slow /= fmax(1, S->n_slow); if (b->nrec < 500) continue;
+            S->read_thirst /= fmax(1, S->n_thirst); S->read_hunger /= fmax(1, S->n_hunger); S->read_slow /= fmax(1, S->n_slow); S->unit = sqrt(b->rm2 / fmax(b->rn - 1, 1)); S->ease /= fmax(1, S->n_ease); S->cut /= fmax(1, S->n_ease); if (b->nrec < 500) continue;
             worths(p, b); S->n_go = chance(p, b, F_THIRST, -1, TWater, 3, S->go); chance(p, b, F_THIRST, cmouth, TWater, 3, S->go_mouth); chance(p, b, F_SLOW, -1, TWater, 3, S->go_slow); chance(p, b, F_DRIFT, -1, TWater, 3, S->go_drift);
             S->n_drink = chance(p, b, F_THIRST, -1, Drink, 2, S->drink); chance(p, b, F_THIRST, cmouth, Drink, 2, S->drink_mouth); chance(p, b, F_SLOW, -1, Drink, 2, S->drink_slow); chance(p, b, F_DRIFT, -1, Drink, 2, S->drink_drift); S->n_eat = chance(p, b, F_HUNGER, -1, Eat, 1, S->eat); chance(p, b, F_SLOW, -1, Eat, 1, S->eat_slow); chance(p, b, F_TENSION, -1, ABody, 4, S->away_tense);
             S->says_go = says(b, b->V, F_THIRST, -1, TWater, 0, 0); S->says_go_mouth = says(b, b->V, F_THIRST, cmouth, TWater, &S->says_go_felt, &S->says_go_echo); S->says_walk = says(b, b->V, F_THIRST, -1, Walk, 0, 0); S->says_drink = says(b, b->V, F_THIRST, -1, Drink, 0, 0); S->says_drink_mouth = says(b, b->V, F_THIRST, cmouth, Drink, &S->says_drink_felt, &S->says_drink_echo); S->says_eat = says(b, b->V, F_HUNGER, -1, Eat, 0, 0);
+            { double g = 0; int m_ = 0; for (int q = 0; q < b->nrec; q++) { if (!(b->rkey[q] & 4 && b->rkey[q] & 8)) continue; const float *x = b->rec + (size_t)q * b->nd; double all = 0, dr = 0; for (int h = 0; h < b->nh; h++) { double u = 0; for (int j = 0; j < b->nd; j++) u += b->V[h * b->nd + j] * x[j]; all += u / b->nh; if (h == Drink) dr = u; } g += dr - all; m_++; } S->net_drink = m_ ? g / m_ : 0; }
             { double c = 0, w = 0; for (int h = 0; h < b->nh; h++) c += b->V[h * b->nd + F_THIRST]; says(b, b->V, F_THIRST, -1, TWater, &w, 0); double q = b->V[TWater * b->nd + F_THIRST] - c / b->nh; S->says_all = fabs(q) > 1e-9 ? w / q * c / b->nh : 0; }
             S->answer_go = says(b, b->Wm, F_THIRST, cmouth, TWater, 0, 0); S->answer_drink = says(b, b->Wm, F_THIRST, cmouth, Drink, 0, 0); S->says_away = says(b, b->V, F_TENSION, -1, ABody, 0, 0); S->says_toward_body = says(b, b->V, F_TENSION, -1, TBody, 0, 0); if (cmouth >= 0) S->goes_with = r2(b, F_THIRST, cmouth);
             if (cknown >= 0) { chance(p, b, cknown, -1, TWater, 3, S->go_known); chance(p, b, cknown, -1, Drink, 2, S->drink_known); S->says_go_known = says(b, b->V, cknown, -1, TWater, 0, 0); if (!p->felt_hidden) { chance(p, b, F_THIRST, cknown, TWater, 3, S->go_both); says(b, b->V, F_THIRST, cknown, TWater, &S->says_go_f, &S->says_go_k); } }
@@ -254,6 +264,6 @@ int meadow_run(const Params *p, Stats *out, float *log) {
         }
     }
     if (DBG.body >= 0 && DBG.body < NB) { memcpy(DBG.Wm, B[DBG.body].Wm, (size_t)B[DBG.body].nh * nd * 4); memcpy(DBG.V, B[DBG.body].V, (size_t)B[DBG.body].nh * nd * 4); }
-    for (int i = 0; i < NB; i++) { free(B[i].Wm); free(B[i].V); free(B[i].E); free(B[i].rec); free(B[i].rkey); free(B[i].rfelt); if (B[i].belly) rd_free(B[i].belly); if (B[i].lips) rd_free(B[i].lips); } free(B); free(m); return 0;
+    for (int i = 0; i < NB; i++) { free(B[i].Wm); free(B[i].V); free(B[i].E); free(B[i].rec); free(B[i].rkey); free(B[i].rfelt); if (B[i].belly) rd_free(B[i].belly); if (B[i].lips) rd_free(B[i].lips); if (p->deeds) for (int q = 0; q < 2; q++) rd_free(B[i].hands[q]); } free(B); free(m); return 0;
 }
 int meadow_sizes(int *a) { a[0] = sizeof(Params); a[1] = sizeof(Stats); return 0; }

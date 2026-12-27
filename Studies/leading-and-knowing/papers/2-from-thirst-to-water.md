@@ -246,6 +246,16 @@ To test this we gave the bodies their vain reaching back, and one more number to
 
 So there are two ways to mend it. One can spare somebody the reaching in vain. Or one can let him see plainly that there was nothing there, and that it was not the reaching.
 
+**Whose law is it?** Our bodies choose by adding up, so this could be a weakness of theirs alone. We asked a hundred strangers. Each steers a small machine with two tanks, and a tank can be filled only while its tap is open, three moments in ten. Eighty of them add up as our bodies do, and twenty are small neural networks, which can do more.
+
+| How far a low tank leads to filling it, points | a light says whether the tap is open | the same, hidden in a riddle |
+|---|---|---|
+| Learners that add up | 85 | **41** |
+| the same, with hands that can fill only at an open tap | 85 | 86 |
+| Neural networks | 98 | 95 for the six that solved it, **46** for the four that did not |
+
+The riddle was made so that no sum over the lights can tell it. The learners that add up lost half of their lead by it, and got it back when their hands could fill only at an open tap. Networks can solve it, and six of ten did. The other four were led no further than those that add up. So it is not a law of our bodies. It is a law for whoever cannot tell *when*. And one of the twenty that had the riddle and no help went all the way. It never filled the one tank again. The tank stood empty for good, its tap opened and closed, and the learner looked after the other one.
+
 This looks like what is called learned helplessness, and it is something else. There, nothing that one does changes what hurts; and those who discovered it now hold that the passivity is not learned at all, and that what is learned is control ([Maier and Seligman 2016](https://doi.org/10.1037/rev0000033) (not read in full)). Our bodies had control. They only had none in the hours in which they needed it.
 
 It is nearer to something that is known from people after a stroke. Monkeys that had lost all feeling in one arm never used that arm again, though they still could. When the good arm was bound for about a week, or the lame one patiently trained, they did ([Taub, Uswatte and Mark 2014](https://doi.org/10.3389/fnhum.2014.00396)). Taub called it learned nonuse. At first the arm can do nothing, it is tried in vain, and it is given up; later it could, and nobody tries ([Taub et al. 2006](https://pubmed.ncbi.nlm.nih.gov/17039223/) (not read in full)). The treatment that he built on this has been tested. In a trial with 222 people some wore a mitten on the good hand for two weeks and practised with the lame one. A year later they used the lame arm more in their daily lives, 2.1 on a scale from 0 to 5, where they had begun at 1.2. The others had got from 1.2 to 1.7 ([Wolf et al. 2006](https://doi.org/10.1001/jama.296.17.2095) (not read in full)). How it works is still poorly understood, and binding the good hand alone does not do it: it takes practice in which the lame one succeeds ([Kwakkel et al. 2015](https://doi.org/10.1016/S1474-4422%2814%2970160-7)). That much the two repairs have in common. One arranges that a try is not in vain.
@@ -304,7 +314,7 @@ That a need leads does not mean that it is known. In all six bodies thirst was n
 
 # Code and data
 
-Everything is in github.com/csikiati/IslandAdventures: the big world, its creatures and the reports of the series in `Clients/elemer`; the meadow, the predictions (M1 to M4 and M6 to M11), the results and all numbers in `Studies/leading-and-knowing`.
+Everything is in github.com/csikiati/IslandAdventures: the big world, its creatures and the reports of the series in `Clients/elemer`; the meadow, the predictions (M1 to M4, M6 to M11, S4 and B1), the results and all numbers in `Studies/leading-and-knowing`.
 
 The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 

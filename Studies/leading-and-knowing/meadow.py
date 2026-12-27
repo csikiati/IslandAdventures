@@ -46,15 +46,16 @@ def _struct(name):
 
 Params, Stats = _struct("Params"), _struct("Stats")
 FLAT = [n if not hasattr(t, "_length_") else (n, i) for n, t in Stats._fields_ for i in (range(t._length_) if hasattr(t, "_length_") else [0])]
-COLUMNS = [f if isinstance(f, str) else f"{f[0]}_{'lo' if f[1] == 0 else 'hi'}" if "trade" not in f[0] else f"{f[0]}_{f[1]}" for f in FLAT]
+LONG = {n for n, t in Stats._fields_ if hasattr(t, "_length_") and t._length_ > 2}
+COLUMNS = [f if isinstance(f, str) else f"{f[0]}_{f[1]}" if f[0] in LONG else f"{f[0]}_{'lo' if f[1] == 0 else 'hi'}" for f in FLAT]
 
 
 def params(**kw):
     """Kind 9 in Clawfield's numbers; every argument may be one value, or one for each of the six bodies."""
     d = dict(bodies=6, sessions=12, session_len=43200, day=600, night_from=512, night_to=112, seed=1, mind_seed=1, relief=[1, 2] * 3, relief2=[1, 2] * 3,
-             change_at=99, trace=.8, gamma=.9, eta=.1, relief_weight=1., w_lr=.05, temp=.5, need_power=2., mouth_felt=.4, persist=1, fill_limit=1, water_senses=1,
+             change_at=99, trace=.8, gamma=.9, eta=.1, relief_weight=1., w_lr=.05, temp=.5, need_power=2., mouth_felt=.4, fixed_unit=0., offered=0, plain=0, persist=1, fill_limit=1, water_senses=1,
              mouth_sensed=0, mouth_true=1., thirst_gain=1., thirst_blur=0., gain_from=0, company=.6, lamp=0, lamp_from=0, lamp_to=99, lamp_annoy=.4,
-             lamp_need=.3, lamp_every=150, lamp_for=40, read_belly=0, read_mouth=0, known=0, mouth_hidden=0, felt_hidden=0, wakes=0, keep_from=999,
+             lamp_need=.3, lamp_every=150, lamp_for=40, read_belly=0, read_mouth=0, known=0, mouth_hidden=0, felt_hidden=0, wakes=0, keep_from=999, deeds=0,
              lesson_to=0, silent_from=0, silent_to=0, test_from=999, other_noise=1., water_springs=60, water_ponds=25, fruit_trees=260,
              rocks=500, log_body=0, log_n=0)
     unknown = set(kw) - set(d)

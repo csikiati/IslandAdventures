@@ -181,6 +181,8 @@ And it has a way out, which is not to make the need louder. When the same faint 
 
 Then we let a hand reach only for what was in sight. Nothing else was changed. With the same half of the water thirst now led four times as far (18 points instead of 4), and the bodies were thirsty for 29% of their time instead of 41%. It was nearly enough to tell them the reason. With one more number to see, *is there water in sight, yes or no*, and all their vain reaching, thirst led them by 12 points [4].
 
+It is not a weakness of our bodies alone. Learners of another make, with two tanks in place of a thirst, were led half as far when they could not tell at which moments a try was of any use. When their hands could try only then, they were led as far as those that could tell [4].
+
 So there are three ways in which a need can fail to lead: nothing eases it, or it is too faint beside the others, or it has learned, in the hours when nothing was there, that it is no use. The third does not look like the others from outside, for the water is there and the thirst is strong. In people whose arm was lamed by a stroke something very like it is known as learned nonuse, and there is a tested treatment for it [4].
 
 ## The law of the wiring

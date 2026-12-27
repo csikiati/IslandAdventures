@@ -11,7 +11,7 @@ What a feeling can do in a small mind: push it, lead it, be known to it. The pre
 | `src/reader.c`, `readers.py` | ELEMER's reader (Olvasó) in C |
 | `experiments.py` | the runs in the meadow: `python3 experiments.py M1 M2 ...` (names as in the predictions) |
 | `known.py` | the reader alone, on made-up feelings and on six recorded lives (`data/`): K1, K2, K3 |
-| `needs/` | the audit for any agent, and why a need fails (W1); the sixty robots (S1), the silent lesson (S3) and the empty hand (S4) for ordinary learners |
+| `needs/` | the audit for any agent, and why a need fails (W1); the sixty robots (S1), the silent lesson (S3), the empty hand (S4) and the report that is paid for (S5) for ordinary learners |
 | `diag_far_water.py` | where water is rare, is thirst a sign of being out of its sight? (the premise of M10) |
 | `lamp/` | the program of the lamp that goes out when you drink, its tests, a sketch for an Arduino (never run on a device) |
 | `results/` | what every world gave: arrays [world, arm, session, count] |
