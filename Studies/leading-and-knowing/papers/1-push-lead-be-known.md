@@ -214,9 +214,11 @@ Little of this is new taken by itself, and it would be wrong to say otherwise.
 
 **That relief teaches** is Hull's drive reduction of 1943, and [Keramati and Gutkin (2014)](https://doi.org/10.7554/eLife.04811) gave it its modern form: a reward is a step back towards the body's balance. In mice the thirst cells work this way. A mouse whose thirst cells are switched on by light learns to press a lever that switches them off ([Leib et al. 2017](https://doi.org/10.1016/j.neuron.2017.11.041); [Allen et al. 2017](https://doi.org/10.1126/science.aan6747)). Our bodies are of this family.
 
+**That a need has to learn what it is for** is older still, and has been forgotten more than once. Young rats whose bodies lack water do not look for any until they have once drunk while they were dry ([Hall, Arnold and Myers 2000](https://doi.org/10.1111/1467-9280.00223) (not read in full)); doves were seen to be like this in 1912. Before such learning, Hebb wrote in 1949, a need seems to bring no more than restlessness. That is our push. [Harshaw (2008)](https://doi.org/10.1016/j.dr.2008.08.001) tells this story, and paper 8 of this series takes it up [9].
+
 **That wanting can go without feeling** has been reported in people. Thirsty students who were shown faces too briefly to notice poured themselves 37, 58 or 79 millilitres of a drink, after angry, neutral or happy ones, and noticed no change in how they felt ([Winkielman, Berridge and Wilbarger 2005](https://doi.org/10.1177/0146167204271309)). They were 39 people, and when it was tried again with 50 the effect was weaker ([Winkielman and Gogolushko 2018](https://doi.org/10.3389/fpsyg.2017.02261)). [Berridge and Robinson (2016)](https://doi.org/10.1037/amp0000059) keep wanting apart from liking. We keep leading apart from being known, which is another cut: it does not ask whether a thing is pleasant, but whether the one who is led could tell by what.
 
-**That we do not simply see our states but have to make them out** has a long line behind it. [Schachter and Singer (1962)](https://doi.org/10.1037/h0046234) (not read in full) had people look to their situation to say what their excitement was. [Barrett (2017)](https://doi.org/10.1093/scan/nsw154) has the brain sort the body's sensations by what it has met before. [Seth and Tsakiris (2018)](https://doi.org/10.1016/j.tics.2018.08.008) (not read in full) speak of the self as such a guess. Wittgenstein put it in one line: "An 'inner process' stands in need of outward criteria" (*Philosophical Investigations*, § 580). And that we often do not know what moved us, but explain it anyway, is the old finding of [Nisbett and Wilson (1977)](https://doi.org/10.1037/0033-295X.84.3.231) (not read in full).
+**That we do not simply see our states but have to make them out** has a long line behind it. [Schachter and Singer (1962)](https://doi.org/10.1037/h0046234) (not read in full) had people look to their situation to say what their excitement was. [Barrett (2017)](https://doi.org/10.1093/scan/nsw154) has the brain sort the body's sensations by what it has met before. [Seth and Tsakiris (2018)](https://doi.org/10.1016/j.tics.2018.08.008) (not read in full) speak of the self as such a guess. Nearest to us are those who say that a child gets to know its feelings by having them given back to it by others: [Gergely and Watson (1996)](https://pubmed.ncbi.nlm.nih.gov/9119582/), and for hunger [Bruch (1969)](https://doi.org/10.1097/00005053-196908000-00002) (not read in full). Wittgenstein put it in one line: "An 'inner process' stands in need of outward criteria" (*Philosophical Investigations*, § 580). And that we often do not know what moved us, but explain it anyway, is the old finding of [Nisbett and Wilson (1977)](https://doi.org/10.1037/0033-295X.84.3.231) (not read in full).
 
 **What we think is new** is the whole: one small mind in which push, lead and knowledge can each be measured by a test of its own, given and taken away separately, and predicted by number. That makes it possible to say of a given need in a given creature which of the three it does, and to be wrong about it.
 
@@ -288,7 +290,7 @@ Everything is in github.com/csikiati/IslandAdventures: the big world and its bod
 
 The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 
-Coverage: the papers by others that are not marked came to the assistant as their full text or an automatic summary of it, not as the page itself, so check an exact number against the paper before you reuse it.
+Coverage: the papers by others that are not marked came to the assistant as their full text or an automatic summary of it, not as the page itself, so check an exact number against the paper before you reuse it. Gergely and Watson were read in the [Hungarian version of 1998](https://epa.oszk.hu/05200/05246/00010/pdf/EPA05246_thalassa_1998_1_056-105.pdf), which is free.
 
 # References
 
@@ -300,5 +302,6 @@ Coverage: the papers by others that are not marked came to the assistant as thei
 6. Csiki, A. (2026). Led, not told: what a test of feeling can see. Preprint (this series, 5).
 7. Csiki, A. (2026). Made solitary by one line: what we wire into a feeling comes out as a society. Preprint (this series, 4).
 8. Csiki, A. (2026). What moves it? An audit for needs, and the mistakes it would have saved us. Preprint (this series, 6).
+9. Csiki, A. (2026). What does a thirst say? Order, news and unrest. Preprint (this series, 8).
 
-Hull, C. L. (1943). *Principles of Behavior.* Appleton-Century. Wittgenstein, L. (1953). *Philosophical Investigations.* Blackwell. Other papers are linked where they are used.
+Hebb, D. O. (1949). *The Organization of Behavior.* Wiley. Hull, C. L. (1943). *Principles of Behavior.* Appleton-Century. Wittgenstein, L. (1953). *Philosophical Investigations.* Blackwell. Other papers are linked where they are used.

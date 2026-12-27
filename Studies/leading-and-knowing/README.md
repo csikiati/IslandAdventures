@@ -6,7 +6,7 @@ What a feeling can do in a small mind: push it, lead it, be known to it. The pre
 |---|---|
 | `PREDICTIONS.md` | what was expected, written and pushed before each run; what failed stays here as it was |
 | `RESULTS.md` | what came, judged against it |
-| `papers/` | the seven papers and an overview in plain words |
+| `papers/` | the eight papers and an overview in plain words |
 | `src/`, `meadow.py` | the meadow: a small fast world with ELEMER's hands and teachers, in C |
 | `src/reader.c`, `readers.py` | ELEMER's reader (Olvasó) in C |
 | `experiments.py` | the runs in the meadow: `python3 experiments.py M1 M2 ...` (names as in the predictions) |

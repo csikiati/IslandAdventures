@@ -1,5 +1,5 @@
 ---
-title: "What a thirst can do: seven papers in plain words"
+title: "What a thirst can do: eight papers in plain words"
 ---
 
 December 27, 2026 · Attila Csiki
@@ -44,6 +44,10 @@ So being led and knowing are two doors, and opening one does not open the other.
 
 One experiment shows it better than all the others. Two creatures lived the same life, to the last step and the last gulp. Nobody could have told them apart. Long before, at a time when nothing could be done about it, both had been shown what a certain sign had to do with thirst. In one of them a word can wake the feeling it stands for. In the other words are only for saying. When the sign came back and said *dry*, the first got up and went to the water. The other did not. *(Paper 5)*
 
+# What a thirst says
+
+Descartes wondered why a dry throat should make him think of drinking. He could not see what the one had to do with the other. We believe that there is nothing to see. To begin with, a thirst says nothing. It only makes one restless. Young rats whose bodies lack water look for none until they have once drunk while they were dry. From then on it says *drink*, because drinking has eased it. If something else had eased it, it would say that: we had creatures whose thirst said *press the lamp*. And it says *you are dry* only when something outside has gone along with it. The first is an order, the second is news. They are learned in two schools, and one can have been to only one of them. *(Paper 8)*
+
 # What follows for animals and machines
 
 When we ask whether a crab feels pain, we look at what it does about it. Does it give something up to get away? Does it learn from its easing? Our creatures pass such tests, and they have no word for what moves them. That does not mean that crabs feel nothing. It means that these tests look at the first door only. We propose one that looks at the second. Rats have been given something very like it for seventy years, under another name, with mixed results. Bees could be asked tomorrow. *(Paper 5)*
@@ -77,6 +81,7 @@ Before almost every experiment we wrote down what we expected and published it, 
 5. **Led, not told.** What a test of feeling can see, a test for what it cannot, and what we owe to needs that we have made.
 6. **What moves it?** An audit for needs, how to build one, and the mistakes it would have saved us.
 7. **A lamp that goes out when you drink.** What could stand in for a thirst that is no longer felt.
+8. **What does a thirst say?** Descartes' question, put to small creatures: order, news and unrest.
 
 All code, all predictions with their dates and all results are in github.com/csikiati/IslandAdventures, in `Studies/leading-and-knowing`.
 
