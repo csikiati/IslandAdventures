@@ -40,7 +40,7 @@ It does not matter whether the sign is blurred or the feeling is. Somebody who h
 
 So being led and knowing are two doors, and opening one does not open the other. A creature can go to the water for a whole life and have no word for why. Another can know its thirst perfectly and sit there. *(Paper 1)*
 
-One experiment shows it better than all the others. Two creatures lived the same life, to the last step and the last gulp. Nobody could have told them apart. But one of them had learned, long before, at a time when nothing could be done about it, what a certain sign had to do with thirst. When that sign came back and said *dry*, she got up and went to the water. The other did not. *(Paper 5)*
+One experiment shows it better than all the others. Two creatures lived the same life, to the last step and the last gulp. Nobody could have told them apart. Long before, at a time when nothing could be done about it, both had been shown what a certain sign had to do with thirst. In one of them a word can wake the feeling it stands for. In the other words are only for saying. When the sign came back and said *dry*, the first got up and went to the water. The other did not. *(Paper 5)*
 
 # What follows for animals and machines
 

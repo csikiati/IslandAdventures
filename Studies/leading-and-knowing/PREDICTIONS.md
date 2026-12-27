@@ -184,3 +184,14 @@ In M7 thirst led nobody to water that was far. The credit fades by 0.72 with eve
 1. Half of the water, usual reach: the lead over going is less than two thirds of what it is in the usual world (9.7).
 2. Half of the water, long reach: it is at least half as large again as with the usual reach.
 3. Usual world, long reach: it changes by less than a third.
+
+### M9. Is it the need, or the yardstick? (40 worlds each; added 27 December, 04:10, after M4 and the first two of M6 had been read)
+In M4 a louder need did not teach more. But an ELEMER measures each relief against its own usual ones and cuts it off at three spreads (the calculation of zr in `elemer_grid.py`). A louder need
+lengthens this yardstick too. So the levelling off may be nothing about needs, but something that we had written in. Now relief is paid in a fixed unit: the fall in discomfort times 34 (one over
+the usual spread of the falls in a body with relief, 0.029, taken from four other worlds, 101-104), nothing taken off and nothing cut. Dry mouth felt at most 0.1, 0.2, 0.4, 1.0; power 2.
+1. With the fixed unit the say for going goes on rising: at 1.0 it is at least twice what it is at 0.4 (own yardstick: 0.88 times).
+2. A faint need is neglected all the same: at 0.1 bodies with relief drink at least 10 times a session less than those with relief at random (own yardstick: 35 less).
+One number for size and shape together (M4 and M6 lived again, the first 20 worlds of each, own yardstick, with one more count): relief's *net word* for drinking is what it gives for drinking at
+the water, less what it gives for all acts on average.
+3. Over the 18 kinds of need the drinks gained by relief (relief less random) go with this one number: Spearman at least 0.9, whatever size and shape the need has.
+4. The drinks gained do not go as well with how strongly thirst is felt (its mean): Spearman under 0.6.

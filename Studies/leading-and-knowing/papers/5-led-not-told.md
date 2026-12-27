@@ -132,7 +132,7 @@ Our creatures learn by relief only what follows their own acts, so for them the 
 
 *Two creatures that nobody could have told apart. Left: how far thirst led them to water, session by session; the two lines are one. Right: how much more often they set out for water when the sign came back and said "dry".*
 
-Only those who had been able to learn what the sign stands for went to the water at the bare sign. At the water it moved them further still. They drank at 62% of their choices when it said dry and at 34% when it said wet; the others at 34 or 35%, whatever it said.
+Only those went to the water at the bare sign who had been told of their own mouth and in whom a word can wake what it stands for. At the water it moved them further still. They drank at 62% of their choices when it said dry and at 34% when it said wet; the others at 34 or 35%, whatever it said.
 
 The first row and the third deserve a second look. They are the same bodies in the same places. In the twelve sessions between the lesson and the question they lived the same life, to the last step and the last gulp: of the 112 things that we count not one differs. Whoever had watched them, for as long as he liked and with any of the tests above, would have called them one and the same creature. Then the sign said *dry*, and one of them got up and went.
 
