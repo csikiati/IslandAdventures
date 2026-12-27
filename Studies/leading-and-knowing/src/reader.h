@@ -1,0 +1,29 @@
+/* One Olvasó vocabulary (endolexis.toyworld.olvaso.Olvaso with the settings ELEMER's minds use), in C.
+   It is a port, not a new model: the same rules in the same order, so that a life can be read some hundred times faster. */
+#ifndef READER_H
+#define READER_H
+#define RD_LAGS 61
+#define RD_WIN 6
+#define RD_CAND 256
+typedef struct {
+    int ns, nf_in, nf, max_words, grow_to, n_words;
+    double radius, consistency, fit, doubt_limit, doubt_memory, memory, adapt, salience, room;
+    int min_count, min_episodes, episode_gap, doubt_min, min_occasions, recur;
+    long t, n_seen;
+    double sn, *smean, *sm2, fn, *fmean, *fm2, an, *amean, *am2, *base; int has_base;
+    double *sbuf; int nbuf;                             /* the last RD_WIN sensed z-vectors, oldest first */
+    double *cent; double *cnt, *mean, *m2, *dn, *dmean, *dvar;  /* [word][lag][felt] */
+    int *occ, *occ_last, *alive, *uses, *episodes; long *last_seen;
+    int hist[RD_LAGS], nhist;                           /* most recent first */
+    double *cand_c; int cand_occ[RD_CAND], cand_used[RD_CAND]; long cand_last[RD_CAND]; int has_cand;
+    int crowded, unplaced, sensed_word, last_born, retired;
+    double *fz, *err; int *read, *best_lag;
+} Reader;
+Reader *rd_new(int ns, int nf, int words, double radius);
+void rd_free(Reader *r);
+void rd_live(Reader *r, const double *sensed, const double *felt);          /* fills r->read (-1 unread, -2 disregarded) */
+void rd_sleep(Reader *r, const double *felt);
+void rd_wake(Reader *r);                                                     /* housekeeping at waking, without merging */
+/* a whole life: X [n][ns], F [n][nf], awake [n]; out [n][nf]: 1 where the level or the change of a felt state is read */
+void rd_life(Reader *r, long n, const double *X, const double *F, const unsigned char *awake, unsigned char *out);
+#endif
