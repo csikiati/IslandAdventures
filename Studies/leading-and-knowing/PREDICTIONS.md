@@ -88,3 +88,22 @@ drinking; (4) as 3 but not unpleasant; (5) lit at the times another body's lamp 
 - A1, settled now: a pressed lamp stays dark for 150 moments (a real alarm that is dismissed also comes back). The clock lamp is lit 40 of every 150 moments. Lamp 5 is lit by
   the next body's need and goes out when that one drinks. "None" (0) is a lamp that is never lit, so that all six kinds of body have the same senses and hands.
 - M5 at 0.6 is M1 itself (the same 100 worlds).
+
+## Two more questions, added 27 December, 02:25 (one world of three sessions of each kind of F3 had been run to see that the code works; nothing of K3)
+### F3. The third door: can a need lead by being known? (40 worlds each; twelve sessions, last six)
+So far a read state changed when an Olvasó acts, never which act. Here what is read of thirst (the settled meaning of the word that is read; 0 when it is not read)
+becomes one more number a choice is made from. The mouth's tale goes to the reader only, never to the hands.
+(a) thirst is felt by the hands and not known to them (as so far); (b) known to them and not felt, a true echo; (c) known and not felt, an echo that tells another tale;
+(d) neither; (e) both.
+1. In b with relief, known thirst leads going to water by at least 5 points and by at least half of what felt thirst does in a. With relief at random, within 3 points of nothing.
+2. In c with relief it leads by less than 2 points.
+3. Time thirsty with relief: b at least 0.02 below d and within 0.03 of a; c within 0.02 of d.
+4. In e what is known carries 20 to 80% of the say for going.
+
+### K3. Can a blurred feeling be known? (six recorded lives, a true mouth)
+Noise of spread 0 to 0.3 is added, moment by moment, to the thirst that the reader is given; the mouth stays true. By the echo law the state's own blur counts as much as the
+echo's: with r^2 = var(thirst) / (var(thirst) + noise^2), under 10% is read at r^2 of 0.60 and less, at least 60% at 0.72 and more.
+
+### T1. The trade-off test (the bodies of F3a)
+At choices with water in sight and none in reach, going to water is less likely when hunger is high than when it is low, at high thirst (relief), by at least 2 points;
+eating (food in reach) is less likely when thirst is high than when it is low, at high hunger, by at least 2 points.

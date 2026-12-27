@@ -22,7 +22,7 @@ Reader *rd_new(int ns,int nf,int words,double radius){
     r->smean=dz(ns); r->sm2=dz(ns); r->fmean=dz(nf); r->fm2=dz(nf); r->amean=dz(nf); r->am2=dz(nf); r->base=dz(nf); r->sbuf=dz(RD_WIN*ns);
     r->fz=dz(2*nf); r->err=dz(2*nf); r->read=calloc(2*nf,sizeof(int)); r->best_lag=calloc(2*nf,sizeof(int)); r->cand_c=dz((size_t)RD_CAND*RD_WIN*ns);
     for(int i=0;i<RD_CAND;i++) r->cand_last[i]=-1000000000L;
-    grow(r,words); return r;
+    r->ask=-1; grow(r,words); return r;
 }
 void rd_free(Reader *r){ void *P[]={r->smean,r->sm2,r->fmean,r->fm2,r->amean,r->am2,r->base,r->sbuf,r->cent,r->cnt,r->mean,r->m2,r->dn,r->dmean,r->dvar,r->occ,r->occ_last,r->alive,r->uses,r->episodes,r->last_seen,r->cand_c,r->fz,r->err,r->read,r->best_lag,r};
     for(size_t i=0;i<sizeof P/sizeof*P;i++) free(P[i]); }
@@ -69,7 +69,7 @@ static void feel(Reader *r,const double *felt,int learn){
 static void do_read(Reader *r){
     int n=NF; for(int k=0;k<n;k++){ r->read[k]=-1; r->err[k]=INFINITY; r->best_lag[k]=-1; }
     int any=0; for(int l=0;l<r->nhist;l++) if(r->hist[l]>=0){ any=1; break; }
-    if(!any||r->fn<200) return;
+    r->why=1; if(!any||r->fn<200) return;
     const double c0=r->consistency,fit=r->fit;
     for(int l=0;l<r->nhist;l++){ int w=r->hist[l]; if(w<0||r->episodes[w]<r->min_episodes||r->occ[w*RD_LAGS+l]<r->min_occasions) continue; size_t i=IDX(w,l);
         const double *cn=r->cnt+i,*mu=r->mean+i,*m2=r->m2+i,*dn=r->dn+i,*dm=r->dmean+i,*dv=r->dvar+i;
@@ -77,6 +77,10 @@ static void do_read(Reader *r){
             double e=mu[k]-r->fz[k],s=dm[k]-r->fz[k]; e*=e; if(s*s>=fit) continue; if(e<r->err[k]){ r->err[k]=e; r->best_lag[k]=l; } } }
     for(int k=0;k<n;k++) if(r->err[k]<fit) r->read[k]=r->hist[r->best_lag[k]];
     for(int k=r->nf_in;k<n;k++) if(fabs(r->fz[k])<r->salience) r->read[k]=-2;
+    if(r->ask>=0){ int near=0,steady=0,settled=0,yes=0; for(int c=0;c<2;c++){ int k=r->ask+c*r->nf_in; if(r->read[k]>=0) yes=1; if(c&&fabs(r->fz[k])<r->salience) continue;
+        for(int l=0;l<r->nhist;l++){ int w=r->hist[l]; if(w<0) continue; size_t i=IDX(w,l)+k; double cn=r->cnt[i]; if(cn<r->min_count) continue; double e=r->mean[i]-r->fz[k]; if(e*e>=fit) continue; near=1;
+            if(r->m2[i]/(cn-1>1?cn-1:1)>=c0) continue; steady=1; if(r->dn[i]<r->doubt_min||r->dvar[i]>=r->doubt_limit||r->episodes[w]<r->min_episodes||r->occ[w*RD_LAGS+l]<r->min_occasions) continue; settled=1; } }
+        r->why=yes?0:settled?4:steady?3:near?2:1; }
 }
 static void learn(Reader *r){
     int n=NF; const double M=r->memory,A=1/r->doubt_memory;
@@ -121,3 +125,7 @@ void rd_life(Reader *r,long n,const double *X,const double *F,const unsigned cha
 }
 void rd_set(Reader *r,double consistency,double fit,double memory,double doubt_memory,double doubt_limit,int min_occasions){ r->consistency=consistency; r->fit=fit; r->memory=memory; r->doubt_memory=doubt_memory; r->doubt_limit=doubt_limit; r->min_occasions=min_occasions; }
 int rd_words(Reader *r){ int n=0; for(int i=0;i<r->n_words;i++) n+=r->alive[i]; return n; }
+void rd_life_why(Reader *r,long n,const double *X,const double *F,const unsigned char *awake,int k,unsigned char *why,float *z){
+    int was=1; r->ask=k; for(long t=0;t<n;t++){ if(awake[t]){ if(!was) rd_wake(r); rd_live(r,X+t*r->ns,F+t*r->nf_in); why[t]=(unsigned char)r->why; } else { rd_sleep(r,F+t*r->nf_in); why[t]=9; } z[t]=(float)r->fz[k]; was=awake[t]; }
+    r->ask=-1;
+}

@@ -21,8 +21,10 @@ MB = 6
 def build(force=False):
     src = [HERE / "src" / n for n in ("meadow.c", "reader.c", "meadow.h", "reader.h")]
     if force or not LIB.exists() or any(s.stat().st_mtime > LIB.stat().st_mtime for s in src):
-        subprocess.run(["gcc", "-O3", "-march=native", "-ffast-math", "-fno-finite-math-only", "-shared", "-fPIC", "-w", "-o", str(LIB),
+        new = LIB.with_suffix(f".{os.getpid()}.new")            # built beside and moved in place: runs under way keep the one they have
+        subprocess.run(["gcc", "-O3", "-march=native", "-ffast-math", "-fno-finite-math-only", "-shared", "-fPIC", "-w", "-o", str(new),
                         str(src[0]), str(src[1]), "-lm"], check=True)
+        os.replace(new, LIB)
     return LIB
 
 

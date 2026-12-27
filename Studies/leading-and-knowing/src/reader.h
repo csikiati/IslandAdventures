@@ -18,6 +18,7 @@ typedef struct {
     double *cand_c; int cand_occ[RD_CAND], cand_used[RD_CAND]; long cand_last[RD_CAND]; int has_cand;
     int crowded, unplaced, sensed_word, last_born, retired;
     double *fz, *err; int *read, *best_lag;
+    int ask, why;                                       /* see rd_life_why */
 } Reader;
 Reader *rd_new(int ns, int nf, int words, double radius);
 void rd_free(Reader *r);
@@ -26,4 +27,8 @@ void rd_sleep(Reader *r, const double *felt);
 void rd_wake(Reader *r);                                                     /* housekeeping at waking, without merging */
 /* a whole life: X [n][ns], F [n][nf], awake [n]; out [n][nf]: 1 where the level or the change of a felt state is read */
 void rd_life(Reader *r, long n, const double *X, const double *F, const unsigned char *awake, unsigned char *out);
+/* the same for one felt state k, with the reason it is not read. 0 read; 1 no word heard lately means anything near it; 2 one does, but means too many
+   things; 3 one does and is steady, but is doubted (what it means has moved, or it is too young); 4 what is trusted does not fit. 9 asleep.
+   z [n]: the state as the reader feels it (in its own softened spreads) */
+void rd_life_why(Reader *r, long n, const double *X, const double *F, const unsigned char *awake, int k, unsigned char *why, float *z);
 #endif
