@@ -110,7 +110,7 @@ The audit tells what is wrong with a need when it is there. It is better to buil
 | | be cheated once, as a test | The same reliefs at random moments must lead nowhere |
 | **The sign** | share at least three quarters of the need's movement | Below that the ceiling comes down fast [1] |
 | **The reader** | doubt, but not for ever | A thousand meetings were as safe as three thousand and three times as quick [1] |
-| **The third door** | give what is known to the choice | @@F3_ARCH@@ |
+| **The third door** | give what is known to the choice | As one more number it led nearly as far as the feeling itself (8 points against 9), after relief had taught with it. As a word that wakes the feeling it led at once [4, 6] |
 | **The guards** | refuse what does harm, whatever the need says | Our earlier paper [5] |
 
 ## Seven tests before it lives

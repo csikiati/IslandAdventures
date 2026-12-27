@@ -18,7 +18,7 @@ This paper sets out a theory of how a felt state comes to do each of the three, 
 
 Relief and echo are two separate doors. Relief looks at the state, the act, and the state afterwards, and never at the outside. Reading looks at the state and the outside, and never at the act. So opening one door does not open the other, and there must be four kinds of life: led and knowing, led and not knowing, knowing and not led, neither. @@F1_ABS@@
 
-There is also a third door, from knowing to acting. It can be opened in two ways: what is known becomes one more number to choose by, or the word wakes the feeling. @@F3_ABS@@
+There is also a third door, from knowing to acting. It can be opened in two ways: what is known becomes one more number to choose by, or the word wakes the feeling. In bodies that were cut off from their own thirst and got only what was read of it, the known thirst led to water nearly as far as the felt one, once relief had taught with it. A word that wakes the feeling needs no such teaching. It leads at once.
 
 From this follow seven laws, given here with what we found for and against each. They say how true a sign must be, how long knowing and leading take, how much need is enough, why whatever we wire into a feeling comes out as a way of living, and how one could find out from outside which door is open.
 
@@ -108,9 +108,15 @@ There are two ways to open a door between the two, and they are not the same.
 
 **One more number.** What is read of thirst, the settled meaning of the word that fits, becomes one more number that a choice is made from. To see what it can do we closed the direct way: in some bodies thirst itself no longer reached the hands at all.
 
-@@F3_TABLE@@
+| What reaches the hands | Thirst leads to water it sees, points | Time thirsty |
+|---|---|---|
+| Thirst, felt | 9.2 (8.2 to 10.2) | 25.8% |
+| Only what is read of it | 8.1 (7.3 to 8.9) | 26.5% |
+| Only what is read of it, by a mouth that tells another's tale | 1.3 (1.0 to 1.6) | 28.5% |
+| Both | 8.8 (7.8 to 9.7) | 25.6% |
+| Neither | 0 | 28.4% |
 
-@@F3_TEXT@@
+What was only known led nearly as far as what was felt, and as soon. With a mouth that told another's tale it hardly led at all. Relief did the teaching each time: in bodies that got their relief at random nothing led, neither the known nor the felt. So knowledge does not move anybody by itself. It gives relief something to teach with. And beside a clear feeling it added nothing [5].
 
 **The word wakes the feeling.** The clock strikes twelve, and one is hungry. In the other way the meaning of a trusted word is not handed to the hands as a piece of news. It is felt. Then the hands have nothing new to learn, for they know already what to do with a thirst. We tried this in the strictest way that we could think of. The bodies had met the sign only while they were held and could do nothing. They then lived for twelve sessions without it. When it came back and said *dry*, though their mouths were not, they set out for water they saw 4.7 points more often (3.9 to 5.6) and drank 29 points more often, at once. Without such words the same sign did nothing [6].
 
@@ -183,7 +189,7 @@ The last would be the most interesting, because it would say that our two doors 
 
 # 9. Shown, argued, guessed
 
-- **Shown**, in these small minds: that relief is what makes thirst lead to water; that an echo is what makes it known; @@F1_SHOWN@@ @@F3_SHOWN@@
+- **Shown**, in these small minds: that relief is what makes thirst lead to water; that an echo is what makes it known; @@F1_SHOWN@@ that a need can lead by being known, if what is known reaches the acts; that a state for which there is no word can serve as a sign for something else; and that a lesson without acts tells who has the second door.
 - **Argued:** that the two doors must be separate in any mind that learns acts from relief and words from signs, because of what each is given to see.
 - **A guess:** that the same three jobs are three in animals and people, with the same two repairs. The three people in the kitchen are a picture, not data.
 

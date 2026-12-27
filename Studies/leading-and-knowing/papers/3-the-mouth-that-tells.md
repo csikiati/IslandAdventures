@@ -16,7 +16,7 @@ Olvasó is a small program that learns to read its own states. We gave it bodies
 - **There is a wait, and most of it is doubt.** Hunger had an honest sign from the first day, the belly, and was still read only after about 15 sessions. With a third of the doubt it took 5, and the reader believed no more that was untrue.
 - **A blurred feeling cannot be named, however honest its sign is.**
 - **A lying sign is not believed.** When the mouth told another body's tale, thirst was read 0% of the time, in all six bodies.
-- **What is only known can lead.** @@F3_ABS@@
+- **What is only known can lead.** When thirst itself no longer reached the hands of our bodies, and only what was read of it did, they went to water nearly as well as before. Beside a clear feeling, knowing added nothing. @@F4_ABS@@
 
 For people the lesson may be plain. Before asking why somebody does not feel a thing, ask what goes with it that they could notice, and how often they meet it.
 
@@ -169,11 +169,11 @@ Until here reading changed nothing that a body did. Its words went into speech a
 | Only what is known of it; the mouth tells the truth | 86% | 8.1 (7.3 to 8.9) | 26.5% |
 | Only what is known of it; the mouth tells another's tale | 0% | 1.3 (1.0 to 1.6) | 28.5% |
 | Neither (it is known, but the hands do not get it) | 88% | 0 | 28.4% |
-@@F3_BOTH@@
+| Both | 85% | 8.8 (7.8 to 9.7) | 25.6% |
 
 A body that only knew its thirst went to the water nearly as well as one that felt it, and learned it as fast. Relief did the teaching in both. In bodies that got their relief at random neither the felt nor the known thirst led anywhere (0.1 points each). Knowing gave relief something to teach with. It did not teach.
 
-@@F3_BOTH_TEXT@@
+When a body had both, they shared the credit. A quarter of relief's word for going to the water then spoke by what was known, three quarters by what was felt. Together they led no further than the feeling alone, and the body was thirsty for no less time. So to somebody who feels clearly knowing adds nothing, as far as going to the water is concerned. It is worth something to the one who does not.
 
 # 7. Results: when the feeling fades and the words remain
 
@@ -205,7 +205,7 @@ Three pieces of advice follow from the law, for anyone who has to teach a person
 
 # 10. Shown, argued, guessed
 
-- **Shown** in this reader: the law for the ceiling, on made-up feelings and on thirst in six lives; that the wait follows doubt; that a blurred feeling is not read; that a lying sign is not believed; @@F3_SHOWN@@.
+- **Shown** in this reader: the law for the ceiling, on made-up feelings and on thirst in six lives; that the wait follows doubt; that a blurred feeling is not read; that a lying sign is not believed; that a need which is only known can lead, once relief has taught with it. @@F4_SHOWN@@
 - **Argued:** that the law holds for any reader that trusts a sign only when what came with it was alike. It is arithmetic, but other minds may read in other ways.
 - **A guess:** that people's readings of themselves follow anything of the kind. The trials above fit it. They were not made to test it.
 

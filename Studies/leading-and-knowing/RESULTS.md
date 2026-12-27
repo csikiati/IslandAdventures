@@ -147,16 +147,18 @@ How much more often A is filled when the bare sign says "A is low" than when it 
 Found, not set before: (a) a critic learns from company too. It saw tank and sign together while it learned how bad things were, and that tied the two. The line does not run between reward and knowledge but between
 learning from what follows one's own acts and learning from what is there together. (b) In a single creature the answer means something only beside a second sign that told of somebody else.
 
-## F3. The third door: can a need lead by being known? (40 worlds each) - 4 met, 1 missed just (4 waits for e)
+## F3. The third door: can a need lead by being known? (40 worlds each) - 6 met, 1 missed just
 | what reaches the hands | strong thirst read | lead over going: relief, random | time thirsty, relief |
 |---|---|---|---|
 | a thirst as felt | 87% | 9.2 [8.2, 10.2], 0.1 | 0.258 |
 | b only what is known of it, true mouth | 86% | 8.1 [7.3, 8.9], 0.1 | 0.265 |
 | c only what is known of it, another's mouth | 0.1% | 1.3 [1.0, 1.6], 0.4 | 0.285 |
 | d neither | 88% | 0 | 0.284 |
+| e both | 85% | 8.8 [7.8, 9.7] together, 0.8 | 0.256 |
 
 1. b at least 5 points and half of a: **met** (88% of it); at random within 3: **met**. 2. c under 2: **met**.
-3. Time thirsty: b at least 0.02 below d: **missed just** (0.019 [0.008, 0.031]); b within 0.03 of a: **met** (0.007); c within 0.02 of d: **met** (0.001).
+3. Time thirsty: b at least 0.02 below d: **missed just** (0.019 [0.008, 0.031]); b within 0.03 of a: **met** (0.007); c within 0.02 of d: **met** (0.001). 4. In e what is known carries 20 to 80% of relief's say: **met** (25% [21, 29]).
+Not set before: beside a clear feeling knowing adds nothing (time thirsty e minus a: -0.003 [-0.012, 0.006]).
 
 ## M7. Is the way worth learning where water is far? (40 worlds each) - both missed
 | a quarter of the water, relief | lead over going | relief's say | time thirsty | time in pressing need |
