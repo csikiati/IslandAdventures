@@ -132,6 +132,8 @@ The law says how much of a relief is felt at each share. How small the lead of t
 
 So whoever has it hard himself, and does not call, need not care less. A small share is lost in his own ups and downs.
 
+One can try this in a browser: set how much is felt and how rough life is, let pairs live, and see whether they fall on the line ([a call that is meant](https://claude.ai/artifact/N2r7TqBrNoTM5Kao8qqoME)). The page runs the same C code and asks the same question.
+
 **Among eight the law ran ahead.** There the share is divided among seven. For the shares 0.5, 1 and 2 the law said 45, 83 and 97 parts in 100 of the way, and it was 39, 55 and 86. That is the one mark that we missed. We think that we know what the law leaves out. It knows how strongly a relief is felt, and not how seldom it is one's own doing. Among eight most of those who drink have been called by somebody else, or by nobody.
 
 **A share below nothing.** If one feels the other's relief as a loss, the word is kept back from the one who needs it. With shares of −0.35, −0.75 and −1.5 the chance was 0.14, 0.09 and 0.06 if needed, and 0.23, 0.22 and 0.19 if not. The world is the same and the hands are the same. One number has been turned round.
@@ -242,7 +244,7 @@ All of this is a guess for people. None of it was measured in any.
 
 # Code and data
 
-Everything is in the folder `Village` of github.com/csikiati/IslandAdventures: the village in C (`src`), the law of the share (`laws.py`), the predictions with their dates (`PREDICTIONS.md`), the runs W18 to W30 (`experiments.py`, `results`), the judge (`judge.py`), what came out, mark by mark (`RESULTS.md`), the figures and the tests. The formulas of all eleven papers stand by themselves in the folder `Formulas` [4].
+Everything is in the folder `Village` of github.com/csikiati/IslandAdventures: the village in C (`src`), the law of the share (`laws.py`), the predictions with their dates (`PREDICTIONS.md`), the runs W18 to W30 (`experiments.py`, `results`), the judge (`judge.py`), what came out, mark by mark (`RESULTS.md`), the figures, the tests, and the page in the browser (`page`). The formulas of all eleven papers stand by themselves in the folder `Formulas` [4].
 
 The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 
