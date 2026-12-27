@@ -1,11 +1,13 @@
 """Puts the two pages together: the village's own C code, compiled for the browser, inside one HTML file each.
 
     pip download --no-deps ziglang==0.13.0       # or any zig: ZIG=/path/to/zig
-    ZIG=.../ziglang/zig python3 build.py         # writes village.html (from page.c, page.html) and meant.html (from call.c, call.html)"""
+    ZIG=.../ziglang/zig python3 build.py         # writes village.html (from page.c, page.html) and meant.html (from call.c, call.html)
+    python3 build.py --site FOLDER               # puts the two built pages into a copy of the website readingourselves.com"""
 import base64
 import ctypes as C
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -60,6 +62,30 @@ def page(source, out, code, **data):
     print(out, len(code), "bytes of code,", (HERE / out).stat().st_size, "bytes of page")
 
 
+ROOMS = {"village": ("village.html", "a-call-that-is-meant", "A call that is meant", "Eight small bodies call out syllables that mean nothing at first. Watch words for water, fruit and flowers come about, and change one thing at a time."),
+         "a-call-that-is-meant": ("meant.html", "village", "A village finds its words", "Two small bodies, each feeling a part of what the other lacks. Does the one at the water call when the other is thirsty? Set how much it feels, and see.")}
+WAY = """<nav id="way" aria-label="Site"><a href="../index.html">← Reading Ourselves</a><a href="../{to}/index.html">{name}</a></nav>
+<style>#way{{display:flex;flex-wrap:wrap;gap:0 24px;justify-content:space-between;max-width:1240px;margin:0 auto 10px}}#way a{{color:var(--ink);font-weight:700;padding-block:10px;text-underline-offset:3px}}</style>
+"""
+
+
+def for_the_site(folder):
+    """The same two pages as rooms of the website: with its sign, a way back, a way to the other room, and the counter that its front page carries."""
+    counter = re.search(r"<!-- Default Statcounter code.*?<!-- End of Statcounter Code -->", (Path(folder) / "index.html").read_text(encoding="utf-8"), re.S)
+    for room, (source, to, name, about) in ROOMS.items():
+        text = (HERE / source).read_text(encoding="utf-8")
+        for old, new in ((re.search(r'<meta name="claude:search" content="[^"]*">', text)[0], f'<meta name="description" content="{about}">\n<link rel="icon" href="../favicon.svg" type="image/svg+xml">'),
+                         ('<section class="band" id="sheet"><div class="in">\n', '<section class="band" id="sheet">' + WAY.format(to=to, name=name) + '<div class="in">\n'), ("</body></html>", (counter[0] if counter else "") + "\n</body></html>")):
+            assert text.count(old) == 1, (room, old[:60])
+            text = text.replace(old, new)
+        (Path(folder) / room).mkdir(exist_ok=True)
+        (Path(folder) / room / "index.html").write_text(text, encoding="utf-8")
+        print(Path(folder) / room / "index.html", len(text.encode()), "bytes")
+
+
 if __name__ == "__main__":
+    if "--site" in sys.argv:
+        for_the_site(sys.argv[sys.argv.index("--site") + 1])
+        sys.exit()
     page("page.html", "village.html", wasm("page.c", "params looks spots sums new free change run look time"), USUAL=V.params())
     page("call.html", "meant.html", wasm("call.c", "params looks spots sums asked new change run look time ask"), PAIR={**E.PAIR, "moments": 2_000_000_000, "periods": 1, "log_from": 0, "log_choices": 30_000}, LAW=law())
