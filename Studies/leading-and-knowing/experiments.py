@@ -236,6 +236,73 @@ def shared(A, arm, counts, last=6):
     return np.array([s[0, k] @ np.linalg.solve(s[np.ix_(k, k)] + 1e-12 * np.eye(len(k)), s[0, k]) / s[0, 0] for s in S])
 
 
+# --- voices: arms are bodies here, [world, body, session, column], and only the columns that matter are kept -----------------------------------------------
+SIXTY = range(1, 61)
+PAIR = dict(bodies=2, field=40, water_springs=4, water_ponds=0, fruit_trees=42, rocks=80, voice=1, common=0, company=0.)
+OF_VOICES = [n for n in M.COLUMNS if M.COLUMNS.index(n) >= c("calls")] + ["acts", "thirsty", "pressing", "thirst_mean", "tension", "seen", "near2", "drinks", "go_lo", "go_hi", "drink_lo", "drink_hi", "says_go", "disc",
+                                                                         "toward_body", "away_body", "water_reach"]
+
+
+def bodies(name, worlds=SIXTY, **kw):
+    if not have(name):
+        A = M.run(M.params(**kw), worlds)
+        OUT.mkdir(exist_ok=True)
+        np.savez_compressed(OUT / f"{name}.npz", A=A[..., [c(n) for n in OF_VOICES]].astype(np.float32), columns=OF_VOICES, worlds=np.array(list(worlds)))
+
+
+def V1(worlds=SIXTY):
+    """The bodies of a world: answered, the same water unearned (both with relief); the same two with relief at random; nobody comes (relief, relief at random)."""
+    bodies("V1", worlds, relief=[1, 1, 2, 2, 1, 2], answer=[1, 2, 1, 2, 0, 0])
+
+
+def V2(worlds=SIXTY, tag="", **more):
+    """The first body has relief, the second relief at random."""
+    for name, kw in {"never": dict(bell_true=0.), "half": dict(bell_true=.5), "always": dict(bell_true=1.), "half_word": dict(bell_true=.5, bell_words=1), "half_chance": dict(bell_true=.5, bell_words=2)}.items():
+        bodies(f"V2{tag}_{name}", worlds, **PAIR, relief=[1, 2], deaf=1, bell_every=150, **kw, **more)
+
+
+def V2b():
+    """With hands that can go only toward what is there."""
+    V2(tag="b", offered=1)
+
+
+def V3(worlds=SIXTY):
+    for deaf in (0, 1):
+        for company in (-.6, 0., .6):
+            bodies(f"V3_company{company}_{'deaf' if deaf else 'ears'}", worlds, **{**PAIR, "company": company}, relief=1, sessions=24, deaf=deaf, offered=1)
+
+
+def V4(worlds=SIXTY, tag="", **more):
+    for sight in (0, 1):
+        for deaf in (0, 1):
+            bodies(f"V4{tag}_{'sight' if sight else 'everywhere'}_{'deaf' if deaf else 'ears'}", worlds, **PAIR, relief=1, sessions=24, deaf=deaf, share=1., share_sight=sight, **more)
+
+
+def V4b():
+    V4(tag="b", offered=1)
+
+
+def V4long():
+    """A longer memory of one's own deeds."""
+    V4(tag="long", offered=1, trace=.95, gamma=.97)
+
+
+def pooled(A, f, last=6, n=2000, seed=0):
+    """A number made of sums over the worlds, with its 95% interval (worlds resampled). f gets a function (arm, column) -> sum over the last sessions and the worlds; arm may be a list."""
+    S, r = A[:, :, -last:].sum(2), np.random.default_rng(seed)
+
+    def g(which):
+        T = S[which].sum(0)
+        return f(lambda arm, name: T[np.atleast_1d(arm), c(name)].sum())
+    b = [g(r.integers(len(S), size=len(S))) for _ in range(n)]
+    return (float(g(np.arange(len(S)))), *(float(x) for x in np.nanpercentile(b, [2.5, 97.5])))
+
+
+def side_by_side(*names):
+    """Several batches of the same worlds as one: their arms one after the other."""
+    return np.concatenate([load(n) for n in names], 1)
+
+
 if __name__ == "__main__":
     import sys
     import time

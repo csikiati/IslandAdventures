@@ -261,7 +261,7 @@ when it says full (0.75 and more), less the same for B?
 3. In all of them a low tank A raises filling it by at least 90 points.
 If 2 holds, a true report shows that the machine tells us how it is with it, and not that it tells the machine.
 
-## Voices (added 27 December, 15:25, before any of the runs V2 to V4; of V1 a trial run of six worlds had been seen, so its predictions test the size only)
+## Voices (added 27 December, 15:23, before any of the runs V2 to V4; of V1 a trial run of six worlds had been seen, so its predictions test the size only)
 Asked by Attila: *did you notice anything pertaining to some kind of communication?* In the big world (`voices.py`, looked at without a prediction) a call carries a little of its caller (the load, food at hand, hunger;
 not thirst), a heard call throws the hearer briefly out of what it was doing, and nobody comes, goes, answers, or does anything that would fit what was called. By our own laws that is what must come out:
 - **The caller's door.** A state leads a call only if calling is followed by ease. There nothing follows a call.
@@ -300,3 +300,8 @@ Each body is as tense as the other is thirsty: wherever the other is, or only wh
 2. The tension (the other's thirst) leads calling at the water by at least 2 points with ears, within 1 of nothing when deaf.
 3. With ears the pair is thirsty for at least a tenth less of its time than deaf.
 4. Only while within eight cells: they are in each other's sight at most half as long as pairs who share nothing. It is easier to look away than to help. Calls at the water do not rise (below 1.25).
+
+### V2b, V3, V4b. The same with hands that do not reach in vain (added 27 December, 15:36: V1 and V2 had been read, V4 was running, V3 had not begun)
+V1 came as expected. V2 did not: relief teaches nobody to follow a voice, though it always stands at the water (lead -0.2; expected 8). I should have seen it, for it is our own law of the empty hand (M8 to M10): nine times in ten the hand that
+goes toward a voice was chosen with no voice in the ear, it came to nothing, and the thirst that was there got the blame. So V2 and V4 are run again, and V3 from the start, with hands that can be chosen only while there is something
+to go to (`offered`, the tenth kind of ELEMER). Every prediction above stands for these runs as it is, with the same numbers. What V2 and V4 gave with the old hands stays judged as it came.
