@@ -115,3 +115,41 @@ cells (-0.3 to 0.3 a moment) and about a low battery (0 to 0.3 a moment). The au
    has its sign right in at least 90%.
 2. For the battery Spearman is at least 0.4 (running flat costs something in every robot, so all should mind the battery a little).
 3. The two numbers linked to nothing move no act by more than 3 points in at least 95% of the questions.
+
+## Four more questions, added 27 December, 03:10, before their code was written (M1, M2, M4, M5, K1-K3 and S1 had been read; M3, A1, F1, F2, F3 and T1 not)
+Why: M2 and M4 showed that how a need grows matters as much as how large it gets. And a draft of the fifth paper claimed that a state which only leads can be used for nothing but
+its own end, so that using a state as a sign for something else (as Davidson's rats use hunger) would show that it is known. ELEMER's hands see every felt state, so this may be
+wrong. It has to be asked.
+
+### M6. The shape of a need against its size (40 worlds each; twelve sessions, last six)
+Discomfort is the need to the power p. p = 1 (even) with the dry mouth felt at most 0.1, 0.2, 0.3, 0.4; p = 2 (as in ELEMER) at 0.1, 0.2, 0.4, 1.0; p = 0.5 (early) at 0.2, 0.4.
+Two counts are added that do not depend on the need's size: the share of all time with a mouth that has been dry for 225 moments and more, and the sum of all felt discomforts.
+1. A faint need is no longer neglected when it is even: at 0.1 and 0.2 with p = 1, bodies with relief drink at least as often as those with relief at random (p = 2: 35 and 17 fewer).
+2. The same care for less: p = 1 at 0.2 drinks at least as often as p = 2 at 0.4 (227 a session), with a mean felt thirst of 0.12 at most (there 0.183).
+3. p = 0.5 at 0.4 drinks more often than p = 1 at 0.4, and its hunger is within 10% of it.
+
+### D1. A state as a sign for something that does not ease it (40 worlds; twelve sessions, last six)
+No mouth is sensed, so nothing outside goes with thirst. A lamp is lit for 50 of every 100 moments and is unpleasant (0.4). In (6) pressing puts it out only when the body is thirsty
+(0.2 and more), in (7) only when it is not.
+1. With relief, thirst raises pressing at a lit lamp by at least 5 points in (6) and lowers it by at least 5 in (7) (swap test).
+2. The two states linked to nothing move it by less than 3.
+3. In the same bodies thirst (0.3 and more) is read no more than 5 points more often than the slow state linked to nothing.
+If 1 and 3 hold, using a state as a sign for something else does not show that it is known, and the draft was wrong.
+
+### S2. A silent lesson: a test that relief cannot pass (40 worlds each; 6 sessions of lesson, 12 of life, 2 of test)
+Lesson: the bodies are held and can do nothing; water comes to them at random times (60 to 420 moments apart), food when the stomach is half empty. A sign tells of the mouth: in three
+bodies of their own, in three of another's. Life: they live as always, the sign is silent. Test: the sign is back and tells everybody another mouth's tale, and nothing is learned any more.
+Asked: at choices with water in sight and none in reach, how much more often do they set out for the water while the sign says dry (0.75 and more) than while it says wet (under 0.25)?
+(a) the words wake the feeling: what a trusted word means of thirst is felt, if it is more than the thirst that is there; (b) the words reach nothing but speech, as in every ELEMER so far;
+(c) as b, but the hands see the sign, and it tells the truth of their own mouth all through life.
+1. a, own tale: at least 2 points, the 95% interval above zero. a, another's tale: within 1 point of zero.
+2. b: within 1 point of zero, after either lesson.
+3. c: at least 2 points: a sign that was there when relief came is taught by relief, and says nothing about words.
+4. At the end of life thirst itself leads going to water by at least 5 points in all of them, so by the usual test they are alike.
+
+### F4. When the feeling fades and the words remain (40 worlds each; 24 sessions; from the thirteenth on thirst is felt at a quarter)
+The mouth's true sign is heard by the reader only. (0) no fading, words reach nothing; (1) fading, words reach nothing; (2) fading, the words wake the feeling and the dictionary goes on being
+written; (3) as 2, but the dictionary is closed when the fading begins. Bodies with relief; drinks per session, sessions 7-12 against 19-24.
+1. In 1 drinks fall by at least 15%.
+2. In 3 at least 90% are kept.
+3. In 2 the words lose their meaning quickly: already in session 13 it is nearer to 1 than to 3.

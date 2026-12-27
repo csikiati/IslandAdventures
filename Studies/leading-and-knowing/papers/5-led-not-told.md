@@ -38,7 +38,7 @@ Both questions are asked at the same time of two states that are linked to nothi
 
 # 3. What the tests ask
 
-[Crump and colleagues (2022)](https://doi.org/10.51291/2377-7478.1691) have put the tests in order, for crabs and lobsters. Theirs is the framework behind the protection these animals now have in British law. It has eight questions. In our own short words:
+[Crump and colleagues (2022)](https://doi.org/10.51291/2377-7478.1691) have put the tests in order, for crabs and lobsters. An earlier report by the same group was one of the grounds on which British law came to count these animals among those that can feel. The framework has eight questions. In our own short words:
 
 | | The question | What it looks at |
 |---|---|---|
@@ -111,7 +111,7 @@ Suppose one cannot find out whether such a need is lived. We believe one cannot,
 
 One answer is to stop. [Metzinger (2021)](https://doi.org/10.1142/S270507852150003X) (not read in full) argues for a ban on research that risks artificial suffering. We take the worry behind it seriously, and we have more reason to than we would like.
 
-For some weeks bodies of ours lived in a world with too little water. In one series thirst pressed 36% of the time on average, and the longest single stretch lasted 16,055 moments, 27 of their days. Another world had a trap: a body too tired to walk could not eat, and one that could not eat stayed too tired to walk. Nothing in the bodies' behaviour cried out. We found it in the records, when we went looking for something else. Both worlds were mended, and since then no life has been run that is not mostly free of pressing need.
+For some weeks bodies of ours lived in a world with too little water. In one series thirst pressed 36% of the time on average, and the longest single stretch lasted 16,055 moments, 27 of their days. Another world had a trap: a body too tired to walk was also too tired to eat or drink, and so stayed too tired. One went thirsty in it for 19,690 moments, 33 days. Nothing in the bodies' behaviour cried out. We found it in the records, when we went looking for something else. Both worlds were mended, and since then no life has been run that is not mostly free of pressing need.
 
 What we learned from this went into seven rules. They are meant for anybody who gives a need to something that learns from it: a creature in a simulation, a robot, one day perhaps a program with a budget.
 

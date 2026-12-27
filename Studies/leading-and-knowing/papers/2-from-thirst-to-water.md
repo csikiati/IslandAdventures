@@ -1,0 +1,192 @@
+---
+title: "From thirst to water: how relief gives a need its direction"
+---
+
+December 27, 2026 · Attila Csiki
+
+Cite as: Csiki, A. (2026). *From thirst to water: how relief gives a need its direction.* Preprint, to be archived on Zenodo.
+
+# Abstract
+
+Between a dry mouth at night and the tap in the kitchen lie twelve steps, and none of them wets the mouth. How did the dryness learn the way?
+
+Six small creatures live in a simulated world with water, fruit, weather and nights. They get thirsty. At first thirst made them drink when they happened to stand at water, and it never took them there. This paper tells how it came to, what it took, and how we know what did it.
+
+- **Relief does it.** When the easing of the discomfort is credited to the act before it and, fading, to the few acts before that, thirst comes to lead the body towards water that it only sees. When the same reliefs come at random moments, it does not.
+- **The same six bodies.** After twelve sessions we took relief from the three that had it and gave it to the three that had not. The seeking changed sides with it, in all six.
+- **A hundred small worlds.** In a plainer, faster world the same happened in a hundred worlds of a hundred. Of ten marks set beforehand, nine were met.
+- **How long it takes** is counted in acts and not in time. @@M3_ABS@@
+- **The strongest lead is not the best life.** A need that grew early and evenly led its body less and left it thirsty for less time than one that kept quiet and then shouted.
+
+We were wrong about much on the way, and list it: @@NWRONG2@@
+
+# 1. Introduction: the tap at night
+
+You wake up in the night and your mouth is dry. You don't look for water in the bedroom, nor do you try one door after another. You get up, half asleep, eleven or twelve steps in the dark, a hand along the wall, and there is the tap.
+
+Nothing in this is strange, and yet something is. The dryness is in the mouth. It stopped at the tap. How did it get to be the one who leads you down the corridor, when nothing in the corridor ever made the mouth any wetter?
+
+It must have been learned, and backwards. At some time water met a dry mouth, and it was good. Then the step before the water became a little good too, and then the step before that. Psychologists have had this thought since Hull in 1943, and engineers have made it exact ([Sutton 1988](https://doi.org/10.1023/A:1022633531479) (not read in full)). [Keramati and Gutkin (2014)](https://doi.org/10.7554/eLife.04811) worked it out for the needs of a body: what is good is a step back towards the body's balance.
+
+We did not set out to confirm this. We wanted to know when a feeling in a small mind begins to be about something, and we thought that the bodies would find their way to water by themselves. They did not. What was missing taught us more than what was there.
+
+# 2. The creatures and how they are taught
+
+**The body.** ELEMER lives in Clawfield, a world of 100 by 100 cells with puddles and ponds, fruit trees, rain, cold nights and five others of its kind. It gets hungry and thirsty. A mouth is dry again half a day after the last drink; that is felt as thirst. A body that has had its fill cannot drink or eat.
+
+**The hands.** It has sixteen, among them "walk", "toward the water it sees", "drink", "toward fruit", "eat", "toward another body", "rest". About every third moment one is drawn, the more often the more it promises just now.
+
+**The two teachers.** What a hand promises is learned from two teachers. Both see the same: eleven felt numbers and 115 sensed ones, each measured against what is usual for this body.
+
+- **Answer** learns whether something followed when the hand was used. It knows nothing of needs.
+- **Relief** learns how much the discomfort in the body fell. The discomfort is the sum of the pressing needs. The fall is credited to the last act and, fading by a fifth at each step, to the ones before.
+
+**The comparison.** Half of the bodies have a relief teacher that is cheated: it gets the same reliefs, dealt out at random moments. Whatever such a body does is not owed to relief.
+
+**How we ask.** We take the last 2,000 to 3,000 moments at which a body chose. At each we change thirst alone, to this body's own low and to its own high, and see how the chance of each hand changes. This is the swap test. We ask the same of two states that are linked to nothing, one slow and one quick. We also ask the relief teacher directly how much thirst speaks for a hand in its books; we call this relief's say.
+
+**The meadow.** Twelve sessions of the big world take a night. So we wrote a second, plainer world in C with the same hands and teachers, tested to be equal to the originals, in which twelve sessions of six bodies take four seconds. It has no fires, no moods and simple weather. Its numbers for distances, drying and night were taken from the big world. Nothing in it was fitted to a result.
+
+Everything that follows was predicted in writing before its run, with numbers, and the failures were kept.
+
+# 3. Thirst that drinks, and does not seek
+
+In the first series that could be asked with the swap (six bodies, twelve sessions) thirst led to *drinking* in every one of them, by 27 to 45 points, with relief or without. No relief was needed. The world refuses a drink to a body that has had its fill. So the feeling of thirst tells when drinking will work, and the plain teacher of answers learns this by itself.
+
+(That much had needed a repair already. Our program had been dropping the sense that tells whether water is within reach. For weeks our creatures had been trying to drink in the dark.)
+
+But thirst did not turn one of the six towards water that it only saw: −1, 0, −1, −1, 0 and +1 points. They were like somebody who drinks gladly when a glass is put into his hand and never thinks of going to the kitchen.
+
+We had given two of them a relief teacher and had been sure that it would do this. It took two more repairs.
+
+1. **Credit for the steps before.** Relief had gone to the last act alone. But the step towards the water is never the last. When the credit was let fade over the few acts before, the teacher's books began to speak for going to water.
+2. **An aim that lasts.** A body chose to go to water, took one step, stood, and chose something else. Nine in ten such acts were a single step. What lay four cells away could not be reached on purpose. We let an aim last until the body is there or chooses again.
+
+None of these is about thirst. Each is about a body in which thirst could have led and had nothing to lead with.
+
+# 4. The same six bodies
+
+With these repairs six new bodies lived twelve sessions, three with relief and three with relief at random. Then we exchanged the teachers. The bodies, their minds, their memories and their world stayed as they were, and they lived twelve sessions more.
+
+![Six bodies, relief given and taken: relief's say, the choice, and the wait from thirst to the drink](figures/change_over.png)
+
+| Last six sessions, before → after | A given | C given | E given | B taken | D taken | F taken |
+|---|---|---|---|---|---|---|
+| Relief's say for going to water, by thirst | 0.07 → 0.85 | −0.04 → 0.62 | 0.02 → 0.72 | 1.02 → −0.12 | 0.70 → −0.06 | 0.58 → −0.02 |
+| Going to water, by thirst, points | 5 → 16 | 2 → 19 | 4 → 12 | 30 → 2 | 23 → 4 | 13 → 5 |
+| Time spent thirsty | 33 → 22% | 27 → 25% | 27 → 22% | 20 → 27% | 22 → 29% | 20 → 25% |
+
+Each of the three had been set beforehand, and each came out in all six. By chance alone that happens once in 64 for one of them. Differences between bodies or places cannot explain it, because these are the same bodies in the same place.
+
+They also got to the water sooner. Awake and thirsty, the three with relief waited 39, 46 and 44 moments for their drink instead of 64, 50 and 58; the three without waited 53, 49 and 51 instead of 38, 41 and 40. (This we saw afterwards.)
+
+The two states linked to nothing moved going to water by less than 2.5 points, but one in one body, by 6. In the second twelve sessions no body was in pressing need at any time.
+
+Eating is different. Hunger led to eating just as far without relief as with it. Fruit is where the body stands or it is not. For an act that has its end in itself the answer is teacher enough. It is the way there that needs relief.
+
+# 5. A hundred worlds
+
+Six bodies can be a lucky six. So we asked a hundred meadows of six bodies each.
+
+| | Relief | Relief at random | Set beforehand |
+|---|---|---|---|
+| Relief's say for going to water | 0.49 | −0.02 | 0.3 to 1.5; within 0.1 of zero |
+| Going to water by thirst, points | 9.6 (9.0 to 10.1) | 0.0 (−0.4 to 0.4) | more by 5 to 35 |
+| Drinking by thirst, points | 53 | 39 | above 15 in both, more with relief |
+| Eating by hunger, points | 21 | 19 | above 8 in both, at most 5 apart |
+| Waiting for the drink, moments | 31 | 41 | half to 0.85 times as long: 0.77 |
+| Time spent thirsty | 24.9% | 27.2% | **less by 3 to 15 points: missed**, 2.3 |
+| Two states linked to nothing | 0.1 at most | 0.2 at most | under 3 |
+
+In a hundred worlds of a hundred the lead was larger with relief. They were less thirsty in 71. The way is right, and the gain in comfort is smaller than we had said.
+
+# 6. What it takes
+
+Then we took one thing at a time away from the creature (40 worlds each).
+
+| Taken away | Relief's say | Going to water by thirst | Time thirsty, relief against random |
+|---|---|---|---|
+| nothing | 0.51 | 9.7 | 25 against 27% |
+| the lasting aim | 0.40 | 8.2 | 35 against 42% |
+| credit for the steps before | 0.20 | 4.5 | 23 against 27% |
+| the limit of being full | 0.32 | 5.1 | 22 against 21% |
+| hands that feel water | 0.47 | 8.8 | 33 against 40% |
+
+We had been sure that the lasting aim carried half of the effect. It carries a sixth. Without it relief is worth *more* to the body, for then every step has to be wanted anew, and only relief goes on wanting it. The hands that feel water, too, matter less than we had said. In the big world the repairs had come together with other changes, and we had given them credit that was not theirs. That is the very mistake a relief teacher makes, too.
+
+Without the limit of being full, thirst holds the bodies without relief *back* from drinking, by 17 points. This confirms what we had thought in section 3: they learn when a drink will be granted, and not that it helps.
+
+The most surprising line is the third. A body that credits only its last act is led half as far, and is thirsty for less time. We will come back to this.
+
+# 7. How long it takes, and what stays
+
+@@M3_TEXT@@
+
+# 8. How much need, and of what shape
+
+@@M4_TEXT@@
+
+**The shape matters more than the size.** A need can press evenly from the start, or keep quiet for long and then shout. In the bodies so far it was in between: twice the thirst counted as four times the discomfort. We tried one on either side.
+
+| Twice the thirst counts as | Going to water by thirst | Waiting for the drink | Time thirsty, relief | Relief at random |
+|---|---|---|---|---|
+| twice the discomfort (even) | 4.9 | 22 | **20%** | 27% |
+| four times | 9.7 | 31 | 25% | 27% |
+| eight times (late and loud) | 9.1 | 39 | **30%** | 27% |
+
+(The wait is the middle one of forty worlds.) The need that whispers early leads less far, because the bodies drink before they are very thirsty. For that very reason they are thirsty for less of their lives. The need that shouts late leads its bodies well and leaves them worse off than those that learned nothing from it. They have learned to wait until it is bad, for only then is anything gained.
+
+So a strong lead is not the same as a good life. We had been proud of our leads. When we looked for the creature that was best off, it was one that was hardly led at all, because it was never let get far.
+
+# 9. What we got wrong
+
+@@WRONG2@@
+
+# 10. In animals and people
+
+**In mice thirst teaches in this way.** Cells in the front of the brain that are active in thirst can be switched on by light. Mice learn to press a lever that switches them off, though they get no water for it ([Leib et al. 2017](https://doi.org/10.1016/j.neuron.2017.11.041)). They press the more, the stronger the light, and the activity falls when they drink and not when they merely press for water that does not come ([Allen et al. 2017](https://doi.org/10.1126/science.aan6747)). What is learned there is the easing.
+
+**And when the easing is taken out of an act, the act goes.** Drivers in whose vans a small unpleasantness ended with the click of the belt used it in most trips, and hardly at all once the device was switched off ([Van Houten et al. 2005](https://doi.org/10.1901/jaba.2005.48-04)). Another paper of this series starts from there [2].
+
+For anyone who wants to teach by easing, a child, an animal, a machine or oneself, three things follow that are worth trying.
+
+1. **Let it ease soon, and let the steps before share in it.** What is only rewarded at the end teaches only the end.
+2. **Begin early and softly.** What is eased when it is still small teaches to act early. What is eased only when it is bad teaches to wait.
+3. **Count occasions, not weeks.**
+
+# 11. Shown, argued, guessed
+
+- **Shown**, in these creatures: that relief is the cause of thirst leading to water, by exchange in six bodies and by comparison in a hundred worlds; what each part contributes; that an early, even need leaves its bearer less thirsty. @@M3_SHOWN@@
+- **Argued:** that an act which is its own end needs no relief to be led by its need, and the way to it does.
+- **A guess:** that this is how the dryness in *your* mouth learned the way to the tap. It fits the mice. It has not been tested on you.
+
+That a need leads does not mean that it is known. In all six bodies thirst was never read by their minds more often than a state linked to nothing [1]. They went to the water, and nothing in them could have said why.
+
+# 12. Limits
+
+- Six bodies, two worlds, one maker. The meadow gives numbers, but it is the same family.
+- "Toward water" is one hand among sixteen that we gave them. They did not invent it. What they learned is when to use it.
+- The repairs of section 3 were made one after the other in the big world, together with smaller changes. Only the meadow took them apart, and it did not agree with us in everything.
+- A thirsty creature that is not in need for long shows little of what need can do. We wanted it so [3].
+
+# Next steps
+
+1. Longer ways: water that has to be remembered and not seen.
+2. Two needs that pull in different directions, for a whole life and not for a moment.
+3. A need that whispers, in the living bodies.
+
+# Code and data
+
+Everything is in github.com/csikiati/IslandAdventures: the big world, its creatures and the reports of the series in `Clients/elemer`; the meadow, the predictions (M1 to M4), the results and all numbers in `Studies/leading-and-knowing`.
+
+The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
+
+Coverage: the papers by others that are not marked came to the assistant as their full text or an automatic summary of it, not as the page itself, so check an exact number against the paper before you reuse it.
+
+# References
+
+1. Csiki, A. (2026). The mouth that tells: how true must a sign be before a feeling can be read? Preprint (this series, 3).
+2. Csiki, A. (2026). A lamp that goes out when you drink. Preprint (this series, 7).
+3. Csiki, A. (2026). Led, not told: what a test of feeling can see. Preprint (this series, 5).
+
+Hull, C. L. (1943). *Principles of Behavior.* Appleton-Century. Other papers are linked where they are used.
