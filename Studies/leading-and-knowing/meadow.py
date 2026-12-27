@@ -58,7 +58,7 @@ def params(**kw):
              lamp_need=.3, lamp_every=150, lamp_for=40, read_belly=0, read_mouth=0, known=0, mouth_hidden=0, felt_hidden=0, wakes=0, keep_from=999, deeds=0,
              lesson_to=0, silent_from=0, silent_to=0, test_from=999, other_noise=1., water_springs=60, water_ponds=25, fruit_trees=260,
              rocks=500, voice=0, common=1, deaf=0, voice_loud=.9, voice_keeps=30, answer=0, answer_after=6, bell_every=0, bell_words=0, bell_true=1., share=0., share_sight=0,
-             ground=0, field=0, log_body=0, log_n=0)
+             ground=0, journey=0, field=0, log_body=0, log_n=0)
     unknown = set(kw) - set(d)
     if unknown:
         raise ValueError(f"unknown: {unknown}")

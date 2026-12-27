@@ -284,3 +284,11 @@ def test_the_ground_hears_of_every_act():
         last = (int(A[i]), x, dis)
     assert n > 3000 and np.abs(g).max() > .01
     assert np.abs(v - V).max() < 1e-3 * np.abs(V).max() and np.abs(g - G).max() < 1e-3 * np.abs(G).max()
+
+
+def test_a_journey_is_one_choice():
+    """With journeys a voice from the water is reached far more often for each time it is followed, and following is chosen less often for each step it takes."""
+    kw = dict(**PAIR, deaf=1, bell_every=50, bell_true=1., offered=1, ground=1)
+    A, B = (np.array([M.one({**M.params(**kw, journey=j), "seed": w}) for w in (21, 22, 23)]) for j in (0, 1))
+    led = [v(x, "led_drinks").sum() / (v(x, "follow_dry").sum() + v(x, "follow_wet").sum()) for x in (A, B)]
+    assert led[1] > 2 * led[0]

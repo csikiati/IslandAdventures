@@ -266,12 +266,6 @@ def V2b():
     V2(tag="b", offered=1)
 
 
-def V3(worlds=range(1, 41)):
-    for deaf in (0, 1):
-        for company in (-.6, 0., .6):
-            bodies(f"V3c_company{company}_{'deaf' if deaf else 'ears'}", worlds, **{**PAIR, "company": company}, relief=1, sessions=24, deaf=deaf, **GROUND)
-
-
 def V4(worlds=SIXTY, tag="", **more):
     for sight in (0, 1):
         for deaf in (0, 1):
@@ -297,12 +291,32 @@ def V2c():
 
 
 def V4c():
+    """Only the first pair was run."""
     V4(tag="c", **GROUND)
 
 
+# and going toward a voice lasts until it is there: to come is one deed
+JOURNEY = dict(**GROUND, journey=1)
+
+
+def V2d():
+    for name, kw in {"never": dict(bell_true=0.), "always": dict(bell_true=1.), "half_word": dict(bell_true=.5, bell_words=1), "half_chance": dict(bell_true=.5, bell_words=2)}.items():
+        bodies(f"V2d_{name}", range(1, 41), **{**PAIR, **JOURNEY, "relief": [1, 2], "deaf": 1, "bell_every": 50, "sessions": 24, **kw})
+
+
+def V3d():
+    for deaf in (0, 1):
+        for company in (-.6, 0., .6):
+            bodies(f"V3d_company{company}_{'deaf' if deaf else 'ears'}", range(1, 41), **{**PAIR, **JOURNEY, "company": company}, relief=1, sessions=24, deaf=deaf)
+
+
+def V4d():
+    V4(tag="d", **JOURNEY)
+
+
 def V4long():
-    """A longer memory of one's own deeds."""
-    V4(tag="long", **GROUND, trace=.95, gamma=.97)
+    """And a longer memory of one's own deeds."""
+    V4(tag="long", **JOURNEY, trace=.95, gamma=.97)
 
 
 def pooled(A, f, last=6, n=2000, seed=0):

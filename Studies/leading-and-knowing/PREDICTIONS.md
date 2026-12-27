@@ -318,3 +318,12 @@ The remedy (`ground`): the relief teacher gets one more column that hears of eve
 - **V4c** (60 worlds): the four predictions of V4 as they stand.
 - **V3c** (40 worlds): the four predictions of V3 as they stand.
 - **V1c** (12 sessions, 40 worlds): the answered with relief still at least 4 points; where nobody comes thirst still leads away from calling (below -0.3), so the silence of the thirsty is not made by the seldom hand.
+
+### V2d to V4d. To call is one deed, to come is a journey (added 27 December, 16:05, before its runs; V2c and the first pair of V4c had been run)
+With a ground the sign turns round, as it should: thirst leads following a voice from the water by 4.9 points with relief, 1.4 without the ground. But 3.6 of it come without relief too, and the water's own syllable is hardly preferred (1.12).
+Relief still does not teach to come when called. Why does it teach to call so easily? A call is one deed, and six moments later the water is there. The voice comes from 6 to 19 cells away; every aim here ends with the next choice, after
+three or four steps; so whoever wants to come has to decide for it four or five times running, and each time relief is still far off. What comes from farther than one can see needs an aim that outlasts the moment. So one more thing is
+changed (`journey`): whoever has set out toward a voice goes on until it is there, the voice has faded (30 moments) or the way is blocked, and chooses nothing in between. To come becomes one deed. Ground and hands as in V2c.
+- **V2d** (as V2c, 40 worlds, 24 sessions): 1. always from the water: with relief thirst leads following by at least 10 points, with relief at random at most half as far. 2. At never it is at most a third of that at always.
+  3. The water's own syllable is followed at least 1.5 times as often as the other one; with syllables by chance 0.9 to 1.1.
+- **V4d** (60 worlds, 24 sessions): the four predictions of V4 as they stand. **V3d** (40 worlds): the four predictions of V3 as they stand. V3c is not run.
