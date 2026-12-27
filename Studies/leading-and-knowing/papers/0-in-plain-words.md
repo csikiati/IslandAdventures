@@ -72,7 +72,7 @@ Such lights exist already. What has never been asked is which part of them does 
 
 Everything about people in these papers is either somebody else's finding or a guess of ours, and we say each time which. What we have shown, we have shown in creatures that we made ourselves.
 
-Before almost every experiment we wrote down what we expected and published it, so that we could not be wise afterwards. @@COUNT_PLAIN@@ We have left all of them standing. Several of the best things here came out of being wrong. The most important: in the first draft of paper 5 there was a test for the second door that we were proud of. We gave it to a creature that had no word for its thirst, and it passed.
+Before almost every experiment we wrote down what we expected and published it, so that we could not be wise afterwards. That makes 108 marks. 71 were met, six by half, and 31 were missed. We have left all of them standing. Several of the best things here came out of being wrong. The most important: in the first draft of paper 5 there was a test for the second door that we were proud of. We gave it to a creature that had no word for its thirst, and it passed.
 
 # The papers
 

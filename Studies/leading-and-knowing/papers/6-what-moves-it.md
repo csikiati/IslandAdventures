@@ -94,7 +94,7 @@ A small robot cleans a room. It is a plain neural network, taught in the most co
 
 The card says that a need does not lead. It does not say why, and from outside the reasons look alike: here is somebody thirsty, and there is the water. We know of nine reasons [4]. Three of them show in a record of the agent's own choices, one line for each choice: how strong the need was, how unpleasant everything was together, what it chose, and whether there was anything to go to.
 
-1. **Is it too faint?** How much does the act that ends the need ease, against what changes from one act to the next anyway? If that is less than the usual spread, other things ease more, and they will get the acts.
+1. **Is it too faint?** How much does the act that ends the need ease, against what changes from one act to the next anyway? If that is less than the usual spread, other things ease more, and they will get the acts. (Over eighteen kinds of need, faint and loud, early and late, this one number went along with how much good relief did for the need, with a rank correlation of 0.89 [3].)
 2. **Does it shout late?** How much does the act ease when the need is at half of its strength? If that is less than a sixth of what it eases at full strength, the agent will learn to wait.
 3. **Does it reach in vain?** How often is there something to go to when the need is weak, and how often when it is strong? If there is much less when it is strong, and the agent reaches all the same, it will learn that reaching is no use.
 
@@ -171,7 +171,7 @@ In five weeks we were wrong often. We keep the list because the mistakes are of 
 | They wait 87 to 138 moments for a drink | We had counted their nights; awake it was 38 to 64 | is it awake? |
 | Learning follows time | At four times the speed it took about a quarter of the acts; what counts is how often the act is done and how much is in view [3] | count acts of that kind |
 | Using a need as a sign for something else shows that it is known | Our creatures did it with a thirst they had no word for [6] | was it ever taught by an easing? |
-| What we expect will happen | Of @@NPRED@@ predictions written down for this series @@NMISS@@ failed | write it down first |
+| What we expect will happen | Of 108 predictions written down for this series 31 failed, and six came out by half | write it down first |
 
 The last is the most useful. We did not become better at predicting. We became better at noticing.
 

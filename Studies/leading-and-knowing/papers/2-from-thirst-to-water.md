@@ -21,7 +21,7 @@ Six small creatures live in a simulated world with water, fruit, weather and nig
 
 Young rats begin in the same way. When their bodies lack water they drink what runs into their mouths, and look for none until they have once drunk while they were dry.
 
-We were wrong about much on the way, and list it: @@NWRONG2@@
+We were wrong about much on the way, and list it: of 52 marks that we had set for this paper, 17 were missed.
 
 # 1. Introduction: the tap at night
 
@@ -200,6 +200,8 @@ Then we crossed the shape with the size.
 
 A need that presses early is not neglected, however faint it is. An early thirst of at most 0.2 made its bearers drink as often as a late one of up to 1: 272 and 273 times in a session. They did it with less than a quarter of the thirst, and without the quarter of their time in pressing need. If we had one wish for how a need is built, it would be this one: early rather than loud.
 
+**One number for size and shape.** Can one tell beforehand how a need will fare? We tried eighteen kinds, three shapes in up to eight sizes. The number that we had put our money on, how much relief makes of drinking against everything else, did poorly (a rank correlation of 0.71, where we had set 0.9). Another did well, and we saw it only afterwards: how much a drink eases, counted in the changes of discomfort that this body is used to from one act to the next (0.89). Where a drink eased less than one such change, relief made the bodies drink *less*, in all three such kinds. Where it eased more they drank more, in all fifteen. This number can be read from the record of any creature, and it now stands in our audit [4].
+
 So a strong lead is not the same as a good life. We had been proud of our leads. When we looked for the creature that was best off, it was one that was hardly led at all, because it was never let get far.
 
 # 9. Where water is far
@@ -262,7 +264,7 @@ It is nearer to something that is known from people after a stroke. Monkeys that
 
 # 10. What we got wrong
 
-Before each run we wrote down what we expected, with numbers. @@N2@@ These misses taught us something.
+Before each run we wrote down what we expected, with numbers. For this paper that makes 52 marks. 33 were met, two by half, and 17 were missed. These misses taught us something.
 
 - **The gain in comfort.** We had set at least 3 points less of the time spent thirsty. It was 2.3. It is easier to make a need lead than to make a life better.
 - **The lasting aim.** We had given it half of the effect. It has a sixth (section 6).
@@ -325,5 +327,6 @@ Coverage: the papers by others that are not marked came to the assistant as thei
 1. Csiki, A. (2026). The mouth that tells: how true must a sign be before a feeling can be read? Preprint (this series, 3).
 2. Csiki, A. (2026). A lamp that goes out when you drink. Preprint (this series, 7).
 3. Csiki, A. (2026). Led, not told: what a test of feeling can see. Preprint (this series, 5).
+4. Csiki, A. (2026). What moves it? An audit for needs, and the mistakes it would have saved us. Preprint (this series, 6).
 
 Hull, C. L. (1943). *Principles of Behavior.* Appleton-Century. Other papers are linked where they are used.

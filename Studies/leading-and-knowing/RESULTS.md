@@ -371,3 +371,17 @@ Strong thirst read from going: 0.0 to 0.7% (relief), 0.0 to 2.5% (random); from 
 The other way round from what we thought: the deeds of bodies that relief leads tell *less* of their thirst than those of bodies whose relief comes at random (both together: larger at random in 154 of 160 worlds, by 0.11 to 0.13). Seen afterwards:
 the less of its time a body is thirsty, the less its deeds tell. The four kinds of hands fall in that order in both kinds of body, and within each of the eight kinds the worlds do (rank correlations 0.49 to 0.90).
 It is what is known of any good regulator: what it does goes along with what disturbs it, and not with what it keeps steady (Kennaway, arXiv:1505.03118).
+
+## M9. Is it the need, or the yardstick? (fixed unit: 40 worlds each; 18 kinds of need: 20 worlds each) - 3 met, 1 missed
+| relief measured | a dry mouth is felt at most | say for going | lead over going: relief, random | drinks gained by relief |
+|---|---|---|---|---|
+| in a fixed unit | 0.1 | 0.05 [0.04, 0.07] | -0.3, -0.5 | -42 [-47, -38] |
+| | 0.2 | 0.23 [0.21, 0.26] | 3.1, 0.1 | -22 [-29, -16] |
+| | 0.4 | 1.13 [1.09, 1.18] | 20.7, 0.3 | +11 [6, 17] |
+| | 1.0 | 6.31 [6.06, 6.56] | 47.2, -2.3 | +82 [75, 89] |
+| against the body's own usual (M4) | 0.1, 0.2, 0.4, 1.0 | 0.05, 0.19, 0.51, 0.45 | 0.3, 3.1, 9.7, 13.4 | -35, -17, +10, +58 |
+
+1. At 1.0 at least twice the say of 0.4: **met** (5.6 times; own yardstick 0.88). 2. At 0.1 at least 10 drinks less: **met** (42 less). So the levelling off belongs to the yardstick, the neglect of a faint need does not.
+3. Over 18 kinds of need (three shapes, sizes 0.05 to 1.0) the drinks gained go with relief's net word for drinking, at least 0.9: **missed** (rank correlation 0.71 [0.61, 0.77]). 4. Under 0.6 with how strongly thirst is felt: **met** (0.50).
+Seen afterwards: they go better with what a drink eases, counted in the changes of discomfort that are usual in this body from one act to the next (0.89 [0.82, 0.92]). In the three kinds where a drink eases less than one such change
+relief makes the bodies drink less (-38, -34, -21), in the fifteen others more (+3 to +74). It is the limit that `needs.why` uses for "too faint".

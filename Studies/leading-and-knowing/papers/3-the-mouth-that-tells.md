@@ -218,7 +218,7 @@ A feeling can also fail without fading. We blurred the thirst on its way to the 
 
 Without an honest sign a blurred thirst soon led nowhere, and its bearers were as thirsty as bodies that learn nothing from relief (28 to 30%). With an honest mouth in view they lost nothing. Relief had moved over to the sign. What it says for going to the water by the mouth alone nearly doubled, from 0.28 to 0.52, and that is as much as it says of a clear thirst.
 
-This takes no reading. The sign had been there whenever something eased, and that was enough. So an honest sign does two things for a need. It lets it be known. And if it is felt poorly, it does its work.
+This takes no reading. To be led one need not be told [8]. The sign had been there whenever something eased, and that was enough. So an honest sign does two things for a need. It lets it be known. And if it is felt poorly, it does its work.
 
 # 8. What we got wrong
 
@@ -249,7 +249,7 @@ Three pieces of advice follow from the law, for anyone who has to teach a person
 
 # 10. Shown, argued, guessed
 
-- **Shown** in this reader: the law for the ceiling, on made-up feelings and on thirst in six lives; that the wait follows doubt; that a blurred feeling is not read; that a lying sign is not believed; that a need which is only known can lead, once relief has taught with it. And that, where a feeling has faded, its old words can do its work if they can wake it and are kept from fading with it.
+- **Shown** in this reader: the law for the ceiling, on made-up feelings and on thirst in six lives; that the wait follows doubt; that a blurred feeling is not read; that a lying sign is not believed; that a need which is only known can lead, once relief has taught with it. And that, where a feeling has faded, its old words can do its work if they can wake it and are kept from fading with it; and that an honest sign in view makes up for a feeling that is blurred.
 - **Argued:** that the law holds for any reader that trusts a sign only when what came with it was alike. It is arithmetic, but other minds may read in other ways.
 - **A guess:** that people's readings of themselves follow anything of the kind. The trials above fit it. They were not made to test it.
 
