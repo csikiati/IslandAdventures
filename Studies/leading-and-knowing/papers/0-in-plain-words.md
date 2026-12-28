@@ -4,6 +4,8 @@ title: "What a thirst can do: twelve papers in plain words"
 
 December 28, 2026 · Attila Csiki
 
+Cite as: Csiki, A. (2026). *What a thirst can do: twelve papers in plain words.* Zenodo. [doi:10.5281/zenodo.25724760](https://doi.org/10.5281/zenodo.25724760).
+
 *This is the short way in. It leaves out nearly all numbers and all methods. Each part names the paper in which they can be found and checked.*
 
 # Three people in a kitchen
@@ -130,21 +132,23 @@ Before almost every experiment we wrote down what we expected and committed it t
 
 # The papers
 
-1. **Push, lead, be known.** The theory: three jobs, two doors and a third, eight laws, and what would show us wrong.
-2. **From thirst to water.** How relief gives a need its direction, how much need is enough, and why it should come early and softly.
-3. **The mouth that tells.** How true a sign must be before a feeling can be read, and how long it takes.
-4. **Made solitary by one line.** What we wire into a feeling comes out as a society.
-5. **Led, not told.** What a test of feeling can see, a test for what it cannot, and what we owe to needs that we have made.
-6. **What moves it?** An audit for needs, how to build one, and the mistakes it would have saved us.
-7. **A lamp that goes out when you drink.** What could stand in for a thirst that is no longer felt.
-8. **What does a thirst say?** Descartes' question, put to small creatures: order, news and unrest.
-9. **To call is one deed, to come is a journey.** What it takes for a voice to say something: the cry, the sign, and a beginning of telling.
-10. **A village finds its words.** How much must be shared before a sound can mean something, what words are worth, and when they outlive those who have them.
-11. **A call that is meant.** What it takes for a word to be said for somebody else: how much of another's need must be felt, and why a rough life needs more.
-12. **What it costs to ask.** When one comes to ask another for help, and who falls silent first when words have a price.
+1. **[Push, lead, be known.](https://doi.org/10.5281/zenodo.25714011)** The theory: three jobs, two doors and a third, eight laws, and what would show us wrong.
+2. **[From thirst to water.](https://doi.org/10.5281/zenodo.25723799)** How relief gives a need its direction, how much need is enough, and why it should come early and softly.
+3. **[The mouth that tells.](https://doi.org/10.5281/zenodo.25723895)** How true a sign must be before a feeling can be read, and how long it takes.
+4. **[Made solitary by one line.](https://doi.org/10.5281/zenodo.25723985)** What we wire into a feeling comes out as a society.
+5. **[Led, not told.](https://doi.org/10.5281/zenodo.25724089)** What a test of feeling can see, a test for what it cannot, and what we owe to needs that we have made.
+6. **[What moves it?](https://doi.org/10.5281/zenodo.25724286)** An audit for needs, how to build one, and the mistakes it would have saved us.
+7. **[A lamp that goes out when you drink.](https://doi.org/10.5281/zenodo.25724386)** What could stand in for a thirst that is no longer felt.
+8. **[What does a thirst say?](https://doi.org/10.5281/zenodo.25724458)** Descartes' question, put to small creatures: order, news and unrest.
+9. **[To call is one deed, to come is a journey.](https://doi.org/10.5281/zenodo.25724522)** What it takes for a voice to say something: the cry, the sign, and a beginning of telling.
+10. **[A village finds its words.](https://doi.org/10.5281/zenodo.25724562)** How much must be shared before a sound can mean something, what words are worth, and when they outlive those who have them.
+11. **[A call that is meant.](https://doi.org/10.5281/zenodo.25724617)** What it takes for a word to be said for somebody else: how much of another's need must be felt, and why a rough life needs more.
+12. **[What it costs to ask.](https://doi.org/10.5281/zenodo.25724670)** When one comes to ask another for help, and who falls silent first when words have a price.
 
-**The formulas.** The formal part of all twelve by itself, to be used elsewhere: what each formula asks for, how well it held, and where it did not.
+**[The formulas.](https://doi.org/10.5281/zenodo.25724722)** The formal part of all twelve by itself, to be used elsewhere: what each formula asks for, how well it held, and where it did not.
 
-All code, all predictions with their dates and all results are in github.com/csikiati/IslandAdventures, in `Studies/leading-and-knowing`, `Village` and `Formulas`.
+Papers 10 and 11 can be tried in a browser: download [village.html](https://github.com/csikiati/IslandAdventures/blob/main/Village/page/village.html) or [meant.html](https://github.com/csikiati/IslandAdventures/blob/main/Village/page/meant.html) and open it.
+
+All code, all predictions with their dates and all results are in [github.com/csikiati/IslandAdventures](https://github.com/csikiati/IslandAdventures) (archived: [doi:10.5281/zenodo.25724906](https://doi.org/10.5281/zenodo.25724906)), in `Studies/leading-and-knowing`, `Village` and `Formulas`.
 
 *The code, the experiments and these papers were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.*

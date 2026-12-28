@@ -4,7 +4,7 @@ title: "Made solitary by one line: what we wire into a feeling comes out as a so
 
 December 27, 2026 · Attila Csiki
 
-Cite as: Csiki, A. (2026). *Made solitary by one line: what we wire into a feeling comes out as a society.* Preprint, to be archived on Zenodo.
+Cite as: Csiki, A. (2026). *Made solitary by one line: what we wire into a feeling comes out as a society.* Zenodo. [doi:10.5281/zenodo.25723985](https://doi.org/10.5281/zenodo.25723985).
 
 # Abstract
 
@@ -138,7 +138,7 @@ We do not say that creatures should be made sociable. We say that somebody has d
 
 # Code and data
 
-Everything is in github.com/csikiati/IslandAdventures, in `Studies/leading-and-knowing` (`big_world.py` for section 3; the meadow, M5; `needs/strangers.py`, S1; predictions and results). The line itself stands in `Clients/elemer/elemer/elemer_grid.py`.
+Everything is in [github.com/csikiati/IslandAdventures](https://github.com/csikiati/IslandAdventures) (archived: [doi:10.5281/zenodo.25724906](https://doi.org/10.5281/zenodo.25724906)), in `Studies/leading-and-knowing` (`big_world.py` for section 3; the meadow, M5; `needs/strangers.py`, S1; predictions and results). The line itself stands in `Clients/elemer/elemer/elemer_grid.py`.
 
 The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 
@@ -146,7 +146,7 @@ Coverage: the papers by others that are not marked came to the assistant as thei
 
 # References
 
-1. Csiki, A. (2026). From thirst to water: how relief gives a need its direction. Preprint (this series, 2).
-2. Csiki, A. (2026). What moves it? An audit for needs. Preprint (this series, 6).
+1. Csiki, A. (2026). From thirst to water: how relief gives a need its direction. Zenodo. [doi:10.5281/zenodo.25723799](https://doi.org/10.5281/zenodo.25723799) (this series, 2).
+2. Csiki, A. (2026). What moves it? An audit for needs, and the mistakes it would have saved us. Zenodo. [doi:10.5281/zenodo.25724286](https://doi.org/10.5281/zenodo.25724286) (this series, 6).
 
 Papers by others are linked where they are used.

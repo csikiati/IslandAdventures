@@ -4,7 +4,7 @@ title: "A village finds its words: how much must be shared before a sound can me
 
 December 27, 2026 · Attila Csiki
 
-Cite as: Csiki, A. (2026). *A village finds its words: how much must be shared before a sound can mean something.* Preprint, to be archived on Zenodo.
+Cite as: Csiki, A. (2026). *A village finds its words: how much must be shared before a sound can mean something.* Zenodo. [doi:10.5281/zenodo.25724562](https://doi.org/10.5281/zenodo.25724562).
 
 # Abstract
 
@@ -274,7 +274,7 @@ All of this is a guess for people. None of it was measured in any.
 
 # Code and data
 
-Everything is in the folder `Village` of github.com/csikiati/IslandAdventures: the village in C (`src`), its use from Python, the laws (`laws.py`), the predictions with their dates (`PREDICTIONS.md`), the runs W1 to W17 (`experiments.py`, `results`), the judge that holds one against the other (`judge.py`), the figures, the tests, and the page in the browser (`page`). The formulas of all ten papers stand by themselves in the folder `Formulas` [4].
+Everything is in the folder `Village` of [github.com/csikiati/IslandAdventures](https://github.com/csikiati/IslandAdventures) (archived: [doi:10.5281/zenodo.25724906](https://doi.org/10.5281/zenodo.25724906)): the village in C (`src`), its use from Python, the laws (`laws.py`), the predictions with their dates (`PREDICTIONS.md`), the runs W1 to W17 (`experiments.py`, `results`), the judge that holds one against the other (`judge.py`), the figures, the tests, and the page in the browser (`page`). The formulas of all ten papers stand by themselves in the folder `Formulas` [4].
 
 The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 
@@ -282,9 +282,9 @@ Coverage: the papers by others that are not marked came to the assistant as thei
 
 # References
 
-1. Csiki, A. (2026). To call is one deed, to come is a journey: what it takes for a voice to say something. Preprint (this series, 9).
-2. Csiki, A. (2026). Push, lead, be known: three things a feeling can do. Preprint (this series, 1).
-3. Csiki, A. (2026). The mouth that tells: how true must a sign be before a feeling can be read? Preprint (this series, 3).
-4. Csiki, A. (2026). The formulas: push, lead, be known, tell. Preprint.
+1. Csiki, A. (2026). To call is one deed, to come is a journey: what it takes for a voice to say something. Zenodo. [doi:10.5281/zenodo.25724522](https://doi.org/10.5281/zenodo.25724522) (this series, 9).
+2. Csiki, A. (2026). Push, lead, be known: three things a feeling can do. Zenodo. [doi:10.5281/zenodo.25714011](https://doi.org/10.5281/zenodo.25714011) (this series, 1).
+3. Csiki, A. (2026). The mouth that tells: how true must a sign be before a feeling can be read? Zenodo. [doi:10.5281/zenodo.25723895](https://doi.org/10.5281/zenodo.25723895) (this series, 3).
+4. Csiki, A. (2026). The formulas: push, lead, be known, tell. Zenodo. [doi:10.5281/zenodo.25724722](https://doi.org/10.5281/zenodo.25724722).
 
 Smith, A. D. M. (2005). Mutual exclusivity: communicative success despite conceptual divergence. In M. Tallerman (ed.), *Language Origins.* Oxford University Press (not read). Other papers are linked where they are used.

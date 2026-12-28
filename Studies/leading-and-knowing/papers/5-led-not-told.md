@@ -4,7 +4,7 @@ title: "Led, not told: what a test of feeling can see"
 
 December 27, 2026 · Attila Csiki
 
-Cite as: Csiki, A. (2026). *Led, not told: what a test of feeling can see.* Preprint, to be archived on Zenodo.
+Cite as: Csiki, A. (2026). *Led, not told: what a test of feeling can see.* Zenodo. [doi:10.5281/zenodo.25724089](https://doi.org/10.5281/zenodo.25724089).
 
 # Abstract
 
@@ -240,7 +240,7 @@ There is a second trap, on the other side. If the reading is the experience, the
 
 # Code and data
 
-Everything is in github.com/csikiati/IslandAdventures: `Studies/leading-and-knowing` holds the predictions, the results and the experiments (F1, T1, A1, D1, S2, S3, M4), `Clients/elemer` the bodies of the big world.
+Everything is in [github.com/csikiati/IslandAdventures](https://github.com/csikiati/IslandAdventures) (archived: [doi:10.5281/zenodo.25724906](https://doi.org/10.5281/zenodo.25724906)): `Studies/leading-and-knowing` holds the predictions, the results and the experiments (F1, T1, A1, D1, S2, S3, M4), `Clients/elemer` the bodies of the big world.
 
 The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 
@@ -248,13 +248,13 @@ Coverage: the papers by others that are not marked came to the assistant as thei
 
 # References
 
-1. Csiki, A. (2026). Reading Ourselves: An External Dictionary for Internal States. Zenodo. doi:10.5281/zenodo.23857768
-2. Csiki, A. (2026). Olvasó: an entity that reads itself. Zenodo. doi:10.5281/zenodo.23857948
-3. Csiki, A. (2026). From thirst to water: how relief gives a need its direction. Preprint (this series, 2).
-4. Csiki, A. (2026). Made solitary by one line: what we wire into a feeling comes out as a society. Preprint (this series, 4).
-5. Csiki, A. (2026). What moves it? An audit for needs. Preprint (this series, 6).
-6. Csiki, A. (2026). Push, lead, be known: three things a feeling can do. Preprint (this series, 1).
-7. Csiki, A. (2026). What does a thirst say? Order, news and unrest. Preprint (this series, 8).
-8. Csiki, A. (2026). The mouth that tells: how true must a sign be before a feeling can be read? Preprint (this series, 3).
+1. Csiki, A. (2026). Reading Ourselves: An External Dictionary for Internal States. Zenodo. [doi:10.5281/zenodo.23857768](https://doi.org/10.5281/zenodo.23857768)
+2. Csiki, A. (2026). Olvasó: an entity that reads itself. Zenodo. [doi:10.5281/zenodo.23857948](https://doi.org/10.5281/zenodo.23857948)
+3. Csiki, A. (2026). From thirst to water: how relief gives a need its direction. Zenodo. [doi:10.5281/zenodo.25723799](https://doi.org/10.5281/zenodo.25723799) (this series, 2).
+4. Csiki, A. (2026). Made solitary by one line: what we wire into a feeling comes out as a society. Zenodo. [doi:10.5281/zenodo.25723985](https://doi.org/10.5281/zenodo.25723985) (this series, 4).
+5. Csiki, A. (2026). What moves it? An audit for needs, and the mistakes it would have saved us. Zenodo. [doi:10.5281/zenodo.25724286](https://doi.org/10.5281/zenodo.25724286) (this series, 6).
+6. Csiki, A. (2026). Push, lead, be known: three things a feeling can do. Zenodo. [doi:10.5281/zenodo.25714011](https://doi.org/10.5281/zenodo.25714011) (this series, 1).
+7. Csiki, A. (2026). What does a thirst say? Order, news and unrest. Zenodo. [doi:10.5281/zenodo.25724458](https://doi.org/10.5281/zenodo.25724458) (this series, 8).
+8. Csiki, A. (2026). The mouth that tells: how true must a sign be before a feeling can be read? Zenodo. [doi:10.5281/zenodo.25723895](https://doi.org/10.5281/zenodo.25723895) (this series, 3).
 
 Papers by others are linked where they are used.

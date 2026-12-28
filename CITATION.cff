@@ -1,0 +1,151 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+title: "IslandAdventures: Clawfield, the village, and the studies of leading and knowing"
+type: software
+authors:
+  - family-names: Csiki
+    given-names: Attila
+version: 1.0.0
+doi: 10.5281/zenodo.25724906
+date-released: 2026-12-28
+license: MIT
+repository-code: "https://github.com/csikiati/IslandAdventures"
+url: "https://readingourselves.com"
+keywords:
+  - interoception
+  - reinforcement learning
+  - homeostasis
+  - emergent communication
+  - artificial life
+abstract: >-
+  The code, data, predictions and results behind the twelve papers of the series "What a thirst can do". It holds
+  Clawfield, a grid world for artificial agents; the client with which E.L.E.M.E.R. lives in it; a fast meadow and a
+  village in C, in which small creatures learn from the easing of their needs and find words; and the formulas of the
+  series, with tests.
+references:
+  - type: article
+    title: "Push, lead, be known: three things a feeling can do"
+    authors:
+      - family-names: Csiki
+        given-names: Attila
+    year: 2026
+    doi: 10.5281/zenodo.25714011
+    publisher:
+      name: Zenodo
+  - type: article
+    title: "From thirst to water: how relief gives a need its direction"
+    authors:
+      - family-names: Csiki
+        given-names: Attila
+    year: 2026
+    doi: 10.5281/zenodo.25723799
+    publisher:
+      name: Zenodo
+  - type: article
+    title: "The mouth that tells: how true must a sign be before a feeling can be read?"
+    authors:
+      - family-names: Csiki
+        given-names: Attila
+    year: 2026
+    doi: 10.5281/zenodo.25723895
+    publisher:
+      name: Zenodo
+  - type: article
+    title: "Made solitary by one line: what we wire into a feeling comes out as a society"
+    authors:
+      - family-names: Csiki
+        given-names: Attila
+    year: 2026
+    doi: 10.5281/zenodo.25723985
+    publisher:
+      name: Zenodo
+  - type: article
+    title: "Led, not told: what a test of feeling can see"
+    authors:
+      - family-names: Csiki
+        given-names: Attila
+    year: 2026
+    doi: 10.5281/zenodo.25724089
+    publisher:
+      name: Zenodo
+  - type: article
+    title: "What moves it? An audit for needs, and the mistakes it would have saved us"
+    authors:
+      - family-names: Csiki
+        given-names: Attila
+    year: 2026
+    doi: 10.5281/zenodo.25724286
+    publisher:
+      name: Zenodo
+  - type: article
+    title: "A lamp that goes out when you drink: what could stand in for a thirst that is no longer felt"
+    authors:
+      - family-names: Csiki
+        given-names: Attila
+    year: 2026
+    doi: 10.5281/zenodo.25724386
+    publisher:
+      name: Zenodo
+  - type: article
+    title: "What does a thirst say? Order, news and unrest"
+    authors:
+      - family-names: Csiki
+        given-names: Attila
+    year: 2026
+    doi: 10.5281/zenodo.25724458
+    publisher:
+      name: Zenodo
+  - type: article
+    title: "To call is one deed, to come is a journey: what it takes for a voice to say something"
+    authors:
+      - family-names: Csiki
+        given-names: Attila
+    year: 2026
+    doi: 10.5281/zenodo.25724522
+    publisher:
+      name: Zenodo
+  - type: article
+    title: "A village finds its words: how much must be shared before a sound can mean something"
+    authors:
+      - family-names: Csiki
+        given-names: Attila
+    year: 2026
+    doi: 10.5281/zenodo.25724562
+    publisher:
+      name: Zenodo
+  - type: article
+    title: "A call that is meant: what it takes for a word to be said for somebody else"
+    authors:
+      - family-names: Csiki
+        given-names: Attila
+    year: 2026
+    doi: 10.5281/zenodo.25724617
+    publisher:
+      name: Zenodo
+  - type: article
+    title: "What it costs to ask: who falls silent first when words have a price"
+    authors:
+      - family-names: Csiki
+        given-names: Attila
+    year: 2026
+    doi: 10.5281/zenodo.25724670
+    publisher:
+      name: Zenodo
+  - type: article
+    title: "The formulas: push, lead, be known, tell"
+    authors:
+      - family-names: Csiki
+        given-names: Attila
+    year: 2026
+    doi: 10.5281/zenodo.25724722
+    publisher:
+      name: Zenodo
+  - type: article
+    title: "What a thirst can do: twelve papers in plain words"
+    authors:
+      - family-names: Csiki
+        given-names: Attila
+    year: 2026
+    doi: 10.5281/zenodo.25724760
+    publisher:
+      name: Zenodo

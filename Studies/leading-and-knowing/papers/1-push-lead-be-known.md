@@ -4,7 +4,7 @@ title: "Push, lead, be known: three things a feeling can do"
 
 December 27, 2026 · Attila Csiki
 
-Cite as: Csiki, A. (2026). *Push, lead, be known: three things a feeling can do.* Preprint, to be archived on Zenodo.
+Cite as: Csiki, A. (2026). *Push, lead, be known: three things a feeling can do.* Zenodo. [doi:10.5281/zenodo.25714011](https://doi.org/10.5281/zenodo.25714011).
 
 # Abstract
 
@@ -300,7 +300,7 @@ The law of the echo, which gives how much can be known from *e* and *z* alone, s
 
 # Code and data
 
-Everything is in github.com/csikiati/IslandAdventures: the big world and its bodies in `Clients/elemer`, the meadow, the predictions and the results in `Studies/leading-and-knowing`.
+Everything is in [github.com/csikiati/IslandAdventures](https://github.com/csikiati/IslandAdventures) (archived: [doi:10.5281/zenodo.25724906](https://doi.org/10.5281/zenodo.25724906)): the big world and its bodies in `Clients/elemer`, the meadow, the predictions and the results in `Studies/leading-and-knowing`.
 
 The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 
@@ -308,15 +308,15 @@ Coverage: the papers by others that are not marked came to the assistant as thei
 
 # References
 
-1. Csiki, A. (2026). Reading Ourselves: An External Dictionary for Internal States. Zenodo. doi:10.5281/zenodo.23857768
-2. Csiki, A. (2026). Olvasó: an entity that reads itself. Zenodo. doi:10.5281/zenodo.23857948
-3. Csiki, A. (2026). Endolexis v0: Olvasó in a toy world. Zenodo. doi:10.5281/zenodo.23858275
-4. Csiki, A. (2026). From thirst to water: how relief gives a need its direction. Preprint (this series, 2).
-5. Csiki, A. (2026). The mouth that tells: how true must a sign be before a feeling can be read? Preprint (this series, 3).
-6. Csiki, A. (2026). Led, not told: what a test of feeling can see. Preprint (this series, 5).
-7. Csiki, A. (2026). Made solitary by one line: what we wire into a feeling comes out as a society. Preprint (this series, 4).
-8. Csiki, A. (2026). What moves it? An audit for needs, and the mistakes it would have saved us. Preprint (this series, 6).
-9. Csiki, A. (2026). What does a thirst say? Order, news and unrest. Preprint (this series, 8).
-10. Csiki, A. (2026). A lamp that goes out when you drink: what could stand in for a thirst that is no longer felt. Preprint (this series, 7).
+1. Csiki, A. (2026). Reading Ourselves: An External Dictionary for Internal States. Zenodo. [doi:10.5281/zenodo.23857768](https://doi.org/10.5281/zenodo.23857768)
+2. Csiki, A. (2026). Olvasó: an entity that reads itself. Zenodo. [doi:10.5281/zenodo.23857948](https://doi.org/10.5281/zenodo.23857948)
+3. Csiki, A. (2026). Endolexis v0: Olvasó in a toy world. Zenodo. [doi:10.5281/zenodo.23858275](https://doi.org/10.5281/zenodo.23858275)
+4. Csiki, A. (2026). From thirst to water: how relief gives a need its direction. Zenodo. [doi:10.5281/zenodo.25723799](https://doi.org/10.5281/zenodo.25723799) (this series, 2).
+5. Csiki, A. (2026). The mouth that tells: how true must a sign be before a feeling can be read? Zenodo. [doi:10.5281/zenodo.25723895](https://doi.org/10.5281/zenodo.25723895) (this series, 3).
+6. Csiki, A. (2026). Led, not told: what a test of feeling can see. Zenodo. [doi:10.5281/zenodo.25724089](https://doi.org/10.5281/zenodo.25724089) (this series, 5).
+7. Csiki, A. (2026). Made solitary by one line: what we wire into a feeling comes out as a society. Zenodo. [doi:10.5281/zenodo.25723985](https://doi.org/10.5281/zenodo.25723985) (this series, 4).
+8. Csiki, A. (2026). What moves it? An audit for needs, and the mistakes it would have saved us. Zenodo. [doi:10.5281/zenodo.25724286](https://doi.org/10.5281/zenodo.25724286) (this series, 6).
+9. Csiki, A. (2026). What does a thirst say? Order, news and unrest. Zenodo. [doi:10.5281/zenodo.25724458](https://doi.org/10.5281/zenodo.25724458) (this series, 8).
+10. Csiki, A. (2026). A lamp that goes out when you drink: what could stand in for a thirst that is no longer felt. Zenodo. [doi:10.5281/zenodo.25724386](https://doi.org/10.5281/zenodo.25724386) (this series, 7).
 
 Hebb, D. O. (1949). *The Organization of Behavior.* Wiley. Hull, C. L. (1943). *Principles of Behavior.* Appleton-Century. Wittgenstein, L. (1953). *Philosophical Investigations.* Blackwell. Other papers are linked where they are used.

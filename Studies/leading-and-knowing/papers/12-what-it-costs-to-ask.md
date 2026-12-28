@@ -4,7 +4,7 @@ title: "What it costs to ask: who falls silent first when words have a price"
 
 December 28, 2026 · Attila Csiki
 
-Cite as: Csiki, A. (2026). *What it costs to ask: who falls silent first when words have a price.* Preprint, to be archived on Zenodo.
+Cite as: Csiki, A. (2026). *What it costs to ask: who falls silent first when words have a price.* Zenodo. [doi:10.5281/zenodo.25724670](https://doi.org/10.5281/zenodo.25724670).
 
 # Abstract
 
@@ -207,7 +207,7 @@ All of this is a guess for people.
 
 # Code and data
 
-Everything is in the folder `Village` of github.com/csikiati/IslandAdventures: the village in C (`src`), the laws (`laws.py`), the predictions with their dates (`PREDICTIONS.md`), the runs W31 to W41 (`experiments.py`, `results`), the judge (`judge.py`), what came out, mark by mark (`RESULTS.md`), the figures and the tests. The formulas of all twelve papers stand by themselves in the folder `Formulas` [3].
+Everything is in the folder `Village` of [github.com/csikiati/IslandAdventures](https://github.com/csikiati/IslandAdventures) (archived: [doi:10.5281/zenodo.25724906](https://doi.org/10.5281/zenodo.25724906)): the village in C (`src`), the laws (`laws.py`), the predictions with their dates (`PREDICTIONS.md`), the runs W31 to W41 (`experiments.py`, `results`), the judge (`judge.py`), what came out, mark by mark (`RESULTS.md`), the figures and the tests. The formulas of all twelve papers stand by themselves in the folder `Formulas` [3].
 
 The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 
@@ -215,8 +215,8 @@ Coverage: the papers by others that are not marked came to the assistant as an a
 
 # References
 
-1. Csiki, A. (2026). A call that is meant: what it takes for a word to be said for somebody else. Preprint (this series, 11).
-2. Csiki, A. (2026). A village finds its words: how much must be shared before a sound can mean something. Preprint (this series, 10).
-3. Csiki, A. (2026). The formulas: push, lead, be known, tell. Preprint.
+1. Csiki, A. (2026). A call that is meant: what it takes for a word to be said for somebody else. Zenodo. [doi:10.5281/zenodo.25724617](https://doi.org/10.5281/zenodo.25724617) (this series, 11).
+2. Csiki, A. (2026). A village finds its words: how much must be shared before a sound can mean something. Zenodo. [doi:10.5281/zenodo.25724562](https://doi.org/10.5281/zenodo.25724562) (this series, 10).
+3. Csiki, A. (2026). The formulas: push, lead, be known, tell. Zenodo. [doi:10.5281/zenodo.25724722](https://doi.org/10.5281/zenodo.25724722).
 
 Other papers are linked where they are used.

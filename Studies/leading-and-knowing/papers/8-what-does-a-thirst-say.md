@@ -4,7 +4,7 @@ title: "What does a thirst say? Order, news and unrest"
 
 December 27, 2026 · Attila Csiki
 
-Cite as: Csiki, A. (2026). *What does a thirst say? Order, news and unrest.* Preprint, to be archived on Zenodo.
+Cite as: Csiki, A. (2026). *What does a thirst say? Order, news and unrest.* Zenodo. [doi:10.5281/zenodo.25724458](https://doi.org/10.5281/zenodo.25724458).
 
 # Abstract
 
@@ -192,7 +192,7 @@ It is not mistaken about anything. Ask what taught it, and arrange that somethin
 
 # Code and data
 
-The numbers are those of papers 1, 2 and 5, and of the experiments F5 and S5 (`needs/paid_report.py`). All of it is in `Studies/leading-and-knowing` of github.com/csikiati/IslandAdventures, the predictions with their dates.
+The numbers are those of papers 1, 2 and 5, and of the experiments F5 and S5 (`needs/paid_report.py`). All of it is in `Studies/leading-and-knowing` of [github.com/csikiati/IslandAdventures](https://github.com/csikiati/IslandAdventures) (archived: [doi:10.5281/zenodo.25724906](https://doi.org/10.5281/zenodo.25724906)), the predictions with their dates.
 
 The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 
@@ -200,10 +200,10 @@ Coverage: the papers by others that are not marked came to the assistant as thei
 
 # References
 
-1. Csiki, A. (2026). Push, lead, be known: three things a feeling can do. Preprint (this series, 1).
-2. Csiki, A. (2026). From thirst to water: how relief gives a need its direction. Preprint (this series, 2).
-3. Csiki, A. (2026). The mouth that tells: how true must a sign be before a feeling can be read? Preprint (this series, 3).
-4. Csiki, A. (2026). Reading Ourselves: An External Dictionary for Internal States. Zenodo. doi:10.5281/zenodo.23857768; and Olvasó: an entity that reads itself. Zenodo. doi:10.5281/zenodo.23857948
-5. Csiki, A. (2026). Led, not told: what a test of feeling can see. Preprint (this series, 5).
+1. Csiki, A. (2026). Push, lead, be known: three things a feeling can do. Zenodo. [doi:10.5281/zenodo.25714011](https://doi.org/10.5281/zenodo.25714011) (this series, 1).
+2. Csiki, A. (2026). From thirst to water: how relief gives a need its direction. Zenodo. [doi:10.5281/zenodo.25723799](https://doi.org/10.5281/zenodo.25723799) (this series, 2).
+3. Csiki, A. (2026). The mouth that tells: how true must a sign be before a feeling can be read? Zenodo. [doi:10.5281/zenodo.25723895](https://doi.org/10.5281/zenodo.25723895) (this series, 3).
+4. Csiki, A. (2026). Reading Ourselves: An External Dictionary for Internal States. Zenodo. [doi:10.5281/zenodo.23857768](https://doi.org/10.5281/zenodo.23857768); and Olvasó: an entity that reads itself. Zenodo. [doi:10.5281/zenodo.23857948](https://doi.org/10.5281/zenodo.23857948)
+5. Csiki, A. (2026). Led, not told: what a test of feeling can see. Zenodo. [doi:10.5281/zenodo.25724089](https://doi.org/10.5281/zenodo.25724089) (this series, 5).
 
 Descartes, R. (1641). *Meditations on First Philosophy*, trans. J. Veitch. Hebb, D. O. (1949). *The Organization of Behavior.* Wiley. Ryle, G. (1949). *The Concept of Mind.* Hutchinson. Wittgenstein, L. (1953). *Philosophical Investigations.* Blackwell. Other papers are linked where they are used.

@@ -4,7 +4,7 @@ title: "The mouth that tells: how true must a sign be before a feeling can be re
 
 December 27, 2026 · Attila Csiki
 
-Cite as: Csiki, A. (2026). *The mouth that tells: how true must a sign be before a feeling can be read?* Preprint, to be archived on Zenodo.
+Cite as: Csiki, A. (2026). *The mouth that tells: how true must a sign be before a feeling can be read?* Zenodo. [doi:10.5281/zenodo.25723895](https://doi.org/10.5281/zenodo.25723895).
 
 # Abstract
 
@@ -268,7 +268,7 @@ Three pieces of advice follow from the law, for anyone who has to teach a person
 
 # Code and data
 
-Everything is in github.com/csikiati/IslandAdventures, in `Studies/leading-and-knowing`: the predictions (`PREDICTIONS.md`), the results against them (`RESULTS.md`), the reader (`src/reader.c`), the experiments (`known.py` for K1, K2 and K3; `experiments.py` for F1 to F4) and the six recorded lives (`data/`).
+Everything is in [github.com/csikiati/IslandAdventures](https://github.com/csikiati/IslandAdventures) (archived: [doi:10.5281/zenodo.25724906](https://doi.org/10.5281/zenodo.25724906)), in `Studies/leading-and-knowing`: the predictions (`PREDICTIONS.md`), the results against them (`RESULTS.md`), the reader (`src/reader.c`), the experiments (`known.py` for K1, K2 and K3; `experiments.py` for F1 to F4) and the six recorded lives (`data/`).
 
 The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 
@@ -276,14 +276,14 @@ Coverage: the papers by others that are not marked came to the assistant as thei
 
 # References
 
-1. Csiki, A. (2026). Reading Ourselves: An External Dictionary for Internal States. Zenodo. doi:10.5281/zenodo.23857768
-2. Csiki, A. (2026). Olvasó: an entity that reads itself. Zenodo. doi:10.5281/zenodo.23857948
-3. Csiki, A. (2026). Endolexis v0: Olvasó in a toy world. Zenodo. doi:10.5281/zenodo.23858275
-4. Csiki, A. (2026). The symbiote in a toy world: Olvasó among processors. Zenodo. doi:10.5281/zenodo.24051218
-5. Csiki, A. (2026). The wall it cannot feel: can Olvasó sense its own limits? Zenodo. doi:10.5281/zenodo.24217631
-6. Csiki, A. (2026). Push, lead, be known: three things a feeling can do. Preprint (this series, 1).
-7. Csiki, A. (2026). From thirst to water: how relief gives a need its direction. Preprint (this series, 2).
-8. Csiki, A. (2026). Led, not told: what a test of feeling can see. Preprint (this series, 5).
-9. Csiki, A. (2026). A lamp that goes out when you drink. Preprint (this series, 7).
+1. Csiki, A. (2026). Reading Ourselves: An External Dictionary for Internal States. Zenodo. [doi:10.5281/zenodo.23857768](https://doi.org/10.5281/zenodo.23857768)
+2. Csiki, A. (2026). Olvasó: an entity that reads itself. Zenodo. [doi:10.5281/zenodo.23857948](https://doi.org/10.5281/zenodo.23857948)
+3. Csiki, A. (2026). Endolexis v0: Olvasó in a toy world. Zenodo. [doi:10.5281/zenodo.23858275](https://doi.org/10.5281/zenodo.23858275)
+4. Csiki, A. (2026). The symbiote in a toy world: Olvasó among processors. Zenodo. [doi:10.5281/zenodo.24051218](https://doi.org/10.5281/zenodo.24051218)
+5. Csiki, A. (2026). The wall it cannot feel: can Olvasó sense its own limits? Zenodo. [doi:10.5281/zenodo.24217631](https://doi.org/10.5281/zenodo.24217631)
+6. Csiki, A. (2026). Push, lead, be known: three things a feeling can do. Zenodo. [doi:10.5281/zenodo.25714011](https://doi.org/10.5281/zenodo.25714011) (this series, 1).
+7. Csiki, A. (2026). From thirst to water: how relief gives a need its direction. Zenodo. [doi:10.5281/zenodo.25723799](https://doi.org/10.5281/zenodo.25723799) (this series, 2).
+8. Csiki, A. (2026). Led, not told: what a test of feeling can see. Zenodo. [doi:10.5281/zenodo.25724089](https://doi.org/10.5281/zenodo.25724089) (this series, 5).
+9. Csiki, A. (2026). A lamp that goes out when you drink: what could stand in for a thirst that is no longer felt. Zenodo. [doi:10.5281/zenodo.25724386](https://doi.org/10.5281/zenodo.25724386) (this series, 7).
 
 Papers by others are linked where they are used.

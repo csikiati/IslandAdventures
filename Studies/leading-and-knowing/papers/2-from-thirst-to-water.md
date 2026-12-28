@@ -4,7 +4,7 @@ title: "From thirst to water: how relief gives a need its direction"
 
 December 27, 2026 · Attila Csiki
 
-Cite as: Csiki, A. (2026). *From thirst to water: how relief gives a need its direction.* Preprint, to be archived on Zenodo.
+Cite as: Csiki, A. (2026). *From thirst to water: how relief gives a need its direction.* Zenodo. [doi:10.5281/zenodo.25723799](https://doi.org/10.5281/zenodo.25723799).
 
 # Abstract
 
@@ -316,7 +316,7 @@ That a need leads does not mean that it is known. In all six bodies thirst was n
 
 # Code and data
 
-Everything is in github.com/csikiati/IslandAdventures: the big world, its creatures and the reports of the series in `Clients/elemer`; the meadow, the predictions (M1 to M4, M6 to M11, S4 and B1), the results and all numbers in `Studies/leading-and-knowing` (section 4: `big_world.py`).
+Everything is in [github.com/csikiati/IslandAdventures](https://github.com/csikiati/IslandAdventures) (archived: [doi:10.5281/zenodo.25724906](https://doi.org/10.5281/zenodo.25724906)): the big world, its creatures and the reports of the series in `Clients/elemer`; the meadow, the predictions (M1 to M4, M6 to M11, S4 and B1), the results and all numbers in `Studies/leading-and-knowing` (section 4: `big_world.py`).
 
 The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 
@@ -324,9 +324,9 @@ Coverage: the papers by others that are not marked came to the assistant as thei
 
 # References
 
-1. Csiki, A. (2026). The mouth that tells: how true must a sign be before a feeling can be read? Preprint (this series, 3).
-2. Csiki, A. (2026). A lamp that goes out when you drink. Preprint (this series, 7).
-3. Csiki, A. (2026). Led, not told: what a test of feeling can see. Preprint (this series, 5).
-4. Csiki, A. (2026). What moves it? An audit for needs, and the mistakes it would have saved us. Preprint (this series, 6).
+1. Csiki, A. (2026). The mouth that tells: how true must a sign be before a feeling can be read? Zenodo. [doi:10.5281/zenodo.25723895](https://doi.org/10.5281/zenodo.25723895) (this series, 3).
+2. Csiki, A. (2026). A lamp that goes out when you drink: what could stand in for a thirst that is no longer felt. Zenodo. [doi:10.5281/zenodo.25724386](https://doi.org/10.5281/zenodo.25724386) (this series, 7).
+3. Csiki, A. (2026). Led, not told: what a test of feeling can see. Zenodo. [doi:10.5281/zenodo.25724089](https://doi.org/10.5281/zenodo.25724089) (this series, 5).
+4. Csiki, A. (2026). What moves it? An audit for needs, and the mistakes it would have saved us. Zenodo. [doi:10.5281/zenodo.25724286](https://doi.org/10.5281/zenodo.25724286) (this series, 6).
 
 Hull, C. L. (1943). *Principles of Behavior.* Appleton-Century. Other papers are linked where they are used.

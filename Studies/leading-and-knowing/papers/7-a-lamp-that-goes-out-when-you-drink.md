@@ -4,7 +4,7 @@ title: "A lamp that goes out when you drink: what could stand in for a thirst th
 
 December 27, 2026 · Attila Csiki
 
-Cite as: Csiki, A. (2026). *A lamp that goes out when you drink: what could stand in for a thirst that is no longer felt.* Preprint, to be archived on Zenodo.
+Cite as: Csiki, A. (2026). *A lamp that goes out when you drink: what could stand in for a thirst that is no longer felt.* Zenodo. [doi:10.5281/zenodo.25724386](https://doi.org/10.5281/zenodo.25724386).
 
 *This paper proposes a device and a trial. Nothing in it has been tried on people. It is not medical advice. Anyone who has been told to limit what they drink should follow that and nothing here.*
 
@@ -197,7 +197,7 @@ There is another sum that is easier to believe. A drink that is offered takes a 
 
 # Code and data
 
-The lamp's program, its tests and a sketch for a small Arduino are in `Studies/leading-and-knowing/lamp` of github.com/csikiati/IslandAdventures; the simulation is experiment A1 there, with its predictions and results (one of three marks met).
+The lamp's program, its tests and a sketch for a small Arduino are in `Studies/leading-and-knowing/lamp` of [github.com/csikiati/IslandAdventures](https://github.com/csikiati/IslandAdventures) (archived: [doi:10.5281/zenodo.25724906](https://doi.org/10.5281/zenodo.25724906)); the simulation is experiment A1 there, with its predictions and results (one of three marks met).
 
 The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 
@@ -205,10 +205,10 @@ Coverage: the papers by others that are not marked came to the assistant as thei
 
 # References
 
-1. Csiki, A. (2026). Reading Ourselves: An External Dictionary for Internal States. Zenodo. doi:10.5281/zenodo.23857768
-2. Csiki, A. (2026). Push, lead, be known: three things a feeling can do. Preprint (this series, 1).
-3. Csiki, A. (2026). The mouth that tells: how true must a sign be before a feeling can be read? Preprint (this series, 3).
-4. Csiki, A. (2026). Led, not told: what a test of feeling can see. Preprint (this series, 5).
-5. Csiki, A. (2026). From thirst to water: how relief gives a need its direction. Preprint (this series, 2).
+1. Csiki, A. (2026). Reading Ourselves: An External Dictionary for Internal States. Zenodo. [doi:10.5281/zenodo.23857768](https://doi.org/10.5281/zenodo.23857768)
+2. Csiki, A. (2026). Push, lead, be known: three things a feeling can do. Zenodo. [doi:10.5281/zenodo.25714011](https://doi.org/10.5281/zenodo.25714011) (this series, 1).
+3. Csiki, A. (2026). The mouth that tells: how true must a sign be before a feeling can be read? Zenodo. [doi:10.5281/zenodo.25723895](https://doi.org/10.5281/zenodo.25723895) (this series, 3).
+4. Csiki, A. (2026). Led, not told: what a test of feeling can see. Zenodo. [doi:10.5281/zenodo.25724089](https://doi.org/10.5281/zenodo.25724089) (this series, 5).
+5. Csiki, A. (2026). From thirst to water: how relief gives a need its direction. Zenodo. [doi:10.5281/zenodo.25723799](https://doi.org/10.5281/zenodo.25723799) (this series, 2).
 
 Papers by others are linked where they are used.

@@ -4,7 +4,7 @@ title: "What moves it? An audit for needs, and the mistakes it would have saved 
 
 December 27, 2026 · Attila Csiki
 
-Cite as: Csiki, A. (2026). *What moves it? An audit for needs, and the mistakes it would have saved us.* Preprint, to be archived on Zenodo.
+Cite as: Csiki, A. (2026). *What moves it? An audit for needs, and the mistakes it would have saved us.* Zenodo. [doi:10.5281/zenodo.25724286](https://doi.org/10.5281/zenodo.25724286).
 
 # Abstract
 
@@ -211,7 +211,7 @@ What we add is small and practical: to ask in the agent's own range and at its o
 
 # Code and data
 
-`needs/needs.py` (the audit), `needs/test_needs.py`, `needs/strangers.py` (the sixty robots), `needs/why_meadow.py` (section 4) and `needs/elemer_card.py` (the card above) are in `Studies/leading-and-knowing` of github.com/csikiati/IslandAdventures, with the predictions and the results.
+`needs/needs.py` (the audit), `needs/test_needs.py`, `needs/strangers.py` (the sixty robots), `needs/why_meadow.py` (section 4) and `needs/elemer_card.py` (the card above) are in `Studies/leading-and-knowing` of [github.com/csikiati/IslandAdventures](https://github.com/csikiati/IslandAdventures) (archived: [doi:10.5281/zenodo.25724906](https://doi.org/10.5281/zenodo.25724906)), with the predictions and the results.
 
 The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 
@@ -219,12 +219,12 @@ Coverage: the papers by others that are not marked came to the assistant as thei
 
 # References
 
-1. Csiki, A. (2026). The mouth that tells: how true must a sign be before a feeling can be read? Preprint (this series, 3).
-2. Csiki, A. (2026). Made solitary by one line: what we wire into a feeling comes out as a society. Preprint (this series, 4).
-3. Csiki, A. (2026). From thirst to water: how relief gives a need its direction. Preprint (this series, 2).
-4. Csiki, A. (2026). Push, lead, be known: three things a feeling can do. Preprint (this series, 1).
-5. Csiki, A. (2026). Guards for a reader: how Olvasó's hands are kept safe. Zenodo. doi:10.5281/zenodo.24217513
-6. Csiki, A. (2026). Led, not told: what a test of feeling can see. Preprint (this series, 5).
-7. Csiki, A. (2026). What does a thirst say? Order, news and unrest. Preprint (this series, 8).
+1. Csiki, A. (2026). The mouth that tells: how true must a sign be before a feeling can be read? Zenodo. [doi:10.5281/zenodo.25723895](https://doi.org/10.5281/zenodo.25723895) (this series, 3).
+2. Csiki, A. (2026). Made solitary by one line: what we wire into a feeling comes out as a society. Zenodo. [doi:10.5281/zenodo.25723985](https://doi.org/10.5281/zenodo.25723985) (this series, 4).
+3. Csiki, A. (2026). From thirst to water: how relief gives a need its direction. Zenodo. [doi:10.5281/zenodo.25723799](https://doi.org/10.5281/zenodo.25723799) (this series, 2).
+4. Csiki, A. (2026). Push, lead, be known: three things a feeling can do. Zenodo. [doi:10.5281/zenodo.25714011](https://doi.org/10.5281/zenodo.25714011) (this series, 1).
+5. Csiki, A. (2026). Guards for a reader: how Olvasó's hands are kept safe. Zenodo. [doi:10.5281/zenodo.24217513](https://doi.org/10.5281/zenodo.24217513)
+6. Csiki, A. (2026). Led, not told: what a test of feeling can see. Zenodo. [doi:10.5281/zenodo.25724089](https://doi.org/10.5281/zenodo.25724089) (this series, 5).
+7. Csiki, A. (2026). What does a thirst say? Order, news and unrest. Zenodo. [doi:10.5281/zenodo.25724458](https://doi.org/10.5281/zenodo.25724458) (this series, 8).
 
 Papers by others are linked where they are used.

@@ -4,7 +4,7 @@ title: "The formulas: push, lead, be known, tell"
 
 December 28, 2026 · Attila Csiki
 
-Cite as: Csiki, A. (2026). *The formulas: push, lead, be known, tell.* Preprint, to be archived on Zenodo.
+Cite as: Csiki, A. (2026). *The formulas: push, lead, be known, tell.* Zenodo. [doi:10.5281/zenodo.25724722](https://doi.org/10.5281/zenodo.25724722).
 
 # What this is
 
@@ -391,7 +391,7 @@ Six examples, to show what is meant. In all of them the limits *m*, *c* and *L* 
 
 # Code
 
-`formulas.py` and its tests lie in the folder `Formulas` of github.com/csikiati/IslandAdventures, with this text. The runs behind section 10 are in `Studies/leading-and-knowing` and in `Village`.
+`formulas.py` and its tests lie in the folder `Formulas` of [github.com/csikiati/IslandAdventures](https://github.com/csikiati/IslandAdventures) (archived: [doi:10.5281/zenodo.25724906](https://doi.org/10.5281/zenodo.25724906)), with this text. The runs behind section 10 are in `Studies/leading-and-knowing` and in `Village`.
 
 The text and the code were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 
@@ -399,17 +399,17 @@ Coverage: the papers by others that are not marked came to the assistant as thei
 
 # References
 
-1. Csiki, A. (2026). Push, lead, be known: three things a feeling can do. Preprint (this series, 1).
-2. Csiki, A. (2026). From thirst to water: how relief gives a need its direction. Preprint (this series, 2).
-3. Csiki, A. (2026). The mouth that tells: how true must a sign be before a feeling can be read? Preprint (this series, 3).
-4. Csiki, A. (2026). Made solitary by one line: what we wire into a feeling comes out as a society. Preprint (this series, 4).
-5. Csiki, A. (2026). Led, not told: what a test of feeling can see. Preprint (this series, 5).
-6. Csiki, A. (2026). What moves it? An audit for needs, and the mistakes it would have saved us. Preprint (this series, 6).
-7. Csiki, A. (2026). A lamp that goes out when you drink: what could stand in for a thirst that is no longer felt. Preprint (this series, 7).
-8. Csiki, A. (2026). What does a thirst say? Order, news and unrest. Preprint (this series, 8).
-9. Csiki, A. (2026). To call is one deed, to come is a journey: what it takes for a voice to say something. Preprint (this series, 9).
-10. Csiki, A. (2026). A village finds its words: how much must be shared before a sound can mean something. Preprint (this series, 10).
-11. Csiki, A. (2026). A call that is meant: what it takes for a word to be said for somebody else. Preprint (this series, 11).
-12. Csiki, A. (2026). What it costs to ask: who falls silent first when words have a price. Preprint (this series, 12).
+1. Csiki, A. (2026). Push, lead, be known: three things a feeling can do. Zenodo. [doi:10.5281/zenodo.25714011](https://doi.org/10.5281/zenodo.25714011) (this series, 1).
+2. Csiki, A. (2026). From thirst to water: how relief gives a need its direction. Zenodo. [doi:10.5281/zenodo.25723799](https://doi.org/10.5281/zenodo.25723799) (this series, 2).
+3. Csiki, A. (2026). The mouth that tells: how true must a sign be before a feeling can be read? Zenodo. [doi:10.5281/zenodo.25723895](https://doi.org/10.5281/zenodo.25723895) (this series, 3).
+4. Csiki, A. (2026). Made solitary by one line: what we wire into a feeling comes out as a society. Zenodo. [doi:10.5281/zenodo.25723985](https://doi.org/10.5281/zenodo.25723985) (this series, 4).
+5. Csiki, A. (2026). Led, not told: what a test of feeling can see. Zenodo. [doi:10.5281/zenodo.25724089](https://doi.org/10.5281/zenodo.25724089) (this series, 5).
+6. Csiki, A. (2026). What moves it? An audit for needs, and the mistakes it would have saved us. Zenodo. [doi:10.5281/zenodo.25724286](https://doi.org/10.5281/zenodo.25724286) (this series, 6).
+7. Csiki, A. (2026). A lamp that goes out when you drink: what could stand in for a thirst that is no longer felt. Zenodo. [doi:10.5281/zenodo.25724386](https://doi.org/10.5281/zenodo.25724386) (this series, 7).
+8. Csiki, A. (2026). What does a thirst say? Order, news and unrest. Zenodo. [doi:10.5281/zenodo.25724458](https://doi.org/10.5281/zenodo.25724458) (this series, 8).
+9. Csiki, A. (2026). To call is one deed, to come is a journey: what it takes for a voice to say something. Zenodo. [doi:10.5281/zenodo.25724522](https://doi.org/10.5281/zenodo.25724522) (this series, 9).
+10. Csiki, A. (2026). A village finds its words: how much must be shared before a sound can mean something. Zenodo. [doi:10.5281/zenodo.25724562](https://doi.org/10.5281/zenodo.25724562) (this series, 10).
+11. Csiki, A. (2026). A call that is meant: what it takes for a word to be said for somebody else. Zenodo. [doi:10.5281/zenodo.25724617](https://doi.org/10.5281/zenodo.25724617) (this series, 11).
+12. Csiki, A. (2026). What it costs to ask: who falls silent first when words have a price. Zenodo. [doi:10.5281/zenodo.25724670](https://doi.org/10.5281/zenodo.25724670) (this series, 12).
 
 Hull, C. L. (1943). *Principles of Behavior.* Appleton-Century. Other papers are linked where they are used.

@@ -385,6 +385,27 @@ One nuance: observing an agent (`GET /observe` or the observation attached to `/
 
 For the complete rules and formulas see [`docs/SPEC.md`](docs/SPEC.md).
 
+## The papers, and how to cite
+
+The code is archived on Zenodo: Csiki, A. (2026). *IslandAdventures: Clawfield, the village, and the studies of leading and knowing* (version 1.0.0). Zenodo. [doi:10.5281/zenodo.25724906](https://doi.org/10.5281/zenodo.25724906).
+
+| | Paper | DOI |
+| --- | --- | --- |
+|  | [What a thirst can do: twelve papers in plain words](Studies/leading-and-knowing/papers/0-in-plain-words.md) | [10.5281/zenodo.25724760](https://doi.org/10.5281/zenodo.25724760) |
+| 1 | [Push, lead, be known: three things a feeling can do](Studies/leading-and-knowing/papers/1-push-lead-be-known.md) | [10.5281/zenodo.25714011](https://doi.org/10.5281/zenodo.25714011) |
+| 2 | [From thirst to water: how relief gives a need its direction](Studies/leading-and-knowing/papers/2-from-thirst-to-water.md) | [10.5281/zenodo.25723799](https://doi.org/10.5281/zenodo.25723799) |
+| 3 | [The mouth that tells: how true must a sign be before a feeling can be read?](Studies/leading-and-knowing/papers/3-the-mouth-that-tells.md) | [10.5281/zenodo.25723895](https://doi.org/10.5281/zenodo.25723895) |
+| 4 | [Made solitary by one line: what we wire into a feeling comes out as a society](Studies/leading-and-knowing/papers/4-made-solitary-by-one-line.md) | [10.5281/zenodo.25723985](https://doi.org/10.5281/zenodo.25723985) |
+| 5 | [Led, not told: what a test of feeling can see](Studies/leading-and-knowing/papers/5-led-not-told.md) | [10.5281/zenodo.25724089](https://doi.org/10.5281/zenodo.25724089) |
+| 6 | [What moves it? An audit for needs, and the mistakes it would have saved us](Studies/leading-and-knowing/papers/6-what-moves-it.md) | [10.5281/zenodo.25724286](https://doi.org/10.5281/zenodo.25724286) |
+| 7 | [A lamp that goes out when you drink: what could stand in for a thirst that is no longer felt](Studies/leading-and-knowing/papers/7-a-lamp-that-goes-out-when-you-drink.md) | [10.5281/zenodo.25724386](https://doi.org/10.5281/zenodo.25724386) |
+| 8 | [What does a thirst say? Order, news and unrest](Studies/leading-and-knowing/papers/8-what-does-a-thirst-say.md) | [10.5281/zenodo.25724458](https://doi.org/10.5281/zenodo.25724458) |
+| 9 | [To call is one deed, to come is a journey: what it takes for a voice to say something](Studies/leading-and-knowing/papers/9-to-call-and-to-come.md) | [10.5281/zenodo.25724522](https://doi.org/10.5281/zenodo.25724522) |
+| 10 | [A village finds its words: how much must be shared before a sound can mean something](Studies/leading-and-knowing/papers/10-a-village-finds-its-words.md) | [10.5281/zenodo.25724562](https://doi.org/10.5281/zenodo.25724562) |
+| 11 | [A call that is meant: what it takes for a word to be said for somebody else](Studies/leading-and-knowing/papers/11-a-call-that-is-meant.md) | [10.5281/zenodo.25724617](https://doi.org/10.5281/zenodo.25724617) |
+| 12 | [What it costs to ask: who falls silent first when words have a price](Studies/leading-and-knowing/papers/12-what-it-costs-to-ask.md) | [10.5281/zenodo.25724670](https://doi.org/10.5281/zenodo.25724670) |
+|  | [The formulas: push, lead, be known, tell](Formulas/formulas.md) | [10.5281/zenodo.25724722](https://doi.org/10.5281/zenodo.25724722) |
+
 ## Licence
 
 Copyright (c) 2026 Attila Csiki.
