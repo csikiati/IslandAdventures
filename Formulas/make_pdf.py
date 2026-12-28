@@ -5,10 +5,10 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-GREEK = {"μ": r"\mu", "σ": r"\sigma", "ε": r"\varepsilon"}
+GREEK = {"μ": r"\mu", "σ": r"\sigma", "ε": r"\varepsilon", "τ": r"\tau"}
 text = (HERE / "formulas.md").read_text()
 text = re.sub(r"```math\n(.*?)\n```", lambda m: f"$$\n{m[1]}\n$$", text, flags=re.S)                                     # GitHub's fences to pandoc's formulas
-text = re.sub(r"(?<![*\w])\*([A-Za-zμσε]|rM|V'x'|yT|ys)\*(?![*])", lambda m: f"${GREEK.get(m[1], m[1])}$", text)      # single symbols in the text as well
+text = re.sub(r"(?<![*\w])\*([A-Za-zμσετ]|rM|V'x'|yT|ys)\*(?![*])", lambda m: f"${GREEK.get(m[1], m[1])}$", text)      # single symbols in the text as well
 with tempfile.TemporaryDirectory() as d:
     (Path(d) / "f.md").write_text(text)
     subprocess.run(["pandoc", "f.md", "-f", "markdown-implicit_figures", "-s", "-o", "f.tex", "-V", "papersize=a4", "-V", "geometry:margin=26mm", "-V", "fontsize=11pt",

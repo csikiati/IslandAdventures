@@ -6,6 +6,7 @@
     company_needed(usual=.2)                      # how much company a word (an alarm, a signal) needs to be used, and to be believed
     word_lives_on(stays, learning)                # does a word, or a practice, outlive those who have it?
     share_enough(relief, spread)                  # how much of another's need must be felt before all of its relief is, for one whose own life goes up and down so much?
+    still_done(chance, cost(need, price), spread, temperature)      # how much is left of an act that has a price, for one who lacks so much of what it is paid in?
 
 Every function says what it takes. The text beside it (formulas.md) says where each comes from, how well it held, and where it ends."""
 from math import ceil, erf, sqrt
@@ -173,3 +174,23 @@ def share_enough(relief, spread, most=3.):
     """The share from which on all is felt that can be felt of another's relief (between two). Infinite where the relief is too small against one's own usual ups and downs."""
     e = relief / spread
     return most / sqrt(e * e - most * most) if e > most else float("inf")
+
+
+# --- 7. To ask, and what it costs ------------------------------------------------------------------------------------------------------
+def cost(need, price, discomfort=np.square):
+    """By how much a price raises the discomfort of one who already lacks so much of what it is paid in. (An effort that is the same for all needs no such function: it is its own cost.)"""
+    need = np.asarray(need, float)
+    return discomfort(need + price) - discomfort(need)
+
+
+def still_done(chance, cost, spread, temperature):
+    """The law of a price: how often an act is still done that costs so much discomfort at once, and was done with this chance when it cost nothing. spread: the usual spread of the falls of one's discomfort from one act
+    to the next; temperature: the smaller, the more decidedly one chooses. (For learners that credit the last act alone, or learn slowly. Those that credit many acts and learn fast may do it less.)"""
+    c = np.asarray(chance, float)
+    odds = c / (1 - c) * np.exp(-np.asarray(cost, float) / (spread * temperature))
+    return odds / (1 + odds)
+
+
+def half_silent(need, spread, temperature):
+    """The price, paid in what one lacks, at which the odds of an act are half of what they were (where the discomfort is the square of the need)."""
+    return np.sqrt(np.square(need) + np.log(2) * spread * temperature) - need

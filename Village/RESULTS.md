@@ -1,6 +1,6 @@
 # What came out
 
-27 December 2026. What we expected stands in `PREDICTIONS.md`, and each part of it was public before its runs. What it means is told in papers 10 and 11. Here are the numbers.
+27 and 28 December 2026. What we expected stands in `PREDICTIONS.md`, and each part of it was public before its runs. What it means is told in papers 10, 11 and 12. Here are the numbers.
 
 | | Marks | Met | Missed | Of these from a law | Met |
 |---|---|---|---|---|---|
@@ -8,6 +8,8 @@
 | Second part: looking and calling left to the hands (W18 to W30, paper 11) | 47 | **46** | 1 | 6 | 5 |
 
 In the second part 40 of the 47 marks were known from trial runs when we set them. That they were met says that the runs can be repeated, and not that we are good at foretelling. The seven that could have shown us wrong are 20a, 20b, 20c, 30a, 30b and 30c, which come from the law of the share, and 28e, which had not been tried.
+
+In the third part (W31 to W40, paper 12) 31 of the 39 marks were known from trial runs, and 28 of them were met. Eight come from the law of a price: 33a, 33b, 33c, 37d, 38a, 38b, 39b and 40b. Six of them were met.
 
 <!-- marks -->
 | Mark | | What came out |
@@ -162,6 +164,8 @@ In the second part 40 of the 47 marks were known from trial runs when we set the
 | 38b | met | Ln of the odds of a word falls by, at a thirst below 0.1 and from 0.4 to 0.6: effort 0.005: 1.67 2.13; effort 0.01: 4.07 3.87 |
 | 39a | met | Slow hands: the logarithm of the odds falls 1.09 1.20 times as far as the law says, at the efforts 0.005 and 0.01; the usual hands of W38 2.06 2.10 times |
 | 39b | **missed** | Slow hands, a price in water: off by 0.060 on average, within 0.08 in 8 of 12: price 0.008: 0.26 0.17 0.33 0.34 0.29 0.27, the law 0.26 0.23 0.36 0.28 0.23 0.18; price 0.015: 0.26 0.12 0.25 0.27 0.21 0.18, the law 0.24 0.18 0.25 0.16 0.11 0.07 |
+| 40a | met | No memory for earlier acts: the logarithm of the odds falls 1.00 0.96 times as far as the law says, at the efforts 0.005 and 0.01 |
+| 40b | met | No memory for earlier acts, a price in water: off by 0.030 on average, within 0.08 in 12 of 12: price 0.008: 0.30 0.19 0.27 0.24 0.23 0.21, the law 0.27 0.22 0.27 0.23 0.20 0.17; price 0.015: 0.28 0.15 0.19 0.16 0.14 0.11, the law 0.25 0.17 0.17 0.12 0.09 0.06 |
 <!-- end -->
 
 *Shares and strengths run from 0 to 1. Discomfort is the mean of the squared needs in the second half of a life; 0.55 is what the usual village has when it is deaf. From W19 on "if needed" and "if not" are the chances that a body says a useful word that it does not need itself, asked of its hands with the other's need set a spread above and a spread below its usual. "Lead" is how many times as likely the one is as the other (a geometric mean over the pairs, water and fruit together).*
@@ -178,15 +182,27 @@ In the second part 40 of the 47 marks were known from trial runs when we set the
 - **17a. A late ferry.** 100,000 moments after it had begun at most 15% of the pairs across the river were to have the same word for water and for fruit. For water it was 8%, for fruit 29%.
 - **20c. Among eight the law of the share runs ahead.** For the shares 0.5, 1 and 2 the lead had gone 39, 55 and 86 parts in 100 of its way, and the law said 45, 83 and 97. Two of the three are within the 25 that we had allowed. The law knows how strongly another's relief is felt. It does not know how seldom, among eight, it is one's own doing. (That is our guess, and has not been tested.) With slower needs (20b), too, the law was ahead each time, by about 9 parts in 100.
 
+- **31d. The other does heed an ask.** We had expected that it does not, and at first we read it so, because our measure looked at the number beside the right one (hunger in place of thirst). Read rightly, the word for the place is said 1.5 times as often if the other's need has been heard, in 30 of 30 pairs. W35 asked it again, with what we had learned as the mark: 38 of 40.
+- **34b. A price that is paid later.** At each of three prices 26 of 30 pairs lived well, and we had asked for nine in ten. Without a price it was 27 of 30.
+- **36c. The deaf.** They were to call no more often if in need. It was 0.050 against 0.044, and more often in 4 of 10 pairs.
+- **38a. An effort falls too far.** On all alike, as the law says, but 1.3 to 2.1 times as far. W40 shows that the law is exact for hands that credit a relief to the last act alone. The usual hands credit the acts before it as well.
+- **39b. Slow hands had not got there.** With hands that learn 7.5 times as slowly 8 of 12 cases were within the bound. In a trial with old seeds, with 950,000 moments of a price in place of 250,000, the fall was between 0.7 and 1.8 times the law, and on average close to it.
+
 A word on 4a to 4d: they count as missed, although we think that the law held. The marks were ours, and so was the oversight.
 
 ## Met, and not for the reason that we had thought
 
 - **24b.** Four who shared nothing were to live about as badly as the deaf, and did (0.477 and 0.419). We took it to say that words which are acts are worth something only to those who share. It does not say that. In 48 of the 80 bodies there was a stretch of 25,000 moments, in the second half of life, in which at least eight of ten acts were words, and in such stretches the discomfort was 1.42 where it was 0.35 otherwise. None of the 80 that shared was caught like this, and 3 of the 80 deaf ones. A word took one moment and a stroll four, and hands that count by choices took talking for cheap. When a word takes as long as a stroll (W28) nobody is caught, and those who share nothing gain from words as well (0.201 against 0.555).
 
+- **32e.** "Still nobody asks" at a heavy well was met by a plain count (0.26 of the choices in need, 0.29 of those with little need). Asked of the hands, moment by moment, the word is three times as likely in need (W36). The count compared moments that differ in much else.
+- **34c.** Those in need fell silent at a price that is paid at once, and did not at one that is paid later. We took it to say that the silence costs them their lives. W37 took the two apart: the water that the price takes does as much harm by itself as the silence (18 and 19 of 40 live well, 34 without a price, 12 with both).
+- **39a.** Slow hands came back to the law of an effort, as we had said. We had said it of burnt hands (the hot stove effect). The simplest learner with the same way of choosing has no such trouble, however fast it learns (`Formulas/test_formulas.py`). It takes a long memory for earlier acts as well as fast learning. Why, we do not know.
+
 ## Said wrongly in the predictions
 
 - 1c speaks of a thing that each place "shows to one body only". In the code each body can see such a place with a chance of one in eight, and at least one body can. So most are seen by one body, some by two, a few by more. The results are the same. The paper says it rightly.
+
+- The third part says that nobody asks because telling is free. Where telling costs an effort nobody asks either (35c). An ask brings too little, and too late: the chance to be told of a place within 20 moments is 0.069 after it and 0.063 otherwise.
 
 ## Looked at afterwards
 
@@ -201,8 +217,15 @@ And for the second part (`experiments.py AFTER_CALLS`):
 - **After hearing has ended (W21)** the chance if needed falls to 0.30 within 20,000 moments, and the chance if not is then 0.05. So what goes is the calling, and hardly its aim. After 400,000 moments it is 0.40 and 0.20.
 - **Breakdowns (W28).** In 9 of the 364 villages the discomfort was more than twice that of the middle village of their kind. All nine were among the 208 that share nothing, and none among the 156 that share. But in W19 there was one that shared, so we make nothing of it.
 
+And for the third part:
+
+- **The same talk, and other lives (W37).** With an effort of 0.006, and with a price that is only felt, 13 of 100 choices were words (at thirsts below 0.6). With the first 36 of 40 pairs lived well, with the second 19 (Fisher's exact test: p = 0.00007). 37e had been set for the larger effort, which left 3 words in 100 choices; there it was 27 against 19, and that alone could be chance (p = 0.11).
+- **A cry costs the one who cries.** In trial runs (24 old seeds) the deaf that could not name their needs had a discomfort of 0.32, the others of 0.38. So it is not that words for needs confuse the hearers. They take time.
+- **What makes an effort weigh double** (trials with 12 old seeds; how many times as far as the law, at 0.005 and 0.01): the usual hands 2.4 and 1.9; half of their memory 1.2 and 1.1; none 1.0 and 1.0; choosing half as decidedly 1.2 and 1.4; learning a third as fast 1.4 and 2.2, a seventh as fast 1.0 and 1.2.
+
 ## Not in the marks, and said in the paper
 
 - The trial runs (seeds up to 1000) were not kept. What we learned from them is said in `PREDICTIONS.md`: among other things that a first law for a word and its speakers failed (0.90 expected, 0.41 found), and that a bare number need not be learned first.
 - For the second part they said, among other things, that what a call brings comes five to nine choices later; that hands with a longer memory live better; that where needs rise twice as fast the lead is small whatever is shared; and that in pairs of which only one could be heard the small lead without a share was with the one who hears, whether or not its own calls reached anybody.
-- `W1_W2.json` to `W30.json` hold one line for each village. Every number of the paper can be worked out from them.
+- For the third part they said, among other things, that where wells are heavy from birth on nearly all pairs live badly (we dropped that at once), and that where only the wells are heavy, and not the trees, pairs find each other with hardly any words.
+- `W1_W2.json` to `W40.json` hold one line for each village. Every number of the paper can be worked out from them.

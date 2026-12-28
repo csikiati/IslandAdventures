@@ -2,19 +2,19 @@
 title: "The formulas: push, lead, be known, tell"
 ---
 
-December 27, 2026 · Attila Csiki
+December 28, 2026 · Attila Csiki
 
 Cite as: Csiki, A. (2026). *The formulas: push, lead, be known, tell.* Preprint, to be archived on Zenodo.
 
 # What this is
 
-Eleven papers of this series tell how a felt state comes to do something in small creatures [1 to 11]. This text keeps only their formal part, so that it can be used without the creatures. Every formula here can be asked of an agent, an animal, a person or a group, as soon as the few numbers that it names can be had. Beside it lies one file of code, `formulas.py`, which needs nothing but numpy. Each function in it was tested against a small made-up world in which the answer can be counted.
+Twelve papers of this series tell how a felt state comes to do something in small creatures [1 to 12]. This text keeps only their formal part, so that it can be used without the creatures. Every formula here can be asked of an agent, an animal, a person or a group, as soon as the few numbers that it names can be had. Beside it lies one file of code, `formulas.py`, which needs nothing but numpy. Each function in it was tested against a small made-up world in which the answer can be counted.
 
 Three kinds of sentences are kept apart.
 
 - **Measure.** A way to put a number on something. It may be useless, but it cannot be wrong.
 - **Follows.** Something that can be checked with pencil and paper from what is said beside it.
-- **Law.** A sentence about learners of a certain kind. The numbers in it belong to the learner and have to be measured anew in each. Section 9 says where each law held, how well, and where not.
+- **Law.** A sentence about learners of a certain kind. The numbers in it belong to the learner and have to be measured anew in each. Section 10 says where each law held, how well, and where not.
 
 # 1. What there is at one moment
 
@@ -289,7 +289,43 @@ Our creatures have *L* = 3. In a calm life a relief is fifteen of their usual ch
 
 **A share that ends at the edge of sight.** Let the other's need count only while it is seen. Whoever comes into sight in need and is eased there brings *s* · *D* when it comes and takes it away when it has drunk. In sum that is nothing, and the pain comes first. So such a share teaches no call, and teaches to keep away.
 
-# 9. How well each held
+# 9. To ask, and what it costs
+
+**Measure: an ask.** Take moments at which help could be called for. Put the agent's own need to its high and to its low, touch nothing else, and divide the two chances of the call.
+
+```math
+\mathrm{ask}(a) \;=\; \frac{P(a \mid \text{one's own need high})}{P(a \mid \text{one's own need low})}
+```
+
+Above 1 there is one more thing to be asked. Is it gone where the call has no effect? If it is not, it is a cry. A plain count of calls misleads here, for those in need stand at other places and have other things to do.
+
+**Follows 9. What an ask is worth.** It is worth what it changes. Let *h* be the chance of help if one asks, and *k* the chance of help if one does not. With *r*, *σ* and *L* as in the law of the share, but for one's own relief,
+
+```math
+\text{worth} \;=\; (h - k)\, \min\Big( L,\; \frac{r}{\sigma} \Big)
+```
+
+and less than that the later the help comes. Where help comes anyway, or does not come, an ask is worth nothing.
+
+**Law of a price.** Let an act raise the discomfort at once from *D*(*n*) to *D*(*n* + *p*): it has the price *p*, paid in what *n* is a lack of. Let the agent learn from falls of its discomfort, counted in their usual spread *σ*, and choose by exp(value/*τ*). Then the odds of the act are multiplied by
+
+```math
+\exp\Big( -\frac{D(n + p) - D(n)}{\sigma\, \tau} \Big)
+```
+
+For *D* = *n*² the difference is *p*(2*n* + *p*). For an effort, a price that is felt alike whatever one lacks, it is the effort itself.
+
+**Follows 10. Who falls silent first.** If the next loss hurts the more, the more one lacks already, then the same price weighs most on whoever has the greatest need of what it is paid in. For *D* = *n*² half of the odds are left at the price
+
+```math
+p_{1/2} \;=\; \sqrt{n^2 + \sigma\, \tau \ln 2} \;-\; n \;\approx\; \frac{\sigma\, \tau \ln 2}{2\, n}
+```
+
+and this falls as the need grows. If the price is paid in something else, *n* does not stand in it. If the discomfort grows evenly with the need, neither.
+
+**Where it ends.** Where a need cannot grow any more the price takes nothing, and the act comes back. The law says where habits end up, and not how long they take. It is exact for learners that credit a fall of discomfort to the last act alone, however fast they learn. Those that credit many acts at once keep to it if they learn slowly. If they learn fast they may give up an act that has become dear for all by up to twice as much as the law says. We do not know yet why.
+
+# 10. How well each held
 
 | Law | Asked of | What came out |
 |-----|--------|-----------|
@@ -309,10 +345,12 @@ Our creatures have *L* = 3. In a calm life a relief is fifteen of their usual ch
 | The word and those who have it | two kinds of village, seven speeds of coming and going; bodies that leave by lot | the part who have it: within 5 in 100 on average. Kept or lost over generations: 30 of 30 clear cases. Where who goes is drawn by lot, tried for the first time: within 12 in 100 in 33 of 36 cases |
 | Share: how much of it | two bodies: 8 shares; 4 where needs rise half as fast; 8 where an ache makes life twice and four times as rough. None had been tried | the logarithm within 0.3 in 8 of 8 (it goes from 0.5 to 2.3); the part of the way within 0.2 in 12 of 12, off by 0.08 on average in the rough lives |
 | Share: among many | eight bodies, 3 shares | within 0.25 in 2 of 3. The law was ahead each time, by up to 0.29 |
+| Price, paid in what one lacks | four kinds of lives and three prices; no price had been tried | how often words are said: within 0.08 in 72 of 72 cases, off by 0.024 on average. With hands that credit the last act alone 12 of 12. With hands that learn 7.5 times as slowly 8 of 12, and nearer when they were given more time |
+| Price, an effort | three efforts; none had been tried in such lives | it falls on all alike, as the law says, but 1.3 to 2.1 times as far. With the slow hands 1.1 and 1.2 times, and with hands that credit the last act alone 1.00 and 0.96 times |
 
-*The first nine rows are from papers 1 to 6 [1 to 6], the last two from paper 11 [11], the others from paper 10 [10]. All of it is one family of small creatures and a few hundred small networks. Nothing here was measured in an animal or a person.*
+*The first nine rows are from papers 1 to 6 [1 to 6], the two on the share from paper 11 [11], the two on a price from paper 12 [12], the others from paper 10 [10]. All of it is one family of small creatures and a few hundred small networks. Nothing here was measured in an animal or a person.*
 
-# 10. To use it elsewhere
+# 11. To use it elsewhere
 
 | One asks | One records | One works out | In `formulas.py` |
 |--------|--------|-------|-------|
@@ -325,8 +363,10 @@ Our creatures have *L* = 3. In a calm life a relief is fifteen of their usual ch
 | Does this practice outlive those who have it? | how long people stay; how long a newcomer takes | the time there against *t*; the part who have it | `word_lives_on` |
 | Is this done for the other? | its chances with the other's need set high and set low, where the act has an effect and where it has none | for(*a*) | `for_whom` |
 | How much of another's need must one feel before one acts for it? | how much eases the other; one's own usual ups and downs | *w*; the share that is enough | `felt`, `share_enough` |
+| Is this call an ask? | its chances with the agent's own need set high and set low, where a call has an effect and where it has none | ask(*a*) | `for_whom`, with one's own need in the column |
+| Who falls silent first if a call has a price? | how much each lacks of what it is paid in; the usual ups and downs; how decidedly one chooses | what is left of the odds; the price that halves them | `cost`, `still_done`, `half_silent` |
 
-Five examples, to show what is meant. In all of them the limits *m*, *c* and *L* have to be measured first, since people are not our readers.
+Six examples, to show what is meant. In all of them the limits *m*, *c* and *L* have to be measured first, since people are not our readers.
 
 **An alarm** is a word with one meaning. Its company is the part of its calls in which the thing was there. If the thing is there one time in a hundred anyway, a hearer as strict as ours believes the alarm only if it is right 997 times in a thousand. It is used long before that. So an alarm that is mostly wrong is not simply ignored. It becomes a word that everybody uses and nobody believes. (With people who judged with the help of a machine, a review put the point below which the help is worse than none at a machine that is right 70 times in a hundred: [Wickens and Dixon 2007](https://doi.org/10.1080/14639220500370105) (not read in full).)
 
@@ -336,19 +376,22 @@ Five examples, to show what is meant. In all of them the limits *m*, *c* and *L*
 
 **Somebody who looks after others.** Let what a visit eases in the other be five times as large as the usual ups and downs of the helper's own day. By the law it takes a share of three quarters until all of it is felt. Let the helper's days be half as rough. Then a share of a third is enough. So calmer days for those who help may do as much as more feeling.
 
+**A price for asking.** Two pay the same price in strength. One has used up a tenth of it, the other half. With the numbers of our creatures, the price that halves the asking of the first is almost five times the one that halves it for the second. So before one sets a price one should ask what it is paid with, and who has least of that.
+
 **A machine that is to come when it is called.** Look at both halves of the told lead. That it comes says nothing about what it was told.
 
-# 11. What it does not say
+# 12. What it does not say
 
 - None of these formulas says whether anything is felt, and none could be made to.
 - The laws were found in one family of small minds. That a law has the same form in another learner is a guess until it has been measured there. The sentences marked *Follows* need no such trust, only that what they start from is so.
 - The laws of company belong to a reader that asks two things: does the word say more than usual, and was what went with it alike? Other readers may ask other things. Then the two limits have to be found by trying, and the three ways to lose company stay the same.
+- The law of a price has the shape of the discomfort in it. We made it a square by hand. In another creature it has to be measured.
 - The law of the share knows how strongly another's relief is felt. It does not know how often that relief is one's own doing. Among many it promises too much.
-- Little of this is new taken by itself. Learning from the easing of a need is Hull's (1943). A mean and a spread for every sign is older than any of us. The two halves of the told lead are what [Lowe et al. (2019)](https://arxiv.org/abs/1903.05168) call positive signalling and positive listening. The law of section 7 is known for infections. A limit of another kind, how far two must expect the same topic before a language can begin, was worked out by [Blythe and Fisch (2025)](https://arxiv.org/abs/2504.05211). That those tell each other more who have more in common has been shown by degrees ([Noukhovitch et al. 2021](https://arxiv.org/abs/2101.10276)). What we have not found elsewhere are the two limits of a word, the count of news for each lesson, the share that is enough, and all of it in one frame with needs and acts. That may be our fault.
+- Little of this is new taken by itself. Learning from the easing of a need is Hull's (1943). A mean and a spread for every sign is older than any of us. The two halves of the told lead are what [Lowe et al. (2019)](https://arxiv.org/abs/1903.05168) call positive signalling and positive listening. The law of section 7 is known for infections. A limit of another kind, how far two must expect the same topic before a language can begin, was worked out by [Blythe and Fisch (2025)](https://arxiv.org/abs/2504.05211). That those tell each other more who have more in common has been shown by degrees ([Noukhovitch et al. 2021](https://arxiv.org/abs/2101.10276)). That a cost can weigh more on those who have less is said by economists ([Alatas et al. 2016](https://doi.org/10.1086/685299), read in its earlier version). What we have not found elsewhere are the two limits of a word, the count of news for each lesson, the share that is enough, how much a price leaves of a habit at each need, and all of it in one frame with needs and acts. That may be our fault.
 
 # Code
 
-`formulas.py` and its tests lie in the folder `Formulas` of github.com/csikiati/IslandAdventures, with this text. The runs behind section 9 are in `Studies/leading-and-knowing` and in `Village`.
+`formulas.py` and its tests lie in the folder `Formulas` of github.com/csikiati/IslandAdventures, with this text. The runs behind section 10 are in `Studies/leading-and-knowing` and in `Village`.
 
 The text and the code were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 
@@ -367,5 +410,6 @@ Coverage: the papers by others that are not marked came to the assistant as thei
 9. Csiki, A. (2026). To call is one deed, to come is a journey: what it takes for a voice to say something. Preprint (this series, 9).
 10. Csiki, A. (2026). A village finds its words: how much must be shared before a sound can mean something. Preprint (this series, 10).
 11. Csiki, A. (2026). A call that is meant: what it takes for a word to be said for somebody else. Preprint (this series, 11).
+12. Csiki, A. (2026). What it costs to ask: who falls silent first when words have a price. Preprint (this series, 12).
 
 Hull, C. L. (1943). *Principles of Behavior.* Appleton-Century. Other papers are linked where they are used.

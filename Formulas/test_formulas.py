@@ -146,3 +146,25 @@ def test_the_share_that_is_enough():
         s = F.share_enough(e, 1.)
         assert abs(F.felt(s, e, 1.) - 1) < 1e-9 and F.felt(.9 * s, e, 1.) < 1 and F.felt(3 * s, e, 1.) == 1
     assert abs(F.share_enough(15., 1.) - .2) < .01 and 1.9 < F.share_enough(15., 2.) / F.share_enough(15., 1.) < 2.3 and F.share_enough(2.9, 1.) == np.inf
+
+
+def habit(price, speed, r, acts=400_000, temperature=.25):
+    """One that can call or not call. Both bring something by chance, and the call costs `price` usual changes. How often does it call in the end?"""
+    v, n, luck, dice, calls = [0., 0.], acts // 2, r.normal(size=acts), r.random(acts), 0
+    for i in range(acts):
+        a = 0 if dice[i] < 1 / (1 + np.exp((v[1] - v[0]) / temperature)) else 1
+        v[a] += speed * (luck[i] - (price if a == 0 else 0) - v[a])
+        calls += a == 0 and i >= n
+    return calls / (acts - n)
+
+
+def test_what_a_price_leaves_of_a_habit():
+    r = np.random.default_rng(10)
+    for speed in (.002, .1):                                               # one that credits the last act alone ends where the law says, slow or fast
+        for price in (.1, .3, .6):
+            assert abs(habit(price, speed, r) - F.still_done(.5, price, 1., .25)) < .02
+    assert np.allclose(F.cost([0., .5], .1), [.01, .11]) and np.isclose(F.cost(.5, .1, lambda n: n), F.cost(0., .1, lambda n: n))
+    for need in (.1, .5, .9):
+        left = F.still_done(.4, F.cost(need, F.half_silent(need, .02, .25)), .02, .25)
+        assert np.isclose(left / (1 - left), .4 / .6 / 2)
+    assert 4 < F.half_silent(.1, .019, .25) / F.half_silent(.5, .019, .25) < 5
