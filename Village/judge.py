@@ -657,7 +657,16 @@ def W40():
     return times, out, law
 
 
-ALL = (W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15, W16, W17, W18, W19, W20, W21, W22, W23, W24, W25, W26, W27, W28, W29, W30, W31, W32, W33, W34, W35, W36, W37, W38, W39, W40)
+def W41():
+    r = E.load("W41")
+    w, n = {k: well(v) for k, v in r.items()}, {k: np.sum([x["words"] for x in v], 0)[:6] for k, v in r.items()}
+    talk = {k: float(v[:, 0].sum() / v[:, 1].sum()) for k, v in n.items()}
+    mark("41a", abs(talk["felt"] - talk["effort_6"]) <= .05, f"words at a thirst below 0.6: {f(talk['felt'], 3)} of the choices if the price is only felt, {f(talk['effort_6'], 3)} with the effort")
+    mark("41b", w["effort_6"] >= w["felt"] + .2, f"live well at the end: {f(w['felt'])} if the price is only felt, {f(w['effort_6'])} with the effort")
+    return w, talk
+
+
+ALL = (W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15, W16, W17, W18, W19, W20, W21, W22, W23, W24, W25, W26, W27, W28, W29, W30, W31, W32, W33, W34, W35, W36, W37, W38, W39, W40, W41)
 if __name__ == "__main__":
     for w in ALL:
         try:

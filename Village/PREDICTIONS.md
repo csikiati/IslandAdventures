@@ -377,6 +377,13 @@ The law of a flat price failed in W38 (38a). It falls on all alike, as it should
 - 40a. (R) With hands that credit the last act alone an effort of 0.005 and of 0.01 lowers the logarithm of the odds between 0.85 and 1.15 times as far as the law says.
 - 40b. (L) So does a price in water: off by at most 0.05 on average, and within 0.08 in at least 85% of 12 cases.
 
+**W41. The same talk, and other lives** (added after W37 had been looked at, and before these runs; 40 pairs each, seeds 4301 to 4340; R)
+
+In W37 a price that is only felt and an effort of 0.006 left the same talk, and 19 and 36 of 40 pairs lived well. We had not predicted that, and saw it afterwards. So it has to be asked again.
+
+- 41a. At thirsts below 0.6 the two leave about the same talk: the parts of the choices that are words differ by at most 0.05.
+- 41b. With the effort at least 20 points in 100 more pairs live well.
+
 ## What would show us wrong
 
 - Words that come about where the law says that they cannot: for a thing with less company than is needed for use, or for a feeling that is not shared.
