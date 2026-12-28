@@ -384,4 +384,10 @@ The world uses its own xorshift32 RNG seeded from `seed`, iterates in a fixed or
 One nuance: observing an agent (`GET /observe` or the observation attached to `/input`) advances that agent's `lastSenseTick`, which is part of the snapshot, so the hash after observing differs from the hash before. The demo observes before hashing and writing, so its printed hash matches `out/demo-snapshot.json`.
 
 For the complete rules and formulas see [`docs/SPEC.md`](docs/SPEC.md).
-"# IslandAdventures" 
+
+## Licence
+
+Copyright (c) 2026 Attila Csiki.
+
+- **The papers** are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (full text in [`LICENSE-PAPERS.txt`](LICENSE-PAPERS.txt)): everything in `Studies/leading-and-knowing/papers`, with the figures, and `Formulas/formulas.md` and `Formulas/formulas.pdf`.
+- **Everything else**, the code with its data and results, is under the MIT licence ([`LICENSE`](LICENSE)).
