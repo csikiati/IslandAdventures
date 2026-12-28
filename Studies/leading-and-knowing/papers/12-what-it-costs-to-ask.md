@@ -175,7 +175,7 @@ All of this is a guess for people.
 
 **Ask what the price is paid with.** A form is paid with a clear head, and who has not slept lacks that. A queue is paid with time, a call centre with patience, a long way with strength. Whoever thinks of the price as small should ask who pays it. Those who could help see it badly: advisers of students each expected 12.6 of them to come, and 7.6 came, and it was partly the discomfort of asking that they had not reckoned with ([Bohns and Flynn 2010](https://doi.org/10.1016/j.jesp.2009.12.015)).
 
-**If there has to be a price, take it later, or from all alike.** In our small world a price that was paid after help had come did no harm at all, and one that weighed the same on everybody did little.
+**If there has to be a price, take it later, or from all alike.** In our small world a price that was paid after help had come did no harm that we could see. One that weighed the same on everybody did none either, as long as it was small.
 
 **Answer first.** In our pairs the answer was there before the ask. Something like this happens with infants. Those around them answer 30 to 50 of 100 of their sounds, and at five months they make more sounds when a face falls still, as if they knew that it should answer ([Goldstein et al. 2009](https://doi.org/10.1111/j.1467-8624.2009.01287.x)). For our creatures it was enough to grant one ask in ten, if it came at once.
 

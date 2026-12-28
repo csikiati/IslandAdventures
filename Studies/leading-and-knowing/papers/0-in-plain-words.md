@@ -1,8 +1,8 @@
 ---
-title: "What a thirst can do: eleven papers in plain words"
+title: "What a thirst can do: twelve papers in plain words"
 ---
 
-December 27, 2026 · Attila Csiki
+December 28, 2026 · Attila Csiki
 
 *This is the short way in. It leaves out nearly all numbers and all methods. Each part names the paper in which they can be found and checked.*
 
@@ -90,6 +90,18 @@ Is that what we call meaning it? It is the outside of it. The call is for the ot
 
 Nor were they honest by themselves. A creature could say *water* only at water. That we had given them. When we let them say anything at any time, the words were lost, also among those who felt everything with each other. *(Paper 11)*
 
+# What it costs to ask
+
+People who are drowning do not shout. They have no breath for it. A call can fail just because it is needed, when it is paid with the very thing that is lacking.
+
+We had made it too easy for our creatures. Each knew the other's thirst wherever the other was. Now thirst showed only in the face, close by, and there was a word for it. Would one of them ask, and the other answer? The other did answer. One that stood at the water said *water* more often when it had heard *thirsty*. But nobody asked. The thirsty one said its word no more often than a deaf one, for the word hardly ever brought anything in time. When the world itself granted one ask in ten, at once, they asked almost twice as often.
+
+Then we made wells whose rope needs two. Now they asked. One that stood there would call three times as often if it was thirsty as if it was not, and ten times if they felt for each other and could see it in the face.
+
+And then a word cost something. Each word dried the mouth a little. One can work out beforehand who falls silent first. It is the thirstiest, because the next drop counts most for them. At the wells that need two this was a trap. Without a price thirty-four of forty pairs lived well, and with it twelve. We took the price apart. The water that it took did harm, and the calls that it took did as much. But when the same water was taken only with the next drink, after help had come, nobody was the worse for it. And when each word was the same effort for all, they talked much less and lived as well as before.
+
+So where help is given to those who ask, one should look at what the asking is paid with. And whoever has always asked, and has stopped, may need it most. For people that is a guess. *(Paper 12)*
+
 # What follows for animals and machines
 
 When we ask whether a crab feels pain, we look at what it does about it. Does it give something up to get away? Does it learn from its easing? Our creatures pass such tests, and they have no word for what moves them. That does not mean that crabs feel nothing. It means that these tests look at the first door only. We propose one that looks at the second. Rats have been given something very like it for seventy years, under another name, with mixed results. Bees could be asked tomorrow. *(Paper 5)*
@@ -114,7 +126,7 @@ Such lights exist already. What has never been asked is which part of them does 
 
 Everything about people in these papers is either somebody else's finding or a guess of ours, and we say each time which. What we have shown, we have shown in creatures that we made ourselves.
 
-Before almost every experiment we wrote down what we expected and published it, so that we could not be wise afterwards. That makes 265 marks. 184 were met, nine by half, and 72 were missed. (Of the last paper's 47 we knew most from trial runs, so they were easier to meet.) We have left all of them standing. Several of the best things here came out of being wrong. The most important: in the first draft of paper 5 there was a test for the second door that we were proud of. We gave it to a creature that had no word for its thirst, and it passed.
+Before almost every experiment we wrote down what we expected and published it, so that we could not be wise afterwards. That makes 304 marks. 218 were met, nine by half, and 77 were missed. (Of the 86 in the last two papers we knew most from trial runs, so they were easier to meet.) We have left all of them standing. Several of the best things here came out of being wrong. The most important: in the first draft of paper 5 there was a test for the second door that we were proud of. We gave it to a creature that had no word for its thirst, and it passed. The latest: that nobody heeds an ask. It was what we had expected, and our measure said so, because it had read the wrong number.
 
 # The papers
 
@@ -129,8 +141,9 @@ Before almost every experiment we wrote down what we expected and published it, 
 9. **To call is one deed, to come is a journey.** What it takes for a voice to say something: the cry, the sign, and a beginning of telling.
 10. **A village finds its words.** How much must be shared before a sound can mean something, what words are worth, and when they outlive those who have them.
 11. **A call that is meant.** What it takes for a word to be said for somebody else: how much of another's need must be felt, and why a rough life needs more.
+12. **What it costs to ask.** When one comes to ask another for help, and who falls silent first when words have a price.
 
-**The formulas.** The formal part of all eleven by itself, to be used elsewhere: what each formula asks for, how well it held, and where it did not.
+**The formulas.** The formal part of all twelve by itself, to be used elsewhere: what each formula asks for, how well it held, and where it did not.
 
 All code, all predictions with their dates and all results are in github.com/csikiati/IslandAdventures, in `Studies/leading-and-knowing`, `Village` and `Formulas`.
 
