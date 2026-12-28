@@ -6,10 +6,11 @@
 |---|---|---|---|---|---|
 | First part: a village finds its words (W1 to W17, paper 10) | 66 | **55** | 11 | 25 | 18 |
 | Second part: looking and calling left to the hands (W18 to W30, paper 11) | 47 | **46** | 1 | 6 | 5 |
+| Third part: asking, and what it costs (W31 to W41, paper 12) | 41 | **36** | 5 | 8 | 6 |
 
 In the second part 40 of the 47 marks were known from trial runs when we set them. That they were met says that the runs can be repeated, and not that we are good at foretelling. The seven that could have shown us wrong are 20a, 20b, 20c, 30a, 30b and 30c, which come from the law of the share, and 28e, which had not been tried.
 
-In the third part (W31 to W40, paper 12) 31 of the 39 marks were known from trial runs, and 28 of them were met. Eight come from the law of a price: 33a, 33b, 33c, 37d, 38a, 38b, 39b and 40b. Six of them were met.
+In the third part 31 of the 41 marks were known from trial runs, and 28 of them were met. Eight come from the law of a price: 33a, 33b, 33c, 37d, 38a, 38b, 39b and 40b. Six of them were met. Two, 41a and 41b, ask again of new pairs what had been seen in W37 without having been predicted. Both were met.
 
 <!-- marks -->
 | Mark | | What came out |
@@ -166,6 +167,8 @@ In the third part (W31 to W40, paper 12) 31 of the 39 marks were known from tria
 | 39b | **missed** | Slow hands, a price in water: off by 0.060 on average, within 0.08 in 8 of 12: price 0.008: 0.26 0.17 0.33 0.34 0.29 0.27, the law 0.26 0.23 0.36 0.28 0.23 0.18; price 0.015: 0.26 0.12 0.25 0.27 0.21 0.18, the law 0.24 0.18 0.25 0.16 0.11 0.07 |
 | 40a | met | No memory for earlier acts: the logarithm of the odds falls 1.00 0.96 times as far as the law says, at the efforts 0.005 and 0.01 |
 | 40b | met | No memory for earlier acts, a price in water: off by 0.030 on average, within 0.08 in 12 of 12: price 0.008: 0.30 0.19 0.27 0.24 0.23 0.21, the law 0.27 0.22 0.27 0.23 0.20 0.17; price 0.015: 0.28 0.15 0.19 0.16 0.14 0.11, the law 0.25 0.17 0.17 0.12 0.09 0.06 |
+| 41a | met | Words at a thirst below 0.6: 0.148 of the choices if the price is only felt, 0.127 with the effort |
+| 41b | met | Live well at the end: 0.42 if the price is only felt, 0.88 with the effort |
 <!-- end -->
 
 *Shares and strengths run from 0 to 1. Discomfort is the mean of the squared needs in the second half of a life; 0.55 is what the usual village has when it is deaf. From W19 on "if needed" and "if not" are the chances that a body says a useful word that it does not need itself, asked of its hands with the other's need set a spread above and a spread below its usual. "Lead" is how many times as likely the one is as the other (a geometric mean over the pairs, water and fruit together).*
@@ -219,7 +222,7 @@ And for the second part (`experiments.py AFTER_CALLS`):
 
 And for the third part:
 
-- **The same talk, and other lives (W37).** With an effort of 0.006, and with a price that is only felt, 13 of 100 choices were words (at thirsts below 0.6). With the first 36 of 40 pairs lived well, with the second 19 (Fisher's exact test: p = 0.00007). 37e had been set for the larger effort, which left 3 words in 100 choices; there it was 27 against 19, and that alone could be chance (p = 0.11).
+- **The same talk, and other lives (W37).** With an effort of 0.006, and with a price that is only felt, 13 of 100 choices were words (at thirsts below 0.6). With the first 36 of 40 pairs lived well, with the second 19 (Fisher's exact test: p = 0.00007). 37e had been set for the larger effort, which left 3 words in 100 choices; there it was 27 against 19, and that alone could be chance (p = 0.11). So the first pair of numbers was written down as W41 and asked of 40 new pairs each: 15 and 13 of 100 choices, and 17 and 35 of 40 pairs (p = 0.00004).
 - **A cry costs the one who cries.** In trial runs (24 old seeds) the deaf that could not name their needs had a discomfort of 0.32, the others of 0.38. So it is not that words for needs confuse the hearers. They take time.
 - **What makes an effort weigh double** (trials with 12 old seeds; how many times as far as the law, at 0.005 and 0.01): the usual hands 2.4 and 1.9; half of their memory 1.2 and 1.1; none 1.0 and 1.0; choosing half as decidedly 1.2 and 1.4; learning a third as fast 1.4 and 2.2, a seventh as fast 1.0 and 1.2.
 
@@ -228,4 +231,4 @@ And for the third part:
 - The trial runs (seeds up to 1000) were not kept. What we learned from them is said in `PREDICTIONS.md`: among other things that a first law for a word and its speakers failed (0.90 expected, 0.41 found), and that a bare number need not be learned first.
 - For the second part they said, among other things, that what a call brings comes five to nine choices later; that hands with a longer memory live better; that where needs rise twice as fast the lead is small whatever is shared; and that in pairs of which only one could be heard the small lead without a share was with the one who hears, whether or not its own calls reached anybody.
 - For the third part they said, among other things, that where wells are heavy from birth on nearly all pairs live badly (we dropped that at once), and that where only the wells are heavy, and not the trees, pairs find each other with hardly any words.
-- `W1_W2.json` to `W40.json` hold one line for each village. Every number of the paper can be worked out from them.
+- `W1_W2.json` to `W41.json` hold one line for each village. Every number of the paper can be worked out from them.

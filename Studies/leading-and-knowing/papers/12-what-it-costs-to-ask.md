@@ -15,7 +15,8 @@ People who are drowning do not shout. They have no breath for it. A call is alwa
 - **A price that is paid in water silences the thirsty first.** A short law says how much. The odds of a word fall by exp(−p(2n + p)/(στ)), for a price *p* and a thirst *n*. Nothing in it is fitted, and in the usual hands it was within 0.08 in 72 of 72 cases.
 - **An effort that is the same for all falls on all alike.** In hands that credit a relief to the last act alone it falls as far as the law says. In hands that remember longer, and learn fast, it falls up to twice as far.
 - **Where they need each other, what the price is paid with decides.** Without a price 34 of 40 pairs live well. If the price is taken from the next drink it is again 34. If every word is an effort, and nearly two thirds of the talk are gone, it is 36. If the same water must be paid at once it is 12. The lost water does harm by itself, and so does the silence.
-- **What we got wrong.** We set 39 marks beforehand and made them public before the runs. 34 were met. One finding turned round when we saw that our measure had read the wrong number, and one mark was met for a reason that proved wrong.
+- **It matters who falls silent, and not only how many.** With about the same amount of talk left, 17 of 40 pairs lived well where the thirsty had lost most of theirs, and 35 where all had lost alike.
+- **What we got wrong.** We set 41 marks beforehand and made them public before the runs. 36 were met. One finding turned round when we saw that our measure had read the wrong number, and one mark was met for a reason that proved wrong.
 
 Everything about people in this paper is a guess, or somebody else's finding.
 
@@ -141,7 +142,7 @@ The reason was wrong all the same. When we wrote the formulas down [3] we tried 
 
 **Is it the water or the silence?** By our first reading it was the silence, for those in need had stopped calling. But the price had also taken their water. So we took the two apart in new pairs. In some the water was taken, and the hands did not feel that the word had done it. They went on talking (0.20 in need, 0.24 without a price) and talked themselves dry: 18 of 40 lived well. In others the price was felt and no water was taken. They fell silent (0.07 in need), and 19 of 40 lived well. With both together it was 12, and without a price 34. So each does harm by itself, and our first reading had been half of it.
 
-**It matters who falls silent.** Where the price was only felt, 13 of 100 choices were still words, at thirsts below 0.6. With an effort of 0.006 it was 13 as well. The talk was the same, and yet 36 of 40 pairs lived well with the effort, and 19 with the price. An effort takes the same from everybody, and those in need still call. The price takes the call from the one who has to call. (We had not predicted this pair of numbers. We had predicted it for the larger effort, which left only 3 words in 100 choices. There it was 27 against 19, and that alone could be chance.)
+**It matters who falls silent.** Where the price was only felt, 13 of 100 choices were still words, at thirsts below 0.6. With an effort of 0.006 it was 13 as well. The talk was the same, and yet 36 of 40 pairs lived well with the effort, and 19 with the price. An effort takes the same from everybody, and those in need still call. The price takes the call from the one who has to call. We had not predicted this pair of numbers. We had predicted it for the larger effort, which left only 3 words in 100 choices. There it was 27 against 19, and that alone could be chance. So we wrote it down and asked it of 40 new pairs each. This time 15 of 100 choices were words with the price and 13 with the effort, and 17 and 35 pairs lived well. Both marks were met.
 
 # 8. What we got wrong
 
@@ -153,7 +154,7 @@ The reason was wrong all the same. When we wrote the formulas down [3] we tried 
 
 **Four more marks.** The price that is paid later was to leave at least nine of ten pairs living well. It was 26 of 30, one pair too few, and as many as without a price but for one. The deaf were to call no more often if in need, and it was 0.050 against 0.044, which is hardly a difference. And the two of section 6: the usual hands at an effort, and slow hands at a price in water.
 
-31 of the 39 marks we knew from trial runs. That 28 of them were met says that these things can be repeated. Eight came from the law, and six of them were met.
+31 of the 41 marks we knew from trial runs. That 28 of them were met says that these things can be repeated. Eight came from the law, and six of them were met. The last two asked again what we had first seen by looking (the end of section 7), and both were met.
 
 # 9. What is old here, and what is new
 
@@ -206,7 +207,7 @@ All of this is a guess for people.
 
 # Code and data
 
-Everything is in the folder `Village` of github.com/csikiati/IslandAdventures: the village in C (`src`), the laws (`laws.py`), the predictions with their dates (`PREDICTIONS.md`), the runs W31 to W40 (`experiments.py`, `results`), the judge (`judge.py`), what came out, mark by mark (`RESULTS.md`), the figures and the tests. The formulas of all twelve papers stand by themselves in the folder `Formulas` [3].
+Everything is in the folder `Village` of github.com/csikiati/IslandAdventures: the village in C (`src`), the laws (`laws.py`), the predictions with their dates (`PREDICTIONS.md`), the runs W31 to W41 (`experiments.py`, `results`), the judge (`judge.py`), what came out, mark by mark (`RESULTS.md`), the figures and the tests. The formulas of all twelve papers stand by themselves in the folder `Formulas` [3].
 
 The code, the experiments and this paper were made with the help of artificial intelligence (Claude, Anthropic); the author is responsible for the content.
 

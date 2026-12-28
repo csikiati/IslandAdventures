@@ -16,8 +16,8 @@ What came out is told in papers 10, 11 and 12 (`../Studies/leading-and-knowing/p
 | `laws.py` | what should come out, worked out beforehand from the readers' own rules |
 | `measures.py` | what is asked of a life |
 | `PREDICTIONS.md` | what we expected, written down and made public before each run |
-| `experiments.py`, `results/` | the runs W1 to W17 (words), W18 to W30 (looking and calling as acts) and W31 to W40 (asking, and its price), and what came out, one line for each village |
-| `judge.py`, `RESULTS.md` | the one held against the other: 66 marks for the first part, 55 met; 47 for the second, 46 met; 39 for the third, 34 met |
+| `experiments.py`, `results/` | the runs W1 to W17 (words), W18 to W30 (looking and calling as acts) and W31 to W41 (asking, and its price), and what came out, one line for each village |
+| `judge.py`, `RESULTS.md` | the one held against the other: 66 marks for the first part, 55 met; 47 for the second, 46 met; 41 for the third, 36 met |
 | `figures.py` | the figures of the three papers |
 | `tests/` | the C code against its rules written again in plain Python, and what must follow from them |
 | `page/` | the same C code in the browser. `village.html`: watch a village find its words (also at https://claude.ai/artifact/9iM7g3umVPKtx25WUiyQd8, once it is shared). `meant.html`: two bodies that share each other's needs; set how much is felt and how rough life is, and hold the pairs against the law (https://claude.ai/artifact/N2r7TqBrNoTM5Kao8qqoME) |
@@ -39,7 +39,7 @@ S["need"], S["would"].mean(0)                                # how they live at 
 ```
 
     python3 -m pytest -q tests               # about a minute
-    python3 experiments.py W1                # or W3 ... W40, or all of them (more than two hours on two cores)
+    python3 experiments.py W1                # or W3 ... W41, or all of them (more than two hours on two cores)
     python3 judge.py
 
 It needs gcc, numpy and scipy. A life of 400,000 moments for eight bodies takes about two seconds on one core.
