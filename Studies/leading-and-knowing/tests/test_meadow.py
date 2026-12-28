@@ -1,5 +1,5 @@
 """The C code against the code it stands for: ELEMER's reader (endolexis) and ELEMER's two teachers (elemer_grid.GridReaders).
-    ENDOLEXIS=~/linux/endolexis pytest tests
+    ENDOLEXIS=path/to/endolexis pytest tests
 """
 import ctypes as C
 import os
@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(HERE), str(HERE.parents[1] / "Clients" / "elemer" / "elemer")]
 import meadow as M                                                                                     # noqa: E402
 
-ENDO = os.environ.get("ENDOLEXIS", str(Path.home() / "linux" / "endolexis"))
+ENDO = os.environ.get("ENDOLEXIS", str(Path(__file__).resolve().parents[3] / "Clients" / "elemer" / "endolexis"))
 M.build()
 needs_engine = pytest.mark.skipif(not Path(ENDO).exists(), reason="set ENDOLEXIS to the endolexis folder")
 

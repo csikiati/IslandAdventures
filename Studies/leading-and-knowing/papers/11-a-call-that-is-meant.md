@@ -132,7 +132,7 @@ The law says how much of a relief is felt at each share. How small the lead of t
 
 So whoever has it hard himself, and does not call, need not care less. A small share is lost in his own ups and downs.
 
-One can try this in a browser: set how much is felt and how rough life is, let pairs live, and see whether they fall on the line ([a call that is meant](https://claude.ai/artifact/N2r7TqBrNoTM5Kao8qqoME)). The page runs the same C code and asks the same question.
+One can try this in a browser: set how much is felt and how rough life is, let pairs live, and see whether they fall on the line ([`Village/page/meant.html`](https://github.com/csikiati/IslandAdventures/blob/main/Village/page/meant.html), to be downloaded and opened). The page runs the same C code and asks the same question.
 
 **Among eight the law ran ahead.** There the share is divided among seven. For the shares 0.5, 1 and 2 the law said 45, 83 and 97 parts in 100 of the way, and it was 39, 55 and 86. That is the one mark that we missed. We think that we know what the law leaves out. It knows how strongly a relief is felt, and not how seldom it is one's own doing. Among eight most of those who drink have been called by somebody else, or by nobody.
 

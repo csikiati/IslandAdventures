@@ -54,7 +54,7 @@ The dictionary keeps the rules of Olvasó, our first reader, in a plainer form [
 
 **Told before, and judged after.** We tried the village out first. Then we wrote down what we expected, made it public in the project's code, and asked villages that nobody had seen. That was done in thirteen experiments. Four more were added on the way, three of them because of what we had seen, and each again before its own runs. Of the 66 marks that we had set 55 were met. The misses are in section 9.
 
-One can watch a village find its words in a browser. The page runs the same C code ([a village finds its words](https://claude.ai/artifact/9iM7g3umVPKtx25WUiyQd8)).
+One can watch a village find its words in a browser. The page runs the same C code ([`Village/page/village.html`](https://github.com/csikiati/IslandAdventures/blob/main/Village/page/village.html), to be downloaded and opened).
 
 # 3. Words come about
 

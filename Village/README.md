@@ -20,7 +20,7 @@ What came out is told in papers 10, 11 and 12 (`../Studies/leading-and-knowing/p
 | `judge.py`, `RESULTS.md` | the one held against the other: 66 marks for the first part, 55 met; 47 for the second, 46 met; 41 for the third, 36 met |
 | `figures.py` | the figures of the three papers |
 | `tests/` | the C code against its rules written again in plain Python, and what must follow from them |
-| `page/` | the same C code in the browser. `village.html`: watch a village find its words (also at https://claude.ai/artifact/9iM7g3umVPKtx25WUiyQd8, once it is shared). `meant.html`: two bodies that share each other's needs; set how much is felt and how rough life is, and hold the pairs against the law (https://claude.ai/artifact/N2r7TqBrNoTM5Kao8qqoME) |
+| `page/` | the same C code in the browser. `village.html`: watch a village find its words. `meant.html`: two bodies that share each other's needs; set how much is felt and how rough life is, and hold the pairs against the law |
 
 ```python
 import village as V, measures as A
