@@ -1,6 +1,6 @@
 # What we expect of the village, written down before its runs
 
-27 December 2026. The village was built and tried out first (seeds up to 1000: "the trial runs"). Everything below is asked of villages that nobody has seen (seeds 1001 and up), and this file is public before the first of them has lived. `judge.py` holds the results against each mark, and we keep every miss.
+27 December 2026. The village was built and tried out first (seeds up to 1000: "the trial runs"). Everything below is asked of villages that nobody has seen (seeds 1001 and up), and this file was committed before the first of them had lived, in a repository that was private then. `judge.py` holds the results against each mark, and we keep every miss.
 
 Two kinds of marks stand here, and they are worth different things.
 

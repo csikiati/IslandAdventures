@@ -53,7 +53,7 @@ For this work the reader was written again in C, to live a life in seconds. Over
 
 ## Told before, and judged after
 
-Every question below was written down with the numbers we expected, and published in the project's code, before its run. What we got wrong is in section 8.
+Every question below was written down with the numbers we expected, and committed to the project's repository, which was private then, before its run. What we got wrong is in section 8.
 
 # 3. The law
 

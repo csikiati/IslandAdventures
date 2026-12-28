@@ -52,7 +52,7 @@ The dictionary keeps the rules of Olvasó, our first reader, in a plainer form [
 
 **It is fast.** World and readers are written in C. A life of 400,000 moments for eight bodies takes about two seconds. Their big world would need nearly three hours for it. So a question can be put to thirty villages in half a minute.
 
-**Told before, and judged after.** We tried the village out first. Then we wrote down what we expected, made it public in the project's code, and asked villages that nobody had seen. That was done in thirteen experiments. Four more were added on the way, three of them because of what we had seen, and each again before its own runs. Of the 66 marks that we had set 55 were met. The misses are in section 9.
+**Told before, and judged after.** We tried the village out first. Then we wrote down what we expected, committed it to the project's repository, which was private then, and asked villages that nobody had seen. That was done in thirteen experiments. Four more were added on the way, three of them because of what we had seen, and each again before its own runs. Of the 66 marks that we had set 55 were met. The misses are in section 9.
 
 One can watch a village find its words in a browser. The page runs the same C code ([`Village/page/village.html`](https://github.com/csikiati/IslandAdventures/blob/main/Village/page/village.html), to be downloaded and opened).
 

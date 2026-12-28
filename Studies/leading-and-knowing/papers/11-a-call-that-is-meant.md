@@ -18,7 +18,7 @@ In the last paper a village found its words, and nobody there meant anything by 
 - **Nobody learned to look, and it did not matter.** Neither relief nor curiosity taught it. Restless hands look now and then, and the words come about all the same, provided that a look which finds nobody teaches nothing.
 - **Truth was given.** A body can say "water" only at water. Where any word could be said at any time the language died, also among those who cared for each other.
 
-We set 47 marks beforehand and made them public before the runs. 46 were met. But 40 of them we knew from trial runs. Of the six that came from the law alone five were met.
+We set 47 marks beforehand and committed them before the runs, in a repository that was private then. 46 were met. But 40 of them we knew from trial runs. Of the six that came from the law alone five were met.
 
 # 1. Introduction: the third day at the tap
 
@@ -59,7 +59,7 @@ The world is that of the last paper: a field in which springs, fruit trees, flow
 
 **How we ask what a word is said for.** We take the moments near the end of a life in which a body stands at the water and is not thirsty itself, and ask its hands. If the other were thirsty just now, a spread above its usual, and everything else as it is, how likely would you say "water"? And if it were not, a spread below? We call the two chances *if needed* and *if not*, and take "water" and "fruit" together where we do not say otherwise. This is an experiment in each single moment, and not a comparison of moments that differ in other ways too. Beside it we also simply watched.
 
-**Small villages.** Most of this is about two bodies, because with two one can see who calls whom. Four and eight come later. As before, we tried everything out first, wrote down what we expected, made it public, and asked villages that nobody had seen. There were thirteen experiments. The last three were added after we had seen the others, and each again before its own runs.
+**Small villages.** Most of this is about two bodies, because with two one can see who calls whom. Four and eight come later. As before, we tried everything out first, wrote down what we expected, committed it, and asked villages that nobody had seen. There were thirteen experiments. The last three were added after we had seen the others, and each again before its own runs.
 
 # 3. Nobody learns to look, and it does not matter
 

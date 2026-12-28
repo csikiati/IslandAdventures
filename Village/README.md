@@ -15,7 +15,7 @@ What came out is told in papers 10, 11 and 12 (`../Studies/leading-and-knowing/p
 | `village.py` | whole lives from Python, many side by side (`run`), or one moment by moment (`watch`). It reads the structures from the header |
 | `laws.py` | what should come out, worked out beforehand from the readers' own rules |
 | `measures.py` | what is asked of a life |
-| `PREDICTIONS.md` | what we expected, written down and made public before each run |
+| `PREDICTIONS.md` | what we expected, written down and committed before each run, in a repository that was private then |
 | `experiments.py`, `results/` | the runs W1 to W17 (words), W18 to W30 (looking and calling as acts) and W31 to W41 (asking, and its price), and what came out, one line for each village |
 | `judge.py`, `RESULTS.md` | the one held against the other: 66 marks for the first part, 55 met; 47 for the second, 46 met; 41 for the third, 36 met |
 | `figures.py` | the figures of the three papers |

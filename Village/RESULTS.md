@@ -1,6 +1,6 @@
 # What came out
 
-27 and 28 December 2026. What we expected stands in `PREDICTIONS.md`, and each part of it was public before its runs. What it means is told in papers 10, 11 and 12. Here are the numbers.
+27 and 28 December 2026. What we expected stands in `PREDICTIONS.md`, and each part of it was committed before its runs, in a repository that was private then. What it means is told in papers 10, 11 and 12. Here are the numbers.
 
 | | Marks | Met | Missed | Of these from a law | Met |
 |---|---|---|---|---|---|

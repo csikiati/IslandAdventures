@@ -16,7 +16,7 @@ People who are drowning do not shout. They have no breath for it. A call is alwa
 - **An effort that is the same for all falls on all alike.** In hands that credit a relief to the last act alone it falls as far as the law says. In hands that remember longer, and learn fast, it falls up to twice as far.
 - **Where they need each other, what the price is paid with decides.** Without a price 34 of 40 pairs live well. If the price is taken from the next drink it is again 34. If every word is an effort, and nearly two thirds of the talk are gone, it is 36. If the same water must be paid at once it is 12. The lost water does harm by itself, and so does the silence.
 - **It matters who falls silent, and not only how many.** With about the same amount of talk left, 17 of 40 pairs lived well where the thirsty had lost most of theirs, and 35 where all had lost alike.
-- **What we got wrong.** We set 41 marks beforehand and made them public before the runs. 36 were met. One finding turned round when we saw that our measure had read the wrong number, and one mark was met for a reason that proved wrong.
+- **What we got wrong.** We set 41 marks beforehand and committed them before the runs, in a repository that was private then. 36 were met. One finding turned round when we saw that our measure had read the wrong number, and one mark was met for a reason that proved wrong.
 
 Everything about people in this paper is a guess, or somebody else's finding.
 
@@ -49,7 +49,7 @@ Four things are new.
 
 **How we ask.** As in the last paper, we take single moments near the end of a life and ask the hands of a body: if this one number were different, and everything else as it is, how likely would you say the word? Beside it we also count what is really said. In section 8 we tell where the plain count led us astray.
 
-We say that a pair *lives well* if thirst and hunger are below 0.35 on average at the end. As before, everything was tried out first, then written down, made public, and asked of pairs that nobody had seen.
+We say that a pair *lives well* if thirst and hunger are below 0.35 on average at the end. As before, everything was tried out first, then written down, committed, and asked of pairs that nobody had seen.
 
 # 3. Where each can help itself, the answer comes and the ask does not
 
