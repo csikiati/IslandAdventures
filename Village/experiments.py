@@ -412,6 +412,13 @@ def W39():
                      water={str(p): V.run(d, range(4101, 4121), keep=A.at_what_price, price=p) for p in (0., .008, .015)}))
 
 
+def W40():
+    """The same with hands that credit a relief to the last act alone."""
+    d = {**STRANGERS, "trace": 0., "price_from": 250_000}
+    save("W40", dict(effort={str(q): V.run(d, range(4121, 4141), keep=A.at_what_price, effort=q) for q in (0., .005, .01)},
+                     water={str(p): V.run(d, range(4121, 4141), keep=A.at_what_price, price=p) for p in (0., .008, .015)}))
+
+
 def AFTER_CALLS():
     """Not predicted and not judged: looked at afterwards. What else do bodies that share nothing do more often when the other is in need (the pairs of W19)? And how do the lives of W24 and W28 go, period by period?"""
     save("AFTER_CALLS", dict(acts={name: V.run(PAIR, range(2701, 2731), keep=A.every_act, **over) for name, over in dict(share=dict(share=1.), nothing_shared={}, nothing_shared_deaf=dict(deaf=1)).items()},
@@ -421,7 +428,7 @@ def AFTER_CALLS():
 
 if __name__ == "__main__":
     every = dict(W1=W1_W2, W3=W3, W4=W4, W5=W5, W6=W6, W7=W7, W8=W8, W9=W9, W10=W10, W11=W11, W12=W12, W13=W13, W14=W14, W15=W15, W16=W16, W17=W17, W18=W18, W19=W19, W20=W20, W21=W21, W22=W22, W23=W23, W24=W24, W25=W25,
-                 W26=W26, W27=W27, W28=W28, W29=W29, W30=W30, W31=W31, W32=W32, W33=W33, W34=W34, W35=W35, W36=W36, W37=W37, W38=W38, W39=W39, AFTER=AFTER, AFTER_CALLS=AFTER_CALLS)
+                 W26=W26, W27=W27, W28=W28, W29=W29, W30=W30, W31=W31, W32=W32, W33=W33, W34=W34, W35=W35, W36=W36, W37=W37, W38=W38, W39=W39, W40=W40, AFTER=AFTER, AFTER_CALLS=AFTER_CALLS)
     for name in sys.argv[1:] or every:
         t = time.time()
         every[name]()

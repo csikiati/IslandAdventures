@@ -125,6 +125,43 @@ In the second part 40 of the 47 marks were known from trial runs when we set the
 | 30a | met | Ache 0.2 (a relief is 7.4 spreads): part of the way at the shares 0.10 0.20 0.40 0.80: 0.23 0.45 0.96 1.10, the law 0.24 0.48 0.79 0.96; ache 0.5 (a relief is 3.8 spreads): part of the way at the shares 0.10 0.20 0.40 0.80: 0.09 0.20 0.47 0.93, the law 0.14 0.28 0.53 0.83: within 0.2 in 8 of 8 |
 | 30b | met | With the larger ache a share of a fifth goes 0.20 of the way |
 | 30c | met | Lead at a share of 3: 7.5 5.6; where nothing is shared 1.5 1.3 |
+| 31a | met | Both have the same word for thirst, for hunger: 0.53 0.67 |
+| 31b | met | In need, alone, and knowing of no place, it says so in 0.323 of the choices, a deaf one in 0.321 |
+| 31c | met | Told of a place within 20 moments, if it had said so 0.074, if not 0.066 |
+| 31d | **missed** | At the place, the other's need heard: its word in 0.524; not heard: 0.340 |
+| 31e | met | Discomfort 0.300, with words for needs unsaid 0.213, if all is known 0.263, deaf 0.384 |
+| 32a | met | Need before the wells are heavy: hearing 0.14, deaf 0.17 |
+| 32b | met | Live well afterwards: hearing 0.93, deaf 0.00 |
+| 32c | met | Live well afterwards, of those who share: 0.65 |
+| 32d | met | Needs little and is called: goes in 0.31, where wells are light in 0.24 |
+| 32e | met | At the place and alone, says its word: in need 0.26, needing little 0.29 |
+| 33a | met | Off by 0.024 on average, within 0.08 in 72 of 72: slow 0.004: 0.29 0.24 0.26 0.24 0.23 0.25, the law 0.29 0.29 0.31 0.26 0.24 0.22; slow 0.008: 0.28 0.17 0.15 0.11 0.13 0.13, the law 0.27 0.25 0.23 0.17 0.13 0.10; slow 0.015: 0.25 0.10 0.07 0.03 0.04 0.03, the law 0.24 0.17 0.12 0.07 0.04 0.02; softer_hands 0.004: 0.29 0.27 0.38 0.35 0.33 0.32, the law 0.28 0.29 0.38 0.35 0.33 0.34; softer_hands 0.008: 0.28 0.24 0.34 0.29 0.27 0.27, the law 0.28 0.27 0.34 0.30 0.26 0.26; softer_hands 0.015: 0.28 0.20 0.28 0.21 0.18 0.16, the law 0.26 0.24 0.27 0.22 0.17 0.15; quick 0.004: 0.45 0.29 0.28 0.30 0.28 0.28, the law 0.44 0.31 0.34 0.37 0.34 0.34; quick 0.008: 0.43 0.26 0.26 0.28 0.25 0.25, the law 0.43 0.29 0.31 0.32 0.28 0.27; quick 0.015: 0.45 0.24 0.19 0.19 0.16 0.15, the law 0.41 0.25 0.25 0.24 0.19 0.16; rough 0.004: 0.29 0.28 0.37 0.34 0.33 0.32, the law 0.30 0.29 0.37 0.36 0.36 0.35; rough 0.008: 0.29 0.25 0.34 0.30 0.27 0.26, the law 0.29 0.28 0.34 0.32 0.31 0.30; rough 0.015: 0.30 0.24 0.32 0.25 0.21 0.21, the law 0.28 0.26 0.30 0.27 0.24 0.22 |
+| 33b | met | Ln of the odds of a word falls by, at a thirst below 0.1 and from 0.4 to 0.6: price 0.008: 0.12 1.54; price 0.015: 0.31 2.93 |
+| 33c | met | Left of the words at a thirst from 0.3 to 0.6 and a price of 0.008: in a calm life 0.31, in a rough one 0.69 (usual spread 0.019 0.073) |
+| 33d | met | At a price of 0.015, words at a thirst above 0.9 and from 0.4 to 0.6: slow: 0.14 0.04; softer_hands: 0.27 0.17; quick: 0.74 0.16 |
+| 33e | met | Need in slow lives at the prices 0.000 0.004 0.008 0.015: 0.125 0.131 0.129 0.125 |
+| 34a | met | Live well at the end, without a price 0.90; at 0.004, 0.015, 0.04 at once 0.70 0.20 0.10 |
+| 34b | **missed** | The same water taken from the next drink: 0.87 0.87 0.87 |
+| 34c | met | In need, at the place and alone, says its word: without a price 0.28, at 0.015 at once 0.07, later 0.27 |
+| 35a | met | At the place, says its word: the other's need heard 0.482, not heard 0.311; more often if heard in 38 of 40 pairs |
+| 35b | met | The same where nothing is shared: 0.312 and 0.297 |
+| 35c | met | In need, alone, and knowing of no place, asks in 0.322, a deaf one in 0.311; where telling costs something in 0.335, a deaf one there in 0.334 |
+| 35d | met | The other's need of it, at these moments: if it had asked 0.36, if not 0.19 |
+| 35e | met | If the world grants one ask in ten, asks in 0.603 |
+| 35f | met | Discomfort 0.285, with words for needs unsaid 0.202 |
+| 36a | met | Strangers would say the word: 0.243 in need, 0.072 not; more often in need in 36 of 40 pairs |
+| 36b | met | Who share and see the face: 0.424 in need, 0.048 not |
+| 36c | **missed** | The deaf: 0.050 in need, 0.044 not |
+| 36d | met | Needs little and is called: goes in 0.50 if it shares and sees the face, a stranger in 0.33, where wells are light in 0.23 |
+| 37a | met | Live well at the end, without a price 0.85, with one that is paid later 0.85 |
+| 37b | met | If the water is taken and the hands do not feel it 0.45; if it is only felt 0.47 |
+| 37c | met | If it is taken and felt 0.30 |
+| 37d | met | Would call if it were in need: without a price 0.235, price only taken 0.198, only felt 0.066 |
+| 37e | met | A larger effort: words in 0.022 of all choices, and 0.68 live well; the price that is only felt: 0.244 and 0.47 |
+| 38a | **missed** | Off by 0.064 on average, within 0.08 in 13 of 18: effort 0.002: 0.20 0.23 0.28 0.26 0.27 0.32, the law 0.22 0.26 0.30 0.30 0.30 0.31; effort 0.005: 0.07 0.06 0.06 0.05 0.07 0.07, the law 0.13 0.16 0.19 0.18 0.19 0.20; effort 0.01: 0.01 0.01 0.01 0.00 0.01 0.03, the law 0.05 0.06 0.08 0.07 0.08 0.08 |
+| 38b | met | Ln of the odds of a word falls by, at a thirst below 0.1 and from 0.4 to 0.6: effort 0.005: 1.67 2.13; effort 0.01: 4.07 3.87 |
+| 39a | met | Slow hands: the logarithm of the odds falls 1.09 1.20 times as far as the law says, at the efforts 0.005 and 0.01; the usual hands of W38 2.06 2.10 times |
+| 39b | **missed** | Slow hands, a price in water: off by 0.060 on average, within 0.08 in 8 of 12: price 0.008: 0.26 0.17 0.33 0.34 0.29 0.27, the law 0.26 0.23 0.36 0.28 0.23 0.18; price 0.015: 0.26 0.12 0.25 0.27 0.21 0.18, the law 0.24 0.18 0.25 0.16 0.11 0.07 |
 <!-- end -->
 
 *Shares and strengths run from 0 to 1. Discomfort is the mean of the squared needs in the second half of a life; 0.55 is what the usual village has when it is deaf. From W19 on "if needed" and "if not" are the chances that a body says a useful word that it does not need itself, asked of its hands with the other's need set a spread above and a spread below its usual. "Lead" is how many times as likely the one is as the other (a geometric mean over the pairs, water and fruit together).*

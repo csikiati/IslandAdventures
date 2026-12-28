@@ -645,7 +645,19 @@ def W39():
     return times, before, out, law
 
 
-ALL = (W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15, W16, W17, W18, W19, W20, W21, W22, W23, W24, W25, W26, W27, W28, W29, W30, W31, W32, W33, W34, W35, W36, W37, W38, W39)
+def W40():
+    r = E.load("W40")
+    out, chance, thirst, spread = price_table(r["effort"])
+    times = {q: float(fall(out, chance, q).mean() / (q / (spread * .25))) for q in (.005, .01)}
+    mark("40a", all(.85 <= t <= 1.15 for t in times.values()), f"no memory for earlier acts: the logarithm of the odds falls {f(list(times.values()))} times as far as the law says, at the efforts 0.005 and 0.01")
+    out, chance, thirst, spread = price_table(r["water"])
+    law = {p: L.priced(chance, p, thirst, spread, .25) for p in (.008, .015)}
+    off = np.abs(np.array([out[p][0][:6] - law[p][:6] for p in law])).ravel()
+    mark("40b", off.mean() <= .05 and (off <= .08).mean() >= .85, f"no memory for earlier acts, a price in water: off by {f(off.mean(), 3)} on average, within 0.08 in {int((off <= .08).sum())} of {len(off)}: " + "; ".join(f"price {p}: {f(out[p][0][:6])}, the law {f(law[p][:6])}" for p in law))
+    return times, out, law
+
+
+ALL = (W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15, W16, W17, W18, W19, W20, W21, W22, W23, W24, W25, W26, W27, W28, W29, W30, W31, W32, W33, W34, W35, W36, W37, W38, W39, W40)
 if __name__ == "__main__":
     for w in ALL:
         try:

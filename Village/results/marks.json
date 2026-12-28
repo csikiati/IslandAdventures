@@ -563,5 +563,190 @@
   "mark": "30c",
   "met": true,
   "found": "lead at a share of 3: 7.5 5.6; where nothing is shared 1.5 1.3"
+ },
+ {
+  "mark": "31a",
+  "met": true,
+  "found": "both have the same word for thirst, for hunger: 0.53 0.67"
+ },
+ {
+  "mark": "31b",
+  "met": true,
+  "found": "in need, alone, and knowing of no place, it says so in 0.323 of the choices, a deaf one in 0.321"
+ },
+ {
+  "mark": "31c",
+  "met": true,
+  "found": "told of a place within 20 moments, if it had said so 0.074, if not 0.066"
+ },
+ {
+  "mark": "31d",
+  "met": false,
+  "found": "at the place, the other's need heard: its word in 0.524; not heard: 0.340"
+ },
+ {
+  "mark": "31e",
+  "met": true,
+  "found": "discomfort 0.300, with words for needs unsaid 0.213, if all is known 0.263, deaf 0.384"
+ },
+ {
+  "mark": "32a",
+  "met": true,
+  "found": "need before the wells are heavy: hearing 0.14, deaf 0.17"
+ },
+ {
+  "mark": "32b",
+  "met": true,
+  "found": "live well afterwards: hearing 0.93, deaf 0.00"
+ },
+ {
+  "mark": "32c",
+  "met": true,
+  "found": "live well afterwards, of those who share: 0.65"
+ },
+ {
+  "mark": "32d",
+  "met": true,
+  "found": "needs little and is called: goes in 0.31, where wells are light in 0.24"
+ },
+ {
+  "mark": "32e",
+  "met": true,
+  "found": "at the place and alone, says its word: in need 0.26, needing little 0.29"
+ },
+ {
+  "mark": "33a",
+  "met": true,
+  "found": "off by 0.024 on average, within 0.08 in 72 of 72: slow 0.004: 0.29 0.24 0.26 0.24 0.23 0.25, the law 0.29 0.29 0.31 0.26 0.24 0.22; slow 0.008: 0.28 0.17 0.15 0.11 0.13 0.13, the law 0.27 0.25 0.23 0.17 0.13 0.10; slow 0.015: 0.25 0.10 0.07 0.03 0.04 0.03, the law 0.24 0.17 0.12 0.07 0.04 0.02; softer_hands 0.004: 0.29 0.27 0.38 0.35 0.33 0.32, the law 0.28 0.29 0.38 0.35 0.33 0.34; softer_hands 0.008: 0.28 0.24 0.34 0.29 0.27 0.27, the law 0.28 0.27 0.34 0.30 0.26 0.26; softer_hands 0.015: 0.28 0.20 0.28 0.21 0.18 0.16, the law 0.26 0.24 0.27 0.22 0.17 0.15; quick 0.004: 0.45 0.29 0.28 0.30 0.28 0.28, the law 0.44 0.31 0.34 0.37 0.34 0.34; quick 0.008: 0.43 0.26 0.26 0.28 0.25 0.25, the law 0.43 0.29 0.31 0.32 0.28 0.27; quick 0.015: 0.45 0.24 0.19 0.19 0.16 0.15, the law 0.41 0.25 0.25 0.24 0.19 0.16; rough 0.004: 0.29 0.28 0.37 0.34 0.33 0.32, the law 0.30 0.29 0.37 0.36 0.36 0.35; rough 0.008: 0.29 0.25 0.34 0.30 0.27 0.26, the law 0.29 0.28 0.34 0.32 0.31 0.30; rough 0.015: 0.30 0.24 0.32 0.25 0.21 0.21, the law 0.28 0.26 0.30 0.27 0.24 0.22"
+ },
+ {
+  "mark": "33b",
+  "met": true,
+  "found": "ln of the odds of a word falls by, at a thirst below 0.1 and from 0.4 to 0.6: price 0.008: 0.12 1.54; price 0.015: 0.31 2.93"
+ },
+ {
+  "mark": "33c",
+  "met": true,
+  "found": "left of the words at a thirst from 0.3 to 0.6 and a price of 0.008: in a calm life 0.31, in a rough one 0.69 (usual spread 0.019 0.073)"
+ },
+ {
+  "mark": "33d",
+  "met": true,
+  "found": "at a price of 0.015, words at a thirst above 0.9 and from 0.4 to 0.6: slow: 0.14 0.04; softer_hands: 0.27 0.17; quick: 0.74 0.16"
+ },
+ {
+  "mark": "33e",
+  "met": true,
+  "found": "need in slow lives at the prices 0.000 0.004 0.008 0.015: 0.125 0.131 0.129 0.125"
+ },
+ {
+  "mark": "34a",
+  "met": true,
+  "found": "live well at the end, without a price 0.90; at 0.004, 0.015, 0.04 at once 0.70 0.20 0.10"
+ },
+ {
+  "mark": "34b",
+  "met": false,
+  "found": "the same water taken from the next drink: 0.87 0.87 0.87"
+ },
+ {
+  "mark": "34c",
+  "met": true,
+  "found": "in need, at the place and alone, says its word: without a price 0.28, at 0.015 at once 0.07, later 0.27"
+ },
+ {
+  "mark": "35a",
+  "met": true,
+  "found": "at the place, says its word: the other's need heard 0.482, not heard 0.311; more often if heard in 38 of 40 pairs"
+ },
+ {
+  "mark": "35b",
+  "met": true,
+  "found": "the same where nothing is shared: 0.312 and 0.297"
+ },
+ {
+  "mark": "35c",
+  "met": true,
+  "found": "in need, alone, and knowing of no place, asks in 0.322, a deaf one in 0.311; where telling costs something in 0.335, a deaf one there in 0.334"
+ },
+ {
+  "mark": "35d",
+  "met": true,
+  "found": "the other's need of it, at these moments: if it had asked 0.36, if not 0.19"
+ },
+ {
+  "mark": "35e",
+  "met": true,
+  "found": "if the world grants one ask in ten, asks in 0.603"
+ },
+ {
+  "mark": "35f",
+  "met": true,
+  "found": "discomfort 0.285, with words for needs unsaid 0.202"
+ },
+ {
+  "mark": "36a",
+  "met": true,
+  "found": "strangers would say the word: 0.243 in need, 0.072 not; more often in need in 36 of 40 pairs"
+ },
+ {
+  "mark": "36b",
+  "met": true,
+  "found": "who share and see the face: 0.424 in need, 0.048 not"
+ },
+ {
+  "mark": "36c",
+  "met": false,
+  "found": "the deaf: 0.050 in need, 0.044 not"
+ },
+ {
+  "mark": "36d",
+  "met": true,
+  "found": "needs little and is called: goes in 0.50 if it shares and sees the face, a stranger in 0.33, where wells are light in 0.23"
+ },
+ {
+  "mark": "37a",
+  "met": true,
+  "found": "live well at the end, without a price 0.85, with one that is paid later 0.85"
+ },
+ {
+  "mark": "37b",
+  "met": true,
+  "found": "if the water is taken and the hands do not feel it 0.45; if it is only felt 0.47"
+ },
+ {
+  "mark": "37c",
+  "met": true,
+  "found": "if it is taken and felt 0.30"
+ },
+ {
+  "mark": "37d",
+  "met": true,
+  "found": "would call if it were in need: without a price 0.235, price only taken 0.198, only felt 0.066"
+ },
+ {
+  "mark": "37e",
+  "met": true,
+  "found": "a larger effort: words in 0.022 of all choices, and 0.68 live well; the price that is only felt: 0.244 and 0.47"
+ },
+ {
+  "mark": "38a",
+  "met": false,
+  "found": "off by 0.064 on average, within 0.08 in 13 of 18: effort 0.002: 0.20 0.23 0.28 0.26 0.27 0.32, the law 0.22 0.26 0.30 0.30 0.30 0.31; effort 0.005: 0.07 0.06 0.06 0.05 0.07 0.07, the law 0.13 0.16 0.19 0.18 0.19 0.20; effort 0.01: 0.01 0.01 0.01 0.00 0.01 0.03, the law 0.05 0.06 0.08 0.07 0.08 0.08"
+ },
+ {
+  "mark": "38b",
+  "met": true,
+  "found": "ln of the odds of a word falls by, at a thirst below 0.1 and from 0.4 to 0.6: effort 0.005: 1.67 2.13; effort 0.01: 4.07 3.87"
+ },
+ {
+  "mark": "39a",
+  "met": true,
+  "found": "slow hands: the logarithm of the odds falls 1.09 1.20 times as far as the law says, at the efforts 0.005 and 0.01; the usual hands of W38 2.06 2.10 times"
+ },
+ {
+  "mark": "39b",
+  "met": false,
+  "found": "slow hands, a price in water: off by 0.060 on average, within 0.08 in 8 of 12: price 0.008: 0.26 0.17 0.33 0.34 0.29 0.27, the law 0.26 0.23 0.36 0.28 0.23 0.18; price 0.015: 0.26 0.12 0.25 0.27 0.21 0.18, the law 0.24 0.18 0.25 0.16 0.11 0.07"
  }
 ]

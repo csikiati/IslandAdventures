@@ -370,6 +370,13 @@ The law of a flat price failed in W38 (38a). It falls on all alike, as it should
 - 39a. (R) With hands that learn 7.5 times as slowly an effort of 0.005 and of 0.01 lowers the logarithm of the odds between 0.8 and 1.4 times as far as the law says.
 - 39b. (L) The law of a price in water holds for these hands as well: off by at most 0.05 on average, and within 0.08 in at least 85% of 12 cases.
 
+**W40. It was not that** (added after W39 had been judged, and before these runs; 20 pairs each, seeds 4121 to 4140)
+
+39a was met: slow hands come back to the law. But the reason that we gave for it does not hold. When we wrote the formulas down we tried them on the simplest learner that we could think of, one that calls or does not call and learns the worth of each. It ends where the law says, however fast it learns. Burnt hands believe too little of a call, but they do not call too seldom: the lucky ones make up for it. So we looked again, in trials with old seeds. It is the memory of the hands. In these papers they credit a relief not only to the last act, but also to those before it. Hands that credit the last act alone followed the law of an effort to the letter. With half of that memory they were off by a seventh, and with all of it by twice, unless they learned slowly.
+
+- 40a. (R) With hands that credit the last act alone an effort of 0.005 and of 0.01 lowers the logarithm of the odds between 0.85 and 1.15 times as far as the law says.
+- 40b. (L) So does a price in water: off by at most 0.05 on average, and within 0.08 in at least 85% of 12 cases.
+
 ## What would show us wrong
 
 - Words that come about where the law says that they cannot: for a thing with less company than is needed for use, or for a feeling that is not shared.

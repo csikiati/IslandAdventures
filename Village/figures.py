@@ -1,4 +1,4 @@
-"""The figures of papers 10 and 11, from results/.      python3 figures.py  writes them to Studies/leading-and-knowing/papers/figures"""
+"""The figures of papers 10 to 12, from results/.      python3 figures.py  writes them to Studies/leading-and-knowing/papers/figures"""
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -353,10 +353,112 @@ def worth_to_whom():
 ELEVEN = for_whom, what_it_takes, how_much_shared, comes_and_goes, worth_to_whom
 
 
+def pairs(ax, x, v, colour, mark="o", rng=np.random.default_rng(0)):
+    """Every pair as a small mark, their mean as a bar with its 95% interval (pairs drawn again), in percent."""
+    v = 100 * np.asarray(v, float)
+    v = v[~np.isnan(v)]
+    ax.plot(x + rng.uniform(-.13, .13, len(v)), v, mark, color=colour, ms=2.8, alpha=.38, mew=0)
+    ax.plot([x, x], np.percentile([v[rng.integers(0, len(v), len(v))].mean() for _ in range(2000)], [2.5, 97.5]), color=colour, lw=1.3)
+    ax.plot([x - .19, x + .19], [v.mean()] * 2, color=colour, lw=2.4, solid_capstyle="butt")
+
+
+def who_asks():
+    r, w = E.load("W35"), E.load("W36")
+    got = lambda v, k: np.array([np.array(x[k], float) for x in v])
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.05, 3.1), layout="constrained", width_ratios=[1, .95, 1.4])
+    for x, (key, colour) in enumerate((("usual", WATER), ("deaf", GREY), ("granted", FRUIT))):
+        pairs(a, x, got(r[key], "asks")[:, 0], colour)
+    a.set(ylim=(0, 100), xlim=(-.5, 2.5), ylabel="in need, says so, % of its choices", yticks=[0, 25, 50, 75, 100])
+    a.set_xticks(range(3), ["they\nhear", "they\ndo not", "one in ten\nis granted"])
+    a.set_title("Alone, nobody asks")
+    a.tick_params(axis="x", labelsize=SMALL - .5)
+    two = (WATER, "o"), (GREY, "s")
+    for g, key in enumerate(("usual", "nothing_shared")):
+        for q, (colour, mark) in enumerate(two):
+            pairs(b, g + (q - .5) * .44, got(r[key], "says")[:, q], colour, mark)
+    b.set(ylim=(0, 100), xlim=(-.55, 1.55), ylabel="would say \"water\" at the water, %", yticks=[0, 25, 50, 75, 100])
+    b.set_xticks(range(2), ["share the\nother's need", "share\nnothing"])
+    b.set_title("Who cares answers")
+    for g, key in enumerate(("strangers", "care", "deaf")):
+        for q, (colour, mark) in enumerate(two):
+            pairs(c, g + (q - .5) * .44, got(w[key], "would")[:, q], colour, mark)
+    c.set(ylim=(0, 100), xlim=(-.55, 2.55), ylabel="would say \"water\" at the well, %", yticks=[0, 25, 50, 75, 100])
+    c.set_xticks(range(3), ["strangers", "share, and\nsee the face", "deaf"])
+    c.set_title("Where a well needs two, they ask")
+    for ax, names in ((b, ("has heard \"thirsty\"", "has not")), (c, ("if it were thirsty", "if it were not"))):
+        ax.legend([plt.Line2D([], [], marker=m, ls="", color=k, ms=5) for k, m in two], names, loc="upper right", handletextpad=.1, borderaxespad=.1, labelspacing=.3)
+    for ax, s, dx in zip((a, b, c), "abc", (-.27, -.27, -.17)):
+        letter(ax, s, dx)
+    return fig, "who_asks.png"
+
+
+def law_of_a_price():
+    r, flat = E.load("W33"), E.load("W38")
+    fig, axes = plt.subplots(1, 3, figsize=(7.05, 3.2), layout="constrained", sharey=True)
+    fig.get_layout_engine().set(wspace=.05)
+    t = np.arange(10) / 10 + .05
+    looks = (INK, "o", "-"), ("#8a5a00", "s", (0, (5, 1.5))), (WATER, "^", (0, (3, 1.2, 1, 1.2))), (FRUIT, "D", (0, (1.2, 1.2)))
+    for ax, (life, title) in zip(axes, ((r["slow"], "Water, in a calm life"), (r["rough"], "Water, in a rough life"), (flat, "Effort, in a calm life"))):
+        out, chance, thirst, spread = J.price_table(life)
+        ax.axvspan(.6, 1, color=GREY, alpha=.10, lw=0)
+        for (p, v), (colour, mark, dash) in zip(out.items(), looks):
+            if p:
+                law = L.with_effort(chance, p, spread, .25) if ax is axes[2] else L.priced(chance, p, thirst, spread, .25)
+                ax.plot(t[:6], 100 * law[:6], ls=dash, color=colour, lw=1.5)
+            ax.plot(t, 100 * v[0], mark, color=colour, ms=4.8, mec="white", mew=.4, label=f"{p:.3f}" if p else "0")
+        ax.set(xlim=(0, 1), ylim=(-2, 80), xlabel="thirst", xticks=[0, .2, .4, .6, .8, 1], xticklabels=["0", "0.2", "0.4", "0.6", "0.8", "1"], yticks=[0, 20, 40, 60])
+        ax.legend(title="a word costs", loc="upper center", bbox_to_anchor=(.5, -.24), ncols=4, handletextpad=0, columnspacing=.6, borderaxespad=0)
+        ax.set_title(title)
+    axes[0].set_ylabel("words, % of its choices")
+    for ax, s in zip(axes, "abc"):
+        letter(ax, s, -.22 if ax is axes[0] else -.115)
+    return fig, "law_of_a_price.png"
+
+
+def part(k, n):
+    """k of n with Wilson's 95% interval, in percent."""
+    z, p = 1.96, k / n
+    mid, half = (p + z * z / 2 / n) / (1 + z * z / n), z * np.sqrt(p * (1 - p) / n + z * z / 4 / n / n) / (1 + z * z / n)
+    return 100 * p, 100 * (mid - half), 100 * (mid + half)
+
+
+def what_a_price_does():
+    r, h = E.load("W34"), E.load("W37")
+    well = lambda v: part(int((J.col(v, "need") < .35).sum()), len(v))
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.05, 3.3), layout="constrained", width_ratios=[1, 1.45])
+    for key, name, colour, mark, dash, dx in (("later", "taken from the next drink", WATER, "s", "--", -.05), ("at once", "paid at once", FRUIT, "o", "-", .05)):
+        m, x = np.array([well(r["none"])] + [well(r[f"{p} {key}"]) for p in (.004, .015, .04)]), np.arange(4) + dx
+        a.vlines(x, m[:, 1], m[:, 2], color=colour, lw=1.2)
+        a.plot(x, m[:, 0], dash, marker=mark, color=colour, ms=5.5, lw=1.4, label=name)
+    a.set(ylim=(0, 104), xlim=(-.4, 3.4), xlabel="price of a word, in full thirsts", ylabel="pairs that live well, %", yticks=[0, 25, 50, 75, 100])
+    a.set_xticks(range(4), ["0", "0.004", "0.015", "0.04"])
+    a.legend(loc="upper center", bbox_to_anchor=(.45, -.23), handlelength=2.4, borderaxespad=0, labelspacing=.3)
+    a.set_title("The same water, now or later")
+    rows = ("none", "no price", INK), ("later", "water, from the next drink", WATER), ("effort_6", "an effort of 0.006", FLOWER), ("effort_12", "an effort of 0.012", FLOWER), ("felt", "water, only felt", FRUIT), ("taken", "water, only taken", FRUIT), ("both", "water, taken and felt", FRUIT)
+    for y, (key, name, colour) in enumerate(rows):
+        p, lo, hi = well(h[key])
+        n = np.sum([x["words"] for x in h[key]], 0)[:6]
+        b.plot([lo, hi], [y, y], color=colour, lw=1.3)
+        b.plot(p, y, "o", color=colour, ms=6)
+        b.text(112, y, f"{100 * n[:, 0].sum() / n[:, 1].sum():.0f}", va="center", ha="center", fontsize=SMALL)
+    b.text(112, -.75, "words,\n%", va="bottom", ha="center", fontsize=SMALL)
+    b.set(xlim=(0, 100), ylim=(len(rows) - .5, -.5), xlabel="pairs that live well, %", xticks=[0, 25, 50, 75, 100])
+    b.set_yticks(range(len(rows)), [x[1] for x in rows])
+    b.grid(axis="x", color=GREY, alpha=.2, lw=.6)
+    b.set_axisbelow(True)
+    b.set_title("What does the harm? (a price of 0.015)")
+    letter(a, "a", -.22)
+    letter(b, "b", -.55)
+    return fig, "what_a_price_does.png"
+
+
+TWELVE = who_asks, law_of_a_price, what_a_price_does
+
+
 if __name__ == "__main__":
     plt.rcParams.update({"font.size": BASE, "axes.titlesize": BASE, "axes.labelsize": BASE, "xtick.labelsize": SMALL, "ytick.labelsize": SMALL, "legend.fontsize": SMALL, "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False,
                          "savefig.dpi": 300, "savefig.bbox": "tight"})
-    for draw in ALL + ELEVEN:
+    for draw in ALL + ELEVEN + TWELVE:
         fig, name = draw()
         fig.savefig(OUT / name)
         plt.close(fig)
