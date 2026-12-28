@@ -625,7 +625,27 @@ def W38():
     return out, law, chance, thirst, spread
 
 
-ALL = (W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15, W16, W17, W18, W19, W20, W21, W22, W23, W24, W25, W26, W27, W28, W29, W30, W31, W32, W33, W34, W35, W36, W37, W38)
+def fall(out, chance, q, top=6):
+    """How far the logarithm of the odds of a word has fallen at a price, for each tenth of thirst below `top` tenths."""
+    odds = lambda p: np.log(p / (1 - p))
+    return odds(chance[:top]) - odds(np.maximum(out[q][0][:top], 1e-4))
+
+
+def W39():
+    r = E.load("W39")
+    out, chance, thirst, spread = price_table(r["effort"])
+    times = {q: float(fall(out, chance, q).mean() / (q / (spread * .25))) for q in (.005, .01)}
+    old = price_table(E.load("W38"))
+    before = {q: float(fall(old[0], old[1], q).mean() / (q / (old[3] * .25))) for q in (.005, .01)}
+    mark("39a", all(.8 <= t <= 1.4 for t in times.values()), f"slow hands: the logarithm of the odds falls {f(list(times.values()))} times as far as the law says, at the efforts 0.005 and 0.01; the usual hands of W38 {f(list(before.values()))} times")
+    out, chance, thirst, spread = price_table(r["water"])
+    law = {p: L.priced(chance, p, thirst, spread, .25) for p in (.008, .015)}
+    off = np.abs(np.array([out[p][0][:6] - law[p][:6] for p in law])).ravel()
+    mark("39b", off.mean() <= .05 and (off <= .08).mean() >= .85, f"slow hands, a price in water: off by {f(off.mean(), 3)} on average, within 0.08 in {int((off <= .08).sum())} of {len(off)}: " + "; ".join(f"price {p}: {f(out[p][0][:6])}, the law {f(law[p][:6])}" for p in law))
+    return times, before, out, law
+
+
+ALL = (W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15, W16, W17, W18, W19, W20, W21, W22, W23, W24, W25, W26, W27, W28, W29, W30, W31, W32, W33, W34, W35, W36, W37, W38, W39)
 if __name__ == "__main__":
     for w in ALL:
         try:

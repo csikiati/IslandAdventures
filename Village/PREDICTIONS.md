@@ -363,6 +363,13 @@ A price that does not grow with what one lacks lowers the odds of a word by exp(
 - 38a. For thirsts below 0.6 the law is off by at most 0.05 on average, and within 0.08 in at least 85% of the 18 cases.
 - 38b. The logarithm of the odds falls as far at a thirst from 0.4 to 0.6 as below 0.1 (between 2/3 and 1.5 times), at the efforts 0.005 and 0.01. In W33, where the price was paid in water, it was 13 and 9 times as far.
 
+**W39. Burnt hands** (added after W38 had been judged, and before these runs; 20 pairs each, seeds 4101 to 4120)
+
+The law of a flat price failed in W38 (38a). It falls on all alike, as it should, but about twice as hard as worked out. A price in water had not done so. We think that this is what [Denrell and March (2001)](https://doi.org/10.1287/orsc.12.5.523.10092) call the hot stove effect. Whoever has a bad moment with an act does it less, and so has fewer chances to find out that it was only a bad moment. A price that makes every word rare makes this worse. A price that falls on the needy alone leaves the others talking, and one body is both in turn. If this is so, hands that learn more slowly, and take no single day for the rule, come back to the law. In a trial with old seeds they did.
+
+- 39a. (R) With hands that learn 7.5 times as slowly an effort of 0.005 and of 0.01 lowers the logarithm of the odds between 0.8 and 1.4 times as far as the law says.
+- 39b. (L) The law of a price in water holds for these hands as well: off by at most 0.05 on average, and within 0.08 in at least 85% of 12 cases.
+
 ## What would show us wrong
 
 - Words that come about where the law says that they cannot: for a thing with less company than is needed for use, or for a feeling that is not shared.
