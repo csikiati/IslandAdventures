@@ -317,6 +317,52 @@ The heavy wells of W32, and from the 350,000th moment on a price: at once, or th
 - 34b. Taken from the next drink: at least 90% live well at each of the three prices.
 - 34c. What makes the difference is whether those in need still speak. At the heavy well, in need, "water" is said at 0.015 at most half as often as without a price if it is paid at once, and at least 0.8 times as often if it is paid later.
 
+## Third part, continued
+
+Written on 28 December 2026, after W31 to W34 had been judged, after more trial runs with old seeds (2701 to 2724), and before the runs named here.
+
+**Two errors, found when we looked behind the marks.**
+
+- **A wrong number was read.** In W31 the question of the mark 31d was whether one that stands at the water says its word more often if it has the other's word for thirst in mind. Our measure looked at the number beside the right one, and the word for thirst was not among those that were to stay unsaid in the runs for 31e. Read rightly, the same 30 pairs say the opposite of what we had expected: the word is said 1.5 times as often, in every one of the 30. The marks stand as they were written. 31d counts as missed. A test now watches over the number.
+- **A count that misled.** The mark 32e was met. By a plain count those in need at a heavy well say its word no more often than those who need little. But the two stand there at different moments and with different things to do. In paper 11 we had a better way: ask the hands of a body, at each single moment, what it would do if it needed the thing and everything else were as it is. In the trial runs this says something else: at a heavy well the word is said for one's own need.
+
+So nobody asks where each can help itself, but they are heard if they do. And where one needs the other, they ask. We now put this, and three questions that it leads to, before pairs that nobody has seen.
+
+**W35. The answer comes before the ask** (light wells, needs show only in the face; 40 pairs each, seeds 3961 to 4000; R)
+
+- 35a. One that stands at the place, needs nothing of it and sees nobody says its word at least 1.35 times as often if it has heard the word for the other's need, and more often in at least 90% of the pairs.
+- 35b. That is care: where nothing is shared, at most 1.25 times.
+- 35c. Still nobody asks: in need, alone, and knowing of no place, a body says so at most 1.15 times as often as a deaf one. This also holds where telling costs something (an effort for each word for a place, none for a need). We had written that nobody asks because telling is free. If that were the reason, asking would come here.
+- 35d. An ask would tell something: the other needs at least 1.5 times as much of the thing if its word has been heard.
+- 35e. These hands can learn to ask. If the world itself grants one ask in ten, two moments later, they ask at least 1.5 times as often.
+- 35f. Words for needs do not make life better: the discomfort is not lower by more than 3% than where they cannot be said.
+
+**W36. Where one needs the other, the word becomes an ask** (heavy wells from the middle of life on; 40 pairs each, 10 deaf ones with shorter lives, seeds from 4001; R)
+
+Asked of the hands, at a place with nobody in sight: how often would it say the word if it needed the thing (a spread above its usual), and if it did not (a spread below)?
+
+- 36a. Strangers: at least twice as often if in need, and more often in at least 85% of the pairs.
+- 36b. Those who share, and see the other's need in its face when it is near: at least five times.
+- 36c. The deaf: not more often.
+- 36d. The one that needs little and is called comes at least 1.15 times as often if it shares and sees the face as a stranger does.
+
+**W37. What does the harm?** (heavy wells, a price of 0.015 from the 350,000th moment on; 40 pairs each, seeds 4041 to 4080; R, and 37d from the law)
+
+In W34 the price at once ruined most lives, and those in need had fallen silent. That does not show that the silence did it, for the price also took their water. So we take the two apart. In some pairs the water is taken and the hands do not feel that the word took it. In others the hands feel the price, and no water is taken. And in others again a word is an effort: so much discomfort, whatever one needs, and no harm.
+
+- 37a. Without a price at least 80% live well at the end, and with a price that is paid at the next drink at most 10 points fewer.
+- 37b. Each of the two does harm by itself: at most 70% live well if the water is only taken, at most 75% if the price is only felt.
+- 37c. Both together leave no more living well than the worse of the two, give or take 10 points.
+- 37d. (L) The price that is only felt takes the ask away: in need they would say the word at most half as often as without a price. The price that is only taken does not: at least 0.6 times as often.
+- 37e. Who falls silent matters more than how many words are lost. An effort of 0.012 leaves fewer words than the price that is only felt, and yet more pairs live well.
+
+**W38. A flat price falls on all alike** (light wells, an effort of 0.002, 0.005 or 0.01 for each word; 20 pairs each, seeds 4081 to 4100; L)
+
+A price that does not grow with what one lacks lowers the odds of a word by exp( − q / (σ τ) ), for q the effort. There is no need in it.
+
+- 38a. For thirsts below 0.6 the law is off by at most 0.05 on average, and within 0.08 in at least 85% of the 18 cases.
+- 38b. The logarithm of the odds falls as far at a thirst from 0.4 to 0.6 as below 0.1 (between 2/3 and 1.5 times), at the efforts 0.005 and 0.01. In W33, where the price was paid in water, it was 13 and 9 times as far.
+
 ## What would show us wrong
 
 - Words that come about where the law says that they cannot: for a thing with less company than is needed for use, or for a feeling that is not shared.
@@ -327,3 +373,5 @@ The heavy wells of W32, and from the 350,000th moment on a price: at once, or th
 - A lead that keeps growing with the share beyond a third, or one that is at its highest with a share of a twentieth.
 - Words for needs that are said more often where they help, although the other would have told without them.
 - A price that falls most on the talk of those who need nothing.
+- Asking that comes about where an ask changes nothing, or that stays away where the other comes when it is called.
+- An effort, the same for all, that silences those in need first.

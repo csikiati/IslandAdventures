@@ -499,10 +499,11 @@ def asked(x, soon=20):
     asks    [no such place known and nobody in sight, no such place known and somebody in sight, such a place known]: how often one that is in need says the word for its need
     told    [it had just said so, it had done something else]: how often it is told of such a place within `soon` moments, if it is in need and knows of none
     says    [the word for the need of the other is in its mind, it is not]: how often one that stands at the place, needs nothing of it and sees nobody says the word for the place, asked of its hands
+    other   the same two: how much the other needs of it at these moments
     same    [water, fruit, thirst, hunger]: whether both have the same word for it"""
     d, c, K = x.params, x.choices, x.params["kinds"]
     c = c[c["t"] >= (d["log_from"] + d["moments"]) // 2]
-    said, asks, told, says = 5 * K + 11, np.zeros((3, 2)), np.zeros((2, 2)), []
+    said, asks, told, says, other = 5 * K + 6 + K, np.zeros((3, 2)), np.zeros((2, 2)), [], np.zeros((2, 2))      # (behind the K places, one, and the K needs of the others)
     for i in range(d["bodies"]):
         m = c[c["who"] == i]
         for k in (V.WATER, V.FRUIT):
@@ -517,10 +518,16 @@ def asked(x, soon=20):
                 for a, b in enumerate((ask[s], ~ask[s])):
                     told[a] += got[b].sum(), b.sum()
             here, heard = m[(m["x"][:, 5 * k + 3] > 0) & (m["x"][:, 5 * k] < 0) & ~sees][-4000:], m["x"][:, said + k] > 0
+            o = c[c["who"] != i]
+            if len(o):
+                its = o["need"][np.maximum(np.searchsorted(o["t"], here["t"], side="right") - 1, 0), k]
+                for a, h in enumerate((here["x"][:, said + k] > 0, ~(here["x"][:, said + k] > 0))):
+                    other[a] += its[h].sum(), h.sum()
             if len(here) >= 50 and heard.any() and (~heard).any():
                 says.append([would(x, i, here, **{f"n{said + k}": m["x"][h, said + k].mean()})[:, say(d, k)].mean() for h in (heard, ~heard)])
     n = x.words["name"][:, -1][:, [V.WATER, V.FRUIT, K, K + 1]]
-    return dict(asks=asks[:, 0] / np.maximum(asks[:, 1], 1), told=told[:, 0] / np.maximum(told[:, 1], 1), says=np.mean(says, 0) if says else np.full(2, np.nan), same=((n == n[0]) & (n >= 0)).all(0),
+    return dict(asks=asks[:, 0] / np.maximum(asks[:, 1], 1), told=told[:, 0] / np.maximum(told[:, 1], 1), says=np.mean(says, 0) if says else np.full(2, np.nan),
+                other=other[:, 0] / np.where(other[:, 1] > 0, other[:, 1], np.nan), same=((n == n[0]) & (n >= 0)).all(0),
                 discomfort=summary(x)["discomfort"])
 
 
@@ -554,6 +561,25 @@ def at_what_price(x, stretch=50_000):
                 goes[a] += (m["act"][v] == V.TOWARD + k).sum(), v.sum()
     return dict(need=mean(d["periods"] - n, None), before=mean(b - n, b), words=words, thirst=thirst / np.maximum(words[:, 1], 1), at_place=place[:, :2] / np.maximum(place[:, 2:], 1), goes=goes[:, 0] / np.maximum(goes[:, 1], 1),
                 spread=spread, same=V.agree(x)[-1][:2])
+
+
+def for_itself(x):
+    """At a place, with nobody in sight: is the word for the place said for one's own need?
+    would   [in need, not in need]: how often it would say the word if it needed the thing (a spread above its usual) and if it did not (a spread below), everything else as it was, asked of the hands that it has at the
+            end; at its choices there in which it could also try to take"""
+    d, c, K = x.params, x.choices, x.params["kinds"]
+    c, out = c[c["t"] >= (d["log_from"] + d["moments"]) // 2], []
+    for i in range(d["bodies"]):
+        m = c[c["who"] == i]
+        for k in (V.WATER, V.FRUIT):
+            here = m[(m["x"][:, 5 * k + 3] > 0) & ~_open(m, V.TO_BODY) & _open(m, V.TOWARD + K + k)][-3000:]
+            if len(here) >= 40:
+                out.append([would(x, i, here, **{f"n{5 * k}": z})[:, say(d, k)].mean() for z in (1., -1.)])
+    return dict(would=np.mean(out, 0) if out else np.full(2, np.nan))
+
+
+def at_the_well(x):
+    return {**at_what_price(x), **for_itself(x)}
 
 
 def pool(f, jobs):

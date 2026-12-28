@@ -35,6 +35,8 @@ typedef struct {
     /* What the others need can press as well: beside its own discomfort a body has `share` times the mean discomfort of the others (share_sight 1: of those in its sight only).
        feel 1: how much they need of each kind is also among the numbers that it chooses by. hear_need 1: a word for a need, heard from another and used, is such a number for `keep` moments.
        face 1: a need shows in the face, as far as the eye sees, and nowhere else. Then `feel` gives only the needs of those in its sight, and what goes with a word is not the hearer's own need but the one in the face of the caller. */
+    double granted; int granted_after;            /* a box to learn asking in: whoever says the word for a need of its own is eased of it with this chance, so many moments later. Nobody does it; the world does. While one
+                                                     grant is under way another ask changes nothing (0: an ask is worth what the others make of it) */
     double share; int share_sight, feel, hear_need, face; long share_until;     /* share_until: from this moment on nothing is shared any more, though the numbers stay (0: never) */
     /* An ache: a discomfort that comes and goes for no reason and that nothing eases, `ache` on average and half of that up and down, slower or faster (ache_slow, in moments), in each body for itself. It is a part of its
        discomfort like its needs, and is shared like them. Nothing tells the hands of it. (0: none) */
@@ -57,6 +59,9 @@ typedef struct {
     int word_takes;                               /* how many moments the act of speaking takes. The voice sounds in the first. (A stroll takes `stroll`) */
     double price; long price_from; int price_later;       /* a voice dries the mouth: every word raises the thirst of the one that says it by so much (from the moment price_from on). price_later 1: not at once; it is
                                                      taken off what the next drink eases */
+    int price_as;                                 /* 0: the price is taken and felt. 1: taken, and the hands do not feel that the word took it. 2: felt, as if it were taken, and not taken */
+    double effort;                                /* another price, from the same moment on: every word is felt as so much discomfort, once, whatever one needs. It does no harm */
+    int priced;                                   /* the words that cost something: one bit for each column, as in `unsaid`; 0: all */
     int unsaid;                                   /* what nobody ever voices: one bit for each column, first the kinds of places and then the needs (needs only where words are acts, chosen 2 or 3); 0: nothing */
     double urge, stands_out; int breath;          /* what is `stands_out` of its own spreads above its usual is voiced, with the chance urge x the rest in a moment; then silence for `breath` moments */
 

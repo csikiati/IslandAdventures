@@ -36,6 +36,8 @@ typedef struct {
     Kept kept[VK]; int quiet;
     struct { int left, u, x, y, column, wrong, fresh, who; double loud; } ear;      /* the last voice, as long as it is in the ear */
     double owes;                                                 /* the price of its words since it last drank, if that is to be paid later */
+    int due[VK];                                                 /* moments until an ask is granted (0: none is under way) */
+    double strain;                                               /* the effort of what it has said since its last choice */
     double said_need[VK]; int said_left[VK];                     /* what need another has named, how surely, and for how much longer it is in mind */
     float V[VH][VX], E[VH][VX], x0[VX]; int k0, has0, traced;    /* the hands: worth, credit, and the last choice */
     float W[VH][VX], zs[4][SEEN]; double sm[SEEN], ss[SEEN], cmu[VK + 1], cm2[VK + 1], sn, cn; int nz, npend;     /* the teacher of answers: what it has learned, the last four sights in their usual spreads, and how much each usually changes */
@@ -102,6 +104,7 @@ static inline int in_view(const World *w, const Body *b, int dx, int dy, double 
     if (w->cosg < -1 || d <= w->p.around * w->p.around) return 1;
     return DX[b->gaze] * dx + DY[b->gaze] * dy >= w->cosg * sqrt(d * (b->gaze & 1 ? 2 : 1));
 }
+static double felt(const World *w, int i);
 static inline int shows(const World *w, const Body *b, const Body *o) {        /* the face of the other is in its sight */
     const int dx = o->x - b->x, dy = o->y - b->y; const double d = dx * dx + dy * dy; return d <= w->p.eye * w->p.eye && !apart(&w->p, o->x, b->x) && in_view(w, b, dx, dy, d);
 }
@@ -183,7 +186,16 @@ static void speak(World *w, int i, int asked) {                  /* asked: it ha
     }
     if (c < 0 || (!asked && (z <= p->stands_out || uf(&b->e) >= p->urge * (z - p->stands_out)))) return;
     double g; int u = p->voice == 3 ? c : name(w, b, c, &g); const int no_word = u < 0; if (no_word) u = babble(w, b);
-    Voice *v = &w->now[w->nnow++]; *v = (Voice){(int)w->t, i, c, u, no_word, b->x, b->y}; b->quiet = p->breath; if (p->price > 0 && w->t >= p->price_from) { if (p->price_later) b->owes += p->price; else b->need[0] = fmin(1, b->need[0] + p->price); }
+    Voice *v = &w->now[w->nnow++]; *v = (Voice){(int)w->t, i, c, u, no_word, b->x, b->y}; b->quiet = p->breath;
+    if (p->granted > 0 && c >= w->K && c < 2 * w->K && !b->due[c - w->K] && uf(&b->r) < p->granted) b->due[c - w->K] = p->granted_after > 1 ? p->granted_after : 1;
+    if (w->t >= p->price_from && (!p->priced || p->priced >> c & 1)) {
+        b->strain += p->effort;
+        if (p->price > 0 && p->price_later) b->owes += p->price;
+        else if (p->price > 0) {
+            const double thirst = b->need[0], was = p->price_as ? felt(w, i) : 0; b->need[0] = fmin(1, thirst + p->price);
+            if (p->price_as) { const double more = felt(w, i) - was; if (p->price_as == 1) b->strain -= more; else { b->strain += more; b->need[0] = thirst; } }
+        }
+    }
     Stats *S = stats(w, i); if (S) { S->voiced[c]++; S->babbled[c] += no_word; if (w->t >= p->log_from && w->out->nvoices < p->log_voices) w->out->voices[w->out->nvoices++] = *v; }
 }
 static void hear(World *w, const Voice *v, int i) {
@@ -356,7 +368,7 @@ static void act(World *w, int i) {
     }
     /* relief: how far the discomfort has fallen since the last choice, against what is usual, credited to the last few acts */
     if (b->has0) {
-        const double q = b->d0 - D, dr = q - b->rmu; b->rn++; b->rmu += dr / b->rn; b->rm2 += dr * (q - b->rmu);
+        const double q = b->d0 - D - b->strain, dr = q - b->rmu; b->strain = 0; b->rn++; b->rmu += dr / b->rn; b->rm2 += dr * (q - b->rmu);
         double r = (q - b->rmu) / (sqrt(b->rm2 / (b->rn > 1 ? b->rn - 1 : 1)) + 1e-9); r = r > 3 ? 3 : r < -2 ? -2 : r;
         if (b->npool == 500) { memmove(b->pool, b->pool + 1, 499 * sizeof(float)); b->npool = 499; }
         b->pool[b->npool++] = (float)r; if (p->relief[i] == 2) r = b->pool[ri(&b->r, b->npool)];
@@ -420,7 +432,7 @@ void v_step(World *w) {
     const double a = p->mood_slow > 0 ? 1 / p->mood_slow : 0; if (a > 0) w->common += -a * w->common + sqrt(2 * a) * nf(&w->r);
     for (int i = 0; i < N; i++) {
         Body *b = &w->b[i];
-        for (int k = 0; k < K; k++) { if (p->rise[k] > 0) b->need[k] = fmin(1, b->need[k] + 1 / p->rise[k]); if (b->kept[k].left > 0) b->kept[k].left--; if (b->said_left[k] > 0) b->said_left[k]--; }
+        for (int k = 0; k < K; k++) { if (p->rise[k] > 0) b->need[k] = fmin(1, b->need[k] + 1 / p->rise[k]); if (b->kept[k].left > 0) b->kept[k].left--; if (b->said_left[k] > 0) b->said_left[k]--; if (b->due[k] > 0 && --b->due[k] == 0) b->need[k] = fmax(0, b->need[k] - p->eases[k]); }
         if (b->ear.left > 0) b->ear.left--;
         b->ear.fresh = 0; b->drift = .97 * b->drift + .24 * (uf(&b->r) - .5);
         if (a > 0) {

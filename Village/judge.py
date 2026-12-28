@@ -569,7 +569,63 @@ def W34():
     return w, say
 
 
-ALL = (W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15, W16, W17, W18, W19, W20, W21, W22, W23, W24, W25, W26, W27, W28, W29, W30, W31, W32, W33, W34)
+def W35():
+    r = E.load("W35")
+    g = {k: {n: np.nanmean([np.array(x[n], float) for x in v], 0) for n in ("asks", "told", "says", "other")} for k, v in r.items()}
+    D = {k: float(col(v, "discomfort").mean()) for k, v in r.items()}
+    times = {k: (lambda s: s[:, 0] / s[:, 1])(np.array([x["says"] for x in v], float)) for k, v in r.items()}
+    t = times["usual"][~np.isnan(times["usual"])]
+    mark("35a", g["usual"]["says"][0] >= 1.35 * g["usual"]["says"][1] and (t > 1).mean() >= .9, f"at the place, says its word: the other's need heard {f(g['usual']['says'][0], 3)}, not heard {f(g['usual']['says'][1], 3)}; more often if heard in {(t > 1).sum()} of {len(t)} pairs")
+    n = g["nothing_shared"]["says"]
+    mark("35b", n[0] <= 1.25 * n[1], f"the same where nothing is shared: {f(n[0], 3)} and {f(n[1], 3)}")
+    a = {k: float(v["asks"][0]) for k, v in g.items()}
+    mark("35c", a["usual"] <= 1.15 * a["deaf"] and a["telling_costs"] <= 1.15 * a["telling_costs_deaf"], f"in need, alone, and knowing of no place, asks in {f(a['usual'], 3)}, a deaf one in {f(a['deaf'], 3)}; where telling costs something in {f(a['telling_costs'], 3)}, a deaf one there in {f(a['telling_costs_deaf'], 3)}")
+    o = g["usual"]["other"]
+    mark("35d", o[0] >= 1.5 * o[1], f"the other's need of it, at these moments: if it had asked {f(o[0])}, if not {f(o[1])}")
+    mark("35e", a["granted"] >= 1.5 * a["usual"], f"if the world grants one ask in ten, asks in {f(a['granted'], 3)}")
+    mark("35f", D["usual"] >= .97 * D["needs_unsaid"], f"discomfort {f(D['usual'], 3)}, with words for needs unsaid {f(D['needs_unsaid'], 3)}")
+    return g, D, times
+
+
+def W36():
+    r = E.load("W36")
+    w = {k: np.array([x["would"] for x in v], float) for k, v in r.items()}
+    m, times = {k: np.nanmean(v, 0) for k, v in w.items()}, {k: (v[:, 0] / v[:, 1])[~np.isnan(v[:, 0])] for k, v in w.items()}
+    say = lambda k: f"{f(m[k][0], 3)} in need, {f(m[k][1], 3)} not"
+    mark("36a", m["strangers"][0] >= 2 * m["strangers"][1] and (times["strangers"] > 1).mean() >= .85, f"strangers would say the word: {say('strangers')}; more often in need in {(times['strangers'] > 1).sum()} of {len(times['strangers'])} pairs")
+    mark("36b", m["care"][0] >= 5 * m["care"][1], f"who share and see the face: {say('care')}")
+    mark("36c", m["deaf"][0] <= m["deaf"][1], f"the deaf: {say('deaf')}")
+    g = {k: float(np.nanmean([np.array(x["goes"], float)[0] for x in v])) for k, v in r.items()}
+    mark("36d", g["care"] >= 1.15 * g["strangers"], f"needs little and is called: goes in {f(g['care'])} if it shares and sees the face, a stranger in {f(g['strangers'])}, where wells are light in {f(g['light'])}")
+    return m, times, g, {k: well(v) for k, v in r.items()}
+
+
+def W37():
+    r = E.load("W37")
+    w, m = {k: well(v) for k, v in r.items()}, {k: np.nanmean(np.array([x["would"] for x in v], float), 0) for k, v in r.items()}
+    n = {k: np.sum([x["words"] for x in v], 0) for k, v in r.items()}
+    all_words = {k: float(v[:, 0].sum() / v[:, 1].sum()) for k, v in n.items()}
+    mark("37a", w["none"] >= .8 and w["later"] >= w["none"] - .1, f"live well at the end, without a price {f(w['none'])}, with one that is paid later {f(w['later'])}")
+    mark("37b", w["taken"] <= .7 and w["felt"] <= .75, f"if the water is taken and the hands do not feel it {f(w['taken'])}; if it is only felt {f(w['felt'])}")
+    mark("37c", w["both"] <= min(w["taken"], w["felt"]) + .1, f"if it is taken and felt {f(w['both'])}")
+    mark("37d", m["felt"][0] <= .5 * m["none"][0] and m["taken"][0] >= .6 * m["none"][0], f"would call if it were in need: without a price {f(m['none'][0], 3)}, price only taken {f(m['taken'][0], 3)}, only felt {f(m['felt'][0], 3)}")
+    mark("37e", all_words["effort_12"] < all_words["felt"] and w["effort_12"] > w["felt"], f"a larger effort: words in {f(all_words['effort_12'], 3)} of all choices, and {f(w['effort_12'])} live well; the price that is only felt: {f(all_words['felt'], 3)} and {f(w['felt'])}")
+    return w, m, all_words, n
+
+
+def W38():
+    r = E.load("W38")
+    out, chance, thirst, spread = price_table(r)
+    law = {q: L.with_effort(chance, q, spread, .25) for q in E.EFFORTS}
+    off = np.abs(np.array([out[q][0][:6] - law[q][:6] for q in E.EFFORTS])).ravel()
+    mark("38a", off.mean() <= .05 and (off <= .08).mean() >= .85, f"off by {f(off.mean(), 3)} on average, within 0.08 in {int((off <= .08).sum())} of {len(off)}: " + "; ".join(f"effort {q}: {f(out[q][0][:6])}, the law {f(law[q][:6])}" for q in E.EFFORTS))
+    odds = lambda q: np.log(q / (1 - q))
+    fall = {q: (float(odds(chance[0]) - odds(out[q][0][0])), float(np.mean(odds(chance[4:6]) - odds(out[q][0][4:6])))) for q in (.005, .01)}
+    mark("38b", all(2 / 3 <= b / a <= 1.5 for a, b in fall.values()), "ln of the odds of a word falls by, at a thirst below 0.1 and from 0.4 to 0.6: " + "; ".join(f"effort {q}: {f(v)}" for q, v in fall.items()))
+    return out, law, chance, thirst, spread
+
+
+ALL = (W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15, W16, W17, W18, W19, W20, W21, W22, W23, W24, W25, W26, W27, W28, W29, W30, W31, W32, W33, W34, W35, W36, W37, W38)
 if __name__ == "__main__":
     for w in ALL:
         try:

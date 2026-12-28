@@ -122,6 +122,12 @@ def priced(chance, price, need, spread, temp):
     return odds / (1 + odds)
 
 
+def with_effort(chance, effort, spread, temp):
+    """The same for a price that is an effort: so much discomfort, whatever one needs. It falls on all alike."""
+    odds = np.asarray(chance, float) / (1 - np.asarray(chance, float)) * np.exp(-effort / (spread * temp))
+    return odds / (1 + odds)
+
+
 def half_price(need, spread, temp):
     """The price at which the odds of a word are half of what they were."""
     return np.sqrt(need ** 2 + np.log(2) * temp * spread) - need

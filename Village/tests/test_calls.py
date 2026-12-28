@@ -179,3 +179,48 @@ def test_what_a_price_is_felt_as():
     p = L.half_price(.5, .02, .25)
     a, b = .3, L.priced(.3, p, .5, .02, .25)
     assert np.isclose(b / (1 - b), a / (1 - a) / 2)
+
+
+def test_a_word_for_a_need_is_read_where_the_village_writes_it():
+    """(The first reading of W31 looked at the number beside it.) With a given language, whoever hears the word for thirst has it in mind, there where `asked` reads it, and nothing of hunger."""
+    d = V.params(bodies=2, field=24, places=[1, 1, 1, 4, 0], chosen=2, voice=3, mishear=0, share=1., feel=1, face=1, hear_need=1, moments=40_000, periods=4, seed=3, mind_seed=3, log_choices=200_000)
+    K, c = d["kinds"], V.life(d).choices
+    for k in (0, 1):
+        m, o = c[c["who"] == 0], c[c["who"] == 1]
+        said = o["t"][o["act"] == A.say(d, K + k)]
+        q = np.searchsorted(said, m["t"], side="right")
+        since = m["t"] - np.where(q > 0, said[np.maximum(q - 1, 0)], -10 ** 6)
+        mind = m["x"][:, 5 * K + 6 + K + k] > 0
+        assert mind[(since > 0) & (since < 55)].mean() > .8 and mind[since > 70].mean() < .1
+    quiet = V.life({**d, "unsaid": 1 << K | 1 << K + 1}).stats["voiced"].sum((0, 1))
+    assert quiet[K:2 * K].sum() == 0 and quiet[:2].min() > 0
+
+
+def test_a_price_can_be_felt_without_being_taken_and_taken_without_being_felt():
+    d = V.params(bodies=2, field=24, places=[1, 1, 1, 4, 0], chosen=2, rise=[1000, 1000, 0, 0, 0], moments=60_000, periods=6, seed=5, mind_seed=5, log_choices=200_000)
+    words, costs = [], []
+    for over in ({}, dict(price=.05, price_as=1), dict(price=.05, price_as=2), dict(effort=.05)):
+        c = V.life({**d, **over}).choices
+        c = c[c["who"] == 0]
+        w, n = c["act"][:-1] >= A.say(d, 0), c["need"][:, 0]
+        words.append(w[20_000 // 5:].mean()); costs.append(np.median(np.diff(n)[w & (n[:-1] < .9)]))
+    assert abs(costs[1] - .05) < .01 and max(costs[0], costs[2], costs[3]) < .01       # only what is taken makes them thirstier
+    assert words[1] > .8 * words[0] and max(words[2:]) < .5 * words[0]                 # only what is felt makes them silent
+
+
+def test_words_that_cost_nothing_are_said_as_before_and_a_flat_price_begins_when_it_begins():
+    d = V.params(bodies=2, field=24, places=[1, 1, 1, 4, 0], chosen=2, share=1., feel=1, moments=60_000, periods=6, seed=8, mind_seed=9)
+    free, dear = V.life(d), V.life({**d, "effort": .1, "price_from": 30_000, "priced": 0b1111})
+    assert (dear.stats["voiced"][:, :3] == free.stats["voiced"][:, :3]).all()
+    a, b = (x.stats["voiced"][:, 4:].sum((0, 1)) for x in (free, dear))
+    assert b[:4].sum() < .3 * a[:4].sum() and b[4:6].sum() > .7 * a[4:6].sum()
+
+
+def test_an_ask_that_the_world_grants_eases_the_need():
+    d = V.params(bodies=2, field=24, places=0, chosen=2, deaf=1, moments=30_000, periods=3, seed=2, mind_seed=2, log_choices=100_000)
+    assert V.life(d).choices["need"][-1, 0] == 1                                       # there is no water here
+    c = V.life({**d, "granted": 1., "granted_after": 5}).choices
+    c = c[c["who"] == 0]
+    asked = c["t"][c["act"] == A.say(d, d["kinds"])][3]
+    after = c[c["t"] > asked + 5][0]
+    assert after["need"][0] < .05
